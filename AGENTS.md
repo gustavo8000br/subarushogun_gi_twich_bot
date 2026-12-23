@@ -124,6 +124,14 @@ Ordem de execução para mudanças: Master coordena; responsáveis especialistas
 - **Regra do proprietário (2026-11-18):** apagar containers, volumes e imagens que não são mais úteis é regra. O Docker guarda dados em /home; confira `df -h /home` e `docker system df` no início da sessão e entre pacotes. Remova o provadamente descartável: cache de build, imagens não referenciadas, containers/volumes de teste do próprio agente ao fim dos testes (labels/projeto/dono conferidos antes), worktrees mergeadas e limpas. NUNCA remova containers ativos, a stack de preview nem volumes de dados do proprietário sem OK, nem recursos de outros projetos. Caches regeneráveis grandes fora do Docker (npm, yarn) só com OK do proprietário.
 - Mantenha os serviços one-shot `bootstrap` e `migrate` do Compose ativo quando fizerem parte do projeto; o estado `Exited (0)` é esperado e não os torna órfãos.
 
+## Delegação pelo Orca e perguntas ao proprietário (proprietário, 2026-12-23)
+
+- **Workers do Orca:** quando a sessão do orquestrador roda dentro do Orca, `@dev` e `@devops` são disparados como workers pela orquestração do Orca (skill `orchestration`), e não como subagentes internos. Os papéis, a autoridade, a política de modelos, os limites de faixas e as regras de cota deste arquivo continuam valendo.
+- **Pesquisa:** a etapa de pesquisa do `@analyst` é feita por um worker `antigravity`, que assume o papel do `@analyst` e entrega a mesma nota de pesquisa, com as fontes exigidas em "Pesquisa técnica obrigatória".
+- **Alternativa:** fora do Orca, ou se o worker não puder ser iniciado, use os subagentes como antes e avise o proprietário.
+- **Guarda-corpo:** a identidade do `aiox-devops` é dada pelo harness. Se o worker do `@devops` for negado ou parar em confirmação, o `@devops` volta a ser subagente. Não altere hooks nem permissões para contornar.
+- **Perguntas em pop-up:** toda pergunta que o proprietário precisa responder é apresentada com a ferramenta `AskUserQuestion`, em português, e nunca apenas no texto da resposta. Workers não perguntam direto ao proprietário: perguntam ao coordenador pela orquestração, e o coordenador abre o pop-up. Esta regra define como perguntar, não muda quando perguntar.
+
 ## Erros e diagnóstico
 
 - Falhas inesperadas da API retornam texto genérico localizado e um `referenceId`; nunca retornam mensagens, stack traces ou dados internos da exceção.
