@@ -6,6 +6,22 @@
 
 - **2026-12-23 — correção:** Corrigido: ao remover uma pessoa da lista própria de reembolso, o foco do teclado vai imediatamente para a próxima linha ou o título. CI: testes de navegador se recuperam de mudanças de rede no runner.
 
+## Acessibilidade do seletor de idioma do painel — 2026-12-23
+
+- **2026-12-23 — correção (RAI-64, RAI-65, RAI-66):** `--danger` passou a existir, então o aviso de erro de idioma recebe a cor de erro do painel; rótulo, lista e avisos do seletor declaram um único tamanho de 12px; durante o salvamento do idioma a lista usa `aria-disabled` no lugar de `disabled`, mantém o foco do teclado e ignora uma segunda escolha. Plano: `docs/pt-BR/stories/OPS-15/ux-plan-language-picker.md`.
+
+## Tamanho recomendado da fonte Navegador (RAI-70) — 2026-12-23
+
+- **2026-12-23 — funcionalidade e correção (FT-61):** o formulário do widget e o runbook do OBS informam a altura recomendada da fonte Navegador (chave nova `panel.widget.recommended_height`; `height_hint` corrigido); um widget revogado com altura fixa deixa de esconder o status numa fonte baixa. Não validado: OBS/CEF, pixels, leitor de tela, espanhol nativo. Em aberto: o status de atraso ainda pode sumir quando a altura fixa passa a da fonte. Não lançado: entra no changelog público do estágio na próxima versão.
+
+## Um PostgreSQL descartável por execução de testes — 2026-12-23
+
+- **2026-12-23 — testes (RAI-110, TS-07):** o Vitest sobe um único PostgreSQL descartável por execução e dá a cada arquivo de teste o próprio banco, clonado de um modelo construído com as migrations reais; arquivos que reiniciam o servidor mantêm container próprio. Os containers caem de 22 para 3 e a suíte fica cerca de 10% mais rápida na máquina medida. Sem mudança no produto. Registro: [docs/pt-BR/process/ts-07-shared-postgres.md](process/ts-07-shared-postgres.md).
+
+## Testes de status histórico da FND-7 removidos — 2026-12-23
+
+- **2026-12-23 — manutenção de testes (proprietário):** removidos 3 testes de `fnd7-documentation-contract` que fixavam texto de status de stories encerradas (nota de QA e notas de aceitação da FND-7, status da FND-6 no roadmap). Os 3 testes da documentação atual para a pessoa usuária ficam sem alteração. Sem mudança no produto.
+
 ## deepmerge-ts corrigido no Prisma Config — 2026-12-23
 
 - **2026-12-23 — segurança:** o override npm com escopo passa o `deepmerge-ts` sob `@prisma/config` de 8.0.2 para 8.0.3 (advisory de estouro de pilha, não reportado pelo `npm audit`); o Prisma continua em 6.19.3. Sem mudança de código ou de dados.

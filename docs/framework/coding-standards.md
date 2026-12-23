@@ -4,7 +4,7 @@
 
 - Use JavaScript ESM with JSDoc and descriptive English identifiers for code, tables, columns, audit events and technical logs.
 - Keep user-facing product copy and Twitch chat responses in Brazilian Portuguese.
-- Keep modules in `apps/web`, `apps/api`, `apps/infra`; root files are limited to Compose/Docker/npm entrypoints and project docs/config.
+- Keep modules in `apps/frontend`, `apps/api`, `apps/shared`, `apps/infra`; root files are limited to Compose/Docker/npm entrypoints and project docs/config.
 - Keep domain transition rules in domain services. HTTP handlers, chat handlers, timers, EventSub and workers must not write status directly.
 - Validate every external/user input at its boundary. Treat chat/redemption text as untrusted; persist only allowlisted fields. Render user values with `textContent`.
 - Never log tokens, secrets, authorization codes, DB passwords/URLs, raw messages, or rejected payloads.
