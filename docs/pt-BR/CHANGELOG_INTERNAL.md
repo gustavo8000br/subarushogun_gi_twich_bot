@@ -2,6 +2,10 @@
 
 [English](../../CHANGELOG_INTERNAL.md)
 
+## Guarda do Linear: API HTTP e MCP — 2026-12-23
+
+- **2026-12-23 — governança (proprietário):** o `git-authority-guard.cjs` passa a cobrir também as ferramentas MCP do Linear e as chamadas HTTP a `linear.app`, com as mesmas classes de autoria; o `.claude/settings.json` liga o hook nos nomes de ferramenta MCP do Linear. Os limites estão em `.claude/hooks/README.md`. Sem mudança no produto.
+
 ## Referências nos changelogs e guarda do Linear — 2026-12-23
 
 - **2026-12-23 — governança (proprietário):** changelogs públicos não citam issue nem PR (regra e teste de contrato; o único ID interno de defeito na entrada `v0.3.0-beta` foi reescrito). O `git-authority-guard.cjs` passa a cobrir as escritas por `orca linear` com as classes de autoria do Git. Sem mudança no produto.
