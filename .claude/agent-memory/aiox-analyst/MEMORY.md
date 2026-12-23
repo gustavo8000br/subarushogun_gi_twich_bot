@@ -1,2 +1,2 @@
-- [Kanban governance](project_kanban_governance.md) — 2026-10-24: GitHub Projects mirror, @sm organizes / @devops syncs; note in docs/process/kanban-research.md
+- [Kanban governance](project_kanban_governance.md) — since 2026-12-23 Linear (was GitHub Projects), @sm organizes / @devops writes; docs/process/linear-tracking.md
 - [Research method lessons](research-method-lessons.md) — source order, traps, validation habits (Next.js, Twitch Helix); append after every research; flow in docs/process/research-learning-flow.md
