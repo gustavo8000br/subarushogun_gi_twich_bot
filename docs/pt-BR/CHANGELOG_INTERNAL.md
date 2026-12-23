@@ -2,6 +2,10 @@
 
 [English](../../CHANGELOG_INTERNAL.md)
 
+## Um PostgreSQL descartável por execução de testes — 2026-12-23
+
+- **2026-12-23 — testes (RAI-110, TS-07):** o Vitest sobe um único PostgreSQL descartável por execução e dá a cada arquivo de teste o próprio banco, clonado de um modelo construído com as migrations reais; arquivos que reiniciam o servidor mantêm container próprio. Os containers caem de 22 para 3 e a suíte fica cerca de 10% mais rápida na máquina medida. Sem mudança no produto. Registro: [docs/pt-BR/process/ts-07-shared-postgres.md](process/ts-07-shared-postgres.md).
+
 ## Testes de status histórico da FND-7 removidos — 2026-12-23
 
 - **2026-12-23 — manutenção de testes (proprietário):** removidos 3 testes de `fnd7-documentation-contract` que fixavam texto de status de stories encerradas (nota de QA e notas de aceitação da FND-7, status da FND-6 no roadmap). Os 3 testes da documentação atual para a pessoa usuária ficam sem alteração. Sem mudança no produto.

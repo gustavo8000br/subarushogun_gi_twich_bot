@@ -2,6 +2,10 @@
 
 [Português brasileiro](docs/pt-BR/CHANGELOG_INTERNAL.md)
 
+## One disposable PostgreSQL per test run — 2026-12-23
+
+- **2026-12-23 — tests (RAI-110, TS-07):** Vitest starts one disposable PostgreSQL per run and gives each test file its own database, cloned from a template built with the real migrations; files that restart the server keep their own container. Containers go from 22 to 3 and the suite is about 10% faster on the measured host. No product change. Record: [docs/process/ts-07-shared-postgres.md](docs/process/ts-07-shared-postgres.md).
+
 ## Historical FND-7 status tests removed — 2026-12-23
 
 - **2026-12-23 — test maintenance (owner):** removed 3 tests from `fnd7-documentation-contract` that pinned status text of closed stories (FND-7 QA score and acceptance notes, FND-6 roadmap status). The 3 tests for current user documentation stay unchanged. No product change.
