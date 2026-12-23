@@ -365,12 +365,12 @@ boundary:
     - .aiox-core/core/config/schemas/**
     - .aiox-core/core/config/template-overrides.js
 models:
-  active: claude-sonnet-5-5
+  active: claude-sonnet-5-6
   registry:
-    claude-opus-5-5:
+    claude-opus-5-6:
       contextWindow: 1000000
       avgTokensPerPrompt: 1500
-    claude-sonnet-5-5:
+    claude-sonnet-5-6:
       contextWindow: 200000
       avgTokensPerPrompt: 1500
     claude-haiku-5-5:

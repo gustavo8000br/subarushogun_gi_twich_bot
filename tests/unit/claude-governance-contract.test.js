@@ -129,7 +129,7 @@ describe('.claude settings and hooks contract', () => {
 describe('project rules contract (multi-model operation)', () => {
   it('states lanes, read agents, the single model rule and the guard in AGENTS.md', () => {
     const agents = read('AGENTS.md');
-    for (const phrase of ['Execução por faixas', 'Arquivos quentes', 'Validação pelo CI', 'Sem fila de gates', 'Agentes de leitura', 'Haiku 5.5', 'git-authority-guard.cjs', 'Fable 5.1 está proibido']) {
+    for (const phrase of ['Execução por faixas', 'Arquivos quentes', 'Validação pelo CI', 'Sem fila de gates', 'Agentes de leitura', 'Haiku 5.5', 'git-authority-guard.cjs', 'Fable está proibido']) {
       expect(agents).toContain(phrase);
     }
     expect(agents).not.toMatch(/\bum agente por vez\b/i);
@@ -167,7 +167,7 @@ describe('project rules contract (multi-model operation)', () => {
 
   it('keeps the framework config aligned with the model policy and manual worktrees', () => {
     const config = read('.aiox-core/core-config.yaml');
-    expect(config).toContain('active: claude-sonnet-5-5');
+    expect(config).toContain('active: claude-sonnet-5-6');
     expect(config).toContain('autoCreate: manual');
     expect(config).not.toMatch(/claude-(sonnet|opus|haiku)-4/);
     expect(config).not.toMatch(/fable/i);
