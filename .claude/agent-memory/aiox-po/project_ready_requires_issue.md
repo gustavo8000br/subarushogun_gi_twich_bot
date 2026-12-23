@@ -5,6 +5,8 @@ metadata:
   type: project
 ---
 
+**Since 2026-12-23:** "issue" means a Linear card (`RAI-N`), not a GitHub issue; older stories keep their `#N` as history. Rules: `AGENTS.md` ("Sincronização de stories e Linear") and `docs/process/linear-tracking.md`.
+
 A story moves Draft → Ready only with `@po` GO (≥ 7/10) **and** an existing GitHub issue; without the issue it stays Draft even after GO. The issue number is recorded in the story header (en and pt-BR).
 
 **Why:** owner rule (every story/roadmap needs an issue created by `@devops` before implementation; issues are edited only in the body, never commented).

@@ -3,6 +3,8 @@
 **Data:** 2026-10-30. **Autor:** `@sm` (River). **Branch:** `feat/ops-15-next-panel`. **Escopo:** somente documentação. Nada foi criado ou editado no GitHub; o `@devops` cola os blocos abaixo.
 **English:** [Owner decisions panel](../../process/owner-decisions-panel.md)
 
+> **Desde 2026-12-23** as decisões vivem nos cards do Linear ([linear-tracking](linear-tracking.md)). Os números `#N` das seções 2 a 5 são a origem no GitHub de cada card (link no topo da descrição); o card índice é o RAI-127. As seções 2 a 5 são histórico: não as cole de novo. A seção 6 está em vigor.
+
 ## 1. Por que existe
 
 O quadro mostrava cards "Aguardando decisão" com recomendação, mas o proprietário não tinha como decidir. Desenho aprovado (proprietário, 2026-10-30; regra normativa no `AGENTS.md`, bullet "Toda issue nasce com checklist"):
@@ -12,7 +14,7 @@ O quadro mostrava cards "Aguardando decisão" com recomendação, mas o propriet
 - O `@devops` lê todas as issues abertas a cada sincronização do quadro (seção 6), registra a decisão, move o card e avisa o orquestrador.
 - Só entram as decisões que o orquestrador não pode tomar pela regra de autonomia: sem recomendação clara, ou reservadas ao proprietário (merge na `main`, tag/release, bumps de `rc` em diante, apagar dados, credenciais, escrita fora do projeto). Decisões já registradas em [decisões de projeto registradas](../../decisoes_humanas/concluidas/decisoes-de-projeto-registradas.md) ou no [inventário](backlog-inventory.md) não se repetem.
 
-Os blocos da seção 5 estão em português, idioma dos corpos das issues e do que o proprietário lê e marca. O `@devops` acrescenta o espelho em inglês sem caixas (ver o [modelo de corpo de issue](issue-body-template.md)). Links relativos viram links do GitHub ao colar.
+Os blocos da seção 5 estão em português, idioma dos corpos das issues e do que o proprietário lê e marca. O `@devops` acrescenta o espelho em inglês sem caixas (ver o [modelo de corpo de issue](issue-body-template.md)).
 
 ## 2. Mapa D-NN para issue (16 decisões)
 
@@ -845,20 +847,20 @@ Sem gates próprios: issue índice, sem story.
 
 ## 6. Protocolo de leitura do `@devops`
 
-1. **Varrer TODAS as issues abertas** (`gh issue list --state open --limit 100`, depois `gh issue view N --json body`) a **cada sincronização do quadro**, não só as que mudaram.
-2. **Reler o corpo ANTES de qualquer edição.** Nunca editar a partir de cópia antiga.
-3. **Fazer o parse de `- [x]`** dentro de `## Decisões do dono`, um bloco (`### D-NN` ou `### A-NN`) por vez. As caixas de `## Gates` são suas; as do proprietário nunca são tocadas.
+1. **Varrer TODOS os cards abertos** (`orca linear list-issues --team RAI --state open --json`, depois `orca linear issue RAI-N --full --json`) a **cada sincronização do quadro**, não só os que mudaram.
+2. **Reler a descrição ANTES de qualquer edição.** Nunca editar a partir de cópia antiga.
+3. **Fazer o parse de `- [x]`** (ou `- [X]`) dentro de `## Decisões do dono`, um bloco (`### D-NN` ou `### A-NN`) por vez. As caixas de `## Gates` são suas; as do proprietário nunca são tocadas.
 4. **Exatamente uma opção marcada no bloco e `Observação (opcional):` vazia** (ou só espaços):
    - registrar em `docs/human_decisions/` (o HD correspondente; senão uma linha datada em `done/recorded-project-decisions.md`, em inglês e português) com a data, o D-NN e a letra da opção;
-   - ajustar o inventário e mover o card como diz o `Efeito no quadro` do bloco;
+   - mover o card como diz o `Efeito no quadro` do bloco;
    - avisar o orquestrador (relatório final da sincronização);
    - marcar o bloco como processado acrescentando ` ✅ registrado em AAAA-MM-DD (opção X), commit <hash>` ao título `### D-NN`, **sem desmarcar nada**;
    - em bloco de ação, um `Feito` marcado é registrado do mesmo modo.
-5. **Zero marcas, duas ou mais marcas, ou texto em `Observação`** significa "precisa de interpretação": não registrar, não mover o card, devolver o bloco (issue, D-NN, o que foi encontrado) ao orquestrador.
+5. **Zero marcas, duas ou mais marcas, ou texto em `Observação`** significa "precisa de interpretação": não registrar, não mover o card, devolver o bloco (card, D-NN, o que foi encontrado) ao orquestrador.
 6. **Reler imediatamente antes de gravar** o corpo. Se o corpo mudou desde o passo 2, repetir do passo 2 e preservar todas as marcas do proprietário.
-7. **Nunca comentar** na issue; editar só o corpo principal. **Nunca desmarcar** uma caixa do proprietário, nem depois de processar.
+7. **Nunca comentar** no card; editar só a descrição (`orca linear save-issue RAI-N --body-file`). **Nunca desmarcar** uma caixa do proprietário, nem depois de processar.
 8. Gates: marcar uma caixa de `## Gates` só quando o gate passou e a evidência (story, parecer ou gate do `@qa`) está registrada; acrescentar a evidência como nota curta na mesma linha.
-9. A issue índice "Decisões do dono" segue o mesmo protocolo. Criá-la uma vez, com o bloco da seção 5, antes da primeira sincronização que a leia.
+9. O card índice "Decisões do dono" (RAI-127) segue o mesmo protocolo.
 
 ## 7. Contagens
 

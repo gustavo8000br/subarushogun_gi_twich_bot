@@ -134,7 +134,7 @@ Re-open this study (and run a time-boxed Go spike of 1 week on the Twitch layer 
 
 ## 9. Incremental hardening plan (same format as `backlog-inventory.md`)
 
-Each slice needs a GitHub issue by `@devops` before implementation, `@dev` test-first, `@qa` final gate. Difficulty: P ≤ half day, M 1–3 days, G several days.
+Each slice needs a Linear card by `@devops` before implementation, `@dev` test-first, `@qa` final gate. Difficulty: P ≤ half day, M 1–3 days, G several days.
 
 | ID | Item | Type | Story / issue | Status in flow | Current / next gate and next owner | Blocked by | Prio | Diff | Key requirements | Line of thought | Concrete next step |
 |---|---|---|---|---|---|---|---|---|---|---|---|

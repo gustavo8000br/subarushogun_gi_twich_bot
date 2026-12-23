@@ -33,7 +33,7 @@ Ao retomar uma sessão, leia primeiro `docs/current-state.md` (arquivo curto de 
 
 1. Siga a Constitution em `.aiox-core/constitution.md`; prioridade `CLI First -> Observability Second -> UI Third`.
 2. Trabalhe por stories em `docs/stories/` (en) e `docs/pt-BR/stories/` (pt-BR); não invente requisitos.
-3. Todo roadmap/story novo exige issue GitHub (e roadmap exige issue-mãe com sub-issues nativas; exceção D-16: as sub-issues de fatias ainda não Ready são criadas quando a story ficar Ready, ver `AGENTS.md`), criada pelo `@devops` antes da implementação.
+3. Issues e quadro vivem no **Linear** (time `RAI`, `orca linear`; desde 2026-12-23); o GitHub fica para código, PRs e CI. Todo roadmap/story novo exige card no Linear (e roadmap exige card pai com sub-issues nativas; exceção D-16: as sub-issues de fatias ainda não Ready são criadas quando a story ficar Ready), criado pelo `@devops` antes da implementação. Estados, bloqueio, aguardando decisão e campos: `AGENTS.md` e `docs/process/linear-tracking.md`.
 4. Changelogs de estágio: versão mais recente primeiro; atualize en e pt-BR juntos antes de qualquer commit; siga o formato público do `AGENTS.md` (título `## vX.Y.Z-<estágio>` exato, bloco `> [!WARNING]` para incompatibilidades, categorias com quadrado colorido).
 5. Documentação, story e handoff sempre em inglês e português.
 
@@ -52,7 +52,7 @@ Ao retomar uma sessão, leia primeiro `docs/current-state.md` (arquivo curto de 
 - Mudança que afete a experiência de pessoas usuárias exige plano e revisão com `aiox-ux-design-expert`, registrados na story, com score mínimo **9,0/10** antes de implementar. O score vale só para o escopo revisado; diferencie revisão estática de validação visual, browser e tecnologia assistiva.
 - Pesquise na internet antes de decisões técnicas (documentação oficial primeiro; comunidade como evidência complementar), cite links e registre limitações. Pesquisa não substitui teste no ambiente do projeto. A pesquisa é feita pelo `@analyst` (ou pelo `@architect`) como etapa explícita do fluxo pesquisa → planejamento → desenvolvimento, porque `@po`, `@data-engineer`, `@dev`, `@qa` e `@ux-design-expert` não têm ferramenta de internet.
 - Regra de ouro (2026-10-22): se o `@analyst` já pesquisou um tema e julgou que não precisa de mais pesquisa, não gaste tokens com nova pesquisa; consulte primeiro `docs/research-index.md` (notas existentes, veredito SUFICIENTE / REVISAR SE / LACUNA) e peça pesquisa nova apenas para uma LACUNA ou um gatilho de revisão que ocorreu.
-- Issues: comentários só em casos raros (uma decisão ou bloqueio que não caiba no corpo, com a confirmação do proprietário pedida pelo guarda-corpo, como no `AGENTS.md`); o `@devops` atualiza sempre o corpo principal (vale para todas as abertas).
+- Issues (cards do Linear): só o `@devops` escreve, sempre pela descrição; comentários só em casos raros (uma decisão ou bloqueio que não caiba na descrição, com a confirmação do proprietário, como no `AGENTS.md`; o guarda-corpo não cobre `orca linear`). A mudança feita pelo proprietário prevalece.
 
 ## Evidências e banco de dados
 

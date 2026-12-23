@@ -73,7 +73,8 @@ The `@qa` agent is the only quality authority (AGENTS.md).
      OS user names, host names, absolute home paths, raw error text or stack sent to clients,
      logs with chat/redemption bodies, UIDs, tokens or connection strings;
    - documentation parity: every changed doc has its en and pt-BR pair;
-   - project rules: no issue/PR comments, no Fable model, commits only by @devops.
+   - project rules: no Linear card/issue/PR comments, tracking in Linear (not GitHub Issues/Projects),
+     no Fable model, commits only by @devops.
 4. Optional quick checks (only these): `npm run lint`, `npm run typecheck`, `npm run typecheck:api`,
    `npm run typecheck:infra`, `npm run typecheck:frontend`, `npm run validate:localization`,
    `npm run validate:version`, `npm run validate:port-denylist`, `npm run review:static`.

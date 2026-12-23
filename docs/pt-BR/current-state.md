@@ -18,6 +18,7 @@
 
 ## Regras que mudaram há pouco
 
+- Issues e quadro passaram para o Linear (time `RAI`, 2026-12-23); o GitHub fica para código, PRs e CI: [`linear-tracking.md`](process/linear-tracking.md).
 - Execução por faixas (até 3 de leitura e 1 de escrita; interruptor "multi-agents on/off"), não "um agente por vez": `AGENTS.md`, "Operação do orquestrador e dos agentes".
 - A branch `legacy` não existe mais; o painel é o Next.js. Handoffs antigos foram arquivados: [`RUN-LOG.md`](handoffs/_archive/RUN-LOG.md).
 - A HD-03 (aceite nativo OBS/CEF) está arquivada (D-14). O aceite no Windows e no macOS segue como item do dono.
@@ -26,7 +27,7 @@
 
 - D-01: `docs/handoffs/claude-memory-snapshot/` fica onde está até o dono conferir o arquivo de confidencialidade de clientes; depois, um PR limpo de remoção (sem reescrever o histórico, salvo se a conferência mandar outra coisa).
 - Execução do kit de validação no Windows (funcionalidades 28 a 30), macOS antes do `rc`, OK expresso para `rc` e `stable`, merge/tag/release.
-- Sub-issues das fatias planejadas são criadas quando cada story fica Ready (D-16, exceção registrada no `AGENTS.md`).
+- Sub-issues do Linear das fatias planejadas são criadas quando cada story fica Ready (D-16, exceção registrada no `AGENTS.md`).
 
 ## Pacotes abertos (ordem)
 

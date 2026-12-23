@@ -2,11 +2,11 @@
 
 [Português brasileiro](pt-BR/CONTRIBUICAO.md) · [Back to README](../README.md)
 
-The source repository is public. Anyone can read the code and propose a change; maintainers review pull requests against the active story, its GitHub issue, and the contribution rules below.
+The source repository is public. Anyone can read the code and propose a change; maintainers review pull requests against the active story, its tracking card (Linear, kept by the maintainers), and the contribution rules below.
 
 ## Before changing behavior
 
-1. Read the matching story, acceptance criteria, architecture constraints, and issue.
+1. Read the matching story, acceptance criteria, architecture constraints, and any linked issue or card reference.
 2. Follow test-first **Red → Green → Refactor** for every behavior change, bug fix, and requirement change. Record the actual Red command/result and Green/refactor evidence in the English and pt-BR story records.
 3. Use real PostgreSQL integration tests for database guarantees. Use fakes at external Twitch boundaries; never claim live Twitch behavior from a fake.
 4. Keep product code JavaScript ESM with JSDoc. Do not introduce TypeScript, a transpiler, or a frontend bundler.

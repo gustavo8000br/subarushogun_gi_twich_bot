@@ -38,10 +38,14 @@ Use for migrations and database management.
 - **Check status:** `supabase migration list`
 
 ### github-cli — GitHub Operations
-Use for PRs, issues, and repository management. `@devops` exclusive for push/PR.
+Use for PRs, CI and repository management, not for issues or the board (see Linear below). `@devops` exclusive for push/PR.
 - **Create PR:** `gh pr create --title 'feat: ...' --body '## Summary...'`
-- **List issues:** `gh issue list --state open --label bug`
 - **PR status:** `gh pr view 123 --json reviews,statusCheckRollup`
+
+### linear — Issues and Board
+This project tracks issues and the board in Linear (team `RAI`, `docs/process/linear-tracking.md`). Only `@devops` writes.
+- **List cards:** `orca linear list-issues --team RAI --state open --json`
+- **Read a card:** `orca linear issue RAI-2 --full --json`
 
 ### nogic — Code Intelligence (Essential)
 Use for code analysis, dependency tracking, and usage patterns.
