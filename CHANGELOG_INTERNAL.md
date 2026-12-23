@@ -2,6 +2,10 @@
 
 [Português brasileiro](docs/pt-BR/CHANGELOG_INTERNAL.md)
 
+## Linear guard: HTTP API and MCP — 2026-12-23
+
+- **2026-12-23 — governance (owner):** `git-authority-guard.cjs` also covers Linear MCP tools and HTTP calls to `linear.app` with the same authorship classes; `.claude/settings.json` wires the hook on Linear MCP tool names. Limits are listed in `.claude/hooks/README.md`. No product change.
+
 ## Validation moved to CI — 2026-12-23
 
 - **2026-12-23 — owner decision:** `@qa` no longer validates any code; GitHub Actions CI on the pull request is the validation. Removed the `@qa` gate, verdict, 9.0 minimum score, gate queue and "commit only after QA" rules from `AGENTS.md`, `CLAUDE.md`, project agents, skills, rules, the Git guard message and active docs (en and pt-BR). `@devops` still owns commit, push and PR; merge still needs the owner. Framework files (`.aiox-core/**` and generated IDE mirrors) and historical records are unchanged.

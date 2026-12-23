@@ -2,6 +2,10 @@
 
 [English](../../CHANGELOG_INTERNAL.md)
 
+## Guarda do Linear: API HTTP e MCP — 2026-12-23
+
+- **2026-12-23 — governança (proprietário):** o `git-authority-guard.cjs` passa a cobrir também as ferramentas MCP do Linear e as chamadas HTTP a `linear.app`, com as mesmas classes de autoria; o `.claude/settings.json` liga o hook nos nomes de ferramenta MCP do Linear. Os limites estão em `.claude/hooks/README.md`. Sem mudança no produto.
+
 ## Validação passa para o CI — 2026-12-23
 
 - **2026-12-23 — decisão do proprietário:** o `@qa` não valida mais código; o CI do GitHub Actions no pull request é a validação. Removidas as regras de gate, veredito, nota mínima 9,0, fila de gates e "commit só depois do QA" de `AGENTS.md`, `CLAUDE.md`, agentes, skills e regras do projeto, da mensagem do guarda-corpo de Git e dos documentos ativos (en e pt-BR). Commit, push e PR continuam do `@devops`; o merge continua exigindo o proprietário. Arquivos do framework (`.aiox-core/**` e espelhos gerados para IDEs) e registros históricos não mudaram.

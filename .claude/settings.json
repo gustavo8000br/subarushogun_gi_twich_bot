@@ -35,6 +35,16 @@
             "timeout": 10
           }
         ]
+      },
+      {
+        "matcher": "mcp__.*[Ll][Ii][Nn][Ee][Aa][Rr].*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/git-authority-guard.cjs\"",
+            "timeout": 10
+          }
+        ]
       }
     ]
   }
