@@ -2,6 +2,10 @@
 
 [English](../../CHANGELOG_INTERNAL.md)
 
+## Testes de status histórico da FND-7 removidos — 2026-12-23
+
+- **2026-12-23 — manutenção de testes (proprietário):** removidos 3 testes de `fnd7-documentation-contract` que fixavam texto de status de stories encerradas (nota de QA e notas de aceitação da FND-7, status da FND-6 no roadmap). Os 3 testes da documentação atual para a pessoa usuária ficam sem alteração. Sem mudança no produto.
+
 ## deepmerge-ts corrigido no Prisma Config — 2026-12-23
 
 - **2026-12-23 — segurança:** o override npm com escopo passa o `deepmerge-ts` sob `@prisma/config` de 8.0.2 para 8.0.3 (advisory de estouro de pilha, não reportado pelo `npm audit`); o Prisma continua em 6.19.3. Sem mudança de código ou de dados.
