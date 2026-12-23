@@ -47,3 +47,8 @@
 - **Screen reader, 2026-11-05/06:** risk accepted without validation (see OWN-15 above).
 - **`legacy`, 2026-11-06:** stays until the owner deletes it himself (it is covered by a ruleset). Divergence: the 2026-11-05 branch cleanup above records it as deleted; on 2026-11-06 the remote has only `main` and a local `legacy` branch still exists. No branch was touched by `@devops`.
 - **OW-18** dismissed and **OW-10** concluded with D-08 = A (already recorded above).
+
+## Owner decisions recorded on 2026-12-23 (pop-up: RAI-15, RAI-64, RAI-65)
+
+- **RAI-15, option A:** the current comment rule stands (comments only in rare cases, with the owner's confirmation); it replaces the "never, no exception" wording of GV-01. RAI-15 is Done; the merged GV items still unmet (GV-02, GV-03, GV-05, GV-06, GV-11) moved to RAI-151. No box was ticked on the owner's behalf.
+- **RAI-64 and RAI-65:** the owner authorized the `--danger` color and the 10 px text item, with a UX plan first. RAI-64, RAI-65 and RAI-66 moved to In Progress.

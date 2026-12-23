@@ -2,6 +2,10 @@
 
 [English](../../CHANGELOG_INTERNAL.md)
 
+## Acessibilidade do seletor de idioma do painel — 2026-12-23
+
+- **2026-12-23 — correção (RAI-64, RAI-65, RAI-66):** `--danger` passou a existir, então o aviso de erro de idioma recebe a cor de erro do painel; rótulo, lista e avisos do seletor declaram um único tamanho de 12px; durante o salvamento do idioma a lista usa `aria-disabled` no lugar de `disabled`, mantém o foco do teclado e ignora uma segunda escolha. Plano: `docs/pt-BR/stories/OPS-15/ux-plan-language-picker.md`.
+
 ## deepmerge-ts corrigido no Prisma Config — 2026-12-23
 
 - **2026-12-23 — segurança:** o override npm com escopo passa o `deepmerge-ts` sob `@prisma/config` de 8.0.2 para 8.0.3 (advisory de estouro de pilha, não reportado pelo `npm audit`); o Prisma continua em 6.19.3. Sem mudança de código ou de dados.

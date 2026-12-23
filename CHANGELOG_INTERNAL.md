@@ -2,6 +2,10 @@
 
 [Português brasileiro](docs/pt-BR/CHANGELOG_INTERNAL.md)
 
+## Panel language picker accessibility — 2026-12-23
+
+- **2026-12-23 — fix (RAI-64, RAI-65, RAI-66):** `--danger` is now defined, so the language error notice gets the panel error color; the picker label, list and notices declare a single 12px size; while the language is being saved the list uses `aria-disabled` instead of `disabled`, keeps keyboard focus and ignores a second choice. Plan: `docs/stories/OPS-15/ux-plan-language-picker.md`.
+
 ## Patched deepmerge-ts under Prisma Config — 2026-12-23
 
 - **2026-12-23 — security:** the scoped npm override moves `deepmerge-ts` under `@prisma/config` from 8.0.2 to 8.0.3 (stack exhaustion advisory, not reported by `npm audit`); Prisma stays at 6.19.3. No code or data change.
