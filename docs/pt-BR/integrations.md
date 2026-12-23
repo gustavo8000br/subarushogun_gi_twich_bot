@@ -14,10 +14,10 @@ Referências: [tags oficiais da imagem Node](https://hub.docker.com/_/node/tags?
 
 | Componente | Versão | Decisão |
 | --- | --- | --- |
-| Node.js | 24.24.0 | Runtime e desenvolvimento fixados; a imagem do app usa `node:24.24.0-alpine3.24` oficial (musl), enquanto PostgreSQL permanece em `postgres:18.6-bookworm`. Prisma 6.19.3 gerou e carregou `linux-musl-openssl-3.0.x` em Compose Alpine real em 2026-10-05. |
+| Node.js | 24.24.0 | Runtime e desenvolvimento fixados; a imagem do app usa `node:24.24.0-alpine3.24` oficial (musl), enquanto PostgreSQL é `postgres:18.7-bookworm` (18.6 naquela execução). Prisma 6.19.3 gerou e carregou `linux-musl-openssl-3.0.x` em Compose Alpine real em 2026-10-05. |
 | `@twurple/auth`, `@twurple/api`, `@twurple/eventsub-ws` | 8.2.0 | Mesma linha de release; usar `RefreshingAuthProvider`, clientes Helix e EventSub WebSocket. |
 | Prisma CLI, `@prisma/client`, `@prisma/adapter-pg` | 6.19.3 | CLI e cliente alinhados; `prisma-client-js` gera saída compatível com JavaScript. O gerador `prisma-client` do Prisma 7 produz TypeScript e não atende a aplicação JavaScript-only. |
-| PostgreSQL | 18.6 | Serviço local Compose; testes usam PostgreSQL isolado e migrations reais. |
+| PostgreSQL | 18.7 | Serviço local Compose; testes usam PostgreSQL isolado e migrations reais. |
 | Docker Compose | v2 | Condições de saúde/conclusão de `depends_on` definem a ordem; volumes nomeados preservam o banco e os segredos locais. |
 | Publicação GHCR | GitHub Actions com QEMU/Buildx e actions Docker fixadas por SHA | O repositório-fonte é público, mas o acesso ao pacote GHCR é separado. Em 2026-10-07, um pull anônimo de `main` retornou HTTP 403, portanto o pacote de imagem ainda estava privado. Pulls autorizados exigem PAT clássico com `read:packages`; tornar o repositório público não libera por si só um pacote com permissões separadas. | Tags `main` e versão completa são manifests multi-plataforma para `linux/amd64` e `linux/arm64`; `-linux-amd64`/`-linux-arm64` expõem variantes individuais. Tags do registry são aliases mutáveis; instaladores de release com tag fixam o digest exato do manifest validado. Compose usa `IMAGE_TAG=main` por padrão; pulls de início/atualização selecionam pela arquitetura do host. Publicação ocorre somente em push para `main` após todos os gates de qualidade/build passarem. |
 
