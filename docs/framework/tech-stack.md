@@ -12,6 +12,6 @@
 
 ## Runtime and layout
 
-`apps/api` owns HTTP/domain/integrations/persistence, `apps/web` owns static UI, `apps/infra` owns bootstrap/version/health utilities. Root Dockerfile and Compose are deployment entrypoints. The AIOX scaffold `.env.example` is not product configuration.
+`apps/api` owns HTTP/domain/integrations/persistence, `apps/frontend` owns the Next.js panel and overlay, `apps/shared` owns shared modules and localization catalogs, `apps/infra` owns bootstrap/version/health utilities. Root Dockerfile and Compose are deployment entrypoints. The AIOX scaffold `.env.example` is not product configuration.
 
 All dependency versions are exact, not ranges or `latest`. CLI/client/adapters that require compatibility stay on one release. Reconfirm package compatibility and official APIs before implementation.

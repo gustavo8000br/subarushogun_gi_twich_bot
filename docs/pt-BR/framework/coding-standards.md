@@ -4,7 +4,7 @@
 
 - Usar JavaScript ESM com JSDoc e identificadores em inglês para código, tabelas, colunas, eventos de auditoria e logs técnicos.
 - Manter textos do produto e respostas do chat em português brasileiro.
-- Manter módulos em `apps/web`, `apps/api`, `apps/infra`; arquivos da raiz limitam-se a Compose/Docker/entradas npm e documentação/configuração do projeto.
+- Manter módulos em `apps/frontend`, `apps/api`, `apps/shared`, `apps/infra`; arquivos da raiz limitam-se a Compose/Docker/entradas npm e documentação/configuração do projeto.
 - Manter transições de domínio em serviços de domínio. Handlers HTTP/chat, timers, EventSub e workers não gravam status diretamente.
 - Validar entradas externas/do usuário na fronteira. Tratar chat/resgate como não confiável; persistir somente campos permitidos. Renderizar valores com `textContent`.
 - Nunca registrar tokens, segredos, códigos de autorização, senhas/URLs do banco, mensagens brutas ou payload rejeitado.
