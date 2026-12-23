@@ -36,4 +36,4 @@ One Linux host (4 CPUs, 11 GiB), `postgres:18.7-bookworm` already cached, Node 2
 - `SIGKILL` of Vitest leaves the container behind (`docker ps -a --filter label=queuebot.test`); failure and `SIGINT` were tested and left nothing.
 - In watch mode the template is built once per session: after changing a migration, restart Vitest.
 - If the worker building the template is killed midway, the other PG files of that run fail after waiting about two minutes.
-- Measured on one machine; no CI timing yet. `isolate: false` (TS-08) is out of scope.
+- Local timings come from one machine. In CI (PR #184) the test step took 168 s and, re-run on the same commit, 123 s, against 125-126 s on `main` (other PRs range from 126 to 188 s): **no CI gain is confirmed**. `isolate: false` (TS-08) is out of scope.

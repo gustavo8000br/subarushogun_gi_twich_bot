@@ -36,4 +36,4 @@ Um host Linux (4 CPUs, 11 GiB), `postgres:18.7-bookworm` já em cache, Node 24.2
 - `SIGKILL` no Vitest deixa o container para trás (`docker ps -a --filter label=queuebot.test`); falha e `SIGINT` foram testados e não deixaram sobras.
 - No modo watch o modelo é construído uma vez por sessão: depois de mudar uma migration, reinicie o Vitest.
 - Se o worker que constrói o modelo for morto no meio, os demais arquivos PG daquela execução falham depois de esperar cerca de dois minutos.
-- Medido em uma única máquina; ainda não há tempo do CI. `isolate: false` (TS-08) fica fora do escopo.
+- Os tempos locais vêm de uma única máquina. No CI (PR #184) o passo de testes levou 168 s e, reexecutado no mesmo commit, 123 s, contra 125-126 s na `main` (outros PRs variam de 126 a 188 s): **o ganho não se confirmou no CI**. `isolate: false` (TS-08) fica fora do escopo.
