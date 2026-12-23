@@ -6,6 +6,10 @@
 
 - **2026-12-23 — testes (RAI-110, TS-07):** o Vitest sobe um único PostgreSQL descartável por execução e dá a cada arquivo de teste o próprio banco, clonado de um modelo construído com as migrations reais; arquivos que reiniciam o servidor mantêm container próprio. Os containers caem de 22 para 3 e a suíte fica cerca de 10% mais rápida na máquina medida. Sem mudança no produto. Registro: [docs/pt-BR/process/ts-07-shared-postgres.md](process/ts-07-shared-postgres.md).
 
+## Testes de status histórico da FND-7 removidos — 2026-12-23
+
+- **2026-12-23 — manutenção de testes (proprietário):** removidos 3 testes de `fnd7-documentation-contract` que fixavam texto de status de stories encerradas (nota de QA e notas de aceitação da FND-7, status da FND-6 no roadmap). Os 3 testes da documentação atual para a pessoa usuária ficam sem alteração. Sem mudança no produto.
+
 ## deepmerge-ts corrigido no Prisma Config — 2026-12-23
 
 - **2026-12-23 — segurança:** o override npm com escopo passa o `deepmerge-ts` sob `@prisma/config` de 8.0.2 para 8.0.3 (advisory de estouro de pilha, não reportado pelo `npm audit`); o Prisma continua em 6.19.3. Sem mudança de código ou de dados.
@@ -45,6 +49,10 @@
 ## Bump de segurança do Node.js 24.24.0 — 2026-12-23
 
 - **2026-12-23 — Pin do Node 24.22.3 -> 24.24.0 (versão de segurança, mesma linha 24):** o Node 24.24.0 (2026-12-09) é uma versão de segurança com 16 CVEs (4 altos: tempo de vida do FileHandle em http2, autorização na renegociação TLS, identidade IPv6 entre colchetes em TLS e leitura de chave pública PEM; 11 médios; 1 baixo); inclui também as mudanças do 24.23.0 e traz o npm 11.21.3. O pin mudou em todos os lugares verificados por `tests/unit/node-pin-consistency.test.js`, além do script e do kit de validação no Windows e da documentação (en e pt-BR). Quem desenvolve localmente precisa rodar `nvm install 24.24.0` (o `npm run dev` recusa outro Node). Sem mudança de dados nem migração; o rollback é um revert simples. Evidência de Windows/macOS vem só do CI.
+
+## GitHub Actions atualizadas — 2026-12-23
+
+- **2026-12-23 — CI:** `actions/checkout` 7.0.1, `actions/setup-node` 7.2.0, `actions/upload-artifact` 7.0.2 e `sigstore/cosign-installer` 4.1.4, todas fixadas por commit; o CLI do Cosign continua em v2.5.0. Os passos de CD e release só rodam depois do merge.
 
 ## Acompanhamento passa para o Linear — 2026-12-23
 
