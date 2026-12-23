@@ -46,8 +46,25 @@ describe('foundation operator documentation contract', () => {
 
   it('requires DevOps to update the linked issue after publishing a completed story', async () => {
     const instructions = await read('AGENTS.md');
-    expect(instructions).toContain('O @devops atualiza o corpo e o status da issue correspondente quando publicar uma story marcada como Done por PR');
+    expect(instructions).toContain('O @devops atualiza a descrição e o estado do card Linear correspondente quando publicar uma story marcada como Done por PR');
     expect(instructions).toContain('comentários só são publicados se forem necessários');
+  });
+
+  it('tracks issues and the board in Linear, in the rules and in both operating documents', async () => {
+    const [agents, claude, devops, english, portuguese] = await Promise.all([
+      read('AGENTS.md'), read('CLAUDE.md'), read('.claude/agents/aiox-devops.md'),
+      read('docs/process/linear-tracking.md'), read('docs/pt-BR/process/linear-tracking.md'),
+    ]);
+    expect(agents).toContain('substitui as GitHub Issues e o GitHub Project #5');
+    expect(agents).toContain('A mudança do proprietário prevalece');
+    expect(claude).toContain('orca linear');
+    expect(devops).toContain('orca linear save-issue');
+    expect(devops).not.toContain('gh issue edit');
+    for (const document of [english, portuguese]) {
+      expect(document).toContain('**Bloqueado:**');
+      expect(document).toContain('**Aguardando decisão:**');
+      expect(document).toContain('orca linear');
+    }
   });
 
   it('keeps public changelogs concise and readable without implementation jargon in both languages', async () => {

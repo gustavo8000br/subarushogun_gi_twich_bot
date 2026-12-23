@@ -2,11 +2,11 @@
 
 [Read in English](../CONTRIBUTING.md) · [Voltar ao README](../../README.pt-BR.md)
 
-O repositório-fonte é público. Qualquer pessoa pode ler o código e propor uma alteração; os mantenedores revisam pull requests conforme a story ativa, sua issue GitHub e as regras de contribuição abaixo.
+O repositório-fonte é público. Qualquer pessoa pode ler o código e propor uma alteração; os mantenedores revisam pull requests conforme a story ativa, seu card de acompanhamento (Linear, mantido pelos mantenedores) e as regras de contribuição abaixo.
 
 ## Antes de mudar comportamento
 
-1. Leia a story correspondente, critérios de aceite, restrições de arquitetura e issue.
+1. Leia a story correspondente, critérios de aceite, restrições de arquitetura e a referência de issue ou card, se houver.
 2. Siga **Red → Green → Refactor** antes de cada mudança de comportamento, correção de bug ou requisito. Registre comando/resultado Red reais e evidências Green/refatoração nas stories em inglês e pt-BR.
 3. Use testes de integração com PostgreSQL real para garantias do banco. Use fakes nas fronteiras externas Twitch; nunca declare comportamento Twitch real com base em fake.
 4. Mantenha o código do produto em JavaScript ESM com JSDoc. Não introduza TypeScript, transpiler ou bundler de frontend.

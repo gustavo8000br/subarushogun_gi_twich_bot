@@ -134,7 +134,7 @@ Reabrir este estudo (e fazer um spike em Go limitado a 1 semana, só da camada T
 
 ## 9. Plano de endurecimento incremental (mesmo formato do `backlog-inventory.md`)
 
-Cada fatia precisa de issue GitHub criada pelo `@devops` antes da implementação, `@dev` test-first, `@qa` com gate final. Dificuldade: P ≤ meio dia, M 1–3 dias, G vários dias.
+Cada fatia precisa de card no Linear criado pelo `@devops` antes da implementação, `@dev` test-first, `@qa` com gate final. Dificuldade: P ≤ meio dia, M 1–3 dias, G vários dias.
 
 | ID | Item | Tipo | Story / issue | Status no fluxo | Gate atual / próximo e próximo dono | Bloqueado por | Prio | Dif | Requisitos-chave | Linha de raciocínio | Próximo passo concreto |
 |---|---|---|---|---|---|---|---|---|---|---|---|

@@ -3,6 +3,8 @@
 **Date:** 2026-10-30. **Author:** `@sm` (River). **Branch:** `feat/ops-15-next-panel`. **Scope:** documentation only. Nothing was created or edited on GitHub; `@devops` pastes the blocks below.
 **Português:** [Painel de decisões do proprietário](../pt-BR/process/owner-decisions-panel.md)
 
+> **Since 2026-12-23** decisions live in the Linear cards ([linear-tracking](linear-tracking.md)). The `#N` numbers in sections 2 to 5 are the GitHub source of each card (linked at the top of its description); the index card is RAI-127. Sections 2 to 5 are history: do not paste them again. Section 6 is current.
+
 ## 1. Why this exists
 
 The board showed "Aguardando decisão" cards with a recommendation but gave the owner no way to decide. The approved design (owner, 2026-10-30; normative rule in `AGENTS.md`, bullet "Toda issue nasce com checklist"):
@@ -12,7 +14,7 @@ The board showed "Aguardando decisão" cards with a recommendation but gave the 
 - `@devops` reads every open issue at each board sync (section 6), records the decision, moves the card and warns the orchestrator.
 - Only decisions the orchestrator cannot take by its autonomy rule are listed: no clear recommendation, or reserved to the owner (merge into `main`, tag/release, bumps from `rc`, data removal, credentials, writes outside the project). Decisions already recorded in [recorded-project-decisions.md](../human_decisions/done/recorded-project-decisions.md) or in the [inventory](backlog-inventory.md) are not repeated.
 
-The blocks in section 5 are written in Portuguese, the language of the issue bodies and of what the owner reads and ticks. `@devops` adds the English mirror without checkboxes (see the [issue body template](issue-body-template.md)). Relative links must be turned into GitHub links when pasted.
+The blocks in section 5 are written in Portuguese, the language of the issue bodies and of what the owner reads and ticks. `@devops` adds the English mirror without checkboxes (see the [issue body template](issue-body-template.md)).
 
 ## 2. Map D-NN to issue (16 decisions)
 
@@ -845,20 +847,20 @@ Sem gates próprios: issue índice, sem story.
 
 ## 6. `@devops` reading protocol
 
-1. **Sweep every open issue** (`gh issue list --state open --limit 100`, then `gh issue view N --json body`) at **each board sync**, not only the issues that changed.
-2. **Re-read the body BEFORE any edit.** Never edit from a cached copy.
-3. **Parse `- [x]`** inside `## Decisões do dono`, one block (`### D-NN` or `### A-NN`) at a time. Boxes in `## Gates` are yours; the owner's boxes are never touched.
+1. **Sweep every open card** (`orca linear list-issues --team RAI --state open --json`, then `orca linear issue RAI-N --full --json`) at **each board sync**, not only the cards that changed.
+2. **Re-read the description BEFORE any edit.** Never edit from a cached copy.
+3. **Parse `- [x]` (or `- [X]`)** inside `## Decisões do dono`, one block (`### D-NN` or `### A-NN`) at a time. Boxes in `## Gates` are yours; the owner's boxes are never touched.
 4. **Exactly one option ticked in a decision block, and `Observação (opcional):` empty** (or only whitespace):
    - record it in `docs/human_decisions/` (the matching HD file; otherwise a dated line in `done/recorded-project-decisions.md`, en and pt-BR) with the date, the D-NN and the option letter;
-   - adjust the inventory and move the card as the block's `Efeito no quadro` says;
+   - move the card as the block's `Efeito no quadro` says;
    - warn the orchestrator (final report of the sync);
    - mark the block as processed by appending ` ✅ registrado em AAAA-MM-DD (opção X), commit <hash>` to its `### D-NN` heading, **without unticking anything**;
    - for an action block, a ticked `Feito` is recorded the same way.
-5. **Zero ticks, two or more ticks, or text in `Observação`** means "needs interpretation": do not record, do not move the card, return the block (issue, D-NN, what was found) to the orchestrator.
+5. **Zero ticks, two or more ticks, or text in `Observação`** means "needs interpretation": do not record, do not move the card, return the block (card, D-NN, what was found) to the orchestrator.
 6. **Re-read immediately before writing** the body back. If the body changed since step 2, repeat from step 2 and keep every owner tick.
-7. **Never comment** on the issue; edit only the main body. **Never untick** an owner box, not even after processing.
+7. **Never comment** on the card; edit only the description (`orca linear save-issue RAI-N --body-file`). **Never untick** an owner box, not even after processing.
 8. Gates: tick a `## Gates` box only when the gate passed and its evidence (story, review or QA gate) is recorded; add the evidence as a short note on the same line.
-9. The index issue "Decisões do dono" follows the same protocol. Create it once, with the block of section 5, before the first sync that reads it.
+9. The index card "Decisões do dono" (RAI-127) follows the same protocol.
 
 ## 7. Counts
 

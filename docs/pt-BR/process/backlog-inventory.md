@@ -2,6 +2,8 @@
 
 [English](../../process/backlog-inventory.md)
 
+> **Desde 2026-12-23** o quadro é o Linear ([linear-tracking](linear-tracking.md)). Este inventário é o registro histórico da linha de pensamento: os números `#N` são histórico do GitHub, e "quadro" ou "GitHub" abaixo descrevem o passado. O estado atual está nos cards do Linear.
+
 **Data:** 2026-10-24. **Autor:** `@sm` (River). **Branch:** `feat/ops-15-next-panel`. **Objetivo:** inventário independente de ferramenta para que o kanban preserve a linha de pensamento de cada implementação. O `@sm` organiza o quadro (prioridade, requisitos, dificuldade, dependências, ordem); o `@devops` o mantém atualizado. Este arquivo é um retrato: não altera story, issue nem código.
 
 **Fontes lidas:** [session-handoff](../session-handoff.md) (blocos "Session 2026-10-23" e "End of day 2026-10-22"), `docs/stories.md`, cabeçalho e AC abertos de cada `docs/stories/*/story.md`, [qa-gate-2026-10-23](../stories/OPS-15/qa-gate-2026-10-23.md), [test-suite-audit](../stories/OPS-15/test-suite-audit-2026-10-23.md), [legacy-test-audit](../stories/OPS-15/legacy-test-audit.md), [rules-alignment](../audits/rules-alignment-2026-10-22.md), [flow-and-chat-review](../stories/OPS-15/flow-and-chat-review.md), [structural-review](../stories/OPS-15/structural-review.md), [issue-triage](../stories/OPS-15/issue-triage.md), [project-completion-roadmap](../project-completion-roadmap.md), [research-index](../research-index.md), `AGENTS.md` e as issues abertas do GitHub (`gh` somente leitura). `docs/process/kanban-research.md` e `docs/research-index.md` não foram editados.

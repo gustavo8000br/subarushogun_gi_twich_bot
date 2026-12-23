@@ -6,6 +6,8 @@
 
 See also: [current roadmap](project-completion-roadmap.md) · [backlog inventory](process/backlog-inventory.md) (section 2.1: 0.4.0-beta scope) · [session handoff](session-handoff.md). OPS-14 (#65, localized call instructions) has no story file yet: see the [roadmap](project-completion-roadmap.md). The [TWITCH-CAPABILITY-GAP-ANALYSIS](stories/TWITCH-CAPABILITY-GAP-ANALYSIS.md) crosses the official Twitch features with the stories. The original planning (FND-0) is in the [spec](stories/FND-0/spec/spec.md).
 
+Since 2026-12-23 stories are tracked in Linear ([linear-tracking](process/linear-tracking.md)); the Issue column keeps the historical GitHub link, and new stories record their `RAI-N` ID there.
+
 ## In progress, in review or awaiting the owner
 
 | ID | Title | Issue | Status | Story |

@@ -1,13 +1,13 @@
-# Modelo de corpo de issue
+# Modelo de corpo de card (Linear)
 
-**Data:** 2026-10-30. **Autor:** `@sm` (River). **Escopo:** somente documentação; o `@devops` aplica a todo corpo de issue novo e existente.
+**Data:** 2026-10-30. **Autor:** `@sm` (River). **Escopo:** somente documentação; o `@devops` aplica a toda descrição de card do Linear, nova ou existente ([linear-tracking](linear-tracking.md); no texto abaixo, "issue" significa card do Linear).
 **English:** [Issue body template](../../process/issue-body-template.md)
 
-Regra normativa: `AGENTS.md`, bullet "Toda issue nasce com checklist". Os blocos preenchidos de cada issue aberta estão no [painel de decisões do proprietário](owner-decisions-panel.md). Só o `@devops` cria e edita corpos de issue, nunca por comentário.
+Regra normativa: `AGENTS.md`, bullet "Toda issue nasce com checklist". Os blocos preenchidos de cada issue aberta estão no [painel de decisões do proprietário](owner-decisions-panel.md). Só o `@devops` cria e edita descrições de card, nunca por comentário. Card migrado mantém o link da origem e a tabela no topo; as linhas de bloqueio e de aguardando decisão ficam ali.
 
 ## Estrutura
 
-1. `## Português` e `## English`: a descrição bilíngue que as issues do projeto já usam (contexto, escopo, aceite, links). O espelho em inglês das decisões entra aqui, **sem caixas** (marcadores simples), para o proprietário ter um único conjunto de caixas.
+1. `## Português` e `## English`: a descrição bilíngue que os cards do projeto já usam (contexto, escopo, aceite, links). O espelho em inglês das decisões entra aqui, **sem caixas** (marcadores simples), para o proprietário ter um único conjunto de caixas.
 2. `## Decisões do dono`: a checklist de decisões, em português (o que o proprietário lê e marca). Exatamente uma seção por issue.
 3. `## Gates`: os gates da story, marcados só pelo `@devops` quando o gate passa e a evidência está registrada.
 

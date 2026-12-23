@@ -18,6 +18,7 @@
 
 ## Rules that changed recently
 
+- Issues and the board moved to Linear (team `RAI`, 2026-12-23); GitHub stays for code, PRs and CI: [`linear-tracking.md`](process/linear-tracking.md).
 - Execution by lanes (up to 3 read lanes, 1 write lane; "multi-agents on/off" switch), not "one agent at a time": `AGENTS.md`, "Operação do orquestrador e dos agentes".
 - The `legacy` branch no longer exists; the panel is the Next.js one. Old handoffs were archived: [`docs/handoffs/_archive/RUN-LOG.md`](handoffs/_archive/RUN-LOG.md).
 - HD-03 (native OBS/CEF acceptance) is archived (D-14). Windows and macOS acceptance stay owner items.
@@ -26,7 +27,7 @@
 
 - D-01: `docs/handoffs/claude-memory-snapshot/` stays in place until the owner checks its client-confidentiality file; then a clean removal PR (no history rewrite unless that check says otherwise).
 - Windows run of the validation kit (features 28 to 30), macOS before `rc`, express OK for `rc` and `stable`, merge/tag/release.
-- Sub-issues for planned slices are created when each story becomes Ready (D-16, exception recorded in `AGENTS.md`).
+- Linear sub-issues for planned slices are created when each story becomes Ready (D-16, exception recorded in `AGENTS.md`).
 
 ## Open packages (order)
 

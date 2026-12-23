@@ -45,7 +45,7 @@ Ordem de dependência no escopo: primeiro as fatias iniciais da OPS-24, depois a
 - **Tag e release da `v0.3.0-beta`:** o merge foi feito (D-06 atendida); a tag e o release continuam reservados ao proprietário (D-07).
 - Sessões de aceitação nativa no Windows/macOS (o proprietário as fornecerá depois).
 - Aceitação da FND-9 e decisão sobre a story da OPS-14 (veja a seção 2).
-- Desativar o workflow do GitHub Project "Close issues when status changes".
+- ~~Desativar o workflow do GitHub Project "Close issues when status changes".~~ Desnecessário desde 2026-12-23: o quadro é o Linear ([linear-tracking](process/linear-tracking.md)).
 
 ## 5. Riscos
 

@@ -5,6 +5,8 @@ metadata:
   type: project
 ---
 
+**Superseded 2026-12-23 (owner):** the board and issues are in Linear (team `RAI`). Do not sync or edit GitHub Project #5 or GitHub Issues; the `.local/board-sync` routine below is history. Still valid: the board is two-way, owner changes win, Done only after merge. Rules: `AGENTS.md` ("Sincronização de stories e Linear") and `docs/process/linear-tracking.md`.
+
 Project #5 (owner gustavo8000br) mirrors the stories; @devops updates it on EVERY story/issue event (new story, status change, gate verdict, issue created/edited, commit/PR, decision). Owner rule 2026-10-27.
 
 **Why:** the owner prioritizes by moving cards; overwriting his moves from the repo loses his decisions.
