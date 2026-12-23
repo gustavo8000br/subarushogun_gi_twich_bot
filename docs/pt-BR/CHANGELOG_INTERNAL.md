@@ -2,6 +2,10 @@
 
 [English](../../CHANGELOG_INTERNAL.md)
 
+## Tamanho recomendado da fonte Navegador (RAI-70) — 2026-12-23
+
+- **2026-12-23 — funcionalidade e correção (FT-61):** o formulário do widget e o runbook do OBS informam a altura recomendada da fonte Navegador (chave nova `panel.widget.recommended_height`; `height_hint` corrigido); um widget revogado com altura fixa deixa de esconder o status numa fonte baixa. Não validado: OBS/CEF, pixels, leitor de tela, espanhol nativo. Em aberto: o status de atraso ainda pode sumir quando a altura fixa passa a da fonte. Não lançado: entra no changelog público do estágio na próxima versão.
+
 ## Um PostgreSQL descartável por execução de testes — 2026-12-23
 
 - **2026-12-23 — testes (RAI-110, TS-07):** o Vitest sobe um único PostgreSQL descartável por execução e dá a cada arquivo de teste o próprio banco, clonado de um modelo construído com as migrations reais; arquivos que reiniciam o servidor mantêm container próprio. Os containers caem de 22 para 3 e a suíte fica cerca de 10% mais rápida na máquina medida. Sem mudança no produto. Registro: [docs/pt-BR/process/ts-07-shared-postgres.md](process/ts-07-shared-postgres.md).

@@ -2,6 +2,10 @@
 
 [Português brasileiro](docs/pt-BR/CHANGELOG_INTERNAL.md)
 
+## Recommended Browser Source size (RAI-70) — 2026-12-23
+
+- **2026-12-23 — feature and fix (FT-61):** the widget form and the OBS runbook state the recommended Browser Source height (new key `panel.widget.recommended_height`; `height_hint` corrected); a revoked widget with a fixed height no longer hides its status in a short source. Not validated: OBS/CEF, pixels, screen reader, native Spanish. Open: a stale status can still be hidden when the fixed height exceeds the source. Unreleased: goes into the public stage changelog at the next version.
+
 ## One disposable PostgreSQL per test run — 2026-12-23
 
 - **2026-12-23 — tests (RAI-110, TS-07):** Vitest starts one disposable PostgreSQL per run and gives each test file its own database, cloned from a template built with the real migrations; files that restart the server keep their own container. Containers go from 22 to 3 and the suite is about 10% faster on the measured host. No product change. Record: [docs/process/ts-07-shared-postgres.md](docs/process/ts-07-shared-postgres.md).

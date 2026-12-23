@@ -795,8 +795,9 @@ panel.widget.style.shadow_x	Deslocamento X da sombra (px)
 panel.widget.style.shadow_y	Deslocamento Y da sombra (px)
 panel.widget.style.width	Largura (px ou auto)
 panel.widget.style.height	Altura (px ou auto)
-panel.widget.height_hint	Altura mínima para este tamanho de fonte: {min} px (texto mais 20 px para a linha de status). No OBS, deixe a altura da fonte Navegador em pelo menos {min} px, ou a linha de status será cortada.
+panel.widget.height_hint	Altura mínima para este tamanho de fonte: {min} px (texto mais 20 px para a linha de status). Com altura do widget menor que {min} px, a linha de status é cortada. Na fonte Navegador do OBS, use a altura recomendada abaixo.
 panel.widget.height_below_min	Esta altura é menor que {min} px. A linha de status pode ser cortada enquanto aparece.
+panel.widget.recommended_height	Altura recomendada da fonte Navegador: {height} px (altura do widget mais as margens superior e inferior). Uma fonte mais baixa pode cortar a parte de baixo do widget. Largura: pelo menos a largura do widget mais as margens laterais; com largura auto, deixe espaço para o maior texto.
 panel.widget.style.margin_top	Margem superior (px)
 panel.widget.style.margin_right	Margem direita (px)
 panel.widget.style.margin_bottom	Margem inferior (px)
