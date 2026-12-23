@@ -1,5 +1,7 @@
 # Destaque por cor e estrutura dos changelogs públicos — nota de pesquisa
 
+> **Substituído em 2026-12-23 (proprietário):** changelogs públicos não citam issues nem PRs, por link nem por identificador. A regra do `AGENTS.md` prevalece sobre a orientação de link de issue abaixo.
+
 [English](../../research/changelog-color-research.md)
 
 - Autoria: `@analyst` (Atlas). Data: 2026-10-28. Pedido do proprietário por meio do `@aiox-master` (um agente extra, só desta vez).

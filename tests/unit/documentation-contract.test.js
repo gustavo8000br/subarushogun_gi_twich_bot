@@ -16,6 +16,16 @@ describe('foundation operator documentation contract', () => {
       expect(changelog.indexOf('## v0.3.0-alpha')).toBeGreaterThan(changelog.indexOf('## v0.4.0-alpha'));
     }
   });
+  it('keeps issue and pull request references out of every public changelog', async () => {
+    const tracking = /#\d+|\bissues?\b|(?<![\p{L}\d])PRs?(?![\p{L}\d])|\b[Pp]ull [Rr]equests?\b|\/(?:issues|pull)\/\d|linear\.app|\bRAI-\d+|\bD-\d+/u;
+    for (const stage of ['alpha', 'beta', 'rc', 'stable']) {
+      for (const path of [`CHANGELOG-${stage}.md`, `docs/pt-BR/CHANGELOG-${stage}.md`]) {
+        expect({ path, match: (await read(path)).match(tracking)?.[0] ?? null }).toEqual({ path, match: null });
+      }
+    }
+    for (const path of ['CHANGELOG.md', 'docs/pt-BR/CHANGELOG.md']) expect(await read(path)).not.toMatch(tracking);
+    expect(await read('AGENTS.md')).toContain('changelogs públicos não citam issues (GitHub ou Linear) nem PRs');
+  });
   it('provides linked public changelog files for every release stage', async () => {
     const stages = ['alpha', 'beta', 'rc', 'stable'];
     for (const stage of stages) {

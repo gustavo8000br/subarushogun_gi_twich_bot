@@ -11,7 +11,7 @@ Tipos: 🟧 Segurança · 🟩 Adicionado · 🟦 Alterado · 🟨 Obsoleto · �
 >
 > - Os links de widgets OBS agora usam o endereço `/overlay?...` em vez de `/overlay.html?...`. Uma fonte de navegador do OBS ainda configurada com um link antigo `/overlay.html` deixa de carregar o widget: gere o link de novo na página Widgets e cole-o na fonte do OBS.
 
-**Ainda não validado nesta versão.** A causa raiz do defeito D-6 não foi observada (foi entregue um diagnóstico). A resposta do `ping` dentro da janela de 30 segundos não está comprovada. Ficam pendentes a build de produção no OBS nativo, o Windows e o macOS, o uso com leitor de tela, a verificação de aceite AC-W-3 e um teste intermitente do `compose-runtime` (M-2b), e o widget "Nome da fila" da cena OBS do próprio dono ainda precisa de ajuste. Testes automatizados não comprovam operações Twitch ao vivo.
+**Ainda não validado nesta versão.** A causa raiz do estado degradado da conexão com a Twitch não foi observada (foi entregue um diagnóstico). A resposta do `ping` dentro da janela de 30 segundos não está comprovada. Ficam pendentes a build de produção no OBS nativo, o Windows e o macOS, o uso com leitor de tela, a verificação de aceite AC-W-3 e um teste intermitente do `compose-runtime` (M-2b), e o widget "Nome da fila" da cena OBS do próprio dono ainda precisa de ajuste. Testes automatizados não comprovam operações Twitch ao vivo.
 
 ### 🟧 Segurança
 

@@ -11,7 +11,7 @@ Types: 🟧 Security · 🟩 Added · 🟦 Changed · 🟨 Deprecated · 🟥 Re
 >
 > - OBS widget links now use the `/overlay?...` address instead of `/overlay.html?...`. An OBS browser source still configured with an older `/overlay.html` link no longer loads the widget: regenerate the link on the Widgets page and paste it into the OBS source.
 
-**Not validated yet in this version.** The root cause of defect D-6 was not observed (a diagnostic was delivered). The `ping` reply inside the 30-second window is not proven. The production build in native OBS, Windows and macOS, screen-reader use, acceptance check AC-W-3 and an intermittent `compose-runtime` test (M-2b) are still pending, and the "Queue name" widget in the owner's own OBS scene still needs adjusting. Automated tests do not prove live Twitch operations.
+**Not validated yet in this version.** The root cause of the degraded Twitch connection state was not observed (a diagnostic was delivered). The `ping` reply inside the 30-second window is not proven. The production build in native OBS, Windows and macOS, screen-reader use, acceptance check AC-W-3 and an intermittent `compose-runtime` test (M-2b) are still pending, and the "Queue name" widget in the owner's own OBS scene still needs adjusting. Automated tests do not prove live Twitch operations.
 
 ### 🟧 Security
 

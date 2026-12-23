@@ -2,6 +2,10 @@
 
 [Português brasileiro](docs/pt-BR/CHANGELOG_INTERNAL.md)
 
+## Changelog references and Linear guard — 2026-12-23
+
+- **2026-12-23 — governance (owner):** public changelogs carry no issue or PR reference (rule and contract test; the one internal defect ID in the `v0.3.0-beta` entry was reworded). `git-authority-guard.cjs` now covers `orca linear` writes with the Git authorship classes. No product change.
+
 ## Tracking moved to Linear — 2026-12-23
 
 - **2026-12-23 — governance (owner):** issues and the board move from GitHub Issues and Project #5 to Linear (team `RAI`); GitHub stays for code, PRs and CI. New `docs/process/linear-tracking.md` (en and pt-BR); `AGENTS.md`, `CLAUDE.md`, the `aiox-devops` and `aiox-audit` definitions and contract tests updated. No product change.
