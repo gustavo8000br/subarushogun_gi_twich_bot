@@ -42,6 +42,10 @@
 
 - **2026-12-23 — Node pin 24.22.3 -> 24.24.0 (security release, same 24 line):** Node 24.24.0 (2026-12-09) is a security release with 16 CVEs (4 High: http2 FileHandle lifetime, TLS renegotiation authorization, TLS bracketed IPv6 identity, PEM public key parsing; 11 Medium; 1 Low); it also includes the 24.23.0 changes and ships npm 11.21.3. The pin moved in every place checked by `tests/unit/node-pin-consistency.test.js`, plus the Windows validation script and kit and the docs (en and pt-BR). Local developers must run `nvm install 24.24.0` (`npm run dev` refuses another Node). No data change, no migration; rollback is a plain revert. Windows/macOS evidence comes only from CI.
 
+## GitHub Actions updated — 2026-12-23
+
+- **2026-12-23 — CI:** `actions/checkout` 7.0.1, `actions/setup-node` 7.2.0, `actions/upload-artifact` 7.0.2 and `sigstore/cosign-installer` 4.1.4, all pinned by commit; the Cosign CLI stays at v2.5.0. CD and release steps only run after merge.
+
 ## Tracking moved to Linear — 2026-12-23
 
 - **2026-12-23 — governance (owner):** issues and the board move from GitHub Issues and Project #5 to Linear (team `RAI`); GitHub stays for code, PRs and CI. New `docs/process/linear-tracking.md` (en and pt-BR); `AGENTS.md`, `CLAUDE.md`, the `aiox-devops` and `aiox-audit` definitions and contract tests updated. No product change.
