@@ -26,6 +26,10 @@
 
 - **2026-12-23 — owner decision:** `@qa` no longer validates any code; GitHub Actions CI on the pull request is the validation. Removed the `@qa` gate, verdict, 9.0 minimum score, gate queue and "commit only after QA" rules from `AGENTS.md`, `CLAUDE.md`, project agents, skills, rules, the Git guard message and active docs (en and pt-BR). `@devops` still owns commit, push and PR; merge still needs the owner. Framework files (`.aiox-core/**` and generated IDE mirrors) and historical records are unchanged.
 
+## Health dashboard dependencies patched — 2026-12-23
+
+- **2026-12-23 — security (project customization of `.aiox-core`):** `react-router-dom` 6.30.3 to 7.18.8 plus patch and lockfile fixes in the health dashboard; `npm audit` goes from 15 to 0. A framework update may overwrite these manifests: check and reapply.
+
 ## Changelog references and Linear guard — 2026-12-23
 
 - **2026-12-23 — governance (owner):** public changelogs carry no issue or PR reference (rule and contract test; the one internal defect ID in the `v0.3.0-beta` entry was reworded). `git-authority-guard.cjs` now covers `orca linear` writes with the Git authorship classes. No product change.
