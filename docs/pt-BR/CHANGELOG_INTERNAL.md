@@ -2,6 +2,10 @@
 
 [English](../../CHANGELOG_INTERNAL.md)
 
+## Tamanho recomendado da fonte Navegador (RAI-70) — 2026-12-23
+
+- **2026-12-23 — funcionalidade e correção (FT-61):** o formulário do widget e o runbook do OBS informam a altura recomendada da fonte Navegador (chave nova `panel.widget.recommended_height`; `height_hint` corrigido); um widget revogado com altura fixa deixa de esconder o status numa fonte baixa. Não validado: OBS/CEF, pixels, leitor de tela, espanhol nativo. Em aberto: o status de atraso ainda pode sumir quando a altura fixa passa a da fonte. Não lançado: entra no changelog público do estágio na próxima versão.
+
 ## deepmerge-ts corrigido no Prisma Config — 2026-12-23
 
 - **2026-12-23 — segurança:** o override npm com escopo passa o `deepmerge-ts` sob `@prisma/config` de 8.0.2 para 8.0.3 (advisory de estouro de pilha, não reportado pelo `npm audit`); o Prisma continua em 6.19.3. Sem mudança de código ou de dados.

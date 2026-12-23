@@ -15,11 +15,11 @@ const browser = await chromium.launch({
 });
 const contexts = [];
 
-function widgetPayload(value) {
+function widgetPayload(value, extraStyle = {}) {
   return {
     sourceType: 'account_label', value, fallbackText: 'No value', productLocale: 'en',
     messages: { 'overlay.status.unavailable': 'Source unavailable' },
-    style: { fontSize: 32, textColor: '#FFFFFF', backgroundColor: '#000000', backgroundOpacity: 0 },
+    style: { fontSize: 32, textColor: '#FFFFFF', backgroundColor: '#000000', backgroundOpacity: 0, ...extraStyle },
   };
 }
 
@@ -30,6 +30,7 @@ try {
   const calls = [];
   let mode = 'ok';
   let activeValue = 'Account 1';
+  let extraStyle = {};
   await page.route('**/*', async (route) => {
     const request = route.request();
     const url = new URL(request.url());
@@ -39,7 +40,7 @@ try {
       if (mode === 'revoked') return route.fulfill({ status: 403, body: '{}' });
       if (mode === 'missing') return route.fulfill({ status: 404, body: '{}' });
       if (mode === 'stale') return route.fulfill({ status: 503, body: '{}' });
-      return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(widgetPayload(activeValue)) });
+      return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(widgetPayload(activeValue, extraStyle)) });
     }
     return route.continue();
   });
@@ -87,6 +88,26 @@ try {
     assert.equal(await page.locator('#overlay-value').textContent(), '', `HTTP ${statusCode} clears overlay content`);
   }
 
+  // RAI-70 / FT-61: in a 320x60 source the unauthorized line stays visible, both on a fresh load and after a widget
+  // with the new-widget default box (640x100, 8 px margins) has rendered and is then revoked.
+  extraStyle = { width: 640, height: 100, marginTop: 8, marginRight: 8, marginBottom: 8, marginLeft: 8 };
+  await page.setViewportSize({ width: 320, height: 60 });
+  for (const renderFirst of [false, true]) {
+    mode = renderFirst ? 'ok' : 'unauthorized';
+    await page.goto('about:blank');
+    await page.goto(`${appOrigin}/overlay?ref=${refs[0]}#${tokens[0]}`);
+    if (renderFirst) {
+      await page.getByText('Account refreshed').waitFor();
+      mode = 'unauthorized';
+    }
+    await page.waitForFunction(() => ['Source unavailable', 'Fonte indisponível'].includes(document.querySelector('#overlay-status')?.textContent));
+    const status = page.locator('#overlay-status');
+    assert.ok(await status.isVisible(), 'the unauthorized status is rendered in a 320x60 source');
+    const box = await status.boundingBox();
+    assert.ok(box.width > 0 && box.height > 0 && box.x >= 0 && box.y >= 0 && box.x + box.width <= 320 && box.y + box.height <= 60,
+      `the whole unauthorized status fits inside 320x60: ${JSON.stringify(box)}`);
+  }
+
   const isolatedPages = [];
   for (let index = 1; index < refs.length; index += 1) {
     const isolatedContext = await browser.newContext({ ignoreHTTPSErrors: true });
@@ -108,7 +129,7 @@ try {
     assert.deepEqual(storage, [`overlay-capability:${refs[index]}`], `source ${index + 1} stores only its own reference capability`);
   }
 
-  console.log(`PASS overlay browser-only: Next /overlay route without redirect, retired /overlay.html alias, fragment cleanup, bearer without cookies, current account refresh, empty-value fallback, stale recovery, reload, 401/403/404 clearing, and ${refs.length} isolated sources.`);
+  console.log(`PASS overlay browser-only: Next /overlay route without redirect, retired /overlay.html alias, fragment cleanup, bearer without cookies, current account refresh, empty-value fallback, stale recovery, reload, 401/403/404 clearing, unauthorized status inside a 320x60 source, and ${refs.length} isolated sources.`);
   console.log('Boundary: API responses are intercepted fixtures; no database, Twitch, Docker, OBS, or CEF interaction was performed.');
 }
 finally {

@@ -34,6 +34,7 @@ export const PANEL_PLACEHOLDERS = Object.freeze({
   'panel.widget.identity.with_queue': ['source', 'queue'],
   'panel.widget.height_hint': ['min'],
   'panel.widget.height_below_min': ['min'],
+  'panel.widget.recommended_height': ['height'],
   'panel.command.audience.proposed': ['roles'], 'panel.command.audience.everyone_includes': ['roles'], 'panel.commands.revision': ['version'],
   'panel.entry.call.remaining': ['time'],
   'panel.queue_settings.call_message_default': ['user', 'command'],

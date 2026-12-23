@@ -335,8 +335,9 @@ export function WidgetsPageView({ t, request = apiClient.request, queues = [], i
           <small id="widget-fallback-count">{countOverlayTextCodePoints(values.fallbackText)}/240</small>
           <fieldset><legend>{t('panel.widget.appearance')}</legend><div className="widget-style-grid">{WIDGET_STYLE_FIELDS.map((field) => field === 'height'
             ? <Fragment key={field}>
-              <label>{t(STYLE_LABELS[field])}{renderStyleInput(field, values[field], updateValue, t, 'widget-height-hint')}</label>
+              <label>{t(STYLE_LABELS[field])}{renderStyleInput(field, values[field], updateValue, t, 'widget-height-hint widget-height-recommended')}</label>
               <small id="widget-height-hint" className="widget-style-hint">{t('panel.widget.height_hint', { values: { min: formMinimumHeight(values) } })}</small>
+              <small id="widget-height-recommended" className="widget-style-hint">{t('panel.widget.recommended_height', { values: { height: formRecommendedHeight(values) } })}</small>
               {isHeightBelowMinimum(values) ? <small className="widget-style-hint widget-style-warning" role="status">{t('panel.widget.height_below_min', { values: { min: formMinimumHeight(values) } })}</small> : null}
             </Fragment>
             : <label key={field}>{t(STYLE_LABELS[field])}{renderStyleInput(field, values[field], updateValue, t)}</label>)}</div></fieldset>
@@ -375,6 +376,13 @@ function NoticeText({ notice, t }) {
 function formMinimumHeight(values) {
   const size = String(values.fontSize).trim() === '' || !Number.isFinite(Number(values.fontSize)) ? DEFAULT_WIDGET_STYLE.fontSize : Number(values.fontSize);
   return minimumWidgetHeight(size);
+}
+
+// The margins are applied outside the widget box, so the Browser Source also has to fit them.
+function formRecommendedHeight(values) {
+  const height = String(values.height).trim();
+  const boxHeight = Math.max(formMinimumHeight(values), /^\d+$/.test(height) ? Number(height) : 0);
+  return boxHeight + Number(values.marginTop) + Number(values.marginBottom);
 }
 
 function isHeightBelowMinimum(values) {

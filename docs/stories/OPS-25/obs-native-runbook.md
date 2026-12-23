@@ -41,7 +41,9 @@ Panel > "OBS widgets". For the account widget use "Generate link" (or "Regenerat
 
 Take a screenshot per state (loading, authorized, stale/unavailable, unauthorized) over a transparent and a dark scene, plus one light scene, and check that the small status line is INSIDE the source box (UX risk 1: clipping when the source height equals the label height).
 
-**Height.** The widget status line (for example "Update delayed") is drawn inside the widget box. Set the widget height, and the OBS Browser Source height, to at least `ceil(font size x 1.4) + 20` px. Example: font size 32 needs 65 px. With a smaller height the status line is cut off by OBS. The widget form shows this minimum for the chosen font size.
+**Height.** The widget status line (for example "Update delayed") is drawn inside the widget box. Set the widget height to at least `ceil(font size x 1.4) + 20` px. Example: font size 32 needs 65 px. With a smaller height the status line is cut off by OBS. The widget form shows this minimum for the chosen font size. For the OBS Browser Source height, use the recommended size below.
+
+**Recommended size.** The margins (8 px each by default) sit outside the widget box, so at exactly the minimum the bottom of the widget can be cut off. Set the OBS Browser Source height to the widget height (the minimum above, or the fixed height if larger) plus the top and bottom margins. Example: font size 32 with the default margins: 65 + 8 + 8 = 81 px with height `auto`; a new widget starts with height 100, which needs 116 px. Width: at least the widget width plus the side margins; with width `auto`, leave room for the longest text. The widget form shows the recommended height.
 
 | AC | Do | Record |
 |---|---|---|

@@ -1170,3 +1170,9 @@ Design: `.local/multimodel-mission/` (git-ignored; approved by the owner on 2026
 - Results: `npm run lint`, `typecheck`, `validate:localization`, `validate:version`, `validate:port-denylist`, `review:static` (0 findings) exit 0; `npm run test:unit` all files green; 50 mutations of the hooks, the agents, the settings, the skills, `core-config.yaml` and the rule texts were all killed and every file restored (sha256 equal).
 - Pending for `@qa` (need a real Claude Code session, not run by `@dev`): V-HOOK-1..6, V-SUB-1..5, V-ADV-1/2, V-WT-1, V-FP-1, and the owner step of removing the old `PreToolUse` block from `settings.local.json` after V-HOOK-1..6.
 - Not done on purpose: the Biome/TypeScript program (OPS-24) and the stack sentence of `AGENTS.md`; the truth wave of the docs (ledger, banners, changelog, snapshot folder removal); `release.yml`; the CI job of the browser tests; `.aiox-core/install-manifest.yaml` hashes (framework generated).
+
+### File List and checklist — RAI-70 (FT-61) remainder (recorded by `@dev`, 2026-12-23, uncommitted)
+
+- [x] Recommended Browser Source height in the widget form and both OBS runbooks; new key `panel.widget.recommended_height` (en, es, pt-BR); plan in [`ux-review-pre-bump.md`](ux-review-pre-bump.md) (static reading only).
+- [x] Unauthorized status visible at 320x60 covered in `tests/e2e/overlay-browser-only.mjs` (intercepted API, not OBS/CEF). It failed first with the new-widget box (status at y=88); `overlay-renderer.mjs` now drops the fixed height on revocation.
+- Files: `apps/frontend/features/widgets/widgets-page-content.jsx`, the three panel catalogs, `apps/shared/localization/discover-catalog-module.mjs`, `apps/shared/panel/panel-catalog.mjs`, `apps/shared/panel/overlay-renderer.mjs`, `tests/unit/widget-height-hint.test.jsx`, `tests/unit/overlay-status-legibility.test.js`, `tests/e2e/overlay-browser-only.mjs`, the OBS runbook, this story and the pt-BR twins.

@@ -2,6 +2,10 @@
 
 [Português brasileiro](docs/pt-BR/CHANGELOG_INTERNAL.md)
 
+## Recommended Browser Source size (RAI-70) — 2026-12-23
+
+- **2026-12-23 — feature and fix (FT-61):** the widget form and the OBS runbook state the recommended Browser Source height (new key `panel.widget.recommended_height`; `height_hint` corrected); a revoked widget with a fixed height no longer hides its status in a short source. Not validated: OBS/CEF, pixels, screen reader, native Spanish. Open: a stale status can still be hidden when the fixed height exceeds the source. Unreleased: goes into the public stage changelog at the next version.
+
 ## Patched deepmerge-ts under Prisma Config — 2026-12-23
 
 - **2026-12-23 — security:** the scoped npm override moves `deepmerge-ts` under `@prisma/config` from 8.0.2 to 8.0.3 (stack exhaustion advisory, not reported by `npm audit`); Prisma stays at 6.19.3. No code or data change.
