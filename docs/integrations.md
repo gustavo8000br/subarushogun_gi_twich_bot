@@ -14,10 +14,10 @@ References: [official Node image tags](https://hub.docker.com/_/node/tags?name=2
 
 | Component | Version | Decision |
 | --- | --- | --- |
-| Node.js | 24.24.0 | Pinned runtime and development version; app image uses official `node:24.24.0-alpine3.24` (musl), while PostgreSQL remains `postgres:18.6-bookworm`. Prisma 6.19.3 generated and loaded `linux-musl-openssl-3.0.x` in an actual Alpine Compose run on 2026-10-05. |
+| Node.js | 24.24.0 | Pinned runtime and development version; app image uses official `node:24.24.0-alpine3.24` (musl), while PostgreSQL is `postgres:18.7-bookworm` (18.6 on that run). Prisma 6.19.3 generated and loaded `linux-musl-openssl-3.0.x` in an actual Alpine Compose run on 2026-10-05. |
 | `@twurple/auth`, `@twurple/api`, `@twurple/eventsub-ws` | 8.2.0 | Same release line; use `RefreshingAuthProvider`, Helix API clients, and EventSub WebSocket. |
 | Prisma CLI, `@prisma/client`, `@prisma/adapter-pg` | 6.19.3 | Keep CLI and client aligned; `prisma-client-js` generates JavaScript-compatible client output. Prisma 7's `prisma-client` generator outputs TypeScript and does not satisfy this JavaScript-only application. |
-| PostgreSQL | 18.6 | Local Compose service; integration tests use an isolated PostgreSQL database and actual migrations. |
+| PostgreSQL | 18.7 | Local Compose service; integration tests use an isolated PostgreSQL database and actual migrations. |
 | Docker Compose | v2 | `depends_on` health/completion conditions establish startup order; named volumes preserve local database and secret state. |
 | GHCR publication | GitHub Actions with QEMU/Buildx and SHA-pinned Docker actions | The source repository is public, but GHCR package access is separate. On 2026-10-07 an anonymous pull of `main` returned HTTP 403, so the image package was still private. Authorized pulls need a classic PAT with `read:packages`; making the repository public does not itself grant access to a separately permissioned package. | `main` and complete product-version tags are multi-platform manifests for `linux/amd64` and `linux/arm64`; `-linux-amd64`/`-linux-arm64` expose individual variants. Registry tags are mutable aliases; tagged release installers pin the exact validated manifest digest. Compose defaults to `IMAGE_TAG=main`; startup/update pulls select by host architecture. Publication is limited to a `main` push after all quality and image-build gates pass. |
 
