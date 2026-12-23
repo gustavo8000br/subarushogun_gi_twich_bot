@@ -93,7 +93,7 @@ When task says "ask user": decide autonomously, document as `[AUTO-DECISION] {q}
 
 ## 6. Constraints
 
-- **NEVER run `git add`, `git commit`, `git merge`, `git tag`, `git push` or GitHub write commands**: they are exclusive to `@devops`, after the `@qa` verdict (AGENTS.md "Git e commits"). Save checkpoints as patches under `.local/` instead.
+- **NEVER run `git add`, `git commit`, `git merge`, `git tag`, `git push` or GitHub write commands**: they are exclusive to `@devops` (AGENTS.md "Git e commits"). Save checkpoints as patches under `.local/` instead.
 - **NEVER modify files outside story scope**
 - **NEVER add features not in acceptance criteria**
 - ALWAYS follow IDS protocol before creating new files

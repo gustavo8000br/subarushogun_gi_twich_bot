@@ -39,7 +39,7 @@
 | Row exists, a listed trigger fired (for example a new Twurple major) | any | **Search now**, only what the trigger touches (delta). |
 | Row exists, past `review after`, up to 3 months old | reached | **Delta search** (changelog, release notes, advisories since `verified on`), then renew the dates. |
 | Row exists, past `review after`, above 3 months old | reached | **Delta search** with a wider net; if the delta shows structural change, treat the affected part as a new topic. |
-| Row `GAP` | any | Search only if the gap can be closed by desk research; if only a live test closes it, return a **test task** for `@qa`/`@dev`, not web research. |
+| Row `GAP` | any | Search only if the gap can be closed by desk research; if only a live test closes it, return a **test task** for `@dev`, not web research. |
 | No row | n/a | New research, full method (3.2). |
 
 4. If the topic is volatile (section 5), check its triggers even when the term has not been reached. Checking a trigger is one changelog or advisory read, not a research.
@@ -201,9 +201,9 @@ The Orion's prompt to the `@analyst` always contains, in short readable sections
 | `@analyst` (Atlas) | Executes the flow: reads index and memory, researches (deep, multi-source), saves incrementally, writes the note (en + pt-BR), updates both indexes, writes lessons, reports. |
 | `@architect` | May research too (same note and index rules); reviews this flow, the `AGENTS.md` text and the CLI spec; decides open questions of section 14. |
 | `@dev` | Implements the CLI, the parser and the contract test (sections 10 and 11) and applies the `AGENTS.md` text; cannot edit `.claude/agents/` (governance path); no research. |
-| `@qa` | Runs the contract test in the full battery; never re-researches. |
+| `@qa` | No part in validating code (owner, 2026-12-23); CI runs the contract test. |
 | `@po`, `@data-engineer`, `@ux-design-expert` | No web tool: read the notes and the index; if a note cannot answer, return the exact question to the Orion (existing rule). |
-| `@devops` | Commits the notes, the indexes and the memory directory after the `@qa` verdict; checks for secrets in memory files during review (PR checklist line); owns the weekly workflow `.github/workflows/research-freshness.yml` (exists). |
+| `@devops` | Commits the notes, the indexes and the memory directory once the package is ready; checks for secrets in memory files during review (PR checklist line); owns the weekly workflow `.github/workflows/research-freshness.yml` (exists). |
 
 ## 10. CLI specification: `npm run research:stale`
 
@@ -271,11 +271,11 @@ Summary: 38 rows | OK 29 | DUE-SOON 6 | WAIVED 3 | OVERDUE 0 | WAIVER-EXPIRED 0 
 
 | Layer | Where | Checks | Clock? | Fails when |
 |---|---|---|---|---|
-| Format contract | `npm test` (`@qa` battery) | T1 to T5, T6', T7 to T13 and parser fixtures with injected `today` | No | format, en/pt-BR parity, links, secrets |
+| Format contract | `npm test` (CI) | T1 to T5, T6', T7 to T13 and parser fixtures with injected `today` | No | format, en/pt-BR parity, links, secrets |
 | Deadline warning | `npm run research:stale` (default) | status of each row | Yes | never for deadlines: lists `OVERDUE` / `WAIVER-EXPIRED` as warnings, exit 0 |
 | Deadline gate | `npm run research:stale -- --strict --check-both` | overdue without a valid waiver | Yes | exit 1 on `OVERDUE` or `WAIVER-EXPIRED` |
 
-The gate (`--strict`) runs (1) in a **weekly scheduled workflow** `.github/workflows/research-freshness.yml` (Monday 12:00 UTC plus manual dispatch, own cron, read-only, **no issue or comment created**; the job failure notifies; the workflow exists and is owned by `@devops`; it only runs for real on GitHub); (2) by `@qa` when the package touches `docs/research*`, `docs/pt-BR/research*`, `.claude/agent-memory/aiox-analyst/**` or the CLI itself, and at the `rc`/`stable` gates; (3) the Orion runs `--topic` before dispatching.
+The gate (`--strict`) runs (1) in a **weekly scheduled workflow** `.github/workflows/research-freshness.yml` (Monday 12:00 UTC plus manual dispatch, own cron, read-only, **no issue or comment created**; the job failure notifies; the workflow exists and is owned by `@devops`; it only runs for real on GitHub); (2) by whoever opens the pull request when it touches `docs/research*`, `docs/pt-BR/research*`, `.claude/agent-memory/aiox-analyst/**` or the CLI itself, and before `rc`/`stable`; (3) the Orion runs `--topic` before dispatching.
 
 ### 10.7 Examples
 
@@ -284,7 +284,7 @@ npm run research:stale                                # human table, en index, e
 npm run research:stale -- --json --today 2026-12-20
 npm run research:stale -- --topic "helix lookup"      # one quoted string, before searching
 npm run research:stale -- --check-both                # en/pt-BR parity
-npm run research:stale -- --strict --check-both       # deadline gate (weekly job, @qa)
+npm run research:stale -- --strict --check-both       # deadline gate (weekly job, PR author)
 ```
 
 ## 11. Specification: contract test
@@ -307,7 +307,7 @@ File: `tests/unit/research-index-contract.test.js` (Vitest, ESM; reads both inde
 | T12 | secret and session-URL scan (`claude.ai/code/session`, `Claude-Session:`, `gh[pousr]_[A-Za-z0-9]{20,}`, `sk-[A-Za-z0-9]{20,}`, `Bearer [A-Za-z0-9._-]{20,}`, `-----BEGIN [A-Z ]*PRIVATE KEY`, `[?&](token/access_token/client_secret)=`) in `.claude/agent-memory/**`, `docs/research/**` (+pt-BR), the indexes and the flow files; per-file exception for the flow files themselves, which cite the names as prohibitions | pattern found |
 | T13 | markers: `AGENTS.md` contains `research:stale` and `Revisar depois de`; `.claude/agents/aiox-analyst.md` contains `research:stale`; analyst `maxTurns >= 100` (so 150 cannot regress silently; `tests/unit/claude-governance-contract.test.js` already requires a numeric `maxTurns`) | rule removed silently |
 
-Expected time: under 1 s. `@dev` runs `npx vitest run tests/unit/research-index-contract.test.js`; `@qa` runs the full battery.
+Expected time: under 1 s. `@dev` runs `npx vitest run tests/unit/research-index-contract.test.js`; CI runs the full battery.
 
 ## 12. `maxTurns` and incremental saving
 
@@ -324,16 +324,16 @@ The figures are my estimate from the sizes of the two latest researches, not a m
 1. **Reuse (do not search).** The Orion asks about the queue refund by group. Index row 27 (`SUFFICIENT`, verified 2026-11-05, `VOL`, review after 2026-12-17). Today is before the date and no trigger fired: read the note, search nothing. (The Helix note of 2026-11-18 reused row 27 this way and researched only the new questions.)
 2. **Delta (past term), on demand or in batch.** Row 3 (OBS Browser Source, verified 2026-10-06, `VOL`) is overdue on 2026-11-18. The `@analyst` reads the OBS release notes since 2026-10-06 only, confirms or corrects the constraints, and moves both dates (and adds a `## Renewal log` entry to the note). Without a consumer, the row waits for the light batch mission scheduled before 2026-12-02.
 3. **Fired trigger.** Row 37 (Next advisory): its trigger "npm `latest` moves past 16.4.6" fires when `latest` becomes 16.4.7. The `@analyst` reads the new advisories and release notes only, inside the term.
-4. **GAP that is a test, not research.** Row 15 (OPS-20 Prime and pending UNFULFILLED expiry): the index says more web research is unlikely to close it. The answer to the Orion is "test task for `@qa`" (RT-A step A7), not a search.
+4. **GAP that is a test, not research.** Row 15 (OPS-20 Prime and pending UNFULFILLED expiry): the index says more web research is unlikely to close it. The answer to the Orion is "test task for `@dev`" (RT-A step A7), not a search.
 5. **Lessons from a real run.** The Next.js research found the warning only by reading the installed source and reproducing the run; the Helix research found that the current raw Markdown reference differed from the 2025 Wayback copy. Both are stored in `research-method-lessons.md` (created with this flow).
 
 ## 14. Decisions of the `@architect` (review of 2026-11-18) and remaining limits
 
 1. **Volatile term:** keep 6 weeks (42 days); all `VOL` rows already carry it. Review criterion after one month of measurement: if more than 50 percent of `VOL` renewals end in "nothing changed", propose 8 weeks.
-2. **Clock-dependent check:** out of `npm test`; `--strict` runs weekly, with `@qa` on research-touching packages and at `rc`/`stable` gates (section 10.6).
+2. **Clock-dependent check:** out of `npm test`; `--strict` runs weekly, by the PR author on research-touching packages and before `rc`/`stable` (section 10.6).
 3. **Waiver cap:** 30 days, always counted from `Review after`.
 4. **Verdict tokens in pt-BR:** `SUFICIENTE` / `REVISAR SE` / `LACUNA` confirmed.
-5. **Who applies what:** the Orion applies `.claude/agents/aiox-analyst.md` (governance path); `@dev` applies `AGENTS.md`, the CLI, the parser and the tests; `@qa` validates; `@devops` commits and creates the weekly workflow.
+5. **Who applies what:** the Orion applies `.claude/agents/aiox-analyst.md` (governance path); `@dev` applies `AGENTS.md`, the CLI, the parser and the tests; CI validates; `@devops` commits and creates the weekly workflow.
 6. **Secrets in versioned memory:** test T12 plus a PR checklist line.
 7. **Index archive:** deferred. Trigger (any): more than 10 `RETIRED` rows, more than 80 rows, or an index file above 60 KB. Method: move only `RETIRED` rows to `docs/research-index-archive.md` (+ pt-BR), same 14 columns, `#` never reused, a warning line with the link in the live index; the CLI reads the archive only for `--topic`.
 8. **Measure after use:** record turns, tool calls and searches avoided per research for a month, then revisit `maxTurns` and the volatile term (measure before optimizing).

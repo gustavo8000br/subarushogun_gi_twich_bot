@@ -29,7 +29,7 @@ Este é o documento operacional. A regra normativa está no `AGENTS.md` ("Sincro
 | Todo | Pronto, Aguardando decisão | Ready |
 | In Progress | Em andamento | InProgress |
 | In Review | Em revisão | InReview |
-| Done | Concluído | Done: só depois do merge do PR, com o veredito do `@qa` |
+| Done | Concluído | Done: só depois do merge do PR, com o CI verde |
 | Canceled | arquivado ou descartado | |
 | Duplicate | fundido em outro card | |
 

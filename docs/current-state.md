@@ -6,7 +6,7 @@
 
 ## Where the work is
 
-- Never publish the old branch `chore/emergency-snapshot-2026-11-12`: its history has a WIP commit with memory files. New work goes on a new branch from `main` (flow: `main` -> Conventional Commits branch -> PR -> `main`); commits, push and PR belong to `@devops` after the `@qa` verdict.
+- Never publish the old branch `chore/emergency-snapshot-2026-11-12`: its history has a WIP commit with memory files. New work goes on a new branch from `main` (flow: `main` -> Conventional Commits branch -> PR -> `main`); commits, push and PR belong to `@devops`; there is no `@qa` gate, GitHub Actions CI on the PR is the validation (owner, 2026-12-23).
 - Confirm `pwd`, `git rev-parse --show-toplevel` and `git branch --show-current` before editing; do not presume branch names from old documents.
 - Quota stop and open packages: [`docs/handoffs/resume-agents-2026-11-14.md`](handoffs/resume-agents-2026-11-14.md). Audit synthesis: [`docs/audits/audit-2026-11-13.md`](audits/audit-2026-11-13.md).
 
@@ -31,5 +31,5 @@
 
 ## Open packages (order)
 
-1. `@qa` gate of the governance package (P1), then P2 (`release.yml`, done in this branch), P3 (this documentation wave), P4 (CI job for the browser-only scripts), final `@qa` gate, `@devops` builds the new branch by pathspec groups.
+1. Governance package (P1), then P2 (`release.yml`, done in this branch), P3 (this documentation wave), P4 (CI job for the browser-only scripts); `@devops` builds the new branch by pathspec groups and CI validates the PR.
 2. Later: OPS-24 (Biome and TypeScript), OPS-31 design v2, money fixes.

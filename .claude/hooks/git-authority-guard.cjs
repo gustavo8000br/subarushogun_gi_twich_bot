@@ -624,7 +624,7 @@ function evaluate(input, env) {
   if (decision === 'allow') return null;
   const reasons = {
     A: 'is exclusive to @devops (AGENTS.md "Git e commits").',
-    B: 'is exclusive to @devops, after the @qa verdict, with an explicit pathspec (AGENTS.md "Git e commits").',
+    B: 'is exclusive to @devops, with an explicit pathspec (AGENTS.md "Git e commits").',
     C: 'is reserved to the owner (merge to main, tag, release, deletion, a rare issue/PR comment, or a target built at run time). Confirm only with the owner OK.',
     D: 'is forbidden in this project (destructive, alias, hook bypass or config/environment that runs a program).',
     E: 'cannot be verified because the Git/GitHub command is built at run time. Write it literally.',

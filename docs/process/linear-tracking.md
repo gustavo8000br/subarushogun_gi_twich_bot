@@ -29,7 +29,7 @@ This is the operating document. The normative rule is in `AGENTS.md` ("Sincroniz
 | Todo | Pronto, Aguardando decisão | Ready |
 | In Progress | Em andamento | InProgress |
 | In Review | Em revisão | InReview |
-| Done | Concluído | Done: only after the PR is merged, with the `@qa` verdict |
+| Done | Concluído | Done: only after the PR is merged, with CI green |
 | Canceled | archived or dropped | |
 | Duplicate | merged into another card | |
 

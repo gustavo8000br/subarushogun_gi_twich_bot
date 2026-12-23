@@ -8,6 +8,8 @@ argument-hint: "{story-path} [yolo|interactive]"
 agent: qa
 ---
 
+> **Project override (owner, 2026-12-23):** do not use this skill. There is no `@qa` gate; GitHub Actions CI on the PR is the validation (AGENTS.md "Validação pelo CI").
+
 # review-story
 
 Lean SDC skill. **Task is source of truth** for gate schema and review depth.

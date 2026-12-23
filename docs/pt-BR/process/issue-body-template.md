@@ -51,8 +51,6 @@ Efeito no quadro: <mudança>
 - [ ] Parecer do `@architect`
 - [ ] Parecer do `@data-engineer`
 - [ ] Plano de UX (`@ux-design-expert`, nota mínima 9,0)
-- [ ] Plano de testes do `@qa`
-- [ ] Veredito do `@qa`
 - [ ] Commit (`@devops`)
 - [ ] CI verde
 ````

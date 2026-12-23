@@ -49,7 +49,7 @@ Ordem de dependência no escopo: primeiro as fatias iniciais da OPS-24, depois a
 
 ## 5. Riscos
 
-- **Cota e faixas:** execução por faixas (até 3 de leitura e 1 de escrita; uma segunda faixa de escrita só com conjuntos disjuntos, nenhum arquivo quente e worktree própria se as duas mexem em código; recursos exclusivos um de cada vez; "multi-agents off" força a série). Um gate de `@qa` por pacote. Planeje por pacote, não por fatia. (Substitui a regra anterior "um agente por vez", 2026-11-14.)
+- **Cota e faixas:** execução por faixas (até 3 de leitura e 1 de escrita; uma segunda faixa de escrita só com conjuntos disjuntos, nenhum arquivo quente e worktree própria se as duas mexem em código; recursos exclusivos um de cada vez; "multi-agents off" força a série). Um pull request por pacote, validado pelo CI. Planeje por pacote, não por fatia. (Substitui a regra anterior "um agente por vez", 2026-11-14.)
 - **Plataformas sem prova:** Windows, macOS e cancelamento de produção na Twitch ainda não têm evidência; as afirmações ficam limitadas ao que rodou.
 - **Histórico denso:** a evidência longa fica nas stories e no [arquivo](archive/stories-history.md); mantenha esta página e o [índice de stories](stories.md) curtos.
 - **Estabilidade de testes:** casos instáveis do Chromium estão como itens TS (veja a 0.4.0-beta).
@@ -57,5 +57,5 @@ Ordem de dependência no escopo: primeiro as fatias iniciais da OPS-24, depois a
 ## 6. Regras de proteção
 
 - Sem merge de PR, tag, release, bump para rc/stable nem operação financeira ao vivo sem a autorização que as regras do repositório exigem.
-- Mudanças voltadas à pessoa usuária passam pelo `@ux-design-expert` (mínimo 9,0/10); mudanças de banco pelo `@data-engineer`; o `@qa` independente valida uma vez por story ou pacote.
+- Mudanças voltadas à pessoa usuária passam pelo `@ux-design-expert` (mínimo 9,0/10); mudanças de banco pelo `@data-engineer`; o CI do GitHub Actions valida cada pull request (sem gate do `@qa`, proprietário 2026-12-23).
 - Registre o trabalho na story responsável nos dois idiomas.

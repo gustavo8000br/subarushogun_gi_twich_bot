@@ -64,6 +64,8 @@ Required justification:
 - **Blocking:** NO (logged only for metrics)
 
 ### G5: QA Review (@qa)
+
+> **Project override (owner, 2026-12-23):** not executed; GitHub Actions CI is the validation.
 - **Type:** Automated, Blocks Merge
 - **Trigger:** PR/merge request
 - **Action:** Check if new artifacts could have reused existing
