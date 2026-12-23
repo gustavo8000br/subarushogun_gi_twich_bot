@@ -6,6 +6,10 @@
 
 - **2026-12-23 — decisão do proprietário:** o `@qa` não valida mais código; o CI do GitHub Actions no pull request é a validação. Removidas as regras de gate, veredito, nota mínima 9,0, fila de gates e "commit só depois do QA" de `AGENTS.md`, `CLAUDE.md`, agentes, skills e regras do projeto, da mensagem do guarda-corpo de Git e dos documentos ativos (en e pt-BR). Commit, push e PR continuam do `@devops`; o merge continua exigindo o proprietário. Arquivos do framework (`.aiox-core/**` e espelhos gerados para IDEs) e registros históricos não mudaram.
 
+## Bump de segurança do Node.js 24.24.0 — 2026-12-23
+
+- **2026-12-23 — Pin do Node 24.22.3 -> 24.24.0 (versão de segurança, mesma linha 24):** o Node 24.24.0 (2026-12-09) é uma versão de segurança com 16 CVEs (4 altos: tempo de vida do FileHandle em http2, autorização na renegociação TLS, identidade IPv6 entre colchetes em TLS e leitura de chave pública PEM; 11 médios; 1 baixo); inclui também as mudanças do 24.23.0 e traz o npm 11.21.3. O pin mudou em todos os lugares verificados por `tests/unit/node-pin-consistency.test.js`, além do script e do kit de validação no Windows e da documentação (en e pt-BR). Quem desenvolve localmente precisa rodar `nvm install 24.24.0` (o `npm run dev` recusa outro Node). Sem mudança de dados nem migração; o rollback é um revert simples. Evidência de Windows/macOS vem só do CI.
+
 ## Acompanhamento passa para o Linear — 2026-12-23
 
 - **2026-12-23 — governança (proprietário):** issues e quadro saem das GitHub Issues e do Project #5 e passam para o Linear (time `RAI`); o GitHub fica para código, PRs e CI. Novo `docs/process/linear-tracking.md` (en e pt-BR); `AGENTS.md`, `CLAUDE.md`, as definições `aiox-devops` e `aiox-audit` e os testes de contrato foram atualizados. Sem mudança no produto.
