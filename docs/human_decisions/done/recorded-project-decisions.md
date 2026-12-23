@@ -47,3 +47,12 @@
 - **Screen reader, 2026-11-05/06:** risk accepted without validation (see OWN-15 above).
 - **`legacy`, 2026-11-06:** stays until the owner deletes it himself (it is covered by a ruleset). Divergence: the 2026-11-05 branch cleanup above records it as deleted; on 2026-11-06 the remote has only `main` and a local `legacy` branch still exists. No branch was touched by `@devops`.
 - **OW-18** dismissed and **OW-10** concluded with D-08 = A (already recorded above).
+
+## Owner decisions recorded on 2026-12-23 (working in Orca)
+
+Recorded from the owner's pop-up answers; they apply to this project only. Rule text: `AGENTS.md`, section "Trabalho no Orca".
+
+- **Parallelism:** up to 3 workers, one worktree per issue that writes code.
+- **Other models:** Codex for review, Antigravity for external research, Grok allowed.
+- **Visual evidence:** mandatory for visible changes to the panel or the widget.
+- **Known limit:** `CLAUDE.md` and `.claude/` were not changed.
