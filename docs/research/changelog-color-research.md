@@ -1,5 +1,7 @@
 # Color highlighting and structure for the public changelogs — research note
 
+> **Superseded on 2026-12-23 (owner):** public changelogs carry no reference to issues or PRs, neither links nor identifiers. The rule in `AGENTS.md` prevails over the issue-link advice below.
+
 [Português brasileiro](../pt-BR/research/changelog-color-research.md)
 
 - Author: `@analyst` (Atlas). Date: 2026-10-28. Requested by the owner through `@aiox-master` (one extra agent, this time only).
