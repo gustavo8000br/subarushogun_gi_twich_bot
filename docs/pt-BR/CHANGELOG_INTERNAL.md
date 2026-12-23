@@ -6,6 +6,10 @@
 
 - **2026-12-23 — governança (proprietário):** changelogs públicos não citam issue nem PR (regra e teste de contrato; o único ID interno de defeito na entrada `v0.3.0-beta` foi reescrito). O `git-authority-guard.cjs` passa a cobrir as escritas por `orca linear` com as classes de autoria do Git. Sem mudança no produto.
 
+## Bump de segurança do Node.js 24.24.0 — 2026-12-23
+
+- **2026-12-23 — Pin do Node 24.22.3 -> 24.24.0 (versão de segurança, mesma linha 24):** o Node 24.24.0 (2026-12-09) é uma versão de segurança com 16 CVEs (4 altos: tempo de vida do FileHandle em http2, autorização na renegociação TLS, identidade IPv6 entre colchetes em TLS e leitura de chave pública PEM; 11 médios; 1 baixo); inclui também as mudanças do 24.23.0 e traz o npm 11.21.3. O pin mudou em todos os lugares verificados por `tests/unit/node-pin-consistency.test.js`, além do script e do kit de validação no Windows e da documentação (en e pt-BR). Quem desenvolve localmente precisa rodar `nvm install 24.24.0` (o `npm run dev` recusa outro Node). Sem mudança de dados nem migração; o rollback é um revert simples. Evidência de Windows/macOS vem só do CI.
+
 ## Acompanhamento passa para o Linear — 2026-12-23
 
 - **2026-12-23 — governança (proprietário):** issues e quadro saem das GitHub Issues e do Project #5 e passam para o Linear (time `RAI`); o GitHub fica para código, PRs e CI. Novo `docs/process/linear-tracking.md` (en e pt-BR); `AGENTS.md`, `CLAUDE.md`, as definições `aiox-devops` e `aiox-audit` e os testes de contrato foram atualizados. Sem mudança no produto.
