@@ -7,11 +7,8 @@ const englishGuide = read('docs/USER_GUIDE-en_US.md');
 const portugueseGuide = read('docs/MANUAL_DE_USUARIO-pt_BR.md');
 const englishInstall = read('docs/INSTALLATION.md');
 const portugueseInstall = read('docs/pt-BR/INSTALACAO.md');
-const englishRoadmap = read('docs/ROADMAP.md');
-const portugueseRoadmap = read('docs/pt-BR/ROADMAP.md');
 const englishValidation = read('docs/stories/FND-7/validation.md');
 const portugueseValidation = read('docs/pt-BR/stories/FND-7/validation.md');
-const englishIntegration = read('docs/integrations.md');
 
 describe('FND-7 operator documentation', () => {
   it('documents widget setup, one-time capability URLs, and verified OBS certificate guidance in both languages', () => {
@@ -23,29 +20,6 @@ describe('FND-7 operator documentation', () => {
     expect(portugueseGuide).toContain('uma única vez');
     expect(portugueseValidation).toContain('page permissions');
     expect(portugueseInstall).toContain('https');
-  });
-
-  it('reports FND-7 completion and independent QA without overstating Twitch validation', () => {
-    expect(englishRoadmap).toContain('fnd-7 — local obs widgets');
-    expect(englishRoadmap).toContain('qa pass 9.2/10');
-    expect(englishValidation).toContain('chrome manual acceptance');
-    expect(portugueseRoadmap).toContain('fnd-7 — widgets locais para obs');
-    expect(portugueseRoadmap).toContain('qa pass 9,2/10');
-    expect(portugueseValidation).toContain('a aceitação manual no chrome');
-    expect(englishValidation).toContain('no live twitch operation is claimed');
-    expect(portugueseValidation).toContain('nenhuma operação twitch ao vivo é alegada');
-  });
-
-  it('records that Chrome link copy and local queue-source selection succeeded without Twitch sync', () => {
-    expect(englishIntegration).toContain('successful one-time clipboard copy');
-    expect(englishValidation).toContain('queue-source selection');
-    expect(portugueseValidation).toContain('cópia única');
-    expect(portugueseValidation).toContain('seleção da fonte de fila foi verificada com fixture temporária local no postgresql');
-  });
-
-  it('keeps the focused roadmap aligned with the merged FND-6 status in both languages', () => {
-    expect(englishRoadmap).toMatch(/\| fnd-6[^\n]+\| complete;/);
-    expect(portugueseRoadmap).toMatch(/\| fnd-6[^\n]+\| concluída;/);
   });
 
   it('uses absolute certificate paths in platform trust instructions and marks untested hosts', () => {
