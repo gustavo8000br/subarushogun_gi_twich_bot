@@ -1,99 +1,33 @@
 import { createHash, randomUUID } from 'node:crypto';
-import { spawnSync } from 'node:child_process';
-import { createConnection } from 'node:net';
-import { fileURLToPath } from 'node:url';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '@prisma/client';
 import Fastify from 'fastify';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import { createTestDatabase } from '../helpers/shared-postgres.mjs';
 import { createQueueDomainService } from '../../apps/api/src/domain/queue-service.mjs';
 import { createClearConfirmationService } from '../../apps/api/src/domain/clear-confirmation.mjs';
 import { createQueueRepository } from '../../apps/api/src/persistence/queue-repository.mjs';
 import { registerLocalSession } from '../../apps/api/src/http/local-session.mjs';
 import { registerQueueRoutes } from '../../apps/api/src/http/queue-routes.mjs';
-import {
-  ISOLATED_POSTGRES_AFTER_ALL_TIMEOUT_MS, ISOLATED_POSTGRES_CLEANUP_CALL_TIMEOUT_MS, cleanupIsolatedPostgres,
-} from '../helpers/isolated-postgres-cleanup.mjs';
-import {
-  ISOLATED_POSTGRES_BEFORE_ALL_TIMEOUT_MS, ISOLATED_POSTGRES_IMAGE, ISOLATED_POSTGRES_LABEL, ensurePostgresImage, runDockerCommand,
-} from '../helpers/isolated-postgres-image.mjs';
+import { ISOLATED_POSTGRES_AFTER_ALL_TIMEOUT_MS } from '../helpers/isolated-postgres-cleanup.mjs';
+import { ISOLATED_POSTGRES_BEFORE_ALL_TIMEOUT_MS } from '../helpers/isolated-postgres-image.mjs';
 import { seedQraQueue, seedQraTerminalHistory } from '../helpers/ops15/qra-postgres-fixtures.mjs';
 
-const root = fileURLToPath(new URL('../../', import.meta.url));
-const suffix = `${process.pid}-${randomUUID().slice(0, 8)}`;
-const containerName = `queuebot-qra-fixture-${suffix}`;
-const volumeName = `queuebot-qra-fixture-data-${suffix}`;
+/** @type {Awaited<ReturnType<typeof createTestDatabase>> | undefined} */
+let testDatabase;
 let prisma;
 let connectionString;
-let publishedPort;
-
-function docker(args) {
-  const result = spawnSync('docker', args, { cwd: root, encoding: 'utf8', timeout: 30_000 });
-  if (result.status !== 0) throw new Error(result.stderr || result.stdout || `docker ${args[0]} failed`);
-  return result.stdout.trim();
-}
-
-async function waitForPostgres() {
-  for (let attempt = 0; attempt < 60; attempt += 1) {
-    const probe = spawnSync('docker', [
-      'exec', containerName, 'psql', '-X', '-v', 'ON_ERROR_STOP=1', '-U', 'queuebot', '-d', 'queuebot', '-Atqc', 'SELECT 1',
-    ], {
-      cwd: root, encoding: 'utf8', timeout: 3_000,
-    });
-    if (probe.status === 0 && probe.stdout.trim() === '1') {
-      const hostPortReady = await new Promise((resolve) => {
-        const socket = createConnection({ host: '127.0.0.1', port: publishedPort });
-        const finish = (ready) => {
-          socket.destroy();
-          resolve(ready);
-        };
-        socket.once('connect', () => finish(true));
-        socket.once('error', () => finish(false));
-        socket.setTimeout(1_000, () => finish(false));
-      });
-      if (hostPortReady) return;
-    }
-    await new Promise((resolve) => setTimeout(resolve, 1_000));
-  }
-  throw new Error('isolated QRA PostgreSQL fixture did not become healthy');
-}
 
 describe('OPS-15 QRA disposable PostgreSQL fixtures', () => {
   beforeAll(async () => {
-    ensurePostgresImage();
-    docker([
-      'run', '--detach', '--rm', '--pull', 'never', '--label', ISOLATED_POSTGRES_LABEL, '--name', containerName,
-      '--env', 'POSTGRES_USER=queuebot',
-      '--env', 'POSTGRES_PASSWORD=isolated-test-password',
-      '--env', 'POSTGRES_DB=queuebot',
-      '--publish', '127.0.0.1::5432',
-      '--volume', `${volumeName}:/var/lib/postgresql`,
-      ISOLATED_POSTGRES_IMAGE,
-    ]);
-    publishedPort = Number(docker(['port', containerName, '5432/tcp']).split(':').at(-1));
-    expect(Number.isInteger(publishedPort)).toBe(true);
-    connectionString = `postgresql://queuebot:isolated-test-password@127.0.0.1:${publishedPort}/queuebot?schema=public`;
-    await waitForPostgres();
-    const migration = spawnSync(process.execPath, ['node_modules/prisma/build/index.js', 'migrate', 'deploy'], {
-      cwd: root,
-      encoding: 'utf8',
-      timeout: 60_000,
-      env: { ...process.env, DATABASE_URL: connectionString },
-    });
-    const migrationOutput = `${migration.stdout ?? ''}\n${migration.stderr ?? ''}`
-      .replaceAll(connectionString, '[DATABASE_URL REDACTED]');
-    const databaseLogs = migration.status === 0 ? '' : docker(['logs', containerName]);
-    expect(migration.status, `${migrationOutput}\nDisposable PostgreSQL logs:\n${databaseLogs}`).toBe(0);
+    testDatabase = await createTestDatabase({ label: 'qra-fixture' });
+    connectionString = testDatabase.connectionString;
     prisma = new PrismaClient({ adapter: new PrismaPg({ connectionString }) });
   }, ISOLATED_POSTGRES_BEFORE_ALL_TIMEOUT_MS);
 
   afterAll(async () => {
     await prisma?.$disconnect();
-    await cleanupIsolatedPostgres({
-      containerName,
-      volumeName,
-      runDocker: (args) => runDockerCommand(args, { timeout: ISOLATED_POSTGRES_CLEANUP_CALL_TIMEOUT_MS }),
-    });
+    testDatabase?.drop();
   }, ISOLATED_POSTGRES_AFTER_ALL_TIMEOUT_MS);
 
   it('seeds an active queue and waiting entries with stable IDs and isolated Twitch identities', async () => {

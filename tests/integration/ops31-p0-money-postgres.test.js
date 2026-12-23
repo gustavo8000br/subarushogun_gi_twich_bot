@@ -3,24 +3,19 @@
 // W3-5 + the TS-20 probe (lock order of `retryOutboxManually`), and DB-11 (`lock_timeout`/`statement_timeout` per transaction).
 // Races use real connections and a server-side condition (a waiter visible in `pg_locks`), never a fixed sleep.
 import { randomUUID } from 'node:crypto';
-import { spawnSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '@prisma/client';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import {
-  ISOLATED_POSTGRES_AFTER_ALL_TIMEOUT_MS, ISOLATED_POSTGRES_CLEANUP_CALL_TIMEOUT_MS, cleanupIsolatedPostgres,
-} from '../helpers/isolated-postgres-cleanup.mjs';
-import {
-  ISOLATED_POSTGRES_BEFORE_ALL_TIMEOUT_MS, ISOLATED_POSTGRES_IMAGE, ISOLATED_POSTGRES_LABEL, ensurePostgresImage, runDockerCommand,
-} from '../helpers/isolated-postgres-image.mjs';
+import { ISOLATED_POSTGRES_AFTER_ALL_TIMEOUT_MS } from '../helpers/isolated-postgres-cleanup.mjs';
+import { ISOLATED_POSTGRES_BEFORE_ALL_TIMEOUT_MS } from '../helpers/isolated-postgres-image.mjs';
+import { createTestDatabase } from '../helpers/shared-postgres.mjs';
 import { createQueueRepository } from '../../apps/api/src/persistence/queue-repository.mjs';
 import { databaseSqlState } from '../../apps/api/src/persistence/database-errors.mjs';
 import { createQueueDomainService } from '../../apps/api/src/domain/queue-service.mjs';
 import { createRewardOutboxWorker } from '../../apps/api/src/outbox/reward-worker.mjs';
 
-const root = fileURLToPath(new URL('../../', import.meta.url));
-const containerName = `queuebot-ops31-p0-${process.pid}-${randomUUID().slice(0, 8)}`;
+/** @type {Awaited<ReturnType<typeof createTestDatabase>> | undefined} */
+let testDatabase;
 const FAST_LIMITS = Object.freeze({ lockTimeoutMs: 300, statementTimeoutMs: 1_000, transactionTimeoutMs: 5_000 });
 // Only `lock_timeout` is short here: if it were missing, the waiter would hang until the holder lets go (the test would time out).
 const LOCK_ONLY_LIMITS = Object.freeze({ lockTimeoutMs: 300, statementTimeoutMs: 20_000, transactionTimeoutMs: 25_000 });
@@ -35,12 +30,6 @@ let lockOnlyRepository;
 let now = new Date('2030-01-01T12:00:00.000Z');
 const clock = () => now;
 
-function docker(args) {
-  const result = spawnSync('docker', args, { cwd: root, encoding: 'utf8', timeout: 30_000 });
-  if (result.status !== 0) throw new Error(result.stderr || result.stdout || `docker ${args[0]} failed`);
-  return result.stdout.trim();
-}
-
 /** Polls a server-side condition (never a fixed sleep) until it holds. */
 async function until(check, label, { timeoutMs = 10_000 } = {}) {
   const deadline = Date.now() + timeoutMs;
@@ -52,7 +41,7 @@ async function until(check, label, { timeoutMs = 10_000 } = {}) {
 }
 
 async function advisoryWaiters() {
-  const rows = await prisma.$queryRaw`SELECT count(*)::int AS waiting FROM pg_locks WHERE locktype = 'advisory' AND NOT granted`;
+  const rows = await prisma.$queryRaw`SELECT count(*)::int AS waiting FROM pg_locks WHERE locktype = 'advisory' AND database = (SELECT oid FROM pg_database WHERE datname = current_database()) AND NOT granted`;
   return rows[0].waiting;
 }
 
@@ -102,24 +91,8 @@ async function financialTaskFor(redemptionId) {
 
 describe('OPS-31 P0 money baseline on isolated PostgreSQL', () => {
   beforeAll(async () => {
-    ensurePostgresImage();
-    docker(['run', '--detach', '--rm', '--pull', 'never', '--label', ISOLATED_POSTGRES_LABEL, '--name', containerName,
-      '--env', 'POSTGRES_USER=queuebot', '--env', 'POSTGRES_PASSWORD=isolated-test-password', '--env', 'POSTGRES_DB=queuebot',
-      '--publish', '127.0.0.1::5432', '--tmpfs', '/var/lib/postgresql:rw,noexec,nosuid,size=512m',
-      ISOLATED_POSTGRES_IMAGE]);
-    const published = docker(['port', containerName, '5432/tcp']).split(':').at(-1);
-    connectionString = `postgresql://queuebot:isolated-test-password@127.0.0.1:${published}/queuebot?schema=public`;
-    let ready = false;
-    for (let attempt = 0; attempt < 60; attempt += 1) {
-      const probe = spawnSync('docker', ['exec', containerName, 'pg_isready', '-U', 'queuebot', '-d', 'queuebot'], { cwd: root, encoding: 'utf8', timeout: 3000 });
-      if (probe.status === 0) { ready = true; break; }
-      await new Promise((resolve) => setTimeout(resolve, 1000));
-    }
-    expect(ready, 'isolated PostgreSQL did not become healthy').toBe(true);
-    const migration = spawnSync(process.execPath, ['node_modules/prisma/build/index.js', 'migrate', 'deploy'], {
-      cwd: root, encoding: 'utf8', timeout: 60_000, env: { ...process.env, DATABASE_URL: connectionString },
-    });
-    expect(migration.status, migration.stderr || migration.stdout).toBe(0);
+    testDatabase = await createTestDatabase({ label: 'ops31-p0' });
+    connectionString = testDatabase.connectionString;
     prisma = new PrismaClient({ adapter: new PrismaPg({ connectionString }) });
     holderPrisma = new PrismaClient({ adapter: new PrismaPg({ connectionString }) });
     fastPrisma = new PrismaClient({ adapter: new PrismaPg({ connectionString }) });
@@ -132,10 +105,7 @@ describe('OPS-31 P0 money baseline on isolated PostgreSQL', () => {
     await fastPrisma?.$disconnect();
     await holderPrisma?.$disconnect();
     await prisma?.$disconnect();
-    await cleanupIsolatedPostgres({
-      containerName,
-      runDocker: (args) => runDockerCommand(args, { timeout: ISOLATED_POSTGRES_CLEANUP_CALL_TIMEOUT_MS }),
-    });
+    testDatabase?.drop();
   }, ISOLATED_POSTGRES_AFTER_ALL_TIMEOUT_MS);
 
   beforeEach(async () => {

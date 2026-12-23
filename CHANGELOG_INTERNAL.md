@@ -2,6 +2,10 @@
 
 [Português brasileiro](docs/pt-BR/CHANGELOG_INTERNAL.md)
 
+## One disposable PostgreSQL per test run — 2026-12-23
+
+- **2026-12-23 — tests (RAI-110, TS-07):** Vitest starts one disposable PostgreSQL per run and gives each test file its own database, cloned from a template built with the real migrations; files that restart the server keep their own container. Containers go from 22 to 3 and the suite is about 10% faster on the measured host. No product change. Record: [docs/process/ts-07-shared-postgres.md](docs/process/ts-07-shared-postgres.md).
+
 ## Patched deepmerge-ts under Prisma Config — 2026-12-23
 
 - **2026-12-23 — security:** the scoped npm override moves `deepmerge-ts` under `@prisma/config` from 8.0.2 to 8.0.3 (stack exhaustion advisory, not reported by `npm audit`); Prisma stays at 6.19.3. No code or data change.
