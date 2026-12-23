@@ -2,6 +2,10 @@
 
 [Português brasileiro](docs/pt-BR/CHANGELOG_INTERNAL.md)
 
+## Panel language picker accessibility — 2026-12-23
+
+- **2026-12-23 — fix (RAI-64, RAI-65, RAI-66):** `--danger` is now defined, so the language error notice gets the panel error color; the picker label, list and notices declare a single 12px size; while the language is being saved the list uses `aria-disabled` instead of `disabled`, keeps keyboard focus and ignores a second choice. Plan: `docs/stories/OPS-15/ux-plan-language-picker.md`.
+
 ## Recommended Browser Source size (RAI-70) — 2026-12-23
 
 - **2026-12-23 — feature and fix (FT-61):** the widget form and the OBS runbook state the recommended Browser Source height (new key `panel.widget.recommended_height`; `height_hint` corrected); a revoked widget with a fixed height no longer hides its status in a short source. Not validated: OBS/CEF, pixels, screen reader, native Spanish. Open: a stale status can still be hidden when the fixed height exceeds the source. Unreleased: goes into the public stage changelog at the next version.

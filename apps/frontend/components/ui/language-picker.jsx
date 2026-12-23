@@ -17,8 +17,14 @@ export default function LanguagePicker() {
       <select
         aria-label={t('panel.locale.label')}
         value={value}
-        disabled={status !== 'ready' || saving || locales.length === 0}
-        onChange={(event) => { setChoice(event.target.value); void changeLocale(event.target.value); }}
+        disabled={status !== 'ready' || locales.length === 0}
+        // RAI-66: a disabled control drops keyboard focus, so saving only marks it and ignores the change.
+        aria-disabled={saving ? 'true' : undefined}
+        onChange={(event) => {
+          if (saving) return;
+          setChoice(event.target.value);
+          void changeLocale(event.target.value);
+        }}
       >
         {locales.map((locale) => <option key={locale} value={locale}>{LANGUAGE_NAMES[locale] ?? locale}</option>)}
       </select>

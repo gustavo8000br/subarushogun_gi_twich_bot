@@ -48,6 +48,11 @@
 - **`legacy`, 2026-11-06:** fica até o dono apagá-la ele mesmo (há um ruleset). Divergência: a limpeza de branches de 2026-11-05 acima a registra como apagada; em 2026-11-06 o remoto tem só a `main` e ainda existe uma branch `legacy` local. O `@devops` não mexeu em nenhuma branch.
 - **OW-18** dispensada e **OW-10** concluída com D-08 = A (já registradas acima).
 
+## Decisões do dono registradas em 2026-12-23 (pop-up: RAI-15, RAI-64, RAI-65)
+
+- **RAI-15, opção A:** vale a regra atual de comentários (só em casos raros, com a confirmação do proprietário); ela substitui o "nunca, sem exceção" da GV-01. O RAI-15 está Done; as GV fundidas ainda não atendidas (GV-02, GV-03, GV-05, GV-06, GV-11) foram para a RAI-151. Nenhuma caixa foi marcada em nome do proprietário.
+- **RAI-64 e RAI-65:** o proprietário autorizou a cor `--danger` e o item do texto de 10 px, com plano de UX antes. RAI-64, RAI-65 e RAI-66 passaram a In Progress.
+
 ## Decisões do dono registradas em 2026-12-23 (trabalho no Orca)
 
 Registradas a partir das respostas do dono no pop-up; valem só neste projeto. Texto da regra: `AGENTS.md`, seção "Trabalho no Orca".
