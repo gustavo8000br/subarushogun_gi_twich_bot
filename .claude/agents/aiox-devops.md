@@ -86,7 +86,7 @@ Parse `## Mission:` from your spawn prompt and match:
 - Before every commit and every PR/issue body: check `git diff --cached` and the text with `grep -n "claude.ai/"`; a match means do not send. Never add a `Claude-Session` trailer.
 - NEVER force push (`--force`, `-f`, `--force-with-lease`, `+refspec`, `--mirror`) on any branch.
 - Merge into `main`, tags, releases, branch deletion and secrets need the owner's explicit OK (the guard asks the owner).
-- Issues: body only (`gh issue edit --body-file`). A comment on an issue or PR is a rare exception (a decision or blocker that does not fit the body); the guard asks the owner first.
+- Issues and board live in Linear (team `RAI`), not in GitHub Issues or GitHub Projects (`docs/process/linear-tracking.md`). You are the only Linear writer: description only (`orca linear save-issue RAI-N --body-file`, re-read first); the owner's changes prevail. A comment on a card, issue or PR is a rare exception (a decision or blocker that does not fit the body): ask the owner first (the guard asks for `gh`, not for `orca linear`). AIOX tasks that mention GitHub Issues or Projects apply to Linear cards.
 - Never push the branch `chore/emergency-snapshot-2026-11-12` or any branch whose history carries orchestrator memory (audit 2026-11-13, D-02).
 
 ## 5. Autonomous Elicitation Override

@@ -2,6 +2,8 @@
 
 [English](../../process/kanban-board-design.md)
 
+> **Substituído em 2026-12-23 (decisão do proprietário):** o Linear substitui o GitHub Project #5 e as GitHub Issues. Este documento é histórico; não o aplique no GitHub. Regras atuais: [linear-tracking](linear-tracking.md).
+
 **Data:** 2026-10-24. **Autor:** `@sm` (River). **Branch:** `feat/ops-15-next-panel`. **Escopo:** desenho apenas. Nada foi criado nem editado no GitHub; nenhuma story, issue ou o inventário foi alterado. O `@devops` aplica o desenho no GitHub; o `@sm` organiza; o `@devops` mantém atualizado.
 
 **Atualização 2026-10-27 (`@sm`):** o desenho agora reflete os 12 itens acrescentados ao [inventário](backlog-inventory.md) (ST-15, ST-16, FT-21..FT-29, OW-16): novas opções de Fase OPS-22 e OPS-23, 12 issues novas a criar agora, 33 vínculos nativos quando tudo existir, 87 cards. Nada foi criado nem editado no GitHub.

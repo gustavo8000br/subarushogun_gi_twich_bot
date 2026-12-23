@@ -1,13 +1,13 @@
-# Issue body template
+# Card body template (Linear)
 
-**Date:** 2026-10-30. **Author:** `@sm` (River). **Scope:** documentation only; `@devops` applies it to every new and existing issue body.
+**Date:** 2026-10-30. **Author:** `@sm` (River). **Scope:** documentation only; `@devops` applies it to every new and existing Linear card description ([linear-tracking](linear-tracking.md); in the text below, "issue" means Linear card).
 **Português:** [Modelo de corpo de issue](../pt-BR/process/issue-body-template.md)
 
-Normative rule: `AGENTS.md`, bullet "Toda issue nasce com checklist". The filled blocks for every open issue are in the [owner decisions panel](owner-decisions-panel.md). Only `@devops` creates and edits issue bodies, never through comments.
+Normative rule: `AGENTS.md`, bullet "Toda issue nasce com checklist". The filled blocks for every open issue are in the [owner decisions panel](owner-decisions-panel.md). Only `@devops` creates and edits card descriptions, never through comments. A migrated card keeps the source link and table at the top; blocked and awaiting-decision lines go there.
 
 ## Layout
 
-1. `## Português` and `## English`: the bilingual description the project issues already use (context, scope, acceptance, links). The English mirror of the decisions goes here, **without checkboxes** (plain bullets), so the owner has a single set of boxes to tick.
+1. `## Português` and `## English`: the bilingual description the project cards already use (context, scope, acceptance, links). The English mirror of the decisions goes here, **without checkboxes** (plain bullets), so the owner has a single set of boxes to tick.
 2. `## Decisões do dono`: the decision checklist, in Portuguese (what the owner reads and ticks). Exactly one section per issue.
 3. `## Gates`: the story gates, ticked only by `@devops` when the gate passes and its evidence is recorded.
 

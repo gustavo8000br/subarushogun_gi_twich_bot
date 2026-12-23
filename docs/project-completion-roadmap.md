@@ -45,7 +45,7 @@ Dependency order inside the scope: OPS-24 first slices, then OPS-23; the rest is
 - **Tag and release of `v0.3.0-beta`:** merge is done (D-06 satisfied); the tag/release stays reserved to the owner (D-07).
 - Native Windows/macOS acceptance sessions (the owner will provide them later).
 - FND-9 acceptance and OPS-14 story decision (see section 2).
-- Disable the GitHub Project workflow "Close issues when status changes".
+- ~~Disable the GitHub Project workflow "Close issues when status changes".~~ Not needed since 2026-12-23: the board is Linear ([linear-tracking](process/linear-tracking.md)).
 
 ## 5. Risks
 
