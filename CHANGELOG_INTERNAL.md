@@ -2,6 +2,10 @@
 
 [Português brasileiro](docs/pt-BR/CHANGELOG_INTERNAL.md)
 
+## Refund list focus and flaky CI (RAI-150) — 2026-12-23
+
+- **2026-12-23 — fix:** Fixed: after removing a person from the own refund list, keyboard focus moves immediately to the next row or heading. CI: browser tests recover from network changes on the runner.
+
 ## Patched deepmerge-ts under Prisma Config — 2026-12-23
 
 - **2026-12-23 — security:** the scoped npm override moves `deepmerge-ts` under `@prisma/config` from 8.0.2 to 8.0.3 (stack exhaustion advisory, not reported by `npm audit`); Prisma stays at 6.19.3. No code or data change.

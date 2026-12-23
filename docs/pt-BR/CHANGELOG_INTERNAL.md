@@ -2,6 +2,10 @@
 
 [English](../../CHANGELOG_INTERNAL.md)
 
+## Foco na lista de reembolso e CI instável (RAI-150) — 2026-12-23
+
+- **2026-12-23 — correção:** Corrigido: ao remover uma pessoa da lista própria de reembolso, o foco do teclado vai imediatamente para a próxima linha ou o título. CI: testes de navegador se recuperam de mudanças de rede no runner.
+
 ## deepmerge-ts corrigido no Prisma Config — 2026-12-23
 
 - **2026-12-23 — segurança:** o override npm com escopo passa o `deepmerge-ts` sob `@prisma/config` de 8.0.2 para 8.0.3 (advisory de estouro de pilha, não reportado pelo `npm audit`); o Prisma continua em 6.19.3. Sem mudança de código ou de dados.
