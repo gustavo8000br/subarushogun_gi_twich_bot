@@ -20,6 +20,10 @@
  * Writes to the guard's own files with the Write/Edit tools (.claude/settings.json,
  * hooks, agents) -> ask.
  *
+ * `orca linear` (issues and board, owner decision 2026-12-23) uses the same
+ * classes: reads pass for everyone; card writes are A; comments and the Linear
+ * connection are C; an unlisted subcommand is U; one built at run time is E.
+ *
  * Identity: the subagent type supplied by the harness in the hook input
  * (`agent_type`), or AIOX_ACTIVE_AGENT in the Claude Code process
  * environment for the main session. A prefix typed inside the command is
@@ -392,6 +396,64 @@ function classifyGh(args, ctx) {
   return result('U', `gh ${group} ${sub}`);
 }
 
+// The Orca CLI under the names it ships with; bare `orca` outside Orca is the
+// screen reader, which has no `linear` subcommand.
+const ORCA_PROGRAM = /^orca(-ide|-dev)?(\.(exe|cmd))?$/i;
+const ORCA_OPTIONS_WITH_VALUE = new Set(['--workspace', '--environment', '--pairing-code']);
+// `true`: the command has no subcommand; a list names the subcommands of a group.
+const LINEAR_READS = {
+  issue: true,
+  search: true,
+  list: true,
+  'list-issues': true,
+  view: ['list', 'show', 'issues', 'projects'],
+  team: ['list', 'members', 'states', 'labels'],
+  project: ['list'],
+};
+const LINEAR_WRITES = {
+  'save-issue': { A: true },
+  create: { A: true },
+  attach: { A: true },
+  status: { A: ['set'] },
+  assignee: { A: ['set', 'clear'] },
+  priority: { A: ['set', 'clear'] },
+  estimate: { A: ['set', 'clear'] },
+  'due-date': { A: ['set', 'clear'] },
+  label: { A: ['add', 'remove', 'set'] },
+  relation: { A: ['add', 'remove'] },
+  comment: { C: ['add', 'edit', 'delete'] },
+  connect: { C: true },
+};
+
+/** @param {Array<{ text: string, dynamic: boolean }>} args words after the Orca program name */
+function classifyOrca(args) {
+  const positional = [];
+  for (let index = 0; index < args.length && positional.length < 3; index += 1) {
+    const { text } = args[index];
+    if (ORCA_OPTIONS_WITH_VALUE.has(text)) index += 1;
+    else if (!text.startsWith('-')) positional.push(args[index]);
+  }
+  const [area, command, sub] = positional;
+  if (!area || area.text !== 'linear' || !command) return null;
+  if (args.some((word) => word.text === '--help')) return null;
+  if (command.dynamic) return result('E', 'orca linear <command built at run time>');
+
+  const verb = command.text.toLowerCase();
+  const reads = Object.hasOwn(LINEAR_READS, verb) ? LINEAR_READS[verb] : null;
+  if (reads === true) return null;
+  const writes = Object.hasOwn(LINEAR_WRITES, verb) ? LINEAR_WRITES[verb] : {};
+  for (const cls of ['C', 'A']) {
+    if (writes[cls] === true) return result(cls, `orca linear ${verb}`);
+  }
+  if (sub && sub.dynamic) return result('E', `orca linear ${verb} <command built at run time>`);
+  const subVerb = sub ? sub.text.toLowerCase() : '';
+  if (reads && reads.includes(subVerb)) return null;
+  for (const cls of ['C', 'A']) {
+    if (writes[cls] && writes[cls].includes(subVerb)) return result(cls, `orca linear ${verb} ${subVerb}`);
+  }
+  return result('U', `orca linear ${verb}`);
+}
+
 const SEVERITY = { E: 6, D: 5, C: 4, G: 3, A: 2, U: 2, B: 1 };
 const DYNAMIC_PROGRAM_VERBS = new Set([
   'push', 'commit', 'merge', 'tag', 'pr', 'release', 'api', 'add', 'rebase', 'reset', 'stash', 'issue', 'repo', 'workflow', 'run', 'send-pack',
@@ -483,7 +545,11 @@ function classifyCommand(command, ctx = {}) {
     if (isGovernanceWrite(segment, name, inGovernanceDir)) consider(result('G', 'write to a governance file through the shell'));
     let found = null;
     if ((name === 'cd' || name === 'pushd') && segment[1] && GOVERNANCE_DIR.test(segment[1].text)) inGovernanceDir = true;
-    if (head.dynamic && segment.slice(1).some((word) => DYNAMIC_PROGRAM_VERBS.has(word.text))) {
+    // Before the run-time-program rule: `"$ORCA_CLI_COMMAND" linear ...` is how
+    // Orca hands out its CLI, so it is classified like `orca linear`.
+    if (ORCA_PROGRAM.test(name) || (head.dynamic && segment[1] && segment[1].text === 'linear')) {
+      found = classifyOrca(segment.slice(1));
+    } else if (head.dynamic && segment.slice(1).some((word) => DYNAMIC_PROGRAM_VERBS.has(word.text))) {
       found = result('E', '<program built at run time>');
     } else if (name === 'git') {
       found = classifyGit(segment.slice(1));
@@ -565,7 +631,14 @@ function evaluate(input, env) {
     U: 'is not on the read allowlist for this caller; only @devops runs Git/GitHub verbs that are not plain reads (AGENTS.md "Git e commits").',
     G: 'writes to a governance file (settings, hooks, agents) through the shell. Use the Write/Edit tools, which ask the owner (AGENTS.md).',
   };
-  return { decision, reason: `${match.operation} ${reasons[match.cls]}` };
+  const linearReasons = {
+    A: 'writes to Linear, which is exclusive to @devops (AGENTS.md "Sincronização de stories e Linear").',
+    C: 'is a rare Linear comment or a change of the Linear connection, reserved to the owner. Confirm only with the owner OK.',
+    E: 'cannot be verified because the Linear command is built at run time. Write it literally.',
+    U: 'is not a known Linear read; only @devops runs it (AGENTS.md "Sincronização de stories e Linear").',
+  };
+  const linear = match.operation.startsWith('orca linear') && linearReasons[match.cls];
+  return { decision, reason: `${match.operation} ${linear || reasons[match.cls]}` };
 }
 
 function emit(decision, reason) {
