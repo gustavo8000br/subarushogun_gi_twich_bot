@@ -45,6 +45,8 @@ Escrita com as ferramentas `Write`/`Edit` em `.claude/settings.json`,
 `.claude/settings.local.json`, `.claude/hooks/**` e `.claude/agents/**` sempre
 pergunta ao dono.
 
+**`orca linear`** (issues e quadro, desde 2026-12-23) usa as mesmas classes: leituras (`issue`, `search`, `list`, `list-issues`, `view`, `team`, `project list`, `--help`) passam para todos; escritas em card (`save-issue`, `create`, `status`, `assignee`, `priority`, `estimate`, `due-date`, `label`, `relation`, `attach`) são A; `comment` e `connect` são C; subcomando desconhecido é U; montado em tempo de execução é E.
+
 ## `read-only-bash-guard.cjs`
 
 Falha fechada: o que não está na allowlist é negado. Além dos comandos de

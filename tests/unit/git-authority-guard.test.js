@@ -665,3 +665,76 @@ describe('git-authority-guard: audit 2026-11-14 findings (G-1, G-2, G-4, R-1, M5
     expect(readOnly.checkCommand('git show HEAD:.env.example', 'search', { root: process.cwd(), cwd: process.cwd() }).ok).toBe(true);
   });
 });
+
+describe('git-authority-guard: orca linear writes follow the Git authorship rules', () => {
+  const run = (agentType, command, env = {}) =>
+    guard.evaluate({ tool_name: 'Bash', tool_input: { command }, ...(agentType ? { agent_type: agentType } : {}) }, env);
+  const writes = [
+    'orca linear save-issue RAI-2 --body-file b.md',
+    'orca-ide linear save-issue --team RAI --title x',
+    'orca-dev linear create --team RAI --title x',
+    'orca linear status set RAI-2 --to "In Review"',
+    'orca linear assignee set RAI-2 --to me',
+    'orca linear assignee clear RAI-2',
+    'orca linear priority set RAI-2 --to high',
+    'orca linear estimate clear RAI-2',
+    'orca linear due-date set RAI-2 --to 2026-01-01',
+    'orca linear label add RAI-2 --label Bug',
+    'orca linear relation add RAI-2 --related RAI-3 --type blocks',
+    'orca linear relation remove RAI-2 --related RAI-3 --type blocks',
+    'orca linear attach RAI-2 --url https://example.com',
+    'orca linear --workspace abc save-issue RAI-2 --title x',
+    '/usr/local/bin/orca-ide linear save-issue RAI-2 --title x',
+    'bash -c "orca linear save-issue RAI-2 --title x"',
+    '"$ORCA_CLI_COMMAND" linear relation add RAI-2 --related RAI-3 --type blocks',
+  ];
+
+  it.each(writes)('classifies %s as a remote write (A)', (command) => {
+    expect(cls(command)).toBe('A');
+    expect(run('aiox-devops', command)).toBeNull();
+    expect(run('', command, { AIOX_ACTIVE_AGENT: 'devops' })).toBeNull();
+    expect(run('', command)?.decision).toBe('ask');
+    expect(run('aiox-dev', command)?.decision).toBe('deny');
+    expect(run('aiox-sm', command)?.decision).toBe('deny');
+  });
+
+  it.each([
+    'orca linear comment add RAI-2 --body x',
+    'orca linear comment edit abc --body x',
+    'orca linear comment delete abc',
+    'orca linear connect',
+  ])('reserves %s to the owner, even for @devops', (command) => {
+    expect(cls(command)).toBe('C');
+    expect(run('aiox-devops', command)?.decision).toBe('ask');
+    expect(run('aiox-po', command)?.decision).toBe('deny');
+  });
+
+  it.each([
+    'orca linear issue RAI-2 --full --json',
+    'orca-ide linear list-issues --team RAI --state open --json',
+    'orca linear search "save-issue" --json',
+    'orca linear list --filter assigned',
+    'orca linear view issues abc',
+    'orca linear team states --team RAI',
+    'orca linear project list',
+    'orca linear save-issue --help',
+    'orca linear --help',
+    'orca orchestration send --body "orca linear save-issue"',
+    'echo "orca linear save-issue RAI-2"',
+  ])('lets anyone run %s', (command) => {
+    expect(cls(command)).toBeNull();
+  });
+
+  it('keeps unknown and run-time subcommands away from other callers', () => {
+    expect(cls('orca linear archive RAI-2')).toBe('U');
+    expect(run('aiox-dev', 'orca linear archive RAI-2')?.decision).toBe('deny');
+    expect(cls('orca linear $VERB RAI-2')).toBe('E');
+    expect(cls('orca linear comment $VERB RAI-2')).toBe('E');
+    expect(cls('orca linear status $VERB RAI-2')).toBe('E');
+    expect(run('aiox-devops', 'orca linear $VERB RAI-2')?.decision).toBe('deny');
+  });
+
+  it('explains a Linear denial in Linear terms', () => {
+    expect(run('aiox-dev', 'orca linear save-issue RAI-2 --title x')?.reason).toContain('writes to Linear');
+  });
+});

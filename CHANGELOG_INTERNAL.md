@@ -6,6 +6,10 @@
 
 - **2026-12-23 — owner decision:** `@qa` no longer validates any code; GitHub Actions CI on the pull request is the validation. Removed the `@qa` gate, verdict, 9.0 minimum score, gate queue and "commit only after QA" rules from `AGENTS.md`, `CLAUDE.md`, project agents, skills, rules, the Git guard message and active docs (en and pt-BR). `@devops` still owns commit, push and PR; merge still needs the owner. Framework files (`.aiox-core/**` and generated IDE mirrors) and historical records are unchanged.
 
+## Changelog references and Linear guard — 2026-12-23
+
+- **2026-12-23 — governance (owner):** public changelogs carry no issue or PR reference (rule and contract test; the one internal defect ID in the `v0.3.0-beta` entry was reworded). `git-authority-guard.cjs` now covers `orca linear` writes with the Git authorship classes. No product change.
+
 ## Node.js 24.24.0 security bump — 2026-12-23
 
 - **2026-12-23 — Node pin 24.22.3 -> 24.24.0 (security release, same 24 line):** Node 24.24.0 (2026-12-09) is a security release with 16 CVEs (4 High: http2 FileHandle lifetime, TLS renegotiation authorization, TLS bracketed IPv6 identity, PEM public key parsing; 11 Medium; 1 Low); it also includes the 24.23.0 changes and ships npm 11.21.3. The pin moved in every place checked by `tests/unit/node-pin-consistency.test.js`, plus the Windows validation script and kit and the docs (en and pt-BR). Local developers must run `nvm install 24.24.0` (`npm run dev` refuses another Node). No data change, no migration; rollback is a plain revert. Windows/macOS evidence comes only from CI.
