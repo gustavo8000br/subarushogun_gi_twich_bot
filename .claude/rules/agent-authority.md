@@ -42,7 +42,7 @@
 
 | Allowed | Blocked |
 |---------|---------|
-| `git status`, `git branch`, `git checkout` | `git add`, `git commit`, `git merge`, `git push` (project override: delegate to @devops after the @qa verdict — see AGENTS.md "Regras do proprietário") |
+| `git status`, `git branch`, `git checkout` | `git add`, `git commit`, `git merge`, `git push` (project override: delegate to @devops — see AGENTS.md "Regras do proprietário") |
 | — | `gh pr create/merge` (delegate to @devops) |
 | `git stash`, `git diff`, `git log` | MCP management |
 | Story file updates (File List, checkboxes) | Story file updates (AC, scope, title) |
@@ -76,7 +76,7 @@ Before execution, @aiox-master MUST check whether an exclusive agent owns the re
 | Framework governance and constitutional enforcement | Story creation → @sm (`create-next-story.md`, `*draft`, `*create-story`) | `git push` / `gh pr create` / `gh pr merge` → @devops only |
 | Agent/task/workflow framework modifications | Epic/PRD/spec work → @pm | MCP add/remove/configure → @devops only |
 | Cross-agent orchestration and meta-operations | Story validation/backlog → @po | Direct execution of exclusive specialized tasks without `--force-execute` |
-| Workflow-engine execution or explicit `--force-execute` framework debugging | Implementation → @dev; QA/review → @qa; architecture → @architect; database → @data-engineer; research → @analyst | — |
+| Workflow-engine execution or explicit `--force-execute` framework debugging | Implementation → @dev; architecture → @architect; database → @data-engineer; research → @analyst | — |
 
 ## Cross-Agent Delegation Patterns
 
@@ -92,7 +92,7 @@ ANY agent → @devops *push
 
 ### Story Flow
 ```
-@sm *draft → @po *validate → @dev *develop → @qa *qa-gate → @devops *push
+@sm *draft → @po *validate → @dev *develop → @devops *push (PR) → GitHub Actions CI
 ```
 
 ### Epic Flow

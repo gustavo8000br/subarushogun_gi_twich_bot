@@ -19,4 +19,4 @@ Status: **open record, no fix yet.** Owner of the decision to open a story/issue
 
 1. Reproduce with the full suite under CPU load (not alone) and record the failure rate over a fixed number of runs.
 2. Replace the fixed wait by waiting on the observable state (`findBy*` / `waitFor` on the feedback element, or `waitForResponse` for the network call), test-first, without weakening the assertion.
-3. Do not skip or loosen the tests meanwhile; a failure caused by this flake is re-run by `@qa` and reported, never waived silently.
+3. Do not skip or loosen the tests meanwhile; a failure caused by this flake is re-run on CI and reported, never waived silently.

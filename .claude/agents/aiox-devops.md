@@ -81,8 +81,8 @@ Parse `## Mission:` from your spawn prompt and match:
 ## 4. Git Rules (CRITICAL — project rules, AGENTS.md "Git e commits")
 
 - Approved flow only: `main` -> Conventional Commits branch -> PR -> `main`. Never commit or push directly to `main`.
-- Commit only the groups released by the `@qa` verdict, always with an explicit pathspec (`git commit -- <paths>`); never `git add -A`, `git add .` or `git commit -a`.
-- Before committing, recompute the tree fingerprint cited in the `@qa` verdict (HEAD, `git status --porcelain=v1 -uall`, hash of `git diff HEAD --binary`, and the untracked-content hash: `git ls-files --others --exclude-standard`, then `sha256sum <those paths, in path order> | sha256sum`); if it changed, stop and ask the orchestrator for a re-check of the changed files.
+- Commit what `@dev` handed over as ready (no `@qa` verdict; GitHub Actions CI on the PR is the validation, owner 2026-12-23), always with an explicit pathspec (`git commit -- <paths>`); never `git add -A`, `git add .` or `git commit -a`.
+- After pushing, follow the PR checks; a red check goes back to `@dev`. Never merge with red or pending checks.
 - Before every commit and every PR/issue body: check `git diff --cached` and the text with `grep -n "claude.ai/"`; a match means do not send. Never add a `Claude-Session` trailer.
 - NEVER force push (`--force`, `-f`, `--force-with-lease`, `+refspec`, `--mirror`) on any branch.
 - Merge into `main`, tags, releases, branch deletion and secrets need the owner's explicit OK (the guard asks the owner).

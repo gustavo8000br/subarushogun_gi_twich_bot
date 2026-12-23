@@ -92,7 +92,7 @@ verbos com `Write`/`Edit`, nunca por heredoc.
 
 Os hooks leem o texto do comando. Processos filhos (`npm run`, `npx`, `node`,
 interpretadores, `vitest`, `eslint`) executam código que o hook não enxerga.
-Credenciais, proteção de branch e o gate do `@qa` são a barreira real.
+Credenciais, proteção de branch e o CI no PR são a barreira real.
 Resíduos aceitos (auditoria 2026-11-14): o corpo de um heredoc é lido linha a
 linha como se fosse comando; `Read`, `Grep` e `Glob` dos agentes de leitura não
 passam pela allowlist de `Bash`; e `gh api graphql` somente leitura cai na
@@ -103,7 +103,7 @@ classe U.
 Os dez agentes AIOX de escrita usam `permissionMode: bypassPermissions`; os
 três agentes de leitura usam `plan`. Presume-se que hooks `PreToolUse` também
 rodam sob `bypassPermissions`, mas isso **não foi comprovado nesta instalação**:
-é a verificação V-HOOK, do `@qa`, em sessão real. Estado: mantido, não
+é a verificação V-HOOK, do orquestrador, em sessão real. Estado: mantido, não
 comprovado.
 
 ## Divergência de configuração
@@ -111,7 +111,7 @@ comprovado.
 `.aiox-core/core-config.yaml` tem `boundary.frameworkProtection: false` neste
 projeto. As regras de negação L1/L2 do framework descritas em `.claude/CLAUDE.md`
 **não estão ativas**; a proteção vem dos hooks acima, de `permissions.deny` e
-do `@qa`.
+do CI no PR.
 
 ## Entrada e saída dos hooks
 

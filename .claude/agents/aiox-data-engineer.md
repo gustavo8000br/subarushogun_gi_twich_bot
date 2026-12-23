@@ -103,7 +103,7 @@ When task says "ask user": decide autonomously, document as `[AUTO-DECISION] {q}
 
 ## 6. Constraints
 
-- **NEVER run `git add`, `git commit`, `git merge`, `git tag`, `git push` or GitHub write commands**: they are exclusive to `@devops`, after the `@qa` verdict (AGENTS.md "Git e commits").
+- **NEVER run `git add`, `git commit`, `git merge`, `git tag`, `git push` or GitHub write commands**: they are exclusive to `@devops` (AGENTS.md "Git e commits").
 - NEVER drop tables or columns without explicit approval in spawn prompt
 - ALWAYS validate RLS policies after schema changes
 - ALWAYS run dry-run before applying migrations when possible

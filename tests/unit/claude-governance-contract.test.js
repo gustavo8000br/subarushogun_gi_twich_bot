@@ -58,7 +58,7 @@ describe('.claude agents contract', () => {
     expect(read('.claude/agents/aiox-grep.md')).toContain('## Impact points');
     const audit = read('.claude/agents/aiox-audit.md');
     expect(audit).toContain('## Fingerprint');
-    expect(audit).toContain('Triage only. Final verdict: @qa.');
+    expect(audit).toContain('Triage only. Validation: GitHub Actions CI.');
     expect(audit).toContain('STALE');
   });
 
@@ -80,7 +80,7 @@ describe('.claude agents contract', () => {
 
   it('tells every non-devops AIOX agent not to run Git writes', () => {
     for (const name of agentFiles.filter((file) => !(file in READ_AGENTS) && file !== 'aiox-devops.md')) {
-      expect(read(`.claude/agents/${name}`), name).toContain('exclusive to `@devops`, after the `@qa` verdict');
+      expect(read(`.claude/agents/${name}`), name).toContain('exclusive to `@devops` (AGENTS.md');
     }
   });
 });
@@ -129,7 +129,7 @@ describe('.claude settings and hooks contract', () => {
 describe('project rules contract (multi-model operation)', () => {
   it('states lanes, read agents, the single model rule and the guard in AGENTS.md', () => {
     const agents = read('AGENTS.md');
-    for (const phrase of ['Execução por faixas', 'Arquivos quentes', 'Fila de gates do `@qa`', 'Agentes de leitura', 'Haiku 5.5', 'git-authority-guard.cjs', 'Fable 5.1 está proibido']) {
+    for (const phrase of ['Execução por faixas', 'Arquivos quentes', 'Validação pelo CI', 'Sem fila de gates', 'Agentes de leitura', 'Haiku 5.5', 'git-authority-guard.cjs', 'Fable 5.1 está proibido']) {
       expect(agents).toContain(phrase);
     }
     expect(agents).not.toMatch(/\bum agente por vez\b/i);
@@ -194,12 +194,10 @@ describe('governance hardening contract (audit F7-F15)', () => {
     expect(read('CLAUDE.md')).toContain('repositório privado de memória');
   });
 
-  it('fixes the fingerprint with the untracked-content hash in the audit, devops and AGENTS.md', () => {
-    for (const file of ['.claude/agents/aiox-audit.md', '.claude/agents/aiox-devops.md', 'AGENTS.md']) {
-      const text = read(file);
-      expect(text, file).toContain('git ls-files --others --exclude-standard');
-      expect(text, file).toMatch(/sha256sum <[^>]+> \| sha256sum/);
-    }
+  it('fixes the fingerprint with the untracked-content hash in the audit', () => {
+    const text = read('.claude/agents/aiox-audit.md');
+    expect(text).toContain('git ls-files --others --exclude-standard');
+    expect(text).toMatch(/sha256sum <[^>]+> \| sha256sum/);
   });
 
   it('keeps bypassPermissions on the ten write agents with a written justification and the pending V-HOOK', () => {
@@ -237,7 +235,7 @@ describe('governance hardening contract (audit F7-F15)', () => {
     const text = read('.claude/CLAUDE.md');
     expect(text).toContain('`AGENTS.md`');
     expect(text).toMatch(/@devops/);
-    expect(text).toMatch(/@qa/);
+    expect(text).toContain('CI do GitHub Actions');
     expect(text).toContain('Synkra AIOX is a meta-framework');
     expect(read('.aiox-core/core-config.yaml')).toMatch(/frameworkProtection:\s*false/);
     expect(text).toMatch(/frameworkProtection.{0,40}false/s);

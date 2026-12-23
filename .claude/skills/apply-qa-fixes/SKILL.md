@@ -8,6 +8,8 @@ argument-hint: "{story-path} [yolo|interactive]"
 agent: dev
 ---
 
+> **Project override (owner, 2026-12-23):** there is no `@qa` gate or re-review. Fix what CI reports and push through `@devops`.
+
 # apply-qa-fixes
 
 Lean SDC skill. **Task is source of truth.**

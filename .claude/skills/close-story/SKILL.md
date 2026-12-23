@@ -8,6 +8,8 @@ argument-hint: "{story-path} [yolo|interactive]"
 agent: po
 ---
 
+> **Project override (owner, 2026-12-23):** read "review/gate verdict" and "QA sets Done" below as "all CI checks green on the PR" and "`@po` sets Done"; no `@qa` verdict is required.
+
 # close-story
 
 Lean SDC skill. **Task is source of truth.**

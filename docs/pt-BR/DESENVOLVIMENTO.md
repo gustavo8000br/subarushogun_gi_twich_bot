@@ -39,7 +39,7 @@ Pontos importantes:
 
 ## 3. Testes e gates
 
-O `@dev` testa durante a implementação (test-first: Red, Green, Refactor). O `@qa` roda a bateria completa de forma independente **uma vez, ao fim da story ou do pacote**; não há commit de fatia antes desse gate. O CI do GitHub só confirma o que o `@qa` já rodou.
+O `@dev` testa durante a implementação (test-first: Red, Green, Refactor). Não há gate do `@qa` (proprietário, 2026-12-23): o CI do GitHub Actions no pull request é a validação, e o merge exige todos os checks verdes.
 
 ```sh
 npm run lint && npm run typecheck && npm test
@@ -65,7 +65,7 @@ Scripts (todos chamados `test:e2e:<nome>:browser-only`, exceto `overlay:parity-b
 
 ### OBS nativo (Linux, Flatpak ou não)
 
-As verificações de OBS/CEF nativo e da Twitch ao vivo são feitas pelo `@qa` no canal de teste do proprietário, seguindo o [roteiro de OBS nativo](stories/OPS-25/obs-native-runbook.md) (backup da coleção de cenas primeiro; caminho Flatpak `~/.var/app/com.obsproject.Studio/config/obs-studio/basic/scenes/`; sem iniciar transmissão e sem resgate real sem o OK explícito do proprietário). Links de widget nunca são escritos em documentos, logs ou commits.
+As verificações de OBS/CEF nativo e da Twitch ao vivo são manuais (o CI não as executa), feitas com o proprietário no canal de teste do proprietário, seguindo o [roteiro de OBS nativo](stories/OPS-25/obs-native-runbook.md) (backup da coleção de cenas primeiro; caminho Flatpak `~/.var/app/com.obsproject.Studio/config/obs-studio/basic/scenes/`; sem iniciar transmissão e sem resgate real sem o OK explícito do proprietário). Links de widget nunca são escritos em documentos, logs ou commits.
 
 ## 4. O que fazer ao mudar X
 
@@ -96,7 +96,7 @@ O Dev Container (`.devcontainer/devcontainer.json`, `post-create.sh`) instala No
 
 ## 7. CI e entrega
 
-O `compose.yaml` é a configuração de runtime somente com pull usada pelo instalador. O [CI](../../.github/workflows/ci.yml) roda em pull requests e chama os gates de qualidade compartilhados; a publicação da imagem da main e os releases com tag são workflows separados (veja o [guia de CI/CD](CI-CD.md)). Quem usa o produto instala uma imagem pré-compilada com o instalador da plataforma; mantenedores constroem localmente com `npm run build`. Commits, push e PRs pertencem ao `@devops`, depois do veredito do `@qa`.
+O `compose.yaml` é a configuração de runtime somente com pull usada pelo instalador. O [CI](../../.github/workflows/ci.yml) roda em pull requests e chama os gates de qualidade compartilhados; a publicação da imagem da main e os releases com tag são workflows separados (veja o [guia de CI/CD](CI-CD.md)). Quem usa o produto instala uma imagem pré-compilada com o instalador da plataforma; mantenedores constroem localmente com `npm run build`. Commits, push e PRs pertencem ao `@devops`; o CI no pull request é a validação.
 
 ## 8. Níveis de log de diagnóstico da API
 
