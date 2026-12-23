@@ -52,3 +52,13 @@
 
 - **RAI-15, option A:** the current comment rule stands (comments only in rare cases, with the owner's confirmation); it replaces the "never, no exception" wording of GV-01. RAI-15 is Done; the merged GV items still unmet (GV-02, GV-03, GV-05, GV-06, GV-11) moved to RAI-151. No box was ticked on the owner's behalf.
 - **RAI-64 and RAI-65:** the owner authorized the `--danger` color and the 10 px text item, with a UX plan first. RAI-64, RAI-65 and RAI-66 moved to In Progress.
+
+## Owner decisions recorded on 2026-12-23 (working in Orca)
+
+Recorded from the owner's pop-up answers; they apply to this project only. Rule text: `AGENTS.md`, section "Trabalho no Orca".
+
+- **Parallelism:** up to 3 workers, one worktree per issue that writes code.
+- **Other models:** Codex for review, Antigravity for external research, Grok allowed.
+- **Visual evidence:** mandatory for visible changes to the panel or the widget.
+- **Known limit:** `CLAUDE.md` and `.claude/` were not changed.
+- **Merge into `main` (standing authorization, 2026-12-23, owner message and pop-up):** `@devops` may merge a work PR when CI is fully green and, if there is a visible change, the visual test in the Orca built-in browser has passed; PRs without a visible change need green CI only. Third-party PRs, tag, release, version bumps from `rc`, and deleting data, branches or volumes still need the owner's OK.

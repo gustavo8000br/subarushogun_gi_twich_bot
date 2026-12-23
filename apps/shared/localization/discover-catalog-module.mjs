@@ -104,6 +104,7 @@ const MODULE_PLACEHOLDERS = Object.freeze({
     'panel.widget.identity.with_queue': Object.freeze(['source', 'queue']),
     'panel.widget.height_hint': Object.freeze(['min']),
     'panel.widget.height_below_min': Object.freeze(['min']),
+    'panel.widget.recommended_height': Object.freeze(['height']),
     'panel.widget.notice.reference': Object.freeze(['id']),
     'panel.widget.notice.refresh_failed': Object.freeze(['action']),
     'panel.widget.notice.conflict_refreshed': Object.freeze([]),
