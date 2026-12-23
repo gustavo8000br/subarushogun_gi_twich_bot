@@ -34,6 +34,10 @@
 
 - **2026-12-23 — governança (proprietário):** changelogs públicos não citam issue nem PR (regra e teste de contrato; o único ID interno de defeito na entrada `v0.3.0-beta` foi reescrito). O `git-authority-guard.cjs` passa a cobrir as escritas por `orca linear` com as classes de autoria do Git. Sem mudança no produto.
 
+## Piso do mcp no mcp-builder — 2026-12-23
+
+- **2026-12-23 — segurança:** os requisitos do `mcp-builder` passam de `mcp>=1.1.0` para `mcp>=1.28.1,<2`; o piso antigo aceitava versões com advisories conhecidos e a linha 2.x quebra os imports do script.
+
 ## Bump de segurança do Node.js 24.24.0 — 2026-12-23
 
 - **2026-12-23 — Pin do Node 24.22.3 -> 24.24.0 (versão de segurança, mesma linha 24):** o Node 24.24.0 (2026-12-09) é uma versão de segurança com 16 CVEs (4 altos: tempo de vida do FileHandle em http2, autorização na renegociação TLS, identidade IPv6 entre colchetes em TLS e leitura de chave pública PEM; 11 médios; 1 baixo); inclui também as mudanças do 24.23.0 e traz o npm 11.21.3. O pin mudou em todos os lugares verificados por `tests/unit/node-pin-consistency.test.js`, além do script e do kit de validação no Windows e da documentação (en e pt-BR). Quem desenvolve localmente precisa rodar `nvm install 24.24.0` (o `npm run dev` recusa outro Node). Sem mudança de dados nem migração; o rollback é um revert simples. Evidência de Windows/macOS vem só do CI.
