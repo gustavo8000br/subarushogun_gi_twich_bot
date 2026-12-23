@@ -40,4 +40,16 @@ describe('panel language picker styles', () => {
   it('dims the select that is aria-disabled while saving', () => {
     expect(bodiesOf('.language-picker select[aria-disabled="true"]').join(';')).toMatch(/opacity:\s*\.7/);
   });
+
+  // Browser measurement (2026-12-23): "Português (Brasil)" at 12px needs 151px; the margin covers other system fonts.
+  it('lets the select show the longest language name in full', () => {
+    const caps = bodiesOf('.language-picker select').flatMap((body) => [...body.matchAll(/max-width:\s*([\d.]+)px/g)].map((match) => Number(match[1])));
+    expect(caps).toEqual([170]);
+  });
+
+  it('fits a four-line notice inside the 54px mobile topbar', () => {
+    const height = Number(bodiesOf('.topbar').join(';').match(/height:\s*(54)px/)[1]);
+    const lineHeight = Number(bodiesOf('.language-picker .locale-notice').join(';').match(/line-height:\s*([\d.]+)\s*(?:;|$)/)?.[1]);
+    expect(4 * 12 * lineHeight).toBeLessThanOrEqual(height);
+  });
 });

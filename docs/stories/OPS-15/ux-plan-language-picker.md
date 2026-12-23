@@ -69,6 +69,12 @@ Implementation (2026-12-23): AC1 to AC7 covered by unit tests. AC8 checked in he
 
 Note: `tests/unit/next-locale-picker.test.jsx` (around line 95) asserts `disabled === true` during saving and must be updated to AC4. jsdom does not drop focus exactly like browsers, so AC8 stays necessary.
 
+## Follow-up after the visual check (2026-12-23)
+
+- `select`: `max-width` goes from 140 px to **170 px**. "Português (Brasil)" at 12 px needs 151 px (measured); the rest is margin for other system fonts.
+- Up to 620 px: `.language-picker .locale-notice { line-height: 1.1; }`. With the wider `select`, the longest notice takes 4 lines in English: 53 px inside the 54 px topbar.
+- Checked in Orca's embedded browser (`next dev`, fake API), 1280x800 and 390x844, en, es and pt-BR, with the conflict notice: full language name, 12px, error color rgb(255, 154, 154), focus kept on the `select`. The visible focus ring was not checked there (`:focus-visible` did not match); no focus style changed.
+
 ## Out of scope
 
-Label color `#9395a5` (6.5:1, passes), notice layout on narrow screens, other 9 and 10 px texts, other error colors.
+Label color `#9395a5` (6.5:1, passes), other 9 and 10 px texts, other error colors.

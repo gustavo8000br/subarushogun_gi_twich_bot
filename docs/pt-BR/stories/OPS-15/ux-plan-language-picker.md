@@ -69,6 +69,12 @@ Implementação (2026-12-23): AC1 a AC7 cobertos por testes unitários. AC8 conf
 
 Nota: `tests/unit/next-locale-picker.test.jsx` (por volta da linha 95) afirma `disabled === true` durante o salvamento e precisa ser atualizado para o AC4. O jsdom não perde o foco exatamente como os navegadores, então o AC8 continua necessário.
 
+## Ajuste após o teste visual (2026-12-23)
+
+- `select`: `max-width` passa de 140 px para **170 px**. "Português (Brasil)" em 12 px precisa de 151 px (medido); o restante é folga para outras fontes do sistema.
+- Até 620 px: `.language-picker .locale-notice { line-height: 1.1; }`. Com o `select` mais largo, o aviso mais longo ocupa 4 linhas em inglês: 53 px dentro da barra de 54 px.
+- Conferido no navegador interno do Orca (`next dev`, API falsa), em 1280x800 e 390x844, en, es e pt-BR, com o aviso de conflito: nome do idioma inteiro, 12px, cor de erro rgb(255, 154, 154), foco mantido no `select`. O anel de foco visível não foi conferido ali (`:focus-visible` não casou); nenhum estilo de foco mudou.
+
 ## Fora do escopo
 
-Cor do rótulo `#9395a5` (6,5:1, passa), layout do aviso em telas estreitas, outros textos de 9 e 10 px, outras cores de erro.
+Cor do rótulo `#9395a5` (6,5:1, passa), outros textos de 9 e 10 px, outras cores de erro.
