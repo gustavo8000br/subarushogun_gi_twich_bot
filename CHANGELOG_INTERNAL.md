@@ -10,6 +10,10 @@
 
 - **2026-12-23 — governance (owner):** `git-authority-guard.cjs` also covers Linear MCP tools and HTTP calls to `linear.app` with the same authorship classes; `.claude/settings.json` wires the hook on Linear MCP tool names. Limits are listed in `.claude/hooks/README.md`. No product change.
 
+## Framework dependencies patched — 2026-12-23
+
+- **2026-12-23 — security (project customization of `.aiox-core`):** `tar` 8.1.12, `glob` 15.0.10, `semver` 7.8.6, `highlight.js` 11.13.0, plus lockfile fixes; `npm audit` goes from 6 to 0. `tar` 8 and `glob` 15 need a newer Node than the framework `engines` field states (the project pins 24.24.0). A framework update may overwrite these manifests: check and reapply.
+
 ## Validation moved to CI — 2026-12-23
 
 - **2026-12-23 — owner decision:** `@qa` no longer validates any code; GitHub Actions CI on the pull request is the validation. Removed the `@qa` gate, verdict, 9.0 minimum score, gate queue and "commit only after QA" rules from `AGENTS.md`, `CLAUDE.md`, project agents, skills, rules, the Git guard message and active docs (en and pt-BR). `@devops` still owns commit, push and PR; merge still needs the owner. Framework files (`.aiox-core/**` and generated IDE mirrors) and historical records are unchanged.
