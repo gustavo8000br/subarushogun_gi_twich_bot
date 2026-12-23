@@ -12,6 +12,6 @@
 
 ## Runtime e estrutura
 
-`apps/api` controla HTTP/domínio/integrações/persistência; `apps/web` contém UI estática; `apps/infra` contém utilitários de bootstrap/versão/saúde. Dockerfile e Compose na raiz são pontos de entrada de implantação. `.env.example` do scaffolding AIOX não é configuração do produto.
+`apps/api` controla HTTP/domínio/integrações/persistência; `apps/frontend` contém o painel e o overlay Next.js; `apps/shared` contém módulos compartilhados e catálogos de localização; `apps/infra` contém utilitários de bootstrap/versão/saúde. Dockerfile e Compose na raiz são pontos de entrada de implantação. `.env.example` do scaffolding AIOX não é configuração do produto.
 
 Todas as versões de dependências são exatas, sem intervalos ou `latest`. CLI/client/adaptadores compatíveis permanecem na mesma versão. Confirmar novamente compatibilidade e APIs oficiais antes da implementação.
