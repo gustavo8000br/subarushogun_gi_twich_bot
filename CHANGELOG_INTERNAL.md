@@ -2,21 +2,41 @@
 
 [Português brasileiro](docs/pt-BR/CHANGELOG_INTERNAL.md)
 
+## Patched deepmerge-ts under Prisma Config — 2026-12-23
+
+- **2026-12-23 — security:** the scoped npm override moves `deepmerge-ts` under `@prisma/config` from 8.0.2 to 8.0.3 (stack exhaustion advisory, not reported by `npm audit`); Prisma stays at 6.19.3. No code or data change.
+
 ## Patched effect under Prisma Config — 2026-12-23
 
 - **2026-12-23 — security:** scoped npm override moves `effect` under `@prisma/config` from 3.21.0 to 3.22.6 (GHSA-7589-6fvf-x4pw); Prisma CLI, client and PostgreSQL adapter stay at 6.19.3. `npm audit` goes from 3 high to 0. No code or data change; remove the override when Prisma ships a patched `effect`.
+
+## PostgreSQL 18.7 — 2026-12-23
+
+- **2026-12-23 — security:** the PostgreSQL image pin moves from `18.6-bookworm` to `18.7-bookworm` (several CVEs and index corruption fixes). No dump/restore is needed; the release notes say which indexes may need `REINDEX`: https://www.postgresql.org/docs/release/18.7/
 
 ## Linear guard: HTTP API and MCP — 2026-12-23
 
 - **2026-12-23 — governance (owner):** `git-authority-guard.cjs` also covers Linear MCP tools and HTTP calls to `linear.app` with the same authorship classes; `.claude/settings.json` wires the hook on Linear MCP tool names. Limits are listed in `.claude/hooks/README.md`. No product change.
 
+## Framework dependencies patched — 2026-12-23
+
+- **2026-12-23 — security (project customization of `.aiox-core`):** `tar` 8.1.12, `glob` 15.0.10, `semver` 7.8.6, `highlight.js` 11.13.0, plus lockfile fixes; `npm audit` goes from 6 to 0. `tar` 8 and `glob` 15 need a newer Node than the framework `engines` field states (the project pins 24.24.0). A framework update may overwrite these manifests: check and reapply.
+
 ## Validation moved to CI — 2026-12-23
 
 - **2026-12-23 — owner decision:** `@qa` no longer validates any code; GitHub Actions CI on the pull request is the validation. Removed the `@qa` gate, verdict, 9.0 minimum score, gate queue and "commit only after QA" rules from `AGENTS.md`, `CLAUDE.md`, project agents, skills, rules, the Git guard message and active docs (en and pt-BR). `@devops` still owns commit, push and PR; merge still needs the owner. Framework files (`.aiox-core/**` and generated IDE mirrors) and historical records are unchanged.
 
+## Health dashboard dependencies patched — 2026-12-23
+
+- **2026-12-23 — security (project customization of `.aiox-core`):** `react-router-dom` 6.30.3 to 7.18.8 plus patch and lockfile fixes in the health dashboard; `npm audit` goes from 15 to 0. A framework update may overwrite these manifests: check and reapply.
+
 ## Changelog references and Linear guard — 2026-12-23
 
 - **2026-12-23 — governance (owner):** public changelogs carry no issue or PR reference (rule and contract test; the one internal defect ID in the `v0.3.0-beta` entry was reworded). `git-authority-guard.cjs` now covers `orca linear` writes with the Git authorship classes. No product change.
+
+## mcp-builder Python floor — 2026-12-23
+
+- **2026-12-23 — security:** `mcp-builder` requirements move from `mcp>=1.1.0` to `mcp>=1.28.1,<2`; the old floor allowed versions with known advisories and 2.x breaks the script imports.
 
 ## Node.js 24.24.0 security bump — 2026-12-23
 
