@@ -6,6 +6,10 @@
 
 - **2026-12-23 — segurança:** um override npm restrito leva o `effect` de `@prisma/config` de 3.21.0 para 3.22.6 (GHSA-7589-6fvf-x4pw); CLI, client e adapter PostgreSQL do Prisma continuam em 6.19.3. O `npm audit` cai de 3 altas para 0. Sem mudança de código nem de dados; remover o override quando o Prisma trouxer um `effect` corrigido.
 
+## PostgreSQL 18.7 — 2026-12-23
+
+- **2026-12-23 — segurança:** o pin da imagem do PostgreSQL passa de `18.6-bookworm` para `18.7-bookworm` (várias CVEs e correções de corrupção de índice). Não é preciso dump/restore; as notas da versão dizem quais índices podem precisar de `REINDEX`: https://www.postgresql.org/docs/release/18.7/
+
 ## Guarda do Linear: API HTTP e MCP — 2026-12-23
 
 - **2026-12-23 — governança (proprietário):** o `git-authority-guard.cjs` passa a cobrir também as ferramentas MCP do Linear e as chamadas HTTP a `linear.app`, com as mesmas classes de autoria; o `.claude/settings.json` liga o hook nos nomes de ferramenta MCP do Linear. Os limites estão em `.claude/hooks/README.md`. Sem mudança no produto.
