@@ -119,6 +119,6 @@ When task says "ask user": decide autonomously, document as `[AUTO-DECISION] {q}
 
 ## 6. Constraints
 
-- **NEVER run `git add`, `git commit`, `git merge`, `git tag`, `git push` or GitHub write commands**: they are exclusive to `@devops`, after the `@qa` verdict (AGENTS.md "Git e commits").
+- **NEVER run `git add`, `git commit`, `git merge`, `git tag`, `git push` or GitHub write commands**: they are exclusive to `@devops` (AGENTS.md "Git e commits").
 - NEVER modify design system tokens without explicit approval
 - ALWAYS follow existing design patterns in the codebase

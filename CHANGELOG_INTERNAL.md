@@ -2,6 +2,10 @@
 
 [Português brasileiro](docs/pt-BR/CHANGELOG_INTERNAL.md)
 
+## Validation moved to CI — 2026-12-23
+
+- **2026-12-23 — owner decision:** `@qa` no longer validates any code; GitHub Actions CI on the pull request is the validation. Removed the `@qa` gate, verdict, 9.0 minimum score, gate queue and "commit only after QA" rules from `AGENTS.md`, `CLAUDE.md`, project agents, skills, rules, the Git guard message and active docs (en and pt-BR). `@devops` still owns commit, push and PR; merge still needs the owner. Framework files (`.aiox-core/**` and generated IDE mirrors) and historical records are unchanged.
+
 ## Tracking moved to Linear — 2026-12-23
 
 - **2026-12-23 — governance (owner):** issues and the board move from GitHub Issues and Project #5 to Linear (team `RAI`); GitHub stays for code, PRs and CI. New `docs/process/linear-tracking.md` (en and pt-BR); `AGENTS.md`, `CLAUDE.md`, the `aiox-devops` and `aiox-audit` definitions and contract tests updated. No product change.

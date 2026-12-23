@@ -39,7 +39,7 @@ Details worth knowing:
 
 ## 3. Test and gates
 
-The `@dev` tests while implementing (test-first: Red, Green, Refactor). The `@qa` runs the full battery independently **once, at the end of the story or bundle**; there is no slice commit before that gate. GitHub CI only confirms what `@qa` already ran.
+The `@dev` tests while implementing (test-first: Red, Green, Refactor). There is no `@qa` gate (owner, 2026-12-23): GitHub Actions CI on the pull request is the validation, and merge needs every check green.
 
 ```sh
 npm run lint && npm run typecheck && npm test
@@ -65,7 +65,7 @@ Scripts (all named `test:e2e:<name>:browser-only`, except `overlay:parity-browse
 
 ### Native OBS (Linux, Flatpak or not)
 
-Native OBS/CEF and live Twitch checks are run by `@qa` on the owner's test channel, following [the native OBS runbook](stories/OPS-25/obs-native-runbook.md) (scene-collection backup first; Flatpak path `~/.var/app/com.obsproject.Studio/config/obs-studio/basic/scenes/`; no stream start and no real redemption without the owner's explicit OK). Widget links are never written in docs, logs or commits.
+Native OBS/CEF and live Twitch checks are manual (CI cannot run them), done with the owner on the owner's test channel, following [the native OBS runbook](stories/OPS-25/obs-native-runbook.md) (scene-collection backup first; Flatpak path `~/.var/app/com.obsproject.Studio/config/obs-studio/basic/scenes/`; no stream start and no real redemption without the owner's explicit OK). Widget links are never written in docs, logs or commits.
 
 ## 4. What to do when you change X
 
@@ -96,7 +96,7 @@ The Dev Container (`.devcontainer/devcontainer.json`, `post-create.sh`) installs
 
 ## 7. CI and delivery
 
-`compose.yaml` is pull-only runtime configuration used by the installer. [CI](../.github/workflows/ci.yml) runs on pull requests and calls the shared quality gates; main image publication and tagged releases are separate workflows (see the [CI/CD guide](CI-CD.md)). End users install a prebuilt image with the platform installer; maintainers build locally with `npm run build`. Commits, push and PRs belong to `@devops`, after the `@qa` verdict.
+`compose.yaml` is pull-only runtime configuration used by the installer. [CI](../.github/workflows/ci.yml) runs on pull requests and calls the shared quality gates; main image publication and tagged releases are separate workflows (see the [CI/CD guide](CI-CD.md)). End users install a prebuilt image with the platform installer; maintainers build locally with `npm run build`. Commits, push and PRs belong to `@devops`; CI on the pull request is the validation.
 
 ## 8. API diagnostic log levels
 

@@ -6,7 +6,7 @@
 
 ## Onde está o trabalho
 
-- Nunca publique a branch antiga `chore/emergency-snapshot-2026-11-12`: o histórico dela tem um commit WIP com arquivos de memória. O trabalho novo vai numa branch nova a partir da `main` (fluxo: `main` -> branch Conventional Commits -> PR -> `main`); commits, push e PR são do `@devops` depois do veredito do `@qa`.
+- Nunca publique a branch antiga `chore/emergency-snapshot-2026-11-12`: o histórico dela tem um commit WIP com arquivos de memória. O trabalho novo vai numa branch nova a partir da `main` (fluxo: `main` -> branch Conventional Commits -> PR -> `main`); commits, push e PR são do `@devops`; não há gate do `@qa`, o CI do GitHub Actions no PR é a validação (proprietário, 2026-12-23).
 - Confirme `pwd`, `git rev-parse --show-toplevel` e `git branch --show-current` antes de editar; não presuma nomes de branch de documentos antigos.
 - Parada por cota e pacotes abertos: [`resume-agents-2026-11-14.md`](handoffs/resume-agents-2026-11-14.md). Síntese da auditoria: [`audit-2026-11-13.md`](audits/audit-2026-11-13.md).
 
@@ -31,5 +31,5 @@
 
 ## Pacotes abertos (ordem)
 
-1. Gate do `@qa` do pacote de governança (P1), depois P2 (`release.yml`, feito nesta branch), P3 (esta onda de documentação), P4 (job de CI dos scripts browser-only), gate final do `@qa`, e o `@devops` monta a branch nova por grupos de pathspec.
+1. Pacote de governança (P1), depois P2 (`release.yml`, feito nesta branch), P3 (esta onda de documentação), P4 (job de CI dos scripts browser-only); o `@devops` monta a branch nova por grupos de pathspec e o CI valida o PR.
 2. Depois: OPS-24 (Biome e TypeScript), desenho v2 da OPS-31, correções de dinheiro.

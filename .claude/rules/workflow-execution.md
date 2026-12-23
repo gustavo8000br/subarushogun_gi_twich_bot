@@ -31,7 +31,8 @@ Uma task validada é lei: deve ser executada conforme configurada, com todas as 
 - **Static analysis:** run the project's configured local scanner; findings block until reviewed and fixed through the normal test-first cycle. The scanner does not edit files.
 - **Status:** Ready → InProgress
 
-#### Phase 4: QA Gate (@qa)
+#### Phase 4: QA Gate (@qa) — DOES NOT APPLY
+> **Project override (owner, 2026-12-23):** no `@qa` gate or QA Loop; validation is GitHub Actions CI on the PR (AGENTS.md "Validação pelo CI").
 - **Task:** `qa-gate.md`
 - **7 quality checks** (see `story-lifecycle.md`)
 - **Decision:** PASS / CONCERNS / FAIL / WAIVED

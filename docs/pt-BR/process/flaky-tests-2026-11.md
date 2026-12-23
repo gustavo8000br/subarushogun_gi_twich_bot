@@ -19,4 +19,4 @@ Status: **registro aberto, sem correção ainda.** A decisão de abrir story/iss
 
 1. Reproduzir com a bateria completa sob carga de CPU (não isolado) e registrar a taxa de falha em um número fixo de execuções.
 2. Trocar a espera fixa pela espera do estado observável (`findBy*` / `waitFor` no elemento de feedback, ou `waitForResponse` na chamada de rede), test-first, sem enfraquecer a asserção.
-3. Não pular nem afrouxar os testes enquanto isso; falha causada por essa instabilidade é reexecutada pelo `@qa` e relatada, nunca dispensada em silêncio.
+3. Não pular nem afrouxar os testes enquanto isso; falha causada por essa instabilidade é reexecutada no CI e relatada, nunca dispensada em silêncio.
