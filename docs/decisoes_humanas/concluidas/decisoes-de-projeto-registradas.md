@@ -56,3 +56,4 @@ Registradas a partir das respostas do dono no pop-up; valem só neste projeto. T
 - **Outros modelos:** Codex para revisão, Antigravity para pesquisa externa, Grok liberado.
 - **Evidência visual:** obrigatória para mudanças visíveis no painel ou no widget.
 - **Limite conhecido:** `CLAUDE.md` e `.claude/` não foram alterados.
+- **Merge na `main` (autorização permanente, 2026-12-23, mensagem e pop-up do dono):** o `@devops` pode fazer o merge de um PR de trabalho com o CI todo verde e, havendo mudança visível, com o teste visual no navegador interno do Orca aprovado; PR sem mudança visível entra só com CI verde. PRs de terceiros, tag, release, bumps a partir de `rc` e apagar dados, branches ou volumes continuam exigindo OK do dono.

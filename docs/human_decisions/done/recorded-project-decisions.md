@@ -56,3 +56,4 @@ Recorded from the owner's pop-up answers; they apply to this project only. Rule 
 - **Other models:** Codex for review, Antigravity for external research, Grok allowed.
 - **Visual evidence:** mandatory for visible changes to the panel or the widget.
 - **Known limit:** `CLAUDE.md` and `.claude/` were not changed.
+- **Merge into `main` (standing authorization, 2026-12-23, owner message and pop-up):** `@devops` may merge a work PR when CI is fully green and, if there is a visible change, the visual test in the Orca built-in browser has passed; PRs without a visible change need green CI only. Third-party PRs, tag, release, version bumps from `rc`, and deleting data, branches or volumes still need the owner's OK.
