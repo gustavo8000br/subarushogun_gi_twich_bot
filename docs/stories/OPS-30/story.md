@@ -105,12 +105,20 @@ Current score (Orion's estimate): **4.0**. Target: **9.5**. The `@qa` attests th
 6. Static analysis: `npm run review:static` in the gates. PASS.
 - Result: ready for `@po`. Stability numbers are marked as proposals for `@architect`.
 
+## Stability evidence (FT-52, 2026-12-23, `@dev`)
+
+Class: local runs (Chrome 158, Next dev over HTTPS, fixtures). CI runs on 5 distinct commits: **pending**.
+
+- Run of `--repeat 10` over the 26 scripts: 25 passed 10/10; `route-parity` failed 5 of 10 (runs 1, 2, 3, 5, 8) with `page.goto` interrupted by `chrome-error://chromewebdata/`.
+- **Root cause (harness, not product):** `panel-browser-harness.mjs` aborted the cross-origin OAuth navigation with the default reason, so Chrome loaded its error page asynchronously, and that load could interrupt the script's next `goto`. **Fix:** `route.abort('aborted')`, which cancels the navigation without an error page. No wait, retry or looser assertion was added.
+
 ## File List
 
 - `docs/stories/OPS-30/story.md` (new)
 - `docs/pt-BR/stories/OPS-30/story.md` (new)
 - `docs/stories.md` and `docs/pt-BR/stories.md` (index entry)
 - `docs/process/backlog-inventory.md` and `docs/process/kanban-board-design.md` and pt-BR twins (items ST-23, FT-51, FT-52; TS-17 points here)
+- FT-52: `tests/e2e/browser-run-policy.mjs` (new), `tests/e2e/run-browser-scripts.mjs`, `tests/e2e/fixtures/panel-browser-harness.mjs`, `tests/unit/browser-only-ci-contract.test.js`, `docs/CI-CD.md`, `docs/process/flaky-tests-2026-11.md` (and pt-BR twins)
 
 Implementation files will be listed here by `@dev` after the gates.
 

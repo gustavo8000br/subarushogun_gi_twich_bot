@@ -105,12 +105,20 @@ Nota atual (estimativa do Orion): **4,0**. Meta: **9,5**. O `@qa` atesta a nota 
 6. Análise estática: `npm run review:static` nos gates. PASS.
 - Resultado: pronta para o `@po`. Os números de estabilidade estão marcados como propostas para o `@architect`.
 
+## Evidência de estabilidade (FT-52, 2026-12-23, `@dev`)
+
+Classe: execuções locais (Chrome 158, Next dev em HTTPS, fixtures). Execuções de CI em 5 commits distintos: **pendentes**.
+
+- Execução com `--repeat 10` nos 26 scripts: 25 passaram 10/10; o `route-parity` falhou 5 de 10 (rodadas 1, 2, 3, 5, 8), com o `page.goto` interrompido por `chrome-error://chromewebdata/`.
+- **Causa raiz (harness, não o produto):** o `panel-browser-harness.mjs` abortava a navegação OAuth para outra origem com o motivo padrão, então o Chrome carregava a página de erro de forma assíncrona, e essa carga podia interromper o `goto` seguinte do script. **Correção:** `route.abort('aborted')`, que cancela a navegação sem página de erro. Nenhuma espera, repetição ou asserção mais frouxa foi adicionada.
+
 ## File List
 
 - `docs/stories/OPS-30/story.md` (novo)
 - `docs/pt-BR/stories/OPS-30/story.md` (novo)
 - `docs/stories.md` e `docs/pt-BR/stories.md` (entrada no índice)
 - `docs/process/backlog-inventory.md` e `docs/process/kanban-board-design.md` e as versões pt-BR (itens ST-23, FT-51, FT-52; a TS-17 aponta para cá)
+- FT-52: `tests/e2e/browser-run-policy.mjs` (new), `tests/e2e/run-browser-scripts.mjs`, `tests/e2e/fixtures/panel-browser-harness.mjs`, `tests/unit/browser-only-ci-contract.test.js`, `docs/CI-CD.md`, `docs/process/flaky-tests-2026-11.md` (and pt-BR twins)
 
 Os arquivos de implementação serão listados aqui pelo `@dev` depois dos gates.
 
