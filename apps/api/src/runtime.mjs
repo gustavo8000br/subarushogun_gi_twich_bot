@@ -20,6 +20,7 @@ export async function createApplicationRuntime({
   noticeWorker = null,
   noticeWorkerFactory = createChatNoticeWorker,
   getChatCatalogs = async () => ({}),
+  getPanelCatalogs = async () => ({}),
   rewardWorkerFactory = createRewardOutboxWorker,
   integrationFactory = createTwitchIntegration,
   liveSessionRepository = null,
@@ -49,7 +50,7 @@ export async function createApplicationRuntime({
   const chat = {
     async processOne() {
       if (!integration.twitch) return 'idle';
-      chatImplementation ??= chatWorkerFactory({ repository, getTwitch: () => integration.twitch, twitch: integration.twitch });
+      chatImplementation ??= chatWorkerFactory({ repository, getTwitch: () => integration.twitch, twitch: integration.twitch, getPanelCatalogs });
       return chatImplementation.processOne();
     },
   };

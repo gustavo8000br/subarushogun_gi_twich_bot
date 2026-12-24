@@ -489,6 +489,7 @@ describe('local queue and setup API', () => {
     } });
 
     expect(response.statusCode).toBe(201);
+    // The harness injects no panel catalog: the localized default is covered by ops14-call-message-and-service-start.
     expect(h.repository.createManualQueue).toHaveBeenCalledWith(expect.objectContaining({ callMessage: '{user}, sua vez!' }));
     await h.app.close();
   });

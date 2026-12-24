@@ -6,6 +6,7 @@ import { normalizeQueueKeys } from '../domain/queue-keys.mjs';
 import { createHash } from 'node:crypto';
 import { isDatabaseTimeout } from '../persistence/database-errors.mjs';
 import { CHAT_COMMANDS, COMMAND_POLICY_MINIMUM_ROLES, resolveCommandPolicy } from '../commands/catalog.mjs';
+import { composeDefaultCallMessage } from '../domain/default-call-message.mjs';
 import { createErrorDiagnosticReporter } from '../observability/error-diagnostics.mjs';
 import { financialOperationHealth } from '../outbox/financial-retry-policy.mjs';
 import { evaluatePendingQueueRewardCompatibility, summarizePendingQueueRewardCompatibility } from '../twitch/pending-queue-reward-compatibility.mjs';
@@ -79,7 +80,6 @@ function containsControlCharacters(value) {
   });
 }
 
-const DEFAULT_CALL_MESSAGE = '{user}, sua vez!';
 const CALL_MESSAGE_PLACEHOLDERS = new Set(['user', 'queue', 'position', 'uid', 'account']);
 const INVALID_CALL_MESSAGE_TEMPLATE_MESSAGE = 'O modelo de chamada contém um campo não permitido.';
 
@@ -220,8 +220,8 @@ function liveSessionDto(source) {
   };
 }
 
-/** @param {import('fastify').FastifyInstance} app @param {{repository: any, domainService?: any, integrations?: any, clearConfirmation?: any, publicBaseUrl?: string, productVersion?: string, resolveUser?: (login: string) => Promise<any>, reportDiagnostic?: (event: {source: string, error?: Error}) => string, logEvent?: (event: object) => unknown}} deps */
-export function registerQueueRoutes(app, { repository, domainService = repository, integrations = {}, clearConfirmation, publicBaseUrl = process.env.PUBLIC_BASE_URL ?? 'https://localhost:3000', productVersion = process.env.PRODUCT_VERSION ?? 'v0.1.0-0000000-alpha', resolveUser = async () => null, reportDiagnostic = createErrorDiagnosticReporter(), logEvent = () => undefined }) {
+/** @param {import('fastify').FastifyInstance} app @param {{repository: any, domainService?: any, integrations?: any, clearConfirmation?: any, publicBaseUrl?: string, productVersion?: string, resolveUser?: (login: string) => Promise<any>, reportDiagnostic?: (event: {source: string, error?: Error}) => string, logEvent?: (event: object) => unknown, getPanelCatalogs?: () => Promise<Record<string, Record<string, string>>>}} deps */
+export function registerQueueRoutes(app, { repository, domainService = repository, integrations = {}, clearConfirmation, publicBaseUrl = process.env.PUBLIC_BASE_URL ?? 'https://localhost:3000', productVersion = process.env.PRODUCT_VERSION ?? 'v0.1.0-0000000-alpha', resolveUser = async () => null, reportDiagnostic = createErrorDiagnosticReporter(), logEvent = () => undefined, getPanelCatalogs = async () => ({}) }) {
   app.addHook('preHandler', async (request, reply) => {
     if (!request.url.startsWith('/api/') || request.url === '/api/session'
       || ['GET', 'HEAD', 'OPTIONS'].includes(request.method)) return;
@@ -476,7 +476,7 @@ export function registerQueueRoutes(app, { repository, domainService = repositor
       if (body.callTimeoutMin !== undefined && !isValidCallTimeout(body.callTimeoutMin)) {
         return reply.code(400).send({ error: 'Revise o prazo de chamada da fila.' });
       }
-      const callMessage = body.callMessage ?? DEFAULT_CALL_MESSAGE;
+      const callMessage = body.callMessage ?? await composeDefaultCallMessage({ repository, getPanelCatalogs, slug: keys.slug });
       if (!isValidCallMessageText(callMessage)) return reply.code(400).send({ error: 'Revise as configurações da fila.' });
       if (hasUnknownCallMessagePlaceholder(callMessage)) {
         return reply.code(400).send({ code: 'INVALID_CALL_MESSAGE_TEMPLATE', error: INVALID_CALL_MESSAGE_TEMPLATE_MESSAGE });

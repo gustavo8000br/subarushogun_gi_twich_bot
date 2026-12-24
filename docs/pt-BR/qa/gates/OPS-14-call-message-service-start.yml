@@ -1,0 +1,38 @@
+storyId: OPS-14
+verdict: CONCERNS
+reviewer: Quinn (@qa)
+reviewed_revision: worktree:uncommitted-on-c1e30f2
+date: 2026-12-24
+independence: revisão independente; nenhuma edição de implementação
+acceptance_criteria:
+  AC1: atendido
+  AC2: atendido
+  AC3: atendido (uma linha na outbox dentro da transição; não há volta para in_progress; linhas vencidas são canceladas)
+  AC4: atendido (fluxo chat.notice; só sent === true é confirmado)
+  AC5: parcial (catálogos equivalentes; guias de usuário não atualizados)
+  AC6: atendido
+evidence:
+  - revisão estática do diff contra a story, o parecer do @architect e o plano de UX
+  - "npx vitest run ops14-call-message-and-service-start next-call-message-guidance: 2 arquivos / 30 testes passaram"
+  - "não executado: lint, typecheck, suíte completa, integração PostgreSQL (CI), navegador, Twitch real"
+issues:
+  - severity: medium
+    category: docs
+    description: "docs/USER_GUIDE-en_US.md e docs/MANUAL_DE_USUARIO-pt_BR.md, seção de avisos no chat, dizem que filas antigas mantêm todos os avisos desligados; o anúncio de início agora é sempre enviado. O anúncio, o `atender` sem resposta no sucesso e a mensagem de chamada padrão não estão documentados."
+    recommendation: "@dev atualiza os dois guias no mesmo PR."
+  - severity: low
+    category: requirements
+    description: "A story continua em Ready e o histórico não registra Ready -> InProgress -> InReview."
+    recommendation: "@dev muda para InReview e registra as duas transições antes de o @devops abrir o PR."
+  - severity: low
+    category: tests
+    description: "Nenhum teste cobre a ligação de getPanelCatalogs em server.mjs/runtime.mjs; se ela se perder, a frase antiga é gravada e enviada sem aviso."
+    recommendation: "Adicionar um teste da ligação no runtime, ou aceitar como card."
+  - severity: low
+    category: code
+    description: "composeDefaultCallMessage engole erros de idioma/catálogo sem nenhum diagnóstico."
+    recommendation: "Registrar um código de motivo seguro (card)."
+residual_risks:
+  - a entrega ao menos uma vez pode repetir o anúncio (aceito pelo @architect)
+  - com fila de chat cheia o anúncio expira após 3 tentativas ou 5 minutos, só com log (aceito)
+condition: CI do GitHub Actions verde no PR

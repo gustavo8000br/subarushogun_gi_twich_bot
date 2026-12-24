@@ -2,6 +2,10 @@
 
 [Português brasileiro](docs/pt-BR/CHANGELOG_INTERNAL.md)
 
+## Localized call message and service-start announcement (OPS-14, RAI-112) — 2026-12-24
+
+- **2026-12-24 — product:** Queues created without a call message now store the localized default with the queue presence command; an empty or old default text (`{user}, sua vez!`) is translated at send time, with no database write. Starting a service (panel/API or chat) enqueues one durable `chat.notice` `service_started` in the transition transaction, with no per-queue switch and cancelled if the entry already left service; `atender` no longer replies on success. Both queue forms explain the five placeholders. No schema change. Live Twitch delivery not verified. [RAI-112]
+
 ## Batch call audit actor (RAI-144) — 2026-12-24
 
 - **2026-12-24 — fix:** The `entry.transitioned` audit written by `callNext` now stores the operator `actorId` (panel and chat), with a PostgreSQL integration test. [RAI-144]

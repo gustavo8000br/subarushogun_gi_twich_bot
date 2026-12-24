@@ -68,8 +68,6 @@ chat.user.not_found	Esse usuário da Twitch não foi encontrado.
 chat.queue.select_user	Informe o usuário porque há mais de uma pessoa possível.
 chat.queue.person_not_active	Essa pessoa não está ativa nesta fila.
 chat.queue.complete_pending	Atendimento concluído. O consumo dos pontos está pendente de confirmação.
-chat.queue.service_started	Atendimento iniciado.
-chat.queue.service_started_pending	Atendimento iniciado. A confirmação do resgate na Twitch está pendente.
 chat.queue.service_completed	Atendimento concluído.
 chat.queue.move_failed	Não foi possível mover essa pessoa.
 chat.queue.move_done	Posição atualizada.
@@ -102,6 +100,7 @@ chat.notice.refused.unavailable	@{user}, a fila {queue} não pode receber resgat
 chat.notice.refused.invalid_uid	@{user}, o UID enviado com o seu resgate na fila {queue} não era válido. Este resgate foi recusado e a devolução dos seus pontos foi solicitada.
 chat.notice.queue_closed	A fila {queue} foi fechada. Novos resgates serão recusados e os pontos devolvidos.
 chat.notice.queue_reopened	A fila {queue} foi reaberta. Resgate a recompensa para entrar.
+chat.notice.service_started	@{user}, seu atendimento na fila {queue} começou.
 chat.notice.service_ended	@{user}, seu atendimento na fila {queue} terminou. Obrigado!
 chat.notice.cleared.one	A fila {queue} foi limpa. {count} pessoa removida.
 chat.notice.cleared.many	A fila {queue} foi limpa. {count} pessoas removidas.
