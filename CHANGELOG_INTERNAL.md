@@ -2,6 +2,10 @@
 
 [Português brasileiro](docs/pt-BR/CHANGELOG_INTERNAL.md)
 
+## Test suite maintenance (RAI-103) — 2026-12-24
+
+- **2026-12-24 — tests:** Moved `queue-repository-chat.test.js` (mocked Prisma) from `tests/integration` to `tests/unit`; `fnd7-documentation-contract` no longer pins the pending physical Mac acceptance sentence, so that status can be updated, and it still checks the certificate trust commands. No product change.
+
 ## Git guard turned off — 2026-12-24
 
 - **2026-12-24 — governance (owner):** The Git guard is turned off completely: neither the project settings nor any agent wires it, and the read agents keep the read-only guard; role separation stays as a written rule, and each agent keeps to its own AIOX role.

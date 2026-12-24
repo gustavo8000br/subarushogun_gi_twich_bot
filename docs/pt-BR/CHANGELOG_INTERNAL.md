@@ -2,6 +2,10 @@
 
 [English](../../CHANGELOG_INTERNAL.md)
 
+## Manutenção da suíte de testes (RAI-103) — 2026-12-24
+
+- **2026-12-24 — testes:** `queue-repository-chat.test.js` (Prisma com mock) movido de `tests/integration` para `tests/unit`; `fnd7-documentation-contract` deixou de fixar a frase sobre a aceitação pendente em Mac físico, então esse status pode ser atualizado, e continua verificando os comandos de confiança do certificado. Sem mudança no produto.
+
 ## Guarda-corpo de Git desligado — 2026-12-24
 
 - **2026-12-24 — governança (proprietário):** O guarda-corpo de Git está desligado por completo: nem as configurações do projeto nem os agentes o ligam, e os agentes de leitura mantêm o guarda somente leitura; a divisão de papéis segue como regra escrita e cada agente fica no seu papel AIOX.
