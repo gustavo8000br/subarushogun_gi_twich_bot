@@ -128,3 +128,7 @@ Os arquivos de implementação serão listados aqui pelo `@dev` depois dos gates
 ## Change Log
 
 - 2026-11-04 — `@sm` (River): story redigida a partir da ideia nº 1 do levantamento de melhorias e do item TS-17 do inventário. Status Draft. Fatias FT-51 e FT-52 registradas.
+
+## QA Results
+
+- 2026-12-24 — `@qa` (Quinn), AC 4 (PR #205, `1ba44f6`): **CONCERNS**, não bloqueante. [Gate](../../../qa/gates/OPS-30-browser-only-failure-artifacts.yml), [relatório](../../qa/gates/2026-12-24-qa-review-pr205-207-and-merged-182-203.md). Os demais critérios não foram revisados.

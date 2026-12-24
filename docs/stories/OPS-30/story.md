@@ -128,3 +128,7 @@ Implementation files will be listed here by `@dev` after the gates.
 ## Change Log
 
 - 2026-11-04 — `@sm` (River): story drafted from idea #1 of the improvement survey and from inventory TS-17. Status Draft. Slices FT-51 and FT-52 registered.
+
+## QA Results
+
+- 2026-12-24 — `@qa` (Quinn), AC 4 (PR #205, `1ba44f6`): **CONCERNS**, non-blocking. [Gate](../../qa/gates/OPS-30-browser-only-failure-artifacts.yml), [report](../../qa/gates/2026-12-24-qa-review-pr205-207-and-merged-182-203.md). Other ACs not reviewed.
