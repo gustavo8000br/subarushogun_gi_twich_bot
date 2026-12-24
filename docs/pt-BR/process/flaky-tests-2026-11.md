@@ -11,6 +11,8 @@ Status: **registro aberto, sem correção ainda.** A decisão de abrir story/iss
 | `tests/unit/next-refund-list-section.test.jsx`, "removes a person with a status message…" | falha na asserção de foco | CI da PR #156 | 1 falha; passou em `gh run rerun --failed` (informado pelo orquestrador, não reverificado aqui) |
 | `tests/e2e/route-parity-browser-only.mjs` (Chrome) | `chrome-error` em `page.goto('/commands/')` no servidor de desenvolvimento | execução do `@qa` no pacote "Ausentes" (2026-11-19) | 3 falhas em 6 execuções, também na base limpa (portanto não causada pelo pacote) |
 
+**Atualização 2026-12-23 (`route-parity`, FT-52):** reproduzido (5 falhas em 10 rodadas), causa raiz no harness (o `route.abort()` padrão carregava `chrome-error://` e interrompia o `goto` seguinte), corrigida com `route.abort('aborted')`; 20/20 depois. Pela política de estabilidade do [CI-CD](../CI-CD.md), uma falha browser-only não é reexecutada até ficar verde.
+
 ## Hipótese (não comprovada)
 
 - O teste unitário falha só sob carga da bateria completa ou do CI: passou 3/3 quando rodado sozinho, único resultado de isolamento comprovado até agora; o caso do Chromium é um relato único e não foi reexecutado sozinho. A asserção compete com um estado assíncrono de UI/rede (o feedback de cancelamento pendente aparece depois) e uma espera fixa ou curta demais perde a janela em um worker lento.

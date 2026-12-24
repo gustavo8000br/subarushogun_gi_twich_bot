@@ -11,6 +11,8 @@ Status: **open record, no fix yet.** Owner of the decision to open a story/issue
 | `tests/unit/next-refund-list-section.test.jsx`, "removes a person with a status message…" | focus assertion fails | CI of PR #156 | 1 failure; passed on `gh run rerun --failed` (reported by the orchestrator, not re-verified here) |
 | `tests/e2e/route-parity-browser-only.mjs` (Chrome) | `chrome-error` on `page.goto('/commands/')` against the development server | `@qa` run of the "Ausentes" package (2026-11-19) | 3 failures in 6 runs, also on the clean base (so not caused by the package) |
 
+**Update 2026-12-23 (`route-parity`, FT-52):** reproduced (5 failures in 10 rounds), root cause in the harness (default `route.abort()` loaded `chrome-error://` and interrupted the next `goto`) and fixed with `route.abort('aborted')`; 20/20 afterwards. Since the stability policy of [CI-CD](../CI-CD.md), a browser-only failure is not rerun to green.
+
 ## Hypothesis (not proven)
 
 - The unit test fails only under full-suite or CI load: it passed 3/3 when run alone, which is the only isolation result proven so far; the Chromium case is a single report and was not re-run alone. The assertions race a UI/network state (the pending-cancel feedback appears asynchronously) against a fixed or too tight wait, so a slow worker misses the window.

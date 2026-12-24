@@ -4,15 +4,16 @@ import { request } from 'node:https';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ensureLocalTlsCertificate } from '../../apps/infra/src/bootstrap-secret.mjs';
+import { parseRunnerArgs, runRounds, summarizeRuns } from './browser-run-policy.mjs';
 
 // Runs every script listed in browser-only-manifest.json against a disposable Next dev server (HTTPS, loopback only).
 // The scripts intercept every API response with fixtures: no PostgreSQL, Docker, Twitch, OBS or secrets are involved.
-// Usage: node tests/e2e/run-browser-scripts.mjs [--only <substring>]
+// Usage: node tests/e2e/run-browser-scripts.mjs [--only <substring>] [--repeat <n>]
+// There is no retry: --repeat proves stability and any failed run fails the whole execution (browser-run-policy.mjs).
 // Optional BROWSER_ONLY_NEXT_ARGS (space-separated) is appended to `next dev`, e.g. `--webpack` in a worktree whose node_modules is a symlink.
 const root = resolve(fileURLToPath(new URL('../../', import.meta.url)));
 const manifest = JSON.parse(readFileSync(resolve(root, 'tests/e2e/browser-only-manifest.json'), 'utf8'));
-const onlyIndex = process.argv.indexOf('--only');
-const only = onlyIndex > 0 ? process.argv[onlyIndex + 1] : undefined;
+const { only, repeat } = parseRunnerArgs(process.argv.slice(2));
 const scripts = manifest.covered.filter((entry) => !only || entry.file.includes(only));
 if (scripts.length === 0) throw new Error('No browser-only script selected.');
 
@@ -53,21 +54,25 @@ function runScript(file) {
   });
 }
 
-const results = [];
+let results;
 try {
   const deadline = Date.now() + 180_000;
   while (!(await probe())) {
     if (serverExited || Date.now() > deadline) throw new Error('The Next dev server did not become ready.');
     await new Promise((wait) => setTimeout(wait, 1000));
   }
-  for (const entry of scripts) {
-    process.stdout.write(`\n=== ${entry.file} ===\n`);
-    results.push({ file: entry.file, code: await runScript(entry.file) });
-  }
+  results = await runRounds(scripts, repeat, (file, round) => {
+    process.stdout.write(`\n=== ${file} (run ${round}/${repeat}) ===\n`);
+    return runScript(file);
+  });
 } finally {
   if (!serverExited) server.kill('SIGTERM');
 }
 
+const summary = summarizeRuns(scripts.map(({ file }) => file), repeat, results);
 process.stdout.write('\nBrowser-only summary\n');
-for (const { file, code } of results) process.stdout.write(`${code === 0 ? 'PASS' : 'FAIL'}  ${file}\n`);
-process.exitCode = results.length === scripts.length && results.every(({ code }) => code === 0) ? 0 : 1;
+for (const line of summary.lines) process.stdout.write(`${line}\n`);
+if (Number(process.env.GITHUB_RUN_ATTEMPT) > 1) {
+  process.stdout.write(`CI run attempt ${process.env.GITHUB_RUN_ATTEMPT}: a rerun is not stability evidence; record the root cause of the earlier failure.\n`);
+}
+process.exitCode = summary.ok ? 0 : 1;

@@ -2,6 +2,10 @@
 
 [Português brasileiro](docs/pt-BR/CHANGELOG_INTERNAL.md)
 
+## Browser-only script stability policy (RAI-51) — 2026-12-24
+
+- **2026-12-24 — tests:** Browser-only scripts now have a stability policy: `--repeat N` records every run and any failure fails (no retry); fixed an intermittent failure in the route-parity check.
+
 ## Leak check pure core (RAI-46) — 2026-12-23
 
 - **2026-12-23 — feature:** Added the pure core of the leak check (session links, commit trailer and credential-shaped strings) with a reasoned allowlist; no hook or CI runs it yet.

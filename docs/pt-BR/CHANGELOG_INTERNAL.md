@@ -2,6 +2,10 @@
 
 [English](../../CHANGELOG_INTERNAL.md)
 
+## Política de estabilidade dos scripts browser-only (RAI-51) — 2026-12-24
+
+- **2026-12-24 — testes:** Os scripts browser-only ganharam política de estabilidade: `--repeat N` registra todas as execuções e qualquer falha reprova (sem retry); corrigida uma falha intermitente na verificação route-parity.
+
 ## Núcleo da verificação de vazamento (RAI-46) — 2026-12-23
 
 - **2026-12-23 — funcionalidade:** Adicionado o núcleo puro da verificação de vazamento (links de sessão, trailer de commit e textos com formato de credencial), com lista de exceções justificada; nenhum hook ou CI o executa ainda.
