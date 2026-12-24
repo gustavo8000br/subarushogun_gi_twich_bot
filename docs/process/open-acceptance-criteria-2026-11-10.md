@@ -1,5 +1,7 @@
 # Ledger of open acceptance criteria and the shortest path to the beta launch (80% rule)
 
+> **Historical record (marked 2026-12-23).** Snapshot of its date; file paths, branches, issue numbers and gates it cites may no longer apply. For current state see the Linear cards and [current-state](../current-state.md).
+
 **Date:** 2026-11-10. **Author:** `@po` (Pax). **Base:** `main` at `dcfe3da`, release `v0.3.0-0d0b595-beta`. **Scope:** documentation only; nothing was created, edited or closed on GitHub.
 **Português:** [Ledger dos critérios de aceitação abertos](../pt-BR/process/open-acceptance-criteria-2026-11-10.md)
 

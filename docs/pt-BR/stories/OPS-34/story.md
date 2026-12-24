@@ -3,6 +3,9 @@
 [English](../../../stories/OPS-34/story.md)
 
 **Status:** Rascunho (redigida pelo `@sm` em 2026-11-13). **Pós-beta:** por decisão do dono de 2026-11-13 esta story **não** entra na `v1.0.0-beta`; é feita **depois** do beta, junto da migração para TypeScript (OPS-24). Ainda não validada: o `@po` valida quando for agendada. **Issue:** [#121](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/121).
+
+> **Conferido em 2026-12-23:** o card RAI-147 está em Backlog; o `tsconfig.json` continua incluindo só `apps/`.
+
 **Fonte:** decisão do dono de 2026-11-13 (P-03 vira story depois do beta, com a migração para TypeScript); relatório do slice de endurecimento do CI de 2026-11-13 na [OPS-15](../../../stories/OPS-15/story.md) (busque "P-03": "P-03 deferred (411 type errors)"); [ledger de critérios de aceite abertos](../../process/open-acceptance-criteria-2026-11-10.md).
 **Relacionadas:** OPS-24 (#91, backend em TypeScript e Biome; esta story só começa depois da fatia TS-0 e compartilha o layout de `tsconfig`), OPS-30 (scripts E2E de navegador no CI, que vivem em `tests/e2e/`), P-02 (testes já lintados pelo ESLint, feito em 2026-11-13).
 **Itens registrados:** **ST-26** do inventário (esta story) e fatias **FT-86..FT-89**. O número OPS-33 está reservado pelo handoff de 2026-11-11 (story de engenharia e desempenho) e não foi reutilizado. Veja [backlog-inventory](../../process/backlog-inventory.md).

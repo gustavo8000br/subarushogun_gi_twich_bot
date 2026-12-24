@@ -1,5 +1,7 @@
 # Corpo da issue da OPS-32 (calendário de ciclos da fila, presets por jogo e guia "Filas antigas")
 
+> **Registro histórico (marcado em 2026-12-23).** Texto preparado para issues do GitHub, que o Linear substituiu em 2026-12-23; não aplique. Para o estado atual, veja os cards do Linear e o [current-state](../current-state.md).
+
 [English](../../process/issue-body-changes-2026-11-06c.md)
 
 **Data:** 2026-11-06. **Autor:** `@sm` (River). **Para:** o `@devops`, que cria a issue **OPS-32** com o corpo abaixo, **só depois do GO do `@po`** (nunca como comentário; os blocos estão em português porque vão para o corpo da issue, com o espelho em inglês sem caixas, como pede o [modelo de corpo de issue](issue-body-template.md)). O `@sm` não criou nada. As fatias FT-79..FT-85 viram sub-issues just-in-time. **Nenhuma caixa do dono é marcada aqui.** As decisões que o dono já deu aparecem como "registradas" no texto (não como caixas); há uma decisão pendente (OD-32-1), com a opção recomendada primeiro.

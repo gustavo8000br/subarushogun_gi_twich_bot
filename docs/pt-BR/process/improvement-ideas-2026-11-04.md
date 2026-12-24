@@ -1,5 +1,7 @@
 # Levantamento de melhorias e endurecimentos — 2026-11-04
 
+> **Registro histórico (marcado em 2026-12-23).** Retrato da sua data; caminhos, branches, números de issue e gates citados podem não valer mais. Para o estado atual, veja os cards do Linear e o [current-state](../current-state.md).
+
 [English](../../process/improvement-ideas-2026-11-04.md)
 
 Origem: pedido do dono em 2026-11-04 ("traga 10 coisas que podem receber uma melhoria ou um endurecimento, de 0 a 10, quero que alcance 9,5"). As notas "hoje" são **estimativas do Orion** baseadas em achados concretos (gates do `@qa`, CI, pareceres); não são medição. Este arquivo é a ENTRADA do `@sm`, que o transforma em stories e ações; o `@devops` registra cards e issues (com as seções `## Decisões do dono` e `## Gates` do modelo `docs/process/issue-body-template.md`).

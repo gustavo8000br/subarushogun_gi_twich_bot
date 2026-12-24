@@ -1,5 +1,7 @@
 # Ações de melhoria 2026-11-04 — a régua de 9,5, critérios de saída e ações numeradas
 
+> **Registro histórico (marcado em 2026-12-23).** Retrato da sua data; caminhos, branches, números de issue e gates citados podem não valer mais. Para o estado atual, veja os cards do Linear e o [current-state](../current-state.md).
+
 [English](../../process/improvement-actions-2026-11-04.md)
 
 **Data:** 2026-11-04. **Autor:** `@sm` (River). **Branch:** `feat/ops-15-next-panel`. **Escopo:** somente documentação; nada foi criado nem editado no GitHub (o `@devops` faz isso em seguida). **Entrada:** [improvement-ideas-2026-11-04.md](improvement-ideas-2026-11-04.md) (10 ideias, as notas são estimativas do Orion). **Pedido do proprietário (2026-11-04):** registrar as ideias em cards e stories e organizá-las em ações que os agentes seguem; meta **9,5** para cada uma.

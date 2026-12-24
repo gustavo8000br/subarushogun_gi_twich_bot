@@ -1,5 +1,7 @@
 # Corpos de issue do levantamento de melhorias — 2026-11-04
 
+> **Registro histórico (marcado em 2026-12-23).** Texto preparado para issues do GitHub, que o Linear substituiu em 2026-12-23; não aplique. Para o estado atual, veja os cards do Linear e o [current-state](../current-state.md).
+
 [English](../../process/improvement-issue-bodies-2026-11-04.md)
 
 **Data:** 2026-11-04. **Autor:** `@sm` (River). **Escopo:** somente documentação; o `@devops` cria as issues e edita os corpos existentes (somente o corpo principal, nunca comentários). Layout: [modelo de corpo de issue](issue-body-template.md). Os links relativos devem virar links do GitHub ao colar. Passos de registro: ação AÇ-00 de [improvement-actions-2026-11-04.md](improvement-actions-2026-11-04.md).

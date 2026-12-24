@@ -3,6 +3,9 @@
 [English](../../../stories/OPS-12/story.md)
 
 **Status:** Ready for Review — planejamento adiado até `.release-stage` ser `rc`. O workflow de design ainda não começou.
+
+> **Conferido em 2026-12-23:** o card RAI-115 está em Backlog; o `.release-stage` continua `beta`.
+
 **Prioridade:** Planejada para o estágio release candidate.
 **Executor:** `$aiox-ux-design-expert` lidera o planejamento de UX; `$aiox-master` orquestra o workflow de planejamento AIOX. `$aiox-dev` implementa somente depois que o plano e os critérios de aceite forem aprovados.
 **Gates de qualidade:** `$aiox-architect` revisa viabilidade técnica e limites; `$aiox-qa` faz revisão independente dos critérios e das evidências de implementação. A revisão de UX por `$aiox-ux-design-expert` é obrigatória para o design visual e de interação.

@@ -1,5 +1,7 @@
 # Kanban para acompanhar implementações — nota de pesquisa
 
+> **Registro histórico (marcado em 2026-12-23).** Retrato da sua data; caminhos, branches, números de issue e gates citados podem não valer mais. Para o estado atual, veja os cards do Linear e o [current-state](../current-state.md).
+
 [English](../../process/kanban-research.md)
 
 - Autoria: `@analyst` (Atlas). Data: 2026-10-24. Pedido do proprietário, encaminhado pelo `@aiox-master`.
