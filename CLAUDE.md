@@ -36,6 +36,7 @@ Ao retomar uma sessão, leia primeiro `docs/current-state.md` (arquivo curto de 
 3. Issues e quadro vivem no **Linear** (time `RAI`, `orca linear`; desde 2026-12-23); o GitHub fica para código, PRs e CI. Todo roadmap/story novo exige card no Linear (e roadmap exige card pai com sub-issues nativas; exceção D-16: as sub-issues de fatias ainda não Ready são criadas quando a story ficar Ready), criado pelo `@devops` antes da implementação. Estados, bloqueio, aguardando decisão e campos: `AGENTS.md` e `docs/process/linear-tracking.md`.
 4. Changelogs de estágio: versão mais recente primeiro; atualize en e pt-BR juntos antes de qualquer commit; siga o formato público do `AGENTS.md` (título `## vX.Y.Z-<estágio>` exato, bloco `> [!WARNING]` para incompatibilidades, categorias com quadrado colorido).
 5. Documentação, story e handoff sempre em inglês e português.
+6. **Documentação conferida em todo PR (proprietário, 2026-12-24):** confira os documentos ligados aos arquivos alterados (README, guias, `docs/`, comentários do `.env.example`, en e pt-BR), atualize no mesmo PR e declare no Checklist do corpo o que foi conferido e atualizado, ou "nada a atualizar" com o motivo. O `@dev` atualiza, o `@qa` verifica, o `@devops` não abre PR sem a declaração (regra em `AGENTS.md`).
 
 ## Papéis AIOX
 

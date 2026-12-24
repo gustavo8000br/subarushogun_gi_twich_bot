@@ -23,7 +23,7 @@ describe('Windows validation script', () => {
     const script = await text(`${dir}Validar-SubaruShogun.ps1`);
     const urls = [...new Set(script.match(/https?:\/\/[^\s"'`)]+/g) ?? [])]
       .filter((u) => !u.startsWith('https://localhost'));
-    expect(urls.every((u) => u.startsWith('https://github.com/gustavo8000br/subarushogun_gi_twich_bot/releases/tag/v0.3.0-0d0b595-beta'))).toBe(true);
+    expect(urls.every((u) => u.startsWith('https://github.com/gustavo8000br/subarushogun_gi_twich_bot/releases/tag/v0.4.0-916b385-beta'))).toBe(true);
     expect(script).not.toMatch(/Invoke-WebRequest|Invoke-RestMethod|Start-BitsTransfer|WebClient|curl\.exe[^\n]*https?:\/\/(?!localhost)/);
     expect(script).not.toMatch(/ghp_|gho_|sk-[A-Za-z0-9]{20}/);
     expect(script).not.toMatch(/Get-Content[^\n]*\.env|Select-String[^\n]*\.env/);

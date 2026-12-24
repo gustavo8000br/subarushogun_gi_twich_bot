@@ -102,3 +102,11 @@ Texto da regra: `AGENTS.md`, "Trabalho no Orca". Palavras do dono: "eu te autori
 - **Efeito:** a autorização de merge repassada pelo orquestrador ao `@devops`, citando a regra, vale como autorização do proprietário, inclusive quando o PR só aperta permissões.
 - **Continuam exigidos:** CI verde, veredito do `@qa` em PR com código e teste visual em mudança visível.
 - **Não cobre:** afrouxar permissões, apagar dados ou branches, nem bumps a partir de `rc`.
+
+## Decisão do proprietário registrada em 2026-12-24 (documentação conferida em todo PR)
+
+Texto da regra: `AGENTS.md`, "Documentação conferida em todo PR". Palavras do proprietário: "readme está desatualizado já. SEMPRE se atente à documentação que fica desatualizada! Quero que você deixe explícito que em cada PR dê uma validada em cada documentação que os arquivos mexem ou se mexeram, para atualizar a documentação também."
+
+- **Todo PR:** identifica os documentos ligados (README, guias, `docs/`, comentários do `.env.example`, en e pt-BR), atualiza no mesmo PR e declara o que conferiu e atualizou, ou "nada a atualizar" com o motivo.
+- **Papéis:** o `@dev` atualiza, o `@qa` verifica, o `@devops` não abre PR sem a declaração.
+- **O que conta como documentação (pedido do proprietário):** tudo o que explica o produto ou o projeto a uma pessoa ou agente (apresentação, uso, novidades, ajuda no app, desenvolvimento, planejamento, regras, estado); tabela em `AGENTS.md`, "O que conta como documentação". Vale para tudo: en e pt-BR juntos, registro histórico não se reescreve, só se escreve o verificado e diz-se o que não foi validado. Código, comentários internos e testes não contam, mas comentário tornado falso se corrige no mesmo PR.

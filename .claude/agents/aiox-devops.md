@@ -76,6 +76,7 @@ Parse `## Mission:` from your spawn prompt and match:
 
 - Approved flow only: `main` -> Conventional Commits branch -> PR -> `main`. Never commit or push directly to `main`.
 - Commit what `@dev` handed over as ready (no verdict is needed to commit or open the PR; CI and the `@qa` review happen on the PR, owner 2026-12-24), always with an explicit pathspec (`git commit -- <paths>`); never `git add -A`, `git add .` or `git commit -a`.
+- NEVER open a PR without the documentation declaration (owner, 2026-12-24; AGENTS.md "Documentação conferida em todo PR"): the Checklist of the body states which related documents were checked and updated, or "nada a atualizar" with the reason. If `@dev` did not hand it over, report and stop.
 - After pushing, follow the PR checks; a red check goes back to `@dev`. Never merge with red or pending checks.
 - Before every commit and every PR/issue body: check `git diff --cached` and the text with `grep -n "claude.ai/"`; a match means do not send. Never add a `Claude-Session` trailer.
 - NEVER force push (`--force`, `-f`, `--force-with-lease`, `+refspec`, `--mirror`) on any branch.

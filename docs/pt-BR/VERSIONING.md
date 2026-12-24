@@ -12,7 +12,7 @@ Toda PR que traz um bump recebe a versão escolhida antes do merge. Registre as 
 
 ## Plano atual de release
 
-O alvo atual de distribuição é a versão base do produto `0.3.0`; `.release-stage` continua em `beta` e a identidade não materializada do checkout é `v0.3.0-0000000-beta`. Este marco MINOR entrega o cutover da OPS-15 para o painel Next.js, a recuperação financeira da OPS-22 e o comando `ping` real; os defeitos e verificações ainda pendentes estão listados na seção da versão no changelog. O proprietário deve verificar esta build localmente; testes automatizados não comprovam operações Twitch ao vivo. A publicação da release beta continua sendo acionada manualmente pelo proprietário; este incremento de versão não cria tag Git nem GitHub Release. O proprietário publicou a `v0.3.0-0d0b595-beta` como pre-release em 2026-11-06, acionando o workflow de release.
+O alvo atual de distribuição é a versão base do produto `0.4.0`; `.release-stage` continua em `beta` e a identidade não materializada do checkout é `v0.4.0-0000000-beta`. Este marco MINOR entrega os avisos no chat, o grupo Ausentes, as palavras de comando em três idiomas e as atualizações de segurança listadas na seção da versão no changelog, junto com as verificações ainda pendentes. O proprietário deve verificar esta build localmente; testes automatizados não comprovam operações Twitch ao vivo. A publicação da release beta continua sendo acionada manualmente pelo proprietário; o incremento de versão por si só não cria tag Git nem GitHub Release. A `v0.4.0-916b385-beta` foi publicada como pre-release em 2026-12-24 pelo workflow de release; a anterior foi a `v0.3.0-0d0b595-beta` (2026-11-06).
 
 ## Conteúdo das GitHub Releases
 

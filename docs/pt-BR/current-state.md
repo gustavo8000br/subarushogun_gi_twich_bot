@@ -2,7 +2,7 @@
 
 [English](../current-state.md)
 
-**Atualizado:** 2026-12-23 (auditoria documental, RAI-111). Este arquivo substitui "leia o topo de `docs/session-handoff.md`" como ponto de entrada ao retomar: `docs/pt-BR/session-handoff.md` é um registro histórico longo (cerca de 230 KB) e não deve ser lido inteiro. Mantenha este arquivo com cerca de 60 linhas no máximo e atualize-o a cada mudança de estado; o handoff de memória privada do orquestrador não é acessível aos demais agentes e não vale como regra.
+**Atualizado:** 2026-12-24 (release `v0.4.0-916b385-beta`). Este arquivo substitui "leia o topo de `docs/session-handoff.md`" como ponto de entrada ao retomar: `docs/pt-BR/session-handoff.md` é um registro histórico longo (cerca de 230 KB) e não deve ser lido inteiro. Mantenha este arquivo com cerca de 60 linhas no máximo e atualize-o a cada mudança de estado; o handoff de memória privada do orquestrador não é acessível aos demais agentes e não vale como regra.
 
 ## Onde está o trabalho
 
@@ -14,7 +14,7 @@
 
 - O `v1.0.0-beta` exige pelo menos 26 de 32 funcionalidades planejadas testadas e funcionais. Ledger: [`open-acceptance-criteria-2026-11-10.md`](process/open-acceptance-criteria-2026-11-10.md).
 - Contagem honesta (D-04): **20 firmes + 3 provisórias** (funcionalidades 14, 23 e 24; a 23 incluída pelo gate do `@qa` da OPS-19, PASS 9,3, 2026-11-14, pendente de observação Twitch ao vivo do fulfill), não 23. A trava do dinheiro segue aberta: as funcionalidades 7 e 9 são N. O Windows (28 a 30) depende da execução do dono.
-- A `v0.3.0-0d0b595-beta` é a única pre-release publicada (2026-11-06); a `main` está à frente dela. Próximo bump: rc/stable com OK do dono; bumps alpha/beta seguem o `AGENTS.md`. A linha `restart: unless-stopped` e as demais mudanças não lançadas esperam a próxima seção do changelog: [`pending-changelog-entries.md`](process/pending-changelog-entries.md).
+- A `v0.4.0-916b385-beta` é a última pre-release publicada (2026-12-24; a primeira foi a `v0.3.0-0d0b595-beta`, 2026-11-06); detalhes no [changelog beta](CHANGELOG-beta.md). Próximo bump: rc/stable com OK do dono; bumps alpha/beta seguem o `AGENTS.md`. Mudanças posteriores a esta release esperam a próxima seção do changelog: [`pending-changelog-entries.md`](process/pending-changelog-entries.md).
 
 ## Regras que mudaram há pouco
 

@@ -2,15 +2,15 @@
 
 [English](../project-completion-roadmap.md) · [Voltar ao README](../../README.pt-BR.md)
 
-**Atualizado:** 2026-12-23, para a `0.3.0-beta` (`.release-stage` = `beta`). Esta é uma página de navegação: as stories e as issues continuam sendo a fonte dos critérios de aceite e do status, e esta página não fecha stories, não aprova gates nem autoriza release. A lista pública para quem usa o produto está no [roteiro do projeto](ROADMAP.md); o backlog completo está no [inventário do backlog](process/backlog-inventory.md); a versão anterior (densa) desta página está no [arquivo](archive/project-completion-roadmap-2026-10-21.md).
+**Atualizado:** 2026-12-24, para a `0.4.0-beta` (`.release-stage` = `beta`). Esta é uma página de navegação: as stories e as issues continuam sendo a fonte dos critérios de aceite e do status, e esta página não fecha stories, não aprova gates nem autoriza release. A lista pública para quem usa o produto está no [roteiro do projeto](ROADMAP.md); o backlog completo está no [inventário do backlog](process/backlog-inventory.md); a versão anterior (densa) desta página está no [arquivo](archive/project-completion-roadmap-2026-10-21.md).
 
-## 1. Onde estamos (v0.3.0-beta)
+## 1. Onde estamos (v0.4.0-beta)
 
 - **Painel Next.js e overlay do OBS.** O cutover da [OPS-15](stories/OPS-15/story.md) está mergeado na `main` (PR #101). O painel vanilla antigo foi removido; o painel é o `apps/frontend`. O `legacy` é só referência histórica, não é fallback: a recuperação é correção para frente ou reimplantar um digest de imagem anterior ([Versionamento](VERSIONING.md)).
 - **Recuperação financeira.** [OPS-22](stories/OPS-22/story.md): o estado financeiro `unknown` pode ser resolvido e a exclusão de fila termina com segurança, com cancelamento verificado. Gate de QA independente de 2026-11-06: 9,2/10, CONCERNS aprovado ([gate](stories/OPS-15/qa-gate-2026-11-06.md)).
 - **`ping` real.** O comando de chat `ping` informa a latência real da Twitch (primeira fatia da [OPS-26](stories/OPS-26/story.md)).
 - **Teste ao vivo (gate de 2026-11-06):** OBS nativo, criação de fila e de resgate, resgate, atendimento, exclusão e parada, no canal de teste exclusivo do proprietário, sem falha.
-- **Mesclado depois da pre-release (ainda não publicado):** fatias da OPS-31 (correções de dinheiro, portão financeiro, avisos de chat, adiar/restaurar, grupo Ausentes, widget "próxima pessoa em espera", armazenamento do acerto e lista própria de devolução, consulta de grupo, acompanhamento da sessão de live), correções do seletor de idioma do painel e altura recomendada da fonte Navegador. A OPS-31 não está concluída.
+- **Publicado na `v0.4.0-916b385-beta` (2026-12-24):** fatias da OPS-31 (correções de dinheiro, portão financeiro, avisos de chat, adiar/restaurar, grupo Ausentes, widget "próxima pessoa em espera", armazenamento do acerto e lista própria de devolução, consulta de grupo, acompanhamento da sessão de live), correções do seletor de idioma do painel e altura recomendada da fonte Navegador. A OPS-31 não está concluída. Lista completa no [changelog beta](CHANGELOG-beta.md).
 - **Ainda sem prova:** execuções nativas no Windows e no macOS, e cancelamento financeiro ao vivo na Twitch em produção. O Linux (Ubuntu) é a única plataforma validada por uma pessoa.
 
 ## 2. O que falta para considerar a OPS-15 e as stories Prontas encerradas
@@ -24,9 +24,9 @@
 | Documentação | [DOC-2](stories/DOC-2/story.md), [DOC-3](stories/DOC-3/story.md) | Capturas e GIF com a UI estável; depois a auditoria completa da documentação. |
 | UX do instalador | [OPS-12](stories/OPS-12/story.md) (#60) | Adiada até o `.release-stage` ser `rc`. |
 
-## 3. A seguir: 0.4.0-beta
+## 3. A seguir: depois da 0.4.0-beta
 
-O proprietário escolheu este escopo em 2026-11-05 (fonte: [inventário do backlog, seção 2.1](process/backlog-inventory.md); a [OPS-27](stories/OPS-27/story.md) está **fora**). Nada aqui autoriza um bump: vale a política de versão do `AGENTS.md`.
+O proprietário escolheu este escopo para a `0.4.0-beta` em 2026-11-05 (fonte: [inventário do backlog, seção 2.1](process/backlog-inventory.md); a [OPS-27](stories/OPS-27/story.md) está **fora**). A release publicada não anuncia esses itens; confira cada card no Linear antes de presumir que está aberto ou feito. Nada aqui autoriza um bump: vale a política de versão do `AGENTS.md`.
 
 | Tema | Itens |
 |---|---|
@@ -43,7 +43,7 @@ Ordem de dependência no escopo: primeiro as fatias iniciais da OPS-24, depois a
 ## 4. Pendências do proprietário
 
 - **OW-18:** antes de transmitir com a cena de produção, trocar a fonte "Nome da fila" pelo novo link do widget (links nunca são escritos na documentação).
-- **Tag e release:** a `v0.3.0-0d0b595-beta` foi publicada como pre-release em 2026-11-06; cada nova tag/release continua reservada ao proprietário.
+- **Tag e release:** a `v0.4.0-916b385-beta` foi publicada como pre-release em 2026-12-24; cada nova tag/release continua reservada ao proprietário.
 - Sessões de aceitação nativa no Windows/macOS (o proprietário as fornecerá depois).
 - Aceitação da FND-9 e decisões do proprietário sobre a OPS-14 (story Ready) (veja a seção 2).
 - ~~Desativar o workflow do GitHub Project "Close issues when status changes".~~ Desnecessário desde 2026-12-23: o quadro é o Linear ([linear-tracking](process/linear-tracking.md)).
@@ -53,7 +53,7 @@ Ordem de dependência no escopo: primeiro as fatias iniciais da OPS-24, depois a
 - **Cota e faixas:** execução por faixas (até 3 de leitura e 1 de escrita; uma segunda faixa de escrita só com conjuntos disjuntos, nenhum arquivo quente e worktree própria se as duas mexem em código; recursos exclusivos um de cada vez; "multi-agents off" força a série). Um pull request por pacote, validado pelo CI. Planeje por pacote, não por fatia. (Substitui a regra anterior "um agente por vez", 2026-11-14.)
 - **Plataformas sem prova:** Windows, macOS e cancelamento de produção na Twitch ainda não têm evidência; as afirmações ficam limitadas ao que rodou.
 - **Histórico denso:** a evidência longa fica nas stories e no [arquivo](archive/stories-history.md); mantenha esta página e o [índice de stories](stories.md) curtos.
-- **Estabilidade de testes:** casos instáveis do Chromium estão como itens TS (veja a 0.4.0-beta).
+- **Estabilidade de testes:** casos instáveis do Chromium estão como itens TS (veja a seção 3).
 
 ## 6. Regras de proteção
 

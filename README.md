@@ -10,7 +10,7 @@ English | [Português brasileiro](README.pt-BR.md)
 
 A local-first **Twitch chat bot with a streamer control panel** for Genshin Impact queues. Run it on your own computer; the app keeps its PostgreSQL data and operational secrets in local Docker volumes.
 
-> **Beta pre-release:** `v0.3.0-0d0b595-beta` was published on 2026-11-06. Core queue, chat, Twitch integration, panel, localization, and OBS widget features are implemented. Live reward/point writes are not fully verified. See the [current roadmap](docs/ROADMAP.md).
+> **Beta:** the latest published pre-release, with the installers, is `v0.4.0-916b385-beta` (2026-12-24); see the [beta changelog](CHANGELOG-beta.md). Live reward/point writes and live chat notices are not verified.
 
 ## Quick start
 
@@ -40,13 +40,30 @@ Each guide links to its Brazilian Portuguese version. Product UI, help, and chat
 
 - Runs as a Twitch chatbot and local streamer panel for multiple named queues.
 - Accepts viewers through queue-specific Channel Points rewards or authorized manual addition; viewers cannot self-join by chat command or panel.
-- Tracks queue order, calls, service, Twitch point-operation status, and recovery after interruption.
-- Provides local OBS Browser Source widgets. The validated native OBS setup is Ubuntu 24.04 with OBS Studio 32.2.2 / CEF 127; Windows/macOS OBS certificate trust remains unverified.
+- Tracks queue order, calls, service, postpone and restore of absent viewers, point-operation status (with a way to mark conflicts as reviewed) and recovery after interruption.
+- Sends per-queue chat notices (joining, service, queue state, reordering) and announces every service start.
+- Accepts chat command words in Portuguese, English or Spanish in any panel language; replies use the panel language.
+- Provides local OBS Browser Source widgets, including the next person waiting. The validated native OBS setup is Ubuntu 24.04 with OBS Studio 32.2.2 / CEF 127; Windows/macOS OBS certificate trust remains unverified.
+- Stores an own refund list of trusted people; no queue uses it yet.
 - Does not ask for Genshin credentials, process payments, or send private messages.
+
+## Commands
+
+In chat (replace `<queue>` with the queue name; all words and roles are in the [user guide](docs/USER_GUIDE-en_US.md)): `!<queue>`, `!<queue> position`, `!<queue> present`, `!<queue> leave` for viewers; `!<queue> next`, `serve`, `complete` for the streamer and moderators; `!queue commands` and `!queue ping`.
+
+From a source checkout (Node.js `24.24.0`, Docker Compose v2):
+
+| Command | What it does |
+| --- | --- |
+| `npm ci` | Installs the locked dependencies |
+| `npm run dev` | HTTPS panel at `https://localhost:3000` with hot reload and an isolated database |
+| `npm run dev:stop` | Stops it and **deletes the development database**; add `-- --keep-data` to keep it |
+| `npm run lint` · `npm run typecheck` · `npm test` | Quality checks |
+| `npm run build` | Builds the image locally |
 
 ## Project status
 
-The Next.js panel cutover shipped in `0.3.0-beta`; work merged after that pre-release is not in the published installer yet. Story status is tracked in Linear and summarized in the [story index](docs/stories.md) and [roadmap](docs/ROADMAP.md). OPS-5 provides one installer artifact per desktop OS; native CI checks and user-machine acceptance are tracked separately, and Windows/macOS operator acceptance is still pending.
+Version `0.4.0-beta` is published as a pre-release. Story status is tracked in Linear and summarized in the [story index](docs/stories.md) and [roadmap](docs/ROADMAP.md). OPS-5 provides one installer artifact per desktop OS; native CI checks and user-machine acceptance are tracked separately, and Windows/macOS operator acceptance is still pending.
 
 ## Contributing
 

@@ -2,7 +2,7 @@
 
 [English](../DEVELOPMENT.md) · [Voltar ao README](../../README.pt-BR.md)
 
-Versão atual: `0.3.0-beta`. Situação por plataforma (2026-10-21): validado por uma pessoa somente no Ubuntu Linux; o Windows está planejado; **o macOS não foi validado** (o CI roda apenas o smoke do instalador em `macos-15`).
+Versão atual: `0.4.0-beta`. Situação por plataforma (2026-10-21): validado por uma pessoa somente no Ubuntu Linux; o Windows está planejado; **o macOS não foi validado** (o CI roda apenas o smoke do instalador em `macos-15`).
 
 ## 1. Requisitos
 
@@ -96,7 +96,7 @@ O Dev Container (`.devcontainer/devcontainer.json`, `post-create.sh`) instala No
 
 ## 7. CI e entrega
 
-O `compose.yaml` é a configuração de runtime somente com pull usada pelo instalador. O [CI](../../.github/workflows/ci.yml) roda em pull requests e chama os gates de qualidade compartilhados; a publicação da imagem da main e os releases com tag são workflows separados (veja o [guia de CI/CD](CI-CD.md)). Quem usa o produto instala uma imagem pré-compilada com o instalador da plataforma; mantenedores constroem localmente com `npm run build`. Commits, push e PRs pertencem ao `@devops`; o CI no pull request é a validação.
+O `compose.yaml` é a configuração de runtime somente com pull usada pelo instalador. O [CI](../../.github/workflows/ci.yml) roda em pull requests e chama os gates de qualidade compartilhados; a publicação da imagem da main e os releases com tag são workflows separados (veja o [guia de CI/CD](CI-CD.md)). Quem usa o produto instala uma imagem pré-compilada com o instalador da plataforma; mantenedores constroem localmente com `npm run build`. Commits, push e PRs pertencem ao `@devops`; o CI no pull request é a validação, e pull request com código, testes ou workflows também exige a revisão do `@qa` antes do merge. Todo pull request declara quais documentos ligados conferiu e atualizou ([`AGENTS.md`](../../AGENTS.md)).
 
 ## 8. Níveis de log de diagnóstico da API
 

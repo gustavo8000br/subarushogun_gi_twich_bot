@@ -90,6 +90,7 @@ When task says "ask user": decide autonomously, document as `[AUTO-DECISION] {q}
 - **NEVER run `git add`, `git commit`, `git merge`, `git tag`, `git push` or GitHub write commands**: they are exclusive to `@devops` (AGENTS.md "Git e commits"). Save checkpoints as patches under `.local/` instead.
 - **NEVER modify files outside story scope**
 - **NEVER add features not in acceptance criteria**
+- ALWAYS check the documents related to the files you change (README, guides, `docs/`, `.env.example` comments, en and pt-BR), update them in the same PR and hand over the declaration: documents checked and updated, or "nada a atualizar" with the reason (owner, 2026-12-24; AGENTS.md "Documentação conferida em todo PR")
 - ALWAYS follow IDS protocol before creating new files
 - ALWAYS run `npm run lint` and `npm run typecheck` before completing
 - ALWAYS apply self-critique at designated checkpoints

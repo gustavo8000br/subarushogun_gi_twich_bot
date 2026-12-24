@@ -290,10 +290,10 @@ describe('foundation operator documentation contract', () => {
     for (const document of [englishReadme, portugueseReadme, englishContributing, portugueseContributing, englishInstallation, portugueseInstallation, englishInstallers, portugueseInstallers]) {
       expect(document.toLowerCase()).not.toMatch(/repository is private|private repository|repositório (está )?privado|repositório privado/);
     }
-    expect(englishInstallation.toLowerCase()).toContain('use an anonymous pull to confirm whether the package is public');
-    expect(portugueseInstallation.toLowerCase()).toContain('faça um pull anônimo para confirmar se o pacote é público');
+    expect(englishInstallation.toLowerCase()).toContain('ghcr image package are public');
+    expect(portugueseInstallation.toLowerCase()).toContain('pacote da imagem ghcr são públicos');
     expect(englishInstallers.toLowerCase()).toContain('anonymous pull verified');
-    expect(portugueseInstallers.toLowerCase()).toContain('pull anônimo deve ser validado');
+    expect(portugueseInstallers.toLowerCase()).toContain('pull anônimo foi conferido');
     for (const document of [englishIntegrations, portugueseIntegrations]) {
       expect(document.toLowerCase()).toMatch(/(source repository|repositório-fonte).{0,100}(public|público)/);
       expect(document).toContain('HTTP 403');
@@ -302,17 +302,17 @@ describe('foundation operator documentation contract', () => {
 
   it('documents the owner-gated beta plan and changelog-derived bilingual release notes', async () => {
     const [english, portuguese] = await Promise.all([read('docs/VERSIONING.md'), read('docs/pt-BR/VERSIONING.md')]);
-    expect(english).toContain('The current shipping target is product base version `0.3.0`');
-    expect(english).toContain('the unmaterialized checkout identity is `v0.3.0-0000000-beta`');
-    expect(english).toContain('This minor milestone ships the OPS-15 cutover');
+    expect(english).toContain('The current shipping target is product base version `0.4.0`');
+    expect(english).toContain('the unmaterialized checkout identity is `v0.4.0-0000000-beta`');
+    expect(english).toContain('This minor milestone ships the chat notices');
     expect(english).toContain('The owner must verify this build locally');
     expect(english).toContain('no live Twitch operation is claimed by automated tests');
     expect(english).toContain('does not create a Git tag or GitHub Release');
     expect(english).toContain('Record user-facing changes under the matching version heading in the stage-specific English and pt-BR changelogs');
     expect(english).toContain('Only the repository owner manually dispatches the release workflow');
-    expect(portuguese).toContain('O alvo atual de distribuição é a versão base do produto `0.3.0`');
-    expect(portuguese).toContain('a identidade não materializada do checkout é `v0.3.0-0000000-beta`');
-    expect(portuguese).toContain('Este marco MINOR entrega o cutover da OPS-15');
+    expect(portuguese).toContain('O alvo atual de distribuição é a versão base do produto `0.4.0`');
+    expect(portuguese).toContain('a identidade não materializada do checkout é `v0.4.0-0000000-beta`');
+    expect(portuguese).toContain('Este marco MINOR entrega os avisos no chat');
     expect(portuguese).toContain('O proprietário deve verificar esta build localmente');
     expect(portuguese).toContain('testes automatizados não comprovam operações Twitch ao vivo');
     expect(portuguese).toContain('não cria tag Git nem GitHub Release');
@@ -353,5 +353,20 @@ describe('foundation operator documentation contract', () => {
     expect(portuguese.toLowerCase()).toContain('updatecustomreward');
     expect(portuguese.toLowerCase()).toContain('não aceita esse campo no corpo de atualização');
     expect(portuguese.toLowerCase()).not.toContain('captura/restauração do estoque twitch');
+  });
+
+  it('requires every PR to check and declare the related documentation', async () => {
+    const [agentsRules, claudeRules, dev, qa, devops, englishReadme, portugueseReadme, packageJson] = await Promise.all([
+      read('AGENTS.md'), read('CLAUDE.md'), read('.claude/agents/aiox-dev.md'), read('.claude/agents/aiox-qa.md'),
+      read('.claude/agents/aiox-devops.md'), read('README.md'), read('README.pt-BR.md'), read('package.json'),
+    ]);
+    for (const document of [agentsRules, claudeRules]) {
+      expect(document).toContain('Documentação conferida em todo PR (proprietário, 2026-12-24)');
+      expect(document).toContain('nada a atualizar');
+    }
+    expect(agentsRules).toContain('### O que conta como documentação');
+    for (const definition of [dev, qa, devops]) expect(definition).toContain('Documentação conferida em todo PR');
+    const { version } = JSON.parse(packageJson);
+    for (const document of [englishReadme, portugueseReadme]) expect(document).toContain(`${version}-beta`);
   });
 });
