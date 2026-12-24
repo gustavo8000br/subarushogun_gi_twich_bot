@@ -4,8 +4,10 @@ You are working with Synkra AIOX, an AI-Orchestrated System for Full Stack Devel
 
 > **Nota do projeto (SubaruShogun Twitch Bot): precedência do `AGENTS.md`.** Este arquivo é o texto do
 > framework; onde ele divergir de `AGENTS.md` e de `CLAUDE.md` da raiz, vale o `AGENTS.md`. Em especial:
-> criação e merge de PR, push, tag e release são **só do `@devops`** (merge, tag e release ainda pedem o
-> OK do proprietário); a validação do código é do **CI do GitHub Actions** no PR, sem gate do `@qa`
+> criação e merge de PR, push, tag e release são **só do `@devops`** (tag e release ainda pedem o OK do
+> proprietário; o merge de PR de trabalho tem autorização permanente de 2026-12-23, com CI todo verde e, se
+> houver mudança visível, teste visual aprovado: `AGENTS.md`, "Trabalho no Orca"; PR de terceiros ainda
+> pede o OK); a validação do código é do **CI do GitHub Actions** no PR, sem gate do `@qa`
 > (proprietário, 2026-12-23; o `@dev` testa durante a implementação; os passos de QA gate deste texto não se aplicam); `@dev` e demais agentes não rodam `git add`, `git commit`, `git merge` nem `git push`.
 > As trilhas de "Git & GitHub Integration" e "Testing Requirements" abaixo são genéricas do framework.
 >

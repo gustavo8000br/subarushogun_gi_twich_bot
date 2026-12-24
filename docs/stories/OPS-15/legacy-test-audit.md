@@ -56,7 +56,7 @@ Reconcile the inventory (separate “UI contract with fixture” from “real st
 
 ## Final independent architecture review and audit repeat (FT-09 / RAI-103) — 2026-12-24
 
-**Author:** `@architect` (Aria). **Tree:** `origin/main` `55177cb`. **Verdict: APPROVED with non-blocking caveats, 9.0/10** (architecture, scope: static review, local contract tests and CI). This replaces the 2026-10-21 preliminary architecture review (CONCERNS 7.5/10). The `@qa` gate no longer exists (owner, 2026-12-23): no QA verdict or AC-by-AC QA mapping was produced; validation is GitHub Actions CI. Browser checks OWN-16..18 are out of scope.
+**Author:** `@architect` (Aria). **Tree:** `origin/main` `55177cb`. **Verdict: APPROVED with non-blocking caveats, 8.5/10** (architecture, scope: static review, local contract tests and CI). This replaces the 2026-10-21 preliminary architecture review (CONCERNS 7.5/10). The `@qa` gate no longer exists (owner, 2026-12-23): no QA verdict or AC-by-AC QA mapping was produced; validation is GitHub Actions CI. Browser checks OWN-16..18 are out of scope.
 
 **Evidence.** Main CD run `51501765681` on `55177cb`: quality gates (unit, PostgreSQL and Compose integration, lint, typecheck, OpenGrep, localization, image build, installer smokes) all succeeded. `browser-only.yml` succeeded on the PR head `604e95d`. Locally, after `npm ci`: 15 files / 97 tests passed (class-1 contracts, removal and boundary guards). Browser scripts, Docker and the full suite were not run locally.
 
@@ -84,13 +84,15 @@ Reconcile the inventory (separate “UI contract with fixture” from “real st
 - High (frontend imports from `apps/web`, `process.cwd()` catalog path): resolved. No `apps/web` reference; shared code is in `apps/shared`. `load-first-party-panel-fallback.mjs:5` still passes `process.cwd()` on purpose (`first-party-catalogs.mjs:6`: `import.meta.url` points into the bundle).
 - Medium (dev and production differ at `/`, second vanilla overlay): resolved (waves 1 and 3).
 - Low (static-export leftovers) and the archive route: resolved.
-- QRA-13 `actorId` (`queue-routes.mjs:800,806` pass it) and QRA-02 `callTimeoutMin` (`queue-routes.mjs:476`, both queue modes): resolved. Lines saying otherwise in `queue-route-action-inventory.md` are historical.
+- QRA-13 `actorId`: **still open** (finding 3). The route passes it (`queue-routes.mjs:806`), but the batch audit write in `callNext` drops it (`queue-repository.mjs:1559`). The gap recorded in `queue-route-action-inventory.md` is current.
+- QRA-02 `callTimeoutMin` (`queue-routes.mjs:476`, both queue modes): resolved.
 - FT-06 traceability (the only FT-09 blocker, `po-validation-ft-09.md`): the two matrices cover the migrated routes. Settlement-policy, group-authorization and refund-list routes are post-cutover features (OPS-31), outside the parity scope.
 
 ### Findings for `@dev` (non-blocking, not legacy-panel parity)
 
 1. `tests/integration/queue-repository-chat.test.js` uses mocked Prisma inside `tests/integration`; move it to `tests/unit`.
 2. `tests/unit/fnd7-documentation-contract.test.js` still freezes historical status text (test-suite audit, class D); rewrite or remove those cases.
+3. QRA-13: the `entry.transitioned` audit row written by `callNext` (`apps/api/src/persistence/queue-repository.mjs:1559`, next/batch call, including `count: 1`) has no `actorId`, although the function receives it (route and chat command) and `callSpecificEntry` records it (`:1527`). The operator of those calls cannot be identified in the audit log. Add `actorId` to the write, with a test that asserts it.
 
 ### Known gaps and checks not run
 

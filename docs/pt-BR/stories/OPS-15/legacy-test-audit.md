@@ -57,7 +57,7 @@ Reconciliar o inventário (separar “contrato de UI com fixture” de “stack 
 
 ## Revisão final independente de arquitetura e repetição da auditoria (FT-09 / RAI-103) — 2026-12-24
 
-**Autoria:** `@architect` (Aria). **Árvore:** `origin/main` `55177cb`. **Parecer: APROVADO com ressalvas não bloqueantes, 9,0/10** (arquitetura; escopo: revisão estática, testes de contrato locais e CI). Substitui a revisão preliminar de arquitetura de 2026-10-21 (CONCERNS 7,5/10). O gate do `@qa` não existe mais (proprietário, 2026-12-23): não houve veredito de QA nem mapeamento AC por AC pelo `@qa`; a validação é o CI do GitHub Actions. As checagens de navegador OWN-16..18 ficam fora.
+**Autoria:** `@architect` (Aria). **Árvore:** `origin/main` `55177cb`. **Parecer: APROVADO com ressalvas não bloqueantes, 8,5/10** (arquitetura; escopo: revisão estática, testes de contrato locais e CI). Substitui a revisão preliminar de arquitetura de 2026-10-21 (CONCERNS 7,5/10). O gate do `@qa` não existe mais (proprietário, 2026-12-23): não houve veredito de QA nem mapeamento AC por AC pelo `@qa`; a validação é o CI do GitHub Actions. As checagens de navegador OWN-16..18 ficam fora.
 
 **Evidência.** Run do Main CD `51501765681` em `55177cb`: quality gates (unitários, integração PostgreSQL e Compose, lint, typecheck, OpenGrep, localização, build da imagem, smokes do instalador) todos com sucesso. `browser-only.yml` passou no head do PR `604e95d`. Localmente, após `npm ci`: 15 arquivos / 97 testes aprovados (contratos de classe 1, guardas de remoção e de fronteira). Scripts de navegador, Docker e a suíte completa não foram rodados localmente.
 
@@ -85,13 +85,15 @@ Reconciliar o inventário (separar “contrato de UI com fixture” de “stack 
 - Alta (imports do frontend em `apps/web`, caminho de catálogo por `process.cwd()`): resolvida. Nenhuma referência a `apps/web`; o código compartilhado está em `apps/shared`. `load-first-party-panel-fallback.mjs:5` ainda passa `process.cwd()` de propósito (`first-party-catalogs.mjs:6`: `import.meta.url` aponta para o bundle).
 - Média (dev e produção diferentes em `/`, segundo overlay vanilla): resolvida (ondas 1 e 3).
 - Baixa (restos de static export) e a rota de arquivamento: resolvidas.
-- QRA-13 `actorId` (`queue-routes.mjs:800,806` passam o valor) e QRA-02 `callTimeoutMin` (`queue-routes.mjs:476`, os dois modos de fila): resolvidos. Linhas em `queue-route-action-inventory.md` que dizem o contrário são históricas.
+- QRA-13 `actorId`: **continua aberto** (achado 3). A rota passa o valor (`queue-routes.mjs:806`), mas a gravação da auditoria em lote em `callNext` o descarta (`queue-repository.mjs:1559`). A lacuna registrada em `queue-route-action-inventory.md` é atual.
+- QRA-02 `callTimeoutMin` (`queue-routes.mjs:476`, os dois modos de fila): resolvido.
 - Rastreabilidade da FT-06 (único bloqueio da FT-09, `po-validation-ft-09.md`): as duas matrizes cobrem as rotas migradas. As rotas de settlement-policy, group-authorization e refund-list são funcionalidades posteriores ao cutover (OPS-31), fora do escopo de paridade.
 
 ### Achados para o `@dev` (não bloqueantes, fora da paridade do painel legado)
 
 1. `tests/integration/queue-repository-chat.test.js` usa Prisma com mock dentro de `tests/integration`; mover para `tests/unit`.
 2. `tests/unit/fnd7-documentation-contract.test.js` ainda congela texto histórico de status (auditoria da suíte, classe D); reescrever ou remover esses casos.
+3. QRA-13: a linha de auditoria `entry.transitioned` gravada por `callNext` (`apps/api/src/persistence/queue-repository.mjs:1559`, chamada do próximo/em lote, inclusive `count: 1`) não tem `actorId`, embora a função o receba (rota e comando de chat) e `callSpecificEntry` o grave (`:1527`). Não é possível identificar pela auditoria quem fez essas chamadas. Incluir `actorId` na gravação, com um teste que o verifique.
 
 ### Lacunas conhecidas e checagens não rodadas
 

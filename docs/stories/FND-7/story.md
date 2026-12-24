@@ -59,38 +59,40 @@ Follow `spec/plan.json` and `plan/implementation.yaml`: verify completed FND-5/F
 
 Task IDs and scope match the canonical JSON/YAML plans.
 
-- [ ] 0. Readiness gates
+- [x] 0. Readiness gates
   - [x] 0.1 Verify FND-5/FND-6 are complete and map every dynamic field to delivered projections and protected panel/security services; block if any prerequisite is incomplete. Source-level map recorded in `validation.md`.
   - [x] 0.2 Complete UX review and record approved font labels, default style, preview, empty/stale/unavailable states, accessible labels/focus, and consistency before UI coding. See `ux-refinement.md` and its pt-BR pair.
   - [x] 0.3 Write and validate shared Unicode code-point examples for 240-character fixed/fallback text.
-- [ ] 1. Widget persistence foundation
+- [x] 1. Widget persistence foundation
   - [x] 1.1 Write real PostgreSQL migration-contract tests for widget create/edit/delete, capability hashing, widget scope, rotation, revocation, and restart durability.
   - [x] 1.2 Add the Prisma widget model and SQL migration only after database tests fail for the missing behavior.
-- [ ] 2. Field and capability policy
+- [x] 2. Field and capability policy
   - [x] 2.1 Write unit tests for field scope, queue selection, fallback states, 240-character Unicode counting, style allowlists, and malicious input.
   - [x] 2.2 Implement pure field/style validation after observing behavioral Red.
   - [x] 2.3 Write tests for random token generation, hash-only persistence boundary, single-widget scope, rotation, and revocation.
   - [x] 2.4 Implement capability issue/verify/revoke policy and retest after Refactor.
-- [ ] 2B. Widget repository/service
+- [x] 2B. Widget repository/service
   - [x] 2B.1 Write PostgreSQL/application tests for create/edit/delete, token issue/hash verification, one-time URL, rotate/revoke, and concurrent delete/read atomicity.
   - [x] 2B.2 Implement repository and application service for widget persistence and capability lifecycle after Red.
-- [ ] 3. Management API and OBS read route
+- [x] 3. Management API and OBS read route
   - [x] 3.1 Write HTTP contract tests for management session/CSRF, Host/Origin, token scope, rejected/revoked capabilities, exact data projection, cache/referrer headers, and no mutations.
   - [x] 3.2 Implement widget management and token-only read routes through shared application/domain projections.
-- [ ] 4. Browser Source page
+- [x] 4. Browser Source page
   - [x] 4.0 Verify native OBS CEF HTTPS certificate trust and Page Permissions=None before renderer work. Ubuntu 24.04, OBS Studio 32.2.2, CEF 127.0.6533.120; certificate validation remained enabled.
   - [x] 4.1 Run the browser E2E against isolated Compose/PostgreSQL with eight active sources and ten rounds (80 committed-change-to-DOM measurements); all met the two-second limit. Renderer contract unit tests cover safe text, transparency, style, fallback, transient stale/recovery and invalid capability clearing.
   - [x] 4.2 Implement the single-widget local renderer and polling using local assets only.
-- [ ] 5. Panel integration
+- [x] 5. Panel integration
   - [x] 5.1 Complete UX review for the safe font menu, initial style, empty/stale labels, preview, duplicate-widget identification, and one-time link guidance before panel UI coding. Confirm implementation against the approved brief before panel coding.
   - [x] 5.2 Complete browser acceptance for widget create/edit/delete, field/queue selection, style preview, validation, copy, revoke, and regenerate. Chrome acceptance passed; queue selection used an isolated local PostgreSQL fixture because no Twitch account was connected. This verifies local selection, not Twitch synchronization.
   - [x] 5.3 Implement overlay management controls in the existing local panel; acceptance evidence is recorded under 5.2.
-- [ ] 6. OBS verification and documentation
+- [x] 6. OBS verification and documentation
   - [x] 6.1 Verify create/edit/regenerate/revoke/delete and one-time clipboard copy on the real local panel/database, queue-source selection with a disposable local queue fixture, and renderer propagation in the 80-update E2E. Fixture data and widget were removed after verification.
   - [x] 6.2 Complete native OBS Browser Source checks for dimensions, transparency, live state, failure/recovery, unload/reload, and link rotation. The authenticated OBS E2E ran against OBS Studio 32.2.2 / CEF 127.0.6533.120 with certificate validation enabled.
   - [x] 6.3 Publish bilingual integration and story-index evidence.
   - [x] 6.4 Publish equivalent bilingual README widget instructions and record the passing documentation contract test.
   - [x] 6.5 Rerun complete project quality gates and record exact outcomes. Independent AIOX QA passed at 9.2/10.
+Parent tasks checked on 2026-12-24 (RAI-111): every subtask under them was already checked.
+
 ## Testing and status boundary
 
 Final engineering gates pass: lint, typecheck, 472 tests / 69 files, OpenGrep (0/56 application JavaScript files), version `v0.5.0-0000000-alpha`, Prisma validation, Compose configuration, `npm audit --omit=dev --audit-level=low` (0 vulnerabilities), and diff check. Native OBS E2E passed 80 updates (maximum 905 ms), bot stop/restart recovery, stale-state display/recovery, Browser Source unload/reload, and old/new capability rotation on Ubuntu 24.04 / OBS Studio 32.2.2 / CEF 127.0.6533.120. The streamer/operator reported widget creation works after trusting the local certificate. No authorized Twitch channel was connected; live synchronization is not claimed. Independent AIOX QA passed at 9.2/10.
