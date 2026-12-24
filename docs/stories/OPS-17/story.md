@@ -180,6 +180,13 @@ Every command accepted today keeps the same effect, except the account name abov
 - Not validated: live Twitch, real API/PostgreSQL, OBS/CEF, assistive technology, contrast measured by a tool, the Playwright browser-only scripts (CI).
 - Tests of the old contract were updated: another language's global root and `!<queue> clear confirmar` are now accepted.
 
+## Contrast of the highlighted column (RAI-159, `@dev`, 2026-12-24)
+
+- **15.28:1, passes 4.5:1.** Column header, "(panel language)" text, the 21 cells and their `<code>`: `#f2f1f8` on `#191b25`, 13px. Same result at 1280x900 and 390x844.
+- Method: ratio calculated (WCAG 2.x) from the computed colours in the Orca embedded browser; Next dev with a fake API and fictitious data. The panel has a single theme (`color-scheme: dark`).
+- Measured with the panel in pt-BR; `es` and `en` columns use the same CSS rule and were not measured separately. Not validated: assistive technology, OBS/CEF.
+- No code or test change. Documentation checked: this story and the UX plan (en, pt-BR) updated; README, user guide, manual and changelogs need no update (nothing user-visible changed).
+
 ## Change log
 
 | Date | Change | Author |
