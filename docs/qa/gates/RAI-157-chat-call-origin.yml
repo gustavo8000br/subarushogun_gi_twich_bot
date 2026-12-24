@@ -1,0 +1,27 @@
+review:
+  story: RAI-157
+  commit: uncommitted
+  reviewer: '@qa (Quinn)'
+  date: 2026-12-24
+  verdict: CONCERNS
+  score: 8.5/10
+  scope: 'Static review of the uncommitted diff, card criteria, test source, and documentation declaration; CI was not rerun.'
+criteria:
+  - criterion: 'Chat calls are audited with origin chat and covered by a test.'
+    result: met
+    evidence: 'chat-handler passes origin chat; callNext propagates it to entry.transitioned and account.auto_switched; new PostgreSQL integration case asserts both, with a panel-default case.'
+behavior_and_edges:
+  findings:
+    - 'Panel callers retain origin panel through the callNext default.'
+    - 'Multi-entry calls audit each transitioned entry; automatic account switch remains limited to exactly one selected entry as before.'
+    - 'Transaction and transition validation paths remain intact; no schema/API changes.'
+tests:
+  quality: 'Focused unit assertion checks the chat handler contract; PostgreSQL integration test checks persisted audit rows for chat and panel.'
+  execution: 'Not run by QA; CI is not repeated per instruction.'
+risks:
+  - 'Origin is typed as generic string in the domain JSDoc rather than the finite supported origin set; low risk, but weakens static contract.'
+  - 'Linear RAI-157 remains Backlog and does not show Ready; lifecycle readiness is unresolved.'
+documentation:
+  declared: 'CHANGELOG_INTERNAL.md and docs/pt-BR/CHANGELOG_INTERNAL.md updated in parallel.'
+  review: 'The pair accurately describes entry and automatic account-switch audit origins and the unchanged panel behavior; no public user-facing documentation appears affected.'
+missing_for_10: 'Declare the card Ready for Review/appropriate lifecycle state and tighten the origin type to the project’s supported origin union (or document why the broad string is intentional); CI must validate the focused integration test.'

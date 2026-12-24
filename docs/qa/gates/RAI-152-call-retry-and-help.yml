@@ -1,0 +1,56 @@
+schema: 1
+story: RAI-152
+gate: CONCERNS
+score: 8.2/10
+status_reason: >-
+  The worker now caps retries, persists only a constrained refusal code, retains
+  attached 429 delay data, and keeps localized help within the message limit.
+  The acceptance criterion for an operator-visible refusal reason is not met:
+  only the outbox lastError is stored and the panel has no failure notice.
+reviewer: Quinn
+reviewed_revision: >-
+  uncommitted working-tree diff for RAI-152: chat-worker.mjs, help.mjs,
+  focused unit tests, bilingual manuals and changelogs
+updated: '2026-12-24'
+acceptance_criteria:
+  - id: RAI-152-429-retry-after
+    result: PASS
+    evidence: >-
+      Tests exercise thrown errors carrying 429 via both status and statusCode
+      with retryAfterSeconds and assert the scheduled delay. twitchHttpError
+      sanitizes the fields before retry scheduling.
+  - id: RAI-152-terminal-refusal
+    result: CONCERNS
+    evidence: >-
+      At the eighth attempt ordinary send failures and refusals enter failed;
+      provider refusal codes are constrained to a short safe alphabet. Local
+      limiter refusals remain retryable. The persisted lastError is not exposed
+      to the operator, contrary to the criterion for a visible reason.
+  - id: RAI-152-localized-help
+    result: PASS
+    evidence: >-
+      Queue help and ping use the translated suffix when truncation occurs;
+      focused tests cover English and Spanish and assert the 500-character cap.
+quality_gates:
+  - command: CI lint, typecheck, tests, localization and version checks
+    result: NOT_RUN
+    details: >-
+      Not repeated during QA review; use the actual CI result for this uncommitted
+      change.
+  - command: visual/browser validation
+    result: NOT_APPLICABLE
+    details: >-
+      No visible panel implementation changed. The required operator-visible
+      panel failure remains unimplemented and needs a scoped UX plan before work.
+top_issues:
+  - severity: medium
+    description: >-
+      CH-5 requires a visible operator reason, but only lastError is persisted;
+      manuals and changelogs accurately disclose that the panel does not show it.
+  - severity: low
+    description: >-
+      The localized-help test uses a translate stub rather than verifying the
+      production locale catalogs for en and es; catalog coverage should be
+      confirmed by the localization gate.
+waiver:
+  active: false
