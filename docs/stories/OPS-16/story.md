@@ -4,7 +4,7 @@
 
 **Status:** Backlog — queued for refinement and implementation prioritization; not started. This is a standalone follow-up and does not replace or reorder the active OPS-15 migration.
 
-> **Checked on 2026-12-23:** card RAI-141 is in Backlog.
+> **Checked on 2026-12-24:** the content was merged into OPS-14 (AC 6) and is on `main` (PR #210, `call-message-guidance.jsx`); card RAI-141 is still in Backlog and closing awaits the owner.
 
 **Type:** User-facing panel guidance and localization; no API or database change expected.
 **Related:** OPS-15 queue creation/settings parity; [GitHub issue #72](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/72).
