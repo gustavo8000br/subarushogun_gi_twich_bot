@@ -4,7 +4,7 @@
 
 ## Documentação conferida em todo PR — 2026-12-24
 
-- **2026-12-24 — governança (proprietário):** todo PR confere os documentos ligados aos arquivos alterados, atualiza no mesmo PR e declara no checklist do corpo (`@dev` atualiza, `@qa` verifica, `@devops` não abre PR sem isso). README (en/pt-BR) atualizado para a `0.4.0-beta` da `main` (ainda não publicada) e os guias de desenvolvimento passam a citar a revisão do `@qa` e a versão atual.
+- **2026-12-24 — governança (proprietário):** todo PR confere os documentos ligados aos arquivos alterados, atualiza no mesmo PR e declara no checklist do corpo (`@dev` atualiza, `@qa` verifica, `@devops` não abre PR sem isso). README (en/pt-BR) atualizado para a `0.4.0-beta` da `main` (publicada depois, no mesmo dia, como `v0.4.0-916b385-beta`) e os guias de desenvolvimento passam a citar a revisão do `@qa` e a versão atual.
 
 ## Comandos de chat multilíngues (OPS-17, RAI-113, RAI-153) — 2026-12-24
 
@@ -92,7 +92,7 @@
 
 ## Tamanho recomendado da fonte Navegador (RAI-70) — 2026-12-23
 
-- **2026-12-23 — funcionalidade e correção (FT-61):** o formulário do widget e o runbook do OBS informam a altura recomendada da fonte Navegador (chave nova `panel.widget.recommended_height`; `height_hint` corrigido); um widget revogado com altura fixa deixa de esconder o status numa fonte baixa. Não validado: OBS/CEF, pixels, leitor de tela, espanhol nativo. Em aberto: o status de atraso ainda pode sumir quando a altura fixa passa a da fonte. Não lançado: entra no changelog público do estágio na próxima versão.
+- **2026-12-23 — funcionalidade e correção (FT-61):** o formulário do widget e o runbook do OBS informam a altura recomendada da fonte Navegador (chave nova `panel.widget.recommended_height`; `height_hint` corrigido); um widget revogado com altura fixa deixa de esconder o status numa fonte baixa. Não validado: OBS/CEF, pixels, leitor de tela, espanhol nativo. Em aberto: o status de atraso ainda pode sumir quando a altura fixa passa a da fonte. Lançado na `v0.4.0-916b385-beta` (2026-12-24).
 
 ## Um PostgreSQL descartável por execução de testes — 2026-12-23
 
@@ -156,7 +156,7 @@
 
 ## Fatias da OPS-31, ferramenta de cota e fluxo de pesquisa (registrado em 2026-12-23) — 2026-11-05 a 2026-11-19
 
-- **Produto, ainda não lançado:** correções de dinheiro da OPS-31 (P0), portão financeiro único (P1), avisos de chat e limitador único (P2), adiar/restaurar com `expectedVersion` (P3), fonte de widget "próxima pessoa em espera" (P4), modelo de acerto, grupos de devolução, lista própria e armazenamento da política por fila (P5/P5b), consulta de pertencimento a grupo (P6), endurecimento do cookie de sessão e da consulta de grupo (X1), textos de acerto e acessibilidade (X2), acompanhamento da sessão de live (P6b), botão adiar e grupo Ausentes com restaurar (K72) e validação da mensagem e do prazo de chamada na criação de fila (FT-02). PRs 129 a 158.
+- **Produto (lançado na `v0.4.0-916b385-beta`, 2026-12-24):** correções de dinheiro da OPS-31 (P0), portão financeiro único (P1), avisos de chat e limitador único (P2), adiar/restaurar com `expectedVersion` (P3), fonte de widget "próxima pessoa em espera" (P4), modelo de acerto, grupos de devolução, lista própria e armazenamento da política por fila (P5/P5b), consulta de pertencimento a grupo (P6), endurecimento do cookie de sessão e da consulta de grupo (X1), textos de acerto e acessibilidade (X2), acompanhamento da sessão de live (P6b), botão adiar e grupo Ausentes com restaurar (K72) e validação da mensagem e do prazo de chamada na criação de fila (FT-02). PRs 129 a 158.
 - **Ferramentas e governança:** governança multimodelo e endurecimento de release, ferramenta portátil de cota do Claude Code, fluxo de pesquisa datado com workflow semanal de validade, bump para Node 24.22.3, correções de audit de dependências e caminhos portáveis nos testes unitários no Windows.
 
 ## Correção da release: identidade da tag — 2026-11-05
