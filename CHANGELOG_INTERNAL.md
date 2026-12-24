@@ -2,6 +2,10 @@
 
 [Português brasileiro](docs/pt-BR/CHANGELOG_INTERNAL.md)
 
+## Manual refund option: owner decisions (OPS-31) — 2026-12-24
+
+- **2026-12-24 — documentation:** ACs 42-50 (three refund options per queue) recorded as Draft in the OPS-31 story; owner decisions P-1..P-7 written with four options each in `docs/stories/OPS-31/owner-decisions-manual-refund.md` (en/pt-BR). No product code changed.
+
 ## Default call message: logger safety and wiring test (OPS-14, RAI-163) — 2026-12-24
 
 - **2026-12-24 — fix:** A throwing logger no longer blocks the default call sentence. The `server.mjs` catalog wiring is now tested by running the module with stubbed edges instead of matching its source. No visible change. [RAI-163]

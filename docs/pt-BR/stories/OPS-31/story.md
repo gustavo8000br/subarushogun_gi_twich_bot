@@ -135,6 +135,76 @@ Numeração: os cinco temas da seção 17 do desenho (sessão de live, política
 40. **Dado** a sessão de live (M4), **então** o produto guarda uma linha por transmissão da Twitch e canal (`stream_id`, início, fim, origem `event`/`reconciled`) e nenhum dado de espectador, título ou login: só `type = live` abre sessão; uma notificação repetida, tardia ou fora de ordem não muda nada (deduplicação pelo par canal + id da transmissão; um `online` tardio de transmissão mais antiga é ignorado e registrado); uma nova live que começa dentro da janela de fusão após a anterior é a **mesma** sessão (janela definida pelo streamer, **de 1 a 60 minutos, padrão 10**, limite inclusivo; uma nova live fora dela abre sessão nova); no máximo uma linha aberta por canal; a reconciliação (início, toda reconexão, periódica) só fecha uma sessão após duas verificações negativas, e erro ou tempo esgotado é `unknown` e nunca fecha; uma inscrição `stream.online/offline` revogada ativa a reserva do CA 39 e não toca o status de chat nem de recompensas. **Invariante (proprietário, 2026-11-15): o fim ou o início de uma live nunca altera filas, entradas ou resgates.** *Evidência:* testes unitários do redutor puro (duplicatas, fora de ordem, limite da janela igual e mais/menos 1 s, tipo `rerun`), teste estático de que o código de live não importa o repositório de filas, concorrência e M4 up/down no PostgreSQL, **teste de mutação** (contagens, checksum e contadores de escrita de `entries`, `redemptions`, `queues`, da outbox financeira e de `audit_logs` idênticos antes e depois de `offline`, do fechamento por reconciliação e de um novo `online`) e a rodada C em canal real pelo `@qa` com o proprietário transmitindo (classe separada; custo e atraso reais da inscrição registrados como medidos).
 41. **Dado** o `concluir` do próprio streamer no chat, **então** ele se comporta exatamente como o fim do atendimento no painel (Q-1; numa conclusão direta segue o S2); **dado** o `concluir` de um moderador sobre um membro com S3 `wait`, **então** a resposta é a neutra `chat.queue.service_completed`, nunca `complete_pending` e nunca uma mensagem sobre pontos; uma escolha nunca é aceita vinda do chat. *Evidência:* testes unitários do tratador de chat por papel (streamer x moderador) e por valor de S2/S3.
 
+## Requisito do proprietário (2026-12-24): três opções de devolução por fila (ACs 42-50, Draft)
+
+Requisito do proprietário, como repassado ao `@po` pelo orquestrador: cada fila tem três opções de devolução dos pontos: **não devolve** (padrão), **automática** (grupos: inscritos, moderadores, VIPs, lista própria manual) ou **manual** ("tem streamer que não devolve pontos"). "Quem contribui com dinheiro" são só os inscritos: sem Bits nem doações (nenhum grupo, escopo ou consulta nova). A opção manual **não** está no desenho v2.8 nem no código mesclado. As ACs 1-41 mantêm o GO; as ACs 42-50 estão em **Draft**: dependem das decisões P-1..P-7 do proprietário e depois de `@architect`, `@data-engineer` e `@ux-design-expert`. Linhas marcadas [proposta P-n] são recomendação do `@po`, não decisão.
+
+### O que existe na `main` (lido em 2026-12-24)
+
+- `queues.settlement` aceita só `fulfill_on_start` (padrão) e `refund_on_end` (`CHECK`, migration `20261118090000_settlement_model`); a API recusa `refund_on_end` (`REFUND_ON_END_DELIVERED = false`) e a política não age (`SETTLEMENT_ENFORCEMENT_ACTIVE = false`). Nenhuma fila retém pontos hoje.
+- Uma fila "não devolve" ainda devolve pontos de quem **não foi atendido**: entrada na espera removida ou pessoa que sai da espera (sempre), as três chaves para chamados e ausência, e recusas na entrada (fila fechada, duplicado, UID inválido).
+
+### As três opções
+
+| Opção (painel) | Gravada como | No início do atendimento | Quando o atendimento termina |
+| --- | --- | --- | --- |
+| Não devolve (padrão) | `fulfill_on_start` | Fulfill (hoje) | Nada: já não pode ser devolvido |
+| Automática | `refund_on_end` + grupos | Membro: retido; os demais: fulfill | Membro: devolve (ACs 17-20, S1..S5) |
+| Manual | terceiro valor novo, nome pelo `@architect` | **Sem fulfill** para ninguém | O streamer decide; pendente até lá |
+
+### Comportamento da opção manual
+
+| Evento | Comportamento |
+| --- | --- |
+| Início | Nenhuma chamada à Twitch; o resgate segue `UNFULFILLED` |
+| Concluir no painel (com ou sem início) | A entrada conclui; o painel pergunta "Devolver os pontos" / "Não devolver (definitivo)" / "Decidir depois" [proposta P-1] |
+| Concluir pelo chat (streamer ou moderador) | A entrada conclui, o resgate fica aguardando; escolha nunca é aceita pelo chat (AC 31) |
+| Remover/cancelar no painel, não compareceu no painel | Mesma pergunta; fechar o diálogo sem escolher não grava nada |
+| Ausência pelo timer, `!fila sair`, `remover` de moderador | Aguarda o streamer |
+| Adiar (pular), reordenar | Sem pergunta, nada muda |
+| Limpar no painel / excluir fila | Escolha em lote "devolver todos" / "não devolver" / "decidir um a um" (3.6); a exclusão fica em `deleting` enquanto houver pendência |
+| `limpar` pelo chat | Roda; tudo aguarda |
+| Live termina ou começa | Nada muda (LIVE-1); as pendências atravessam lives |
+| Recusa na entrada | Devolvido como hoje (AC 28) |
+
+Acúmulo: sem timer e sem limite do produto (O-7); contador no cartão da fila e na navegação; lista com no máximo 200 mais antigas (AC 38), o contador mostra todas; "Decidir pelas N pendentes" sem nada pré-selecionado (AC 36).
+
+Chat, com textos já rascunhados em [ux-plan](ux-plan.md) / [ux-plan-v2](ux-plan-v2.md), ainda fora dos catálogos: fim do atendimento "@ana, seu atendimento na fila X terminou. Obrigado!" (existe); aguardando `chat.notice.points.waiting_decision` ou `pending_decision`; depois da confirmação da Twitch `refunded` ou `not_refunded` (AC 33) [proposta P-4].
+
+### Fatos da Twitch usados (nenhum limite novo suposto)
+
+Da [nota de pesquisa](../../research/2026-11-06-queue-group-refund/README.md): só `UNFULFILLED` muda, e só em recompensas criadas por este app; um resgate `FULFILLED` nunca pode ser devolvido; "pular a fila de solicitações" precisa estar desligado; excluir uma recompensa com resgates `UNFULFILLED` os marca como concluídos sem devolução (seção 3). Nenhuma fonte informa expiração ou teto para resgates pendentes (seção 3, NÃO VERIFICADO; teste real FT-78). Se os pendentes contam nos limites por pessoa/por live da recompensa também é NÃO VERIFICADO (seção 11).
+
+### Critérios de aceite
+
+42. **Dado** uma fila, **então** o painel oferece exatamente três opções com "Não devolve" como padrão; filas novas e existentes começam nela e dados e comportamento existentes não mudam. *Evidência:* PostgreSQL com migrations reais, teste de componente.
+43. **Dada** a opção manual, **então** exige recompensa criada por este produto, "pular a fila de solicitações" desligado e canal afiliado ou parceiro, e **não** exige grupo, escopo nem consulta; a API a recusa com código estável até a fatia de devolução no fim (P7) ser entregue (mesma regra da AC 30). Entradas manuais (sem resgate) nunca perguntam. O controle diz na tela que os pontos ficam retidos até o streamer decidir e que "não devolver" é definitivo.
+44. **Dada** uma fila manual, **quando** o atendimento começa, **então** nenhum `redemption.fulfill` ou `cancel` é emitido.
+45. **Dada** uma fila manual, **quando** uma entrada se encerra, **então** vale a tabela acima; nada é devolvido nem concluído sem escolha explícita do streamer no painel [proposta P-2], persistida antes da chamada à Twitch, com uma única operação final por resgate (AC 18). S2..S5 e o teto de reentrada não se aplicam a fila manual ([AUTO-DECISION] `@po`: são automação; reversível). *Evidência:* tabela-verdade unitária por gatilho, PostgreSQL.
+46. **Dadas** decisões pendentes, **então** são listadas e contadas como nas ACs 36 e 38, sobrevivem a reinício, fim de live e troca de opção, bloqueiam exclusão de fila e recompensa, e um resgate resolvido na Twitch vira `settled_external` (AC 37).
+47. **Dada** uma fila manual, **então** o viewer recebe as mensagens de chat de P-4, em pt-BR, en e es, sob a chave de avisos de pontos da fila, "devolvidos" só depois da confirmação da Twitch, sem citar grupos, limites ou outras pessoas.
+48. **Dada** uma troca de opção com gente na fila, **então** resgates já concluídos continuam concluídos; os já retidos ou pendentes continuam assim até o streamer decidir e nunca se movem sozinhos; entradas na espera seguem a nova opção no primeiro encerramento ou início [proposta P-5]; uma entrada já em atendimento mantém a regra vigente quando o atendimento começou. O diálogo de salvar mostra as contagens de cada grupo. *Evidência:* PostgreSQL nas seis direções entre as três opções.
+49. **Dada** uma fila existente, **então** a atualização nunca muda sua opção nem cria decisão pendente.
+50. **Dada** uma fila automática, **então** as ACs 9-21 e 31-39 valem como escritas; inscritos são o único grupo ligado a dinheiro e nenhum dado de Bits ou doação é lido.
+
+### Decisões do proprietário pendentes (P-1..P-7)
+
+| Id | Pergunta | Recomendação do `@po` |
+| --- | --- | --- |
+| P-1 | Quando o streamer decide numa fila manual? | Diálogo ao concluir, com "Decidir depois" |
+| P-2 | Numa fila manual, os encerramentos sem atendimento (espera removida, saída, limpeza) também aguardam? | Sim, nada automático |
+| P-3 | "Não devolve" mantém as devoluções de hoje para quem não foi atendido? | Sim; o rótulo diz "não devolve depois do atendimento" |
+| P-4 | O que o viewer lê numa fila manual? | Aviso de espera e o resultado, devolvido ou não |
+| P-5 | Na troca de opção, qual regra seguem as entradas na espera? | A nova |
+| P-6 | Fila automática, membro concluído sem início: devolve ou aguarda (padrão S2)? | Devolve |
+| P-7 | A devolução do dia 7 da OPS-32 vale para filas manuais e "não devolve"? | Não; fica pendente, salvo se o streamer ligar |
+
+### Pontos técnicos em aberto (não decididos aqui)
+
+`@architect` / `@data-engineer`: terceiro valor em `queues_settlement_check` e em `redemptions.settlement_mode`; `held_for_service` exige `group_decision = 'eligible'`, que uma fila manual nunca tem; a lista fechada de causas (AC 37) não tem código para "fila manual"; "regra vigente no início do atendimento" precisa de onde ser gravada; a tabela de gatilhos 3.4 precisa de uma coluna manual. `@ux-design-expert`: controle de três opções, diálogo com "Decidir depois", plano novo com nota mínima 9,0. O grupo F da OPS-32 (Draft) devolve pendências no dia 7 por padrão, o que contrariaria filas manuais (P-7).
+
+**Documentos conferidos para esta seção:** esta story; decisions-for-owner; architect-design-v2 (3.2-3.8); ux-plan e ux-plan-v2 (seção de pendências, chaves de chat); pesquisa 2026-11-06; story da OPS-32; USER_GUIDE-en_US (tabela de devolução); módulos de domínio de liquidação, portão financeiro, as duas migrations de liquidação, catálogo de chat pt-BR. Atualizado: esta story (en, pt-BR). USER_GUIDE/MANUAL: nada a atualizar ainda (nenhum comportamento entregue).
+
 ## Decisão do proprietário sobre encerramentos sem atendimento (2026-11-06)
 
 O momento da devolução é um só, ao terminar o atendimento. Para uma entrada de grupo especial cancelada, pulada ou marcada como não compareceu, o proprietário decidiu em 2026-11-06 que **o streamer decide na hora** se os pontos voltam; não há devolução automática nesses casos. Nenhuma pergunta ao proprietário está pendente. Questão de desenho para o `@architect`: qual operação terminal vale para "não devolver" (cumprir o resgate ou outro desfecho) e como se garante a operação final única por resgate.
@@ -563,3 +633,4 @@ Os arquivos de implementação serão listados aqui pelo `@dev` após os gates.
 - 2026-11-19 — `@dev` (Dex): entrega A do plano de UX K72-01 implementada (botão "adiar" na linha do chamado: transição `operator_skip` com `expectedVersion`, posição lida da lista recarregada, foco em "chamar", mensagens de conflito e de incerteza com "Atualizar fila", `INVALID_ENTRY_TRANSITION` agora texto de conflito, `aria-live` do histórico removido, 4 chaves en/es/pt-BR), testes unitários/jsdom e de navegador verdes, sem commit; ver o checklist K72-01a. A entrega B (grupo Ausentes + Restaurar) está pendente.
 - 2026-11-19 — `@dev` (Dex): entrega B do plano de UX K72-01 implementada (grupo "Ausentes" por último na lista viva com contador, 20 mais recentes e nota de limite; "restaurar" na linha com `expectedVersion`; campo aditivo `absent: {total, entries}` só do operador em `GET /api/queues` (uma contagem agrupada mais páginas limitadas, sem migração, sem índice novo); o cliente HTTP guarda o `reason` fechado de `ENTRY_RESTORE_NOT_ALLOWED`; regiões de status/alerta locais; foco permanece no grupo; 10 chaves em en, 11 em es/pt-BR), testes unit/jsdom, de integração em PostgreSQL e de navegador verdes, as comparações do DTO da lista em `qra-postgres-fixtures`/`compose-runtime` também removem `absent`, sem commit; aguarda o gate do `@qa`.
 - 2026-11-19 — `@dev` (Dex): pacote P6b implementado (FT-90: M4 `stream_sessions` com `rollback.sql`, redutor puro de sessão, repositório com o bloqueio de canal de dois inteiros, `stream.online`/`stream.offline` no mesmo listener, `getCurrentStream` e a reconciliação de duas negativas fora das checagens de elegibilidade, ramo antecipado da revogação, `liveSession` no `GET /api/state`, o provedor de `capWindowStart` para o P7), testes da área tocada verdes (101 de unidade, 16 de PostgreSQL), 39 mutações mortas, sem commit; ver o checklist do P6b. [AUTO-DECISION] o evento offline do Twurple não tem id de transmissão: um `offline` sem id pede a reconciliação de duas checagens (achado para o `@analyst`); sem rota nem tela da janela de fusão no P6b; guarda do M4-down numa linha aberta; `liveSession` ausente quando indisponível. Nenhuma asserção existente foi alterada.
+- 2026-12-24 — `@po` (Pax): requisito do proprietário de três opções de devolução por fila registrado; ACs 42-50 incluídas em **Draft** (opção manual sem desenho nem implementação); decisões P-1..P-7 do proprietário pendentes; ACs 1-41 inalteradas.

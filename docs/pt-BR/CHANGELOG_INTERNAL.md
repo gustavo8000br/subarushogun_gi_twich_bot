@@ -2,6 +2,10 @@
 
 [English](../../CHANGELOG_INTERNAL.md)
 
+## Opção de devolução manual: decisões do dono (OPS-31) — 2026-12-24
+
+- **2026-12-24 — documentação:** ACs 42-50 (três opções de devolução por fila) registradas em Draft na story OPS-31; decisões do dono P-1..P-7 escritas com quatro opções cada em `docs/stories/OPS-31/owner-decisions-manual-refund.md` (en/pt-BR). Nenhum código de produto mudou.
+
 ## Frase padrão da chamada: logger protegido e teste da ligação (OPS-14, RAI-163) — 2026-12-24
 
 - **2026-12-24 — correção:** Uma falha do logger não impede mais a frase padrão da chamada. A ligação do catálogo em `server.mjs` agora é testada executando o módulo com as bordas simuladas, em vez de comparar o código-fonte. Sem mudança visível. [RAI-163]
