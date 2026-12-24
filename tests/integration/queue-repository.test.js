@@ -906,6 +906,19 @@ describe('PostgreSQL queue repository', () => {
     expect(await repository.listWaiting(queue.id)).toMatchObject([{ id: standard.entry.id, position: 1, priorityClass: 'standard' }]);
   });
 
+  it('records the operator actorId in the audit of every batch-called entry (RAI-144)', async () => {
+    const queue = await repository.createQueue({ slug: `call-actor-${randomUUID().slice(0, 8)}`, title: 'Call actor', cost: 1 });
+    for (const login of ['first', 'second']) {
+      await repository.addManualEntry({ queueId: queue.id, twitchUserId: `${login}-${randomUUID()}`, userLogin: login, displayName: login });
+    }
+
+    const called = await queueService.callNext({ queueId: queue.id, count: 2, actorId: 'mod-batch' });
+
+    const audits = await prisma.auditLog.findMany({ where: { queueId: queue.id, event: 'entry.transitioned', reason: 'operator_call' } });
+    expect(audits.map(({ entryId }) => entryId).sort()).toEqual(called.map(({ id }) => id).sort());
+    expect(audits.map(({ actorId }) => actorId)).toEqual(['mod-batch', 'mod-batch']);
+  });
+
   it('persists queue creation and a managed reward creation intent atomically', async () => {
     const slug = `reward-${randomUUID().slice(0, 8)}`;
     const result = await repository.createQueueWithRewardIntent({

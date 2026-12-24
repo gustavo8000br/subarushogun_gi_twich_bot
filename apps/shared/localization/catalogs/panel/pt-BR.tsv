@@ -168,6 +168,15 @@ panel.queue_settings.title	Opções da fila
 panel.queue_settings.call_deadline	Prazo para iniciar atendimento (minutos; vazio desativa)
 panel.queue_settings.call_message	Mensagem de chamada
 panel.queue_settings.call_placeholders	Campos aceitos: {user}, {queue}, {position}, {uid}, {account}.
+panel.queue_settings.call_message_legacy_note	Este é o texto padrão antigo (ou o campo está vazio). Com este valor salvo, no chat sai a mensagem abaixo, no idioma atual, com o comando de presença. Para enviar outro texto, edite o campo e salve.
+panel.queue_settings.call_message_legacy_note_new	Este é o texto padrão antigo (ou o campo está vazio). Se criar a fila assim, no chat sai a mensagem abaixo, no idioma atual, com o comando de presença. Para enviar outro texto, edite o campo.
+panel.queue_settings.call_message_effective_label	O que sai no chat
+panel.queue_settings.call_token.user	@ e o login de quem foi chamado.
+panel.queue_settings.call_token.queue	O título da fila.
+panel.queue_settings.call_token.position	Lugar na espera antes da chamada (1 = primeiro). Sai ? quando não é conhecido.
+panel.queue_settings.call_token.uid	Acrescenta “ · UID 123456789” (escreva sem espaço antes). Vazio se a fila não solicita UID, se “Mostrar UID na chamada” está desligado ou se a pessoa não tem.
+panel.queue_settings.call_token.account	O rótulo da conta atual (não é a conta da Twitch).
+panel.queue_settings.call_message_presence_command	Comando de presença desta fila: {command}
 panel.queue_settings.show_uid_list	Mostrar UID na lista do chat
 panel.queue_settings.show_uid_overlay	Permitir UID na projeção de overlay
 panel.queue_settings.show_uid_call	Mostrar UID na chamada
@@ -886,7 +895,7 @@ panel.notice_settings.legend	Avisos no chat
 panel.notice_settings.joined	Avisar a posição de quem entra e o motivo de um resgate recusado
 panel.notice_settings.joined_help	Desative para que essas mensagens não apareçam no chat. Um resgate recusado continua tendo os pontos devolvidos; a pessoa só não é avisada no chat.
 panel.notice_settings.service	Avisar mudanças no atendimento: terminou, ausente, adiada ou de volta
-panel.notice_settings.service_help	O aviso sobre o próximo chega em breve.
+panel.notice_settings.service_help	O aviso de início do atendimento é sempre enviado. O aviso sobre o próximo chega em breve.
 panel.notice_settings.state	Avisar quando a fila for fechada, reaberta ou limpa
 panel.notice_settings.reordered	Avisar quem mudou de lugar quando você reordenar a fila
 panel.notice_settings.points	Contar à pessoa o que aconteceu com os pontos dela (em breve)

@@ -6,6 +6,14 @@
 
 - **2026-12-24 — correção:** A sonda do `!fila ping` deixou de contar amostras falhas como cobertura da janela: sem medição dos dois lados da janela, informa `inconclusive` em vez de `mismatch`. [RAI-156]
 
+## Mensagem de chamada localizada e anúncio de início do atendimento (OPS-14, RAI-112) — 2026-12-24
+
+- **2026-12-24 — produto:** Filas criadas sem mensagem de chamada passam a gravar o padrão localizado com o comando de presença da fila; texto vazio ou o padrão antigo (`{user}, sua vez!`) é traduzido no envio, sem gravar no banco. Iniciar um atendimento (painel/API ou chat) enfileira um único `chat.notice` `service_started` durável na transação da transição, sem chave por fila e cancelado se a entrada já saiu do atendimento; `atender` não responde mais no sucesso. Os dois formulários de fila explicam os cinco campos. Sem mudança de schema. Entrega real na Twitch não verificada. [RAI-112]
+
+## Ator na auditoria da chamada em lote (RAI-144) — 2026-12-24
+
+- **2026-12-24 — correção:** A auditoria `entry.transitioned` gravada por `callNext` agora guarda o `actorId` do operador (painel e chat), com teste de integração em PostgreSQL. [RAI-144]
+
 ## Revisão do `@qa` restaurada — 2026-12-24
 
 - **2026-12-24 — governança (proprietário):** A regra "sem gate do `@qa`" de 2026-12-23 foi um erro de registro. O `@qa` revisa todo PR com código, testes ou workflows antes do merge, sem repetir o CI; FAIL bloqueia; ressalvas não bloqueantes viram cards; a autorização permanente de merge passa a exigir também o veredito. PR só de documentação precisa apenas do CI verde.

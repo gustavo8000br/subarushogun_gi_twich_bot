@@ -161,13 +161,22 @@ panel.form.call_preview_label	Vista previa (solo ejemplo)
 panel.form.call_preview_user	Alex
 panel.form.call_preview_queue	Cola Cozy
 panel.form.call_preview_account	Streamer
-panel.form.call_preview_uid_note	El UID solo se enviará si seleccionas «Solicitar UID» arriba y después activas «Mostrar UID al llamar» en los ajustes de la cola.
+panel.form.call_preview_uid_note	El UID solo se enviará si seleccionas «Solicitar UID» arriba y después activas «Mostrar UID en la llamada» en los ajustes de la cola.
 panel.form.call_message_invalid	Usa hasta 350 caracteres en una sola línea y solo los campos admitidos indicados arriba.
 panel.dialog.close	Cerrar
 panel.queue_settings.title	Opciones de la cola
 panel.queue_settings.call_deadline	Tiempo para iniciar la atención (minutos; vacío lo desactiva)
 panel.queue_settings.call_message	Mensaje de llamada
 panel.queue_settings.call_placeholders	Campos aceptados: {user}, {queue}, {position}, {uid}, {account}.
+panel.queue_settings.call_message_legacy_note	Este es el texto predeterminado anterior (o el campo está vacío). Con este valor guardado, en el chat sale el mensaje de abajo, en el idioma actual, con el comando de presencia. Para enviar otro texto, edita el campo y guarda.
+panel.queue_settings.call_message_legacy_note_new	Este es el texto predeterminado anterior (o el campo está vacío). Si creas la cola así, en el chat sale el mensaje de abajo, en el idioma actual, con el comando de presencia. Para enviar otro texto, edita el campo.
+panel.queue_settings.call_message_effective_label	Lo que sale en el chat
+panel.queue_settings.call_token.user	@ y el usuario de la persona llamada.
+panel.queue_settings.call_token.queue	El título de la cola.
+panel.queue_settings.call_token.position	Lugar en la espera antes de la llamada (1 = primero). Sale ? si no se conoce.
+panel.queue_settings.call_token.uid	Agrega “ · UID 123456789” (escríbelo sin espacio antes). Vacío si la cola no solicita UID, si «Mostrar UID en la llamada» está desactivado o si la persona no tiene.
+panel.queue_settings.call_token.account	La etiqueta de la cuenta actual (no es la cuenta de Twitch).
+panel.queue_settings.call_message_presence_command	Comando de presencia de esta cola: {command}
 panel.queue_settings.show_uid_list	Mostrar UID en la lista del chat
 panel.queue_settings.show_uid_overlay	Permitir UID en la proyección del widget
 panel.queue_settings.show_uid_call	Mostrar UID en la llamada
@@ -886,7 +895,7 @@ panel.notice_settings.legend	Avisos en el chat
 panel.notice_settings.joined	Decir la posición al entrar y avisar por qué se rechaza un canje
 panel.notice_settings.joined_help	Desactívalo para que estos mensajes no salgan en el chat. A un canje rechazado se le siguen devolviendo los puntos; solo que la persona no recibe aviso en el chat.
 panel.notice_settings.service	Avisar cambios en la atención: terminó, ausente, aplazada o devuelta
-panel.notice_settings.service_help	El aviso sobre el siguiente llegará pronto.
+panel.notice_settings.service_help	El aviso de inicio de la atención siempre se envía. El aviso sobre el siguiente llegará pronto.
 panel.notice_settings.state	Avisar cuando la cola se cierra, reabre o vacía
 panel.notice_settings.reordered	Avisar quién cambió de lugar cuando reordenes la cola
 panel.notice_settings.points	Decir a la persona qué pasó con sus puntos (próximamente)
