@@ -2,6 +2,14 @@
 
 [Português brasileiro](docs/pt-BR/CHANGELOG_INTERNAL.md)
 
+## Flaky Compose runtime test (RAI-161) — 2026-12-24
+
+- **2026-12-24 — tests:** Cause measured: the overlay catalog cache lives 5 s and the test gave the overlay 5 s after the locale change, so its only slack was the time between filling the cache and changing the locale (about 190-340 ms locally; reproduced 64 ms over). The test now requires every read started one TTL after the change to show the new catalog, without an end-time race. The Chromium failure that followed was inherited state (`de` left as product locale); the catalog test now restores the locale and removes its `de.tsv` files even when it fails. Reproduced on 2026-12-24 with the original test and a forced failure right after the locale change: the Chromium test saw `lang=de`, heading "New queue" and only the "Create queue" button, and timed out after 20 s waiting for "Criar fila"; with the fix and the same forced failure it passed. A failing teardown does not hide the primary failure: Vitest reports both, the assertion first (checked with a throwaway probe). Documentation checked: README, `docs/` (guides, process notes, including the flaky-test note), `.env.example` comments, en/pt-BR: only this changelog pair needed an update; the 5 s TTL source of truth stays `getOverlayCatalogs` in `apps/api/src/server.mjs`, mirrored by a commented test constant. No product code, API or visible change. [RAI-161]
+
+## Catalog wiring test and fallback diagnostic (OPS-14, RAI-158) — 2026-12-24
+
+- **2026-12-24 — observability:** A failed localization of the default call message now logs `default_call_message_fallback` with a safe reason code, and tests cover the `getPanelCatalogs` wiring in `runtime.mjs`/`server.mjs`. Chat behaviour is unchanged. [RAI-158]
+
 ## Call message retry limit and localized help suffix (RAI-152) — 2026-12-24
 
 - **2026-12-24 — fix:** `chat.call` stops in outbox `failed` after 8 attempts (`lastError` keeps `chat_send_failed` or `chat_delivery_not_confirmed[:dropReasonCode]`); local limiter refusals do not end it; a thrown 429 keeps its `retryAfterSeconds` when attached (Twurple 8.2.0 does not expose it, so real thrown errors use backoff). The truncated help and `ping` suffix is localized. No schema change. Showing the failure in the panel is still pending (architecture and UX). Manuals corrected: the panel never showed this failure. [RAI-152]

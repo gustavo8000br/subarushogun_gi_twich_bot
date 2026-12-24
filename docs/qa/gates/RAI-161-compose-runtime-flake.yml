@@ -1,0 +1,24 @@
+verdict: PASS
+score: 9.0/10
+scope: 'Uncommitted RAI-161 changes: compose-runtime catalog TTL assertion, test cleanup, and internal changelog pair.'
+reviewed_revision: 'working tree; no commit'
+criteria:
+  - criterion: 'Confirm causes of both intermittent failures'
+    result: 'Confirmed with forced-failure reproduction recorded in the internal changelog: leaving the product locale as de makes Chromium see German UI and time out waiting for the Portuguese button; with cleanup the same forced failure is isolated and Chromium passes.'
+  - criterion: 'Remove millisecond-level deadline failure'
+    result: 'Addressed by bounding read start time against the cache TTL rather than asserting completion before a wall-clock deadline.'
+  - criterion: 'Isolate the following test from the first'
+    result: 'Improved with onTestFinished cleanup restoring locale and removing de.tsv files on assertion failure.'
+findings:
+  - 'The 5 s cache TTL is mirrored as a test constant, so a future server TTL change must update the test constant.'
+  - 'The forced-failure probe demonstrates teardown reports both errors with the assertion first; coverage for persistent teardown API failure remains a small gap.'
+checks:
+  - 'Reviewed Linear RAI-161 criteria and uncommitted diff.'
+  - 'git diff --check passed.'
+  - 'Reviewed internal changelog reproduction: original test plus forced failure reproduced German locale/Portuguese button timeout; fixed cleanup passed same forced failure.'
+  - 'Reviewed Vitest teardown probe: both assertion and teardown failures are reported, primary assertion first.'
+  - 'CI was not rerun, per assignment.'
+  - 'QA activation greeting command could not run because dependency execa is missing in this worktree.'
+remaining_for_10:
+  - 'Avoid duplicated TTL configuration if the server can expose a stable test contract, or add a focused drift guard.'
+  - 'Add a focused teardown API failure case proving the primary test failure remains the reported first error.'
