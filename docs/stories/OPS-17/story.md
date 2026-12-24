@@ -2,9 +2,9 @@
 
 [Português brasileiro](../../pt-BR/stories/OPS-17/story.md)
 
-**Status:** InReview — implemented on 2026-12-24; waits for the PR, CI and `@qa`.
+**Status:** Done — merged into `main` on 2026-12-24 (PR #214); `@qa` gate CONCERNS ([record](../../qa/gates/OPS-17-multilingual-viewer-chat-commands.yml)); live Twitch not verified.
 
-> **Checked on 2026-12-23:** card RAI-113 is in Backlog.
+> **Checked on 2026-12-24:** card RAI-113 is Done.
 
 **Type:** Twitch chat command behavior; persistence/schema changes require `$aiox-data-engineer` coordination.
 **Related:** [GitHub issue #73](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/73).

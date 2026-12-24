@@ -2,7 +2,9 @@
 
 [Português (pt-BR)](../../pt-BR/stories/FT-59/story.md)
 
-**Status:** Ready for review. **Card:** RAI-67 (Linear). **Source:** [UX review before bump](../OPS-15/ux-review-pre-bump.md), section 2.3; same term rule as FT-54.
+**Status:** Done — merged into `main` (PR #192). **Card:** RAI-67 (Linear). **Source:** [UX review before bump](../OPS-15/ux-review-pre-bump.md), section 2.3; same term rule as FT-54.
+
+> **Checked on 2026-12-24:** card RAI-67 is Done.
 
 ## Acceptance criteria
 

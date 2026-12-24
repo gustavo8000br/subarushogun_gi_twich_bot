@@ -2,7 +2,9 @@
 
 [Português brasileiro](../../pt-BR/stories/OPS-14/story.md)
 
-**Status:** Ready — validated by `@po` on 2026-12-24; `@architect` assessment approved on 2026-12-24; UX plan approved (9.3/10). The owner released the start without the OPS-13 OBS acceptance (O-1).
+**Status:** Done — merged into `main` on 2026-12-24 (PR #210); `@qa` gate CONCERNS ([record](../../qa/gates/OPS-14-call-message-service-start.yml)); live Twitch delivery not verified. Before that: Ready (`@po`, `@architect`, UX plan 9.3/10; the owner released the start without the OPS-13 OBS acceptance, O-1).
+
+> **Checked on 2026-12-24:** card RAI-112 is Done.
 
 **Card:** RAI-112 (migrated from [GitHub issue #65](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/65)). Priority medium; difficulty G.
 **Parent:** #94 (ROADMAP — Documentation and chat).

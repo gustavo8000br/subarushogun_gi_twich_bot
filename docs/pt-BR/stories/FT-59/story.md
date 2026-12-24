@@ -2,7 +2,9 @@
 
 [English](../../../stories/FT-59/story.md)
 
-**Status:** Ready for review. **Card:** RAI-67 (Linear). **Origem:** [revisão de UX antes do bump](../../../stories/OPS-15/ux-review-pre-bump.md), seção 2.3; mesma regra de termos da FT-54.
+**Status:** Done — mesclada na `main` (PR #192). **Card:** RAI-67 (Linear). **Origem:** [revisão de UX antes do bump](../../../stories/OPS-15/ux-review-pre-bump.md), seção 2.3; mesma regra de termos da FT-54.
+
+> **Conferido em 2026-12-24:** o card RAI-67 está em Done.
 
 ## Critérios de aceite
 
