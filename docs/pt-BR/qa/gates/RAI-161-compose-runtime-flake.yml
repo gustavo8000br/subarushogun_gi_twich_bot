@@ -1,0 +1,24 @@
+veredito: PASS
+nota: 9,0/10
+escopo: 'Mudanças sem commit de RAI-161: asserção TTL do catálogo em compose-runtime, limpeza do teste e par de changelog interno.'
+revisao: 'working tree; sem commit'
+criterios:
+  - criterio: 'Confirmar as causas das duas falhas intermitentes'
+    resultado: 'Confirmado por reprodução com falha forçada registrada no changelog interno: deixar o idioma do produto como de faz o Chromium ver a interface alemã e expirar aguardando o botão em português; com a limpeza, a mesma falha forçada fica isolada e o Chromium passa.'
+  - criterio: 'Remover a falha de prazo por milissegundos'
+    resultado: 'Atendido pela verificação do início da leitura contra o TTL do cache, em vez da asserção de conclusão antes de um prazo de relógio.'
+  - criterio: 'Isolar o teste seguinte do primeiro'
+    resultado: 'Melhorado com limpeza via onTestFinished, restaurando o idioma e removendo arquivos de.tsv quando uma asserção falha.'
+constatacoes:
+  - 'O TTL de cache de 5 s é espelhado como constante de teste; uma futura mudança no TTL do servidor também precisa atualizar a constante do teste.'
+  - 'A sonda de falha forçada demonstra que o teardown reporta os dois erros com a asserção primeiro; ainda falta uma pequena cobertura de falha persistente da API durante a limpeza.'
+verificacoes:
+  - 'Critérios do Linear RAI-161 e diff sem commit revisados.'
+  - 'git diff --check passou.'
+  - 'Reprodução do changelog interno revisada: teste original com falha forçada reproduziu idioma alemão/timeout do botão em português; a limpeza corrigida passou com a mesma falha forçada.'
+  - 'Sonda do teardown do Vitest revisada: as falhas da asserção e da limpeza são ambas reportadas, com a asserção primária primeiro.'
+  - 'CI não foi repetido, conforme pedido.'
+  - 'O comando de saudação do QA não pôde executar porque falta a dependência execa nesta worktree.'
+para_10:
+  - 'Evitar TTL duplicado se o servidor puder expor um contrato estável de teste, ou adicionar uma verificação focada contra divergência.'
+  - 'Adicionar um caso focado de falha da API no teardown que prove que a falha primária do teste continua sendo reportada primeiro.'

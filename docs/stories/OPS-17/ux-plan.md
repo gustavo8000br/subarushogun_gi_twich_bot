@@ -33,7 +33,7 @@ One `<table>` with a `<caption>` (may be visually hidden), columns **Action · P
 
 - The table keeps table semantics. Its wrapper is `role="region"`, `aria-labelledby` the `<caption>`, `tabindex="0"`, `overflow-x:auto`; the table has `min-width: 34rem`, so the region does scroll on narrow screens. It uses the existing `:focus-visible` outline. The page itself never scrolls sideways (checked at 320, 620 and 850 px).
 - `<summary>` target at least 44 px high; native keyboard behaviour; no scripted open state, no live region, no animation.
-- Text contrast uses existing tokens (`--text`, `--muted`, `--surface`); text on the tint must keep 4.5:1 (to be measured).
+- Text contrast uses existing tokens (`--text`, `--muted`, `--surface`); text on the tint must keep 4.5:1. **Measured on 2026-12-24 (RAI-159): 15.28:1** (`#f2f1f8` on `#191b25`), passes.
 - The `<caption>` is hidden with a visually-hidden utility with the same declarations as `.widget-link-visually-hidden`.
 - Changing the panel language updates labels and the marked column without reloading.
 
