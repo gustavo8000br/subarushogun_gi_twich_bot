@@ -1,0 +1,13 @@
+schema: 1
+story: 'OPS-30'
+story_title: 'Browser-only failure artifacts (AC 4, PR #205)'
+gate: CONCERNS
+status_reason: 'Artifacts and job log are sanitized and CI is green; hung-page capture, screenshot redaction gaps and missing capture behaviour test remain (non-blocking).'
+reviewer: 'Quinn (Test Architect)'
+updated: '2026-12-24T00:00:00Z'
+reviewed_commit: '1ba44f64c426b99e8c9069099363f012a8898a5c'
+top_issues:
+  - { id: 'TEST-001', severity: medium, finding: 'browser-failure-capture.mjs:26 evaluate without timeout can keep the script alive' }
+  - { id: 'SEC-001', severity: low, finding: 'screenshot redaction misses split text nodes, attributes and shadow DOM' }
+  - { id: 'TEST-002', severity: low, finding: 'no behaviour test for the capture module; upload never observed' }
+waiver: { active: false }
