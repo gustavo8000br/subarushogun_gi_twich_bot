@@ -33,7 +33,7 @@ Uma `<table>` com `<caption>` (pode ficar visualmente oculta), colunas **Ação 
 
 - A tabela mantém a semântica de tabela. O contêiner é `role="region"`, `aria-labelledby` para o `<caption>`, `tabindex="0"`, `overflow-x:auto`; a tabela tem `min-width: 34rem`, para a região de fato rolar em telas estreitas. Usa o contorno `:focus-visible` existente. A página nunca rola para o lado (conferir em 320, 620 e 850 px).
 - `<summary>` com pelo menos 44 px de altura; teclado nativo; sem estado de abertura por script, sem região viva, sem animação.
-- O contraste usa os tokens existentes (`--text`, `--muted`, `--surface`); o texto sobre o destaque precisa manter 4,5:1 (a medir).
+- O contraste usa os tokens existentes (`--text`, `--muted`, `--surface`); o texto sobre o destaque precisa manter 4,5:1. **Medido em 2026-12-24 (RAI-159): 15,28:1** (`#f2f1f8` sobre `#191b25`), aprovado.
 - O `<caption>` é ocultado com um utilitário de texto visualmente oculto, com as mesmas declarações de `.widget-link-visually-hidden`.
 - Trocar o idioma do painel atualiza rótulos e coluna marcada sem recarregar.
 

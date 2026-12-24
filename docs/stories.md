@@ -64,7 +64,7 @@ Since 2026-12-23 stories are tracked in Linear ([linear-tracking](process/linear
 |---|---|---|---|---|
 | OPS-25 | Validate the account widget on the Next overlay (native OBS) | [#109](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/109) | Draft | [OPS-25](stories/OPS-25/story.md) |
 | OPS-26 | System chat commands: `ping` with real latency, then `status` | [#108](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/108) | Draft; the real `ping` slice is on `main` (PR #101), `status` remains | [OPS-26](stories/OPS-26/story.md) |
-| OPS-20 | Choose who is eligible for point refunds | [#76](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/76) | Draft (refined) | [OPS-20](stories/OPS-20/story.md) |
+| OPS-20 | Choose who is eligible for point refunds | [#76](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/76) | Superseded by OPS-31 (not implemented, D-31-9) | [OPS-20](stories/OPS-20/story.md) |
 | OPS-28 | Widen the OpenGrep static-scan rules | [#107](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/107) | Draft | [OPS-28](stories/OPS-28/story.md) |
 | OPS-29 | Clean install in CI on Linux, macOS and Windows | [#106](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/106) | Draft | [OPS-29](stories/OPS-29/story.md) |
 | OPS-30 | CI job for the browser E2E scripts | [#105](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/105) | Draft; `browser-only.yml` already runs the scripts (non-blocking) | [OPS-30](stories/OPS-30/story.md) |
