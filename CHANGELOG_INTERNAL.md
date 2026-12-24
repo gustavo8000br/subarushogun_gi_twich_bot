@@ -2,6 +2,10 @@
 
 [Português brasileiro](docs/pt-BR/CHANGELOG_INTERNAL.md)
 
+## Batch call audit actor (RAI-144) — 2026-12-24
+
+- **2026-12-24 — fix:** The `entry.transitioned` audit written by `callNext` now stores the operator `actorId` (panel and chat), with a PostgreSQL integration test. [RAI-144]
+
 ## Browser-only failure artifacts (RAI-51) — 2026-12-24
 
 - **2026-12-24 — CI:** A failed browser-only job now uploads redacted logs and screenshots (3-day retention) without capability links or secrets (OPS-30, AC 4).

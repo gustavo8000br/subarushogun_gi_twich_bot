@@ -2,6 +2,10 @@
 
 [English](../../CHANGELOG_INTERNAL.md)
 
+## Ator na auditoria da chamada em lote (RAI-144) — 2026-12-24
+
+- **2026-12-24 — correção:** A auditoria `entry.transitioned` gravada por `callNext` agora guarda o `actorId` do operador (painel e chat), com teste de integração em PostgreSQL. [RAI-144]
+
 ## Artefatos das falhas browser-only (RAI-51) — 2026-12-24
 
 - **2026-12-24 — CI:** Um job browser-only com falha agora publica logs e screenshots redigidos (retenção de 3 dias), sem links de capacidade nem segredos (OPS-30, AC 4).
