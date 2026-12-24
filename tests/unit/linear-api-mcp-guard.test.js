@@ -105,14 +105,9 @@ describe('git-authority-guard: Linear MCP tools', () => {
     expect(run(tool, { command: 'git push' }, 'aiox-dev')).toBeNull();
   });
 
-  it('is wired in the project settings for Linear MCP tool names', () => {
+  it('is not wired in the project settings (guard off, owner 2026-12-23)', () => {
     const settings = JSON.parse(readFileSync(join(root, '.claude/settings.json'), 'utf8'));
-    const entry = settings.hooks.PreToolUse.find((item) => item.matcher.startsWith('mcp__'));
-    const matcher = new RegExp(entry.matcher);
-    for (const tool of ['mcp__linear__save_issue', 'mcp__claude_ai_Linear__save_comment', 'mcp__gateway__linear_create_issue']) {
-      expect(tool).toMatch(matcher);
-    }
-    expect(entry.hooks[0].command).toContain('git-authority-guard.cjs');
+    expect(settings.hooks).toBeUndefined();
   });
 
   it('denies a subagent through the real hook process', () => {

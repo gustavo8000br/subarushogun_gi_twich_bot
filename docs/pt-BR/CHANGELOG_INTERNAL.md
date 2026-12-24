@@ -2,6 +2,10 @@
 
 [English](../../CHANGELOG_INTERNAL.md)
 
+## Guarda-corpo de Git desligado — 2026-12-24
+
+- **2026-12-24 — governança (proprietário):** O guarda-corpo de Git está desligado por completo: nem as configurações do projeto nem os agentes o ligam, e os agentes de leitura mantêm o guarda somente leitura; a divisão de papéis segue como regra escrita e cada agente fica no seu papel AIOX.
+
 ## Guarda-corpo de Git sem confirmações — 2026-12-24
 
 - **2026-12-24 — governança (proprietário):** O guarda-corpo de Git não pede mais confirmação; comandos destrutivos e subagentes que não são o @devops seguem bloqueados.

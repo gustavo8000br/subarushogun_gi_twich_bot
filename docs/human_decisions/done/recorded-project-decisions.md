@@ -69,3 +69,12 @@ Recorded from the owner's pop-up answer, confirmed; rule text: `AGENTS.md`, "Gua
 
 - **Git guard:** it no longer asks for confirmation, on `main` included. The main session and `@devops` pass; subagents other than `@devops` stay blocked and destructive commands stay denied.
 - **Unchanged:** merge, tag, release and deletion remain subject to the written rules.
+
+## Owner decisions recorded on 2026-12-23 (Git guard turned off; agent roles)
+
+Recorded from the owner's pop-up answer and messages; rule text: `AGENTS.md`, "Guarda-corpo versionado" and "Cada agente no seu papel". Supersedes the "Git guard without prompts" record above.
+
+- **Git guard:** turned off; both `PreToolUse` entries left `.claude/settings.json`. The owner accepted that commit and push become possible for any agent; what remains is `permissions.deny` and the protection of `main` on GitHub. The script stays in the repository.
+- **Scope:** turned off completely (owner's choice): the agent frontmatter in `.claude/agents/` no longer wires it either. The three read agents keep `read-only-bash-guard.cjs`.
+- **Roles:** "cada agente deve seguir exatamente o que o AIOX foi programado". Each agent follows its AIOX definition and never takes another agent's role. `@devops` does only Git, PR, CI, merge, release and Linear (and changelog conflicts, keeping both entries); code, tests, documentation, changelog text and decision records belong to `@dev` or the owning agent. If CI or review asks for a change, `@devops` reports and stops.
+- **Open point:** the AIOX definition of `@devops` includes changelog generation on release, which differs from the rule above.

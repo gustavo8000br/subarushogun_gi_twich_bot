@@ -2,6 +2,10 @@
 
 [Português brasileiro](docs/pt-BR/CHANGELOG_INTERNAL.md)
 
+## Git guard turned off — 2026-12-24
+
+- **2026-12-24 — governance (owner):** The Git guard is turned off completely: neither the project settings nor any agent wires it, and the read agents keep the read-only guard; role separation stays as a written rule, and each agent keeps to its own AIOX role.
+
 ## Git guard without confirmations — 2026-12-24
 
 - **2026-12-24 — governance (owner):** The Git guard no longer asks for confirmation; destructive commands and non-devops subagents stay blocked.

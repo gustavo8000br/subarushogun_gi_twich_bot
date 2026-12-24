@@ -69,3 +69,12 @@ Registradas a partir da resposta do dono no pop-up, confirmada; texto da regra: 
 
 - **Guarda-corpo de Git:** não pede mais confirmação, também na `main`. A sessão principal e o `@devops` passam; os subagentes que não são o `@devops` continuam bloqueados e os comandos destrutivos negados.
 - **Sem mudança:** merge, tag, release e apagamento seguem sujeitos às regras escritas.
+
+## Decisões do dono registradas em 2026-12-23 (guarda-corpo de Git desligado; papéis dos agentes)
+
+Registradas a partir da resposta no pop-up e das mensagens do dono; texto da regra: `AGENTS.md`, "Guarda-corpo versionado" e "Cada agente no seu papel". Substitui o registro "guarda-corpo de Git sem confirmação" acima.
+
+- **Guarda-corpo de Git:** desligado; as duas entradas `PreToolUse` saíram de `.claude/settings.json`. O dono aceitou que commit e push passam a ser possíveis por qualquer agente; restam o `permissions.deny` e a proteção da `main` no GitHub. O script fica no repositório.
+- **Alcance:** desligado por completo (escolha do dono): o frontmatter dos agentes em `.claude/agents/` também não o liga. Os três agentes de leitura mantêm o `read-only-bash-guard.cjs`.
+- **Papéis:** "cada agente deve seguir exatamente o que o AIOX foi programado". Cada agente segue a sua definição AIOX e não assume o papel de outro. O `@devops` faz só Git, PR, CI, merge, release e Linear (e conflito de changelog, preservando as duas entradas); código, testes, documentação, texto de changelog e registro de decisões são do `@dev` ou do agente dono. Se o CI ou a revisão pedirem mudança, o `@devops` relata e para.
+- **Ponto em aberto:** a definição AIOX do `@devops` inclui gerar changelog no release, o que diverge da regra acima.

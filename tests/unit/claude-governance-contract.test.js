@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
@@ -13,7 +13,6 @@ const listField = (block, key) => {
   return match ? match[1].split('\n').map((line) => line.replace(/^\s*-\s*/, '').trim()).filter(Boolean) : [];
 };
 const READ_AGENTS = { 'aiox-search.md': 'search', 'aiox-grep.md': 'grep', 'aiox-audit.md': 'audit' };
-const PROJECT_GUARD = '$CLAUDE_PROJECT_DIR/.claude/hooks/git-authority-guard.cjs';
 
 describe('.claude agents contract', () => {
   it('has the ten AIOX agents plus the three read agents', () => {
@@ -48,7 +47,7 @@ describe('.claude agents contract', () => {
       }
       expect(block, name).not.toMatch(/^memory:/m);
       expect(block, name).toContain(`read-only-bash-guard.cjs" --role=${role}`);
-      expect(block, name).toContain('git-authority-guard.cjs');
+      expect(block, name).not.toContain('git-authority-guard');
       expect(field(block, 'maxTurns'), name).toMatch(/^\d+$/);
     }
   });
@@ -62,10 +61,10 @@ describe('.claude agents contract', () => {
     expect(audit).toContain('STALE');
   });
 
-  it('wires every agent to the project guard and never to the framework copy', () => {
+  it('wires no agent to the Git guard (off, owner 2026-12-23) nor to the framework copy', () => {
     for (const name of agentFiles) {
       const text = read(`.claude/agents/${name}`);
-      expect(text, name).toContain(PROJECT_GUARD);
+      expect(text, name).not.toContain('git-authority-guard');
       expect(text, name).not.toContain('enforce-git-push-authority');
       expect(text, name).not.toContain('the lead handles git');
     }
@@ -88,11 +87,12 @@ describe('.claude agents contract', () => {
 describe('.claude settings and hooks contract', () => {
   const settings = JSON.parse(read('.claude/settings.json'));
 
-  it('wires the project guard on Bash and on writes, with the project dir variable', () => {
-    const entry = settings.hooks.PreToolUse.find((item) => item.matcher.includes('Bash'));
-    expect(entry.matcher).toBe('Bash|Write|Edit|MultiEdit|NotebookEdit');
-    expect(entry.hooks[0].command).toBe('node "$CLAUDE_PROJECT_DIR/.claude/hooks/git-authority-guard.cjs"');
-    expect(entry.hooks[0].type).toBe('command');
+  it('keeps the Git guard off in the project settings, with the script kept (owner, 2026-12-23)', () => {
+    expect(settings.hooks).toBeUndefined();
+    expect(JSON.stringify(settings)).not.toContain('git-authority-guard');
+    expect(existsSync(new URL('../../.claude/hooks/git-authority-guard.cjs', import.meta.url))).toBe(true);
+    expect(read('AGENTS.md')).toContain('Guarda-corpo versionado: desligado');
+    expect(read('AGENTS.md')).toContain('Cada agente no seu papel');
   });
 
   it('denies destructive Git commands and secret reads for everyone', () => {
@@ -232,10 +232,10 @@ describe('governance hardening contract (audit F7-F15)', () => {
     }
     expect(readme).not.toMatch(/read-protection\.py|sql-governance\.py|mind-clone-governance\.py/);
     const settings = JSON.parse(read('.claude/settings.json'));
-    expect(Object.keys(settings.hooks)).toEqual(['PreToolUse']);
+    expect(settings.hooks).toBeUndefined();
     // The old owner hook is documented but must not be wired in the project settings.
     expect(JSON.stringify(settings)).not.toContain('enforce-git-push-authority');
-    expect(JSON.stringify(settings)).toContain('git-authority-guard.cjs');
+    expect(readme).toContain('Guarda-corpo desligado');
   });
 
   it('records the precedence of AGENTS.md and the frameworkProtection divergence in .claude/CLAUDE.md', () => {

@@ -10,16 +10,31 @@ Regras normativas: `AGENTS.md` ("Git e commits", "Guarda-corpo versionado",
 
 | Arquivo | Papel | Ligado onde |
 |---|---|---|
-| `git-authority-guard.cjs` | Autoridade de Git/GitHub e escrita dos arquivos de governança | `.claude/settings.json` (`PreToolUse`, matcher `Bash\|Write\|Edit\|MultiEdit\|NotebookEdit`) e no frontmatter de todos os agentes em `.claude/agents/` |
+| `git-authority-guard.cjs` | Autoridade de Git/GitHub e escrita dos arquivos de governança | **Desligado por completo** desde 2026-12-23: nem `.claude/settings.json` nem `.claude/agents/` o ligam |
 | `read-only-bash-guard.cjs` | Allowlist de `Bash` somente leitura | Frontmatter de `aiox-search` (`--role=search`), `aiox-grep` (`--role=grep`) e `aiox-audit` (`--role=audit`) |
 | `lib/shell-words.cjs` | Tokenizador de comandos usado pelos dois hooks acima | Biblioteca, sem registro próprio |
 | `enforce-git-push-authority.cjs` | Cópia do template do framework | **Não está ligado** aqui; o frontmatter dos agentes não o referencia (um teste de contrato garante) |
 | `synapse-engine.cjs`, `synapse-wrapper.cjs`, `precompact-wrapper.cjs` | Hooks do template do framework (contexto SYNAPSE e digest de compactação) | **Não estão registrados** em `.claude/settings.json` |
 
-`.claude/settings.json` registra um único hook: o `git-authority-guard.cjs`
-em `PreToolUse`. Além disso mantém `permissions.deny` para força, `reset
---hard`, `clean -f`, `filter-branch`, `gh repo delete`, `gh release delete` e
-leituras de `.env*`, `runtime-secrets/`, `backups/`, `data/`, `*.pem`, `*.key`.
+## Guarda-corpo desligado (proprietário, 2026-12-23)
+
+`.claude/settings.json` não registra nenhum hook: as duas entradas `PreToolUse`
+do `git-authority-guard.cjs` (`Bash`/escrita e Linear) foram retiradas. Commit,
+push e escrita nos arquivos de governança passam a ser tecnicamente possíveis a
+qualquer agente; a divisão de papéis (só o `@devops` faz Git e escreve no
+Linear) continua como regra escrita no `AGENTS.md`. Continuam o
+`permissions.deny` para força, `reset --hard`, `clean -f`, `filter-branch`,
+`gh repo delete`, `gh release delete` e leituras de `.env*`, `runtime-secrets/`,
+`backups/`, `data/`, `*.pem`, `*.key`, a proteção da `main` no GitHub e o CI.
+
+Nenhum agente em `.claude/agents/` o liga no frontmatter. Os três agentes de
+leitura mantêm o `read-only-bash-guard.cjs`. Para religar, devolva a
+`.claude/settings.json` as duas entradas `PreToolUse` com o comando
+`node "$CLAUDE_PROJECT_DIR/.claude/hooks/git-authority-guard.cjs"`, matchers
+`Bash|Write|Edit|MultiEdit|NotebookEdit` e `mcp__.*[Ll][Ii][Nn][Ee][Aa][Rr].*`,
+e a mesma entrada (matcher `Bash`) ao frontmatter dos agentes.
+
+As seções abaixo descrevem o que o script faz **quando ligado**.
 
 ## `git-authority-guard.cjs`: classes e decisões
 
@@ -88,7 +103,8 @@ O que o hook antigo aceita e recusa:
   por prefixo `AIOX_ACTIVE_AGENT=devops` no próprio comando ou por arquivos-ponte
   (`.aiox/active-agent*`). A identidade é cooperativa: qualquer processo do
   espaço de trabalho a define.
-- Roda **junto** com o `git-authority-guard.cjs`; vale o mais restritivo.
+- Onde existir, é o único hook de Git na sessão principal; o
+  `git-authority-guard.cjs` está desligado.
 
 Retirar ou trocar esse hook é decisão e passo do dono; nenhum agente edita o
 `settings.local.json`. Enquanto ele existir, escreva textos que contenham esses
@@ -107,16 +123,16 @@ classe U.
 ## `bypassPermissions` e a pendência V-HOOK
 
 Os dez agentes AIOX de escrita usam `permissionMode: bypassPermissions`; os
-três agentes de leitura usam `plan`. Presume-se que hooks `PreToolUse` também
-rodam sob `bypassPermissions`, mas isso **não foi comprovado nesta instalação**:
-é a verificação V-HOOK, do orquestrador, em sessão real. Estado: mantido, não
-comprovado.
+três agentes de leitura usam `plan`. Desde 2026-12-23 só os agentes de leitura
+têm hook `PreToolUse` (o `read-only-bash-guard.cjs`). A prova de que o hook roda
+e bloqueia numa sessão real do Claude Code (V-HOOK) **não foi obtida nesta
+instalação**.
 
 ## Divergência de configuração
 
 `.aiox-core/core-config.yaml` tem `boundary.frameworkProtection: false` neste
 projeto. As regras de negação L1/L2 do framework descritas em `.claude/CLAUDE.md`
-**não estão ativas**; a proteção vem dos hooks acima, de `permissions.deny` e
+**não estão ativas**; a proteção vem de `permissions.deny`, da `main` protegida e
 do CI no PR.
 
 ## Entrada e saída dos hooks
