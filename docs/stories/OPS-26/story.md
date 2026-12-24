@@ -2,7 +2,7 @@
 
 [Português (pt-BR)](../../pt-BR/stories/OPS-26/story.md)
 
-**Status:** Draft (drafted by `@sm` on 2026-10-27; not yet validated by `@po`). **Issue:** pending (`@devops` creates it when the story is ready; no issue comments).
+**Status:** Ready for slice B, `!fila status` (`@po` GO 2026-12-24, 9/10); `@architect`, `@ux-design-expert` and `@qa` gates pending before `@dev`. **Card:** Linear RAI-126 (former issue #108).
 
 > **Checked on 2026-12-23:** card RAI-126 is in Backlog. Slice A (real `ping`, D-8) is on `main` (`e4c8fef`, PR #101); the `status` part remains.
 
@@ -115,6 +115,15 @@ The streamer sees a truthful latency and the whole bot status inside the chat, a
 6. Static analysis: `npm run review:static` in the gates. PASS.
 - Result: ready for `@po`. The field list of `status` is a proposal marked as such; nothing else was invented.
 
+## PO validation, slice B (2026-12-24)
+
+**GO 9/10** for slice B (`status`; AC 5-9, and AC 7-8 for `status`). Slice A is on `main` (PR #101); AC 9 (live) stays with the owner. The 2026-10-28 GO ([po-validation.md](po-validation.md)) is kept; this one re-checks what changed.
+
+- Met: ST-01 (the Next panel is on `main`); the card exists; the parser only needs the word `status` under `!fila` and a catalog entry `global:queue:status` with the existing `fixed('streamer')` permission.
+- Points lost: dependencies (the source of each field is not defined until `@architect`); alignment (the story still names the `0.4.0-beta`, already versioned without `status`; it ships in the next version).
+- **Missing before `@dev`:** `@architect` (data source of each field: rewards, uptime, connections, latency through the shared probe, queues, pending and `needs_review`); `@ux-design-expert` (wording and format, >= 9.0, three languages, 500-character limit); `@qa` test plan. `@data-engineer`: only if `@architect` needs a new query.
+- No owner decision is pending.
+
 ## File List
 
 - `docs/stories/OPS-26/story.md` (new)
@@ -132,3 +141,4 @@ The streamer sees a truthful latency and the whole bot status inside the chat, a
 - 2026-10-30 — `@sm` (River): recorded that inventory items TS-13 and TS-14 are part of this story (owner-approved merge); no AC, scope or status change.
 - 2026-11-05 — `@po` (Pax): by owner decision the defect D-8 enters before the 0.3.0-beta bump as **slice A (`ping` only)**; the ST-01 dependency is lifted for this slice; `status` (AC 5-6) stays Draft after the bump. Cause of D-8 found by reading the code (the chat reads a passive `/health` snapshot that is `null` after 60 s without a `/health` request); measurement, ACs AC-D8-1..9 and order in [`po-validation-bugs-pre-bump.md`](../OPS-15/po-validation-bugs-pre-bump.md). GO 9.0/10. Status stays Draft (no issue yet).
 - 2026-11-05 — `@dev` (Dex): slice A (D-8 `ping`) implemented test-first with the shared probe (30 s success, 5 s failure, 5 s limit, `performance.now()`); `status` stays Draft. Status unchanged.
+- 2026-12-24 — `@po` (Pax): slice B validated (see "PO validation, slice B"). Status Draft → Ready.

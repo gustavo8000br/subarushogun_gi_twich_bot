@@ -2,7 +2,7 @@
 
 [English](../../../stories/OPS-26/story.md)
 
-**Status:** Draft (redigida pelo `@sm` em 2026-10-27; ainda não validada pelo `@po`). **Issue:** pendente (o `@devops` cria quando a story ficar pronta; sem comentários em issues).
+**Status:** Pronta para a fatia B, `!fila status` (GO do `@po` em 2026-12-24, 9/10); gates do `@architect`, `@ux-design-expert` e `@qa` pendentes antes do `@dev`. **Card:** Linear RAI-126 (antiga issue #108).
 
 > **Conferido em 2026-12-23:** o card RAI-126 está em Backlog. A fatia A (`ping` real, D-8) está na `main` (`e4c8fef`, PR #101); a parte do `status` continua aberta.
 
@@ -115,6 +115,15 @@ O streamer vê uma latência verdadeira e o status completo do bot dentro do cha
 6. Análise estática: `npm run review:static` nos gates. PASS.
 - Resultado: pronta para o `@po`. A lista de campos do `status` é uma proposta marcada como tal; nada além disso foi inventado.
 
+## Validação do PO, fatia B (2026-12-24)
+
+**GO 9/10** para a fatia B (`status`; AC 5-9, e AC 7-8 quanto ao `status`). A fatia A está na `main` (PR #101); o AC 9 (ao vivo) continua com o proprietário. O GO de 2026-10-28 ([po-validation.md](po-validation.md)) é mantido; esta validação confere o que mudou.
+
+- Atendido: ST-01 (o painel Next está na `main`); o card existe; o parser só precisa da palavra `status` sob `!fila` e de uma entrada `global:queue:status` no catálogo, com a permissão `fixed('streamer')` já existente.
+- Pontos perdidos: dependências (a fonte de cada campo não está definida até o `@architect`); alinhamento (a story ainda cita a `0.4.0-beta`, já versionada sem o `status`; ele sai na próxima versão).
+- **Falta antes do `@dev`:** `@architect` (fonte de cada campo: recompensas, uptime, conexões, latência pela sondagem compartilhada, filas, pendências e `needs_review`); `@ux-design-expert` (texto e formato, >= 9,0, três idiomas, limite de 500 caracteres); plano de testes do `@qa`. `@data-engineer`: só se o `@architect` precisar de consulta nova.
+- Nenhuma decisão do proprietário pendente.
+
 ## File List
 
 - `docs/stories/OPS-26/story.md` (nova)
@@ -132,3 +141,4 @@ O streamer vê uma latência verdadeira e o status completo do bot dentro do cha
 - 2026-10-30 — `@sm` (River): registrado que os itens TS-13 e TS-14 do inventário fazem parte desta story (fusão aprovada pelo proprietário); sem mudança de CA, escopo nem status.
 - 2026-11-05 — `@po` (Pax): por decisão do dono o defeito D-8 entra antes do bump 0.3.0-beta como **fatia A (só o `ping`)**; a dependência da ST-01 é suspensa para esta fatia; o `status` (CA 5-6) continua Rascunho depois do bump. Causa da D-8 achada lendo o código (o chat lê um retrato passivo do `/health` que é `null` após 60 s sem consulta ao `/health`); medição, CAs CA-D8-1..9 e ordem em [`po-validation-bugs-pre-bump.md`](../../../pt-BR/stories/OPS-15/po-validation-bugs-pre-bump.md). GO 9,0/10. Status continua Rascunho (ainda sem issue).
 - 2026-11-05 — `@dev` (Dex): fatia A (D-8 `ping`) implementada test-first com a sonda compartilhada (30 s sucesso, 5 s falha, limite de 5 s, `performance.now()`); `status` continua Draft. Status inalterado.
+- 2026-12-24 — `@po` (Pax): fatia B validada (ver "Validação do PO, fatia B"). Status Draft → Ready.

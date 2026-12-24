@@ -2,7 +2,7 @@
 
 [Português (pt-BR)](../../pt-BR/stories/OPS-28/story.md)
 
-**Status:** Draft (drafted by `@sm` on 2026-11-04; not yet validated by `@po`). **Issue:** [#107](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/107) (created by `@devops` before 2026-11-05 from [improvement-issue-bodies-2026-11-04.md](../../process/improvement-issue-bodies-2026-11-04.md); no issue comments).
+**Status:** Ready (`@po` GO 2026-12-24, 9/10); `@architect` and `@qa` gates pending before `@dev`. Drafted by `@sm` on 2026-11-04. **Issue:** [#107](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/107) (created by `@devops` before 2026-11-05 from [improvement-issue-bodies-2026-11-04.md](../../process/improvement-issue-bodies-2026-11-04.md); no issue comments).
 
 > **Checked on 2026-12-23:** card RAI-55 is in Backlog; `.opengrep/rules.yml` has three rules.
 
@@ -112,6 +112,16 @@ Current score (Orion's estimate): **4.0**. Target: **9.5**. The `@qa` attests th
 6. Static analysis: `npm run review:static` is the subject and a gate. PASS.
 - Result: ready for `@po`. No rule text was invented; rule patterns are for `@dev` to write test-first.
 
+## PO validation (2026-12-24, RAI-56 and RAI-57)
+
+**GO 9/10.** Points 1-4 and 6-9 met. Half a point off on dependencies (owner of the secret family list not named) and on alignment (the Problem section counts two rules; there are three, including `financial-intent-single-writer`, which gets no new fixtures from this story).
+
+- Order: FT-47 (RAI-56) before FT-48 (RAI-57). The OPS-27 core (`apps/infra/src/leak-check.mjs`) is on `main`.
+- Current tree: `apps/api` and `apps/worker` use raw Prisma queries in many places, so the raw SQL rule must accept the parameterized tagged template (negative fixture, AC 1). No product JSX uses `dangerouslySetInnerHTML`.
+- UX and `@data-engineer`: not applicable (confirmed). The card exists, so the "`@devops` creates the issue" gate is met.
+- **Missing before `@dev`:** `@architect` (rule-test mechanism, rule list against real constructs, owner of the secret families, shared with OPS-27); `@qa` test plan.
+- No owner decision is pending.
+
 ## File List
 
 - `docs/stories/OPS-28/story.md` (new)
@@ -124,3 +134,4 @@ Implementation files will be listed here by `@dev` after the gates.
 ## Change Log
 
 - 2026-11-04 — `@sm` (River): story drafted from idea #4 of the improvement survey. Status Draft. Slices FT-47 and FT-48 registered.
+- 2026-12-24 — `@po` (Pax): validated, GO 9/10. Status Draft → Ready.

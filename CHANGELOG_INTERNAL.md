@@ -2,6 +2,10 @@
 
 [Português brasileiro](docs/pt-BR/CHANGELOG_INTERNAL.md)
 
+## `@po` validation: chat `status`, error codes and OpenGrep rules (C3) — 2026-12-24
+
+- **2026-12-24 — documentation:** `@po` GO recorded for OPS-26 slice B (`!fila status`), OPS-21 slices 1-2 (re-check) and OPS-28, with what each still needs from other roles; story index updated. Documentation checked: the three stories, the story index and both changelogs (en/pt-BR) updated; README, manual, guides and `.env.example`: nothing to update, no product change. [RAI-126, RAI-34, RAI-56, RAI-57]
+
 ## Default call message: logger safety and wiring test (OPS-14, RAI-163) — 2026-12-24
 
 - **2026-12-24 — fix:** A throwing logger no longer blocks the default call sentence. The `server.mjs` catalog wiring is now tested by running the module with stubbed edges instead of matching its source. No visible change. [RAI-163]

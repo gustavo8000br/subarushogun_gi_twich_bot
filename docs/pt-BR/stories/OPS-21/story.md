@@ -170,3 +170,11 @@ Nota atual (estimativa do Orion): **5,5**. Meta: **9,5**. Esta seção não acre
 - `docs/pt-BR/stories.md` (entrada no índice)
 
 Os arquivos de implementação serão listados aqui pelo `@dev` após os gates.
+
+## Reconferência do PO, fatias 1 e 2 (2026-12-24, RAI-34)
+
+**GO** para as fatias 1 (AC 1-7) e 2 (AC 8-11); o status continua Pronta. O defeito S-14 ainda está no código (`apps/api/src/http/local-session.mjs` linhas 56 e 59; `apps/api/src/http/queue-routes.mjs` linha 226). Duas PRs: (1) endereço com `?` e códigos de sessão/idempotência; (2) códigos das demais rotas. O painel vanilla não existe mais, então as menções a ele nos AC 32 e 35 não se aplicam a estas fatias.
+
+- **Falta antes do `@dev`:** plano de testes do `@qa` (as duas fatias).
+- **Falta antes do merge da fatia 2:** revisão do `@ux-design-expert` do texto novo dos catálogos (AC 9); até lá os códigos novos podem cair em `panel.error.generic`.
+- Não precisa de novo parecer do `@architect` nem do `@data-engineer`; nenhuma decisão do proprietário pendente nestas fatias.

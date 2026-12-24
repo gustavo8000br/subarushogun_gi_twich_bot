@@ -2,7 +2,7 @@
 
 [English](../../../stories/OPS-28/story.md)
 
-**Status:** Draft (redigida pelo `@sm` em 2026-11-04; ainda não validada pelo `@po`). **Issue:** [#107](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/107) (criada pelo `@devops` antes de 2026-11-05 a partir de [improvement-issue-bodies-2026-11-04.md](../../process/improvement-issue-bodies-2026-11-04.md); sem comentários em issues).
+**Status:** Pronta (GO do `@po` em 2026-12-24, 9/10); gates do `@architect` e `@qa` pendentes antes do `@dev`. Redigida pelo `@sm` em 2026-11-04. **Issue:** [#107](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/107) (criada pelo `@devops` antes de 2026-11-05 a partir de [improvement-issue-bodies-2026-11-04.md](../../process/improvement-issue-bodies-2026-11-04.md); sem comentários em issues).
 
 > **Conferido em 2026-12-23:** o card RAI-55 está em Backlog; `.opengrep/rules.yml` tem três regras.
 
@@ -112,6 +112,16 @@ Nota atual (estimativa do Orion): **4,0**. Meta: **9,5**. O `@qa` atesta a nota 
 6. Análise estática: `npm run review:static` é o assunto e um gate. PASS.
 - Resultado: pronta para o `@po`. Nenhum texto de regra foi inventado; os padrões das regras são para o `@dev` escrever test-first.
 
+## Validação do PO (2026-12-24, RAI-56 e RAI-57)
+
+**GO 9/10.** Pontos 1-4 e 6-9 atendidos. Meio ponto a menos em dependências (dono da lista de famílias de segredo não nomeado) e em alinhamento (a seção Problema conta duas regras; há três, incluindo `financial-intent-single-writer`, que não ganha fixtures novas nesta story).
+
+- Ordem: FT-47 (RAI-56) antes da FT-48 (RAI-57). O núcleo da OPS-27 (`apps/infra/src/leak-check.mjs`) está na `main`.
+- Árvore atual: `apps/api` e `apps/worker` usam consultas raw do Prisma em vários pontos, então a regra de SQL raw precisa aceitar o template marcado parametrizado (fixture negativa, AC 1). Nenhum JSX do produto usa `dangerouslySetInnerHTML`.
+- UX e `@data-engineer`: não se aplicam (confirmado). O card existe, então o gate "`@devops` cria a issue" está atendido.
+- **Falta antes do `@dev`:** `@architect` (mecanismo de teste das regras, lista de regras contra o que o código usa, dono das famílias de segredo, compartilhadas com a OPS-27); plano de testes do `@qa`.
+- Nenhuma decisão do proprietário pendente.
+
 ## File List
 
 - `docs/stories/OPS-28/story.md` (novo)
@@ -124,3 +134,4 @@ Os arquivos de implementação serão listados aqui pelo `@dev` depois dos gates
 ## Change Log
 
 - 2026-11-04 — `@sm` (River): story redigida a partir da ideia nº 4 do levantamento de melhorias. Status Draft. Fatias FT-47 e FT-48 registradas.
+- 2026-12-24 — `@po` (Pax): validada, GO 9/10. Status Draft → Ready.
