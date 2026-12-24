@@ -67,6 +67,7 @@ describe('Next panel language picker', () => {
     render(<PanelShell fallbackCatalog={{ 'pt-BR': { 'panel.navigation.overview': 'Visão geral', 'panel.locale.label': 'Idioma' } }} />);
     const picker = await screen.findByRole('combobox', { name: 'Idioma' });
     await waitFor(() => expect(picker.options).toHaveLength(2));
+    picker.focus();
 
     fireEvent.change(picker, { target: { value: 'en' } });
 
@@ -74,9 +75,11 @@ describe('Next panel language picker', () => {
     await waitFor(() => expect(screen.getAllByRole('alert').map((element) => element.textContent).join(' ')).toContain('Não foi possível concluir.'));
     expect(screen.getByRole('combobox', { name: 'Idioma' })).toHaveProperty('value', 'pt-BR');
     expect(screen.getAllByText('Visão geral').length).toBeGreaterThan(0);
+    expect(document.activeElement).toBe(screen.getByRole('combobox', { name: 'Idioma' }));
+    await waitFor(() => expect(screen.getByRole('combobox', { name: 'Idioma' }).hasAttribute('aria-disabled')).toBe(false));
   });
 
-  it('announces the saving state and prevents another selection until the write finishes', async () => {
+  it('keeps focus on the picker while saving and ignores a second selection', async () => {
     let finishWrite;
     const defaultRequest = apiClient.request.getMockImplementation();
     apiClient.request.mockImplementation((path, options = {}) => {
@@ -85,16 +88,42 @@ describe('Next panel language picker', () => {
       }
       return defaultRequest(path, options);
     });
+    const patches = () => apiClient.request.mock.calls.filter(([, options]) => options?.method === 'PATCH');
+    apiClient.request.mockClear();
     render(<PanelShell fallbackCatalog={{ 'pt-BR': { 'panel.navigation.overview': 'Visão geral', 'panel.locale.label': 'Idioma' } }} />);
     const picker = await screen.findByRole('combobox', { name: 'Idioma' });
     await waitFor(() => expect(picker.options).toHaveLength(3));
+    expect(picker.hasAttribute('aria-disabled')).toBe(false);
+    picker.focus();
 
     fireEvent.change(picker, { target: { value: 'en' } });
 
     expect(await screen.findByText('Salvando idioma…')).toBeTruthy();
-    expect(screen.getByRole('combobox', { name: 'Idioma' }).disabled).toBe(true);
+    expect(document.activeElement).toBe(picker);
+    expect(picker.disabled).toBe(false);
+    expect(picker.getAttribute('aria-disabled')).toBe('true');
+
+    fireEvent.change(picker, { target: { value: 'es' } });
+    expect(picker.value).toBe('en');
+    expect(patches()).toHaveLength(1);
+
     finishWrite();
     expect(await screen.findByText('Language updated.')).toBeTruthy();
+    expect(document.activeElement).toBe(picker);
+    expect(picker.hasAttribute('aria-disabled')).toBe(false);
+    expect(patches()).toHaveLength(1);
+  });
+
+  it('stays disabled when the catalog has no locales', async () => {
+    const defaultRequest = apiClient.request.getMockImplementation();
+    apiClient.request.mockImplementation(async (path, options = {}) => {
+      if (path === '/api/localization/catalogs') return { locales: [], modules: {} };
+      return defaultRequest(path, options);
+    });
+    apiClient.request.mockClear();
+    render(<PanelShell fallbackCatalog={{ 'pt-BR': { 'panel.navigation.overview': 'Visão geral', 'panel.locale.label': 'Idioma' } }} />);
+    await waitFor(() => expect(apiClient.request).toHaveBeenCalledWith('/api/localization/catalogs'));
+    expect(screen.getByRole('combobox', { name: 'Idioma' }).disabled).toBe(true);
   });
 
   it('reconciles the selected locale when the write response is lost after persistence', async () => {

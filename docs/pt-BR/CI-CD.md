@@ -75,7 +75,7 @@ Consulta realizada em 2026-10-07:
 - [Status checks](https://docs.github.com/en/pull-requests/reference/status-checks) — comportamento de status de jobs ignorados.
 - [Uso seguro do GitHub Actions](https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions) — Actions fixadas e orientação de permissões.
 - [Instalação do OpenGrep](https://github.com/opengrep/opengrep/blob/acf67b45c97c4b63626536605c77064ef536806d/INSTALL.md) e [binários de release assinados](https://github.com/opengrep/opengrep/releases/tag/v1.30.0) — versão fixada e verificação de assinatura Cosign.
-- [Instalador Cosign v3.9.0](https://github.com/sigstore/cosign-installer/tree/v3.9.0) — instalação do CLI Cosign fixado com verificação de checksum.
+- [Instalador Cosign v4.1.4](https://github.com/sigstore/cosign-installer/tree/v4.1.4) — instalação do CLI Cosign fixado com verificação de checksum.
 - [Releases do actionlint](https://github.com/rhysd/actionlint/releases) e [uso](https://github.com/rhysd/actionlint/blob/main/docs/usage.md) — linter de workflow fixado e forma de execução.
 
 Consulte também [configuração de desenvolvimento](DESENVOLVIMENTO.md), [versionamento e releases](VERSIONING.md) e o [roadmap](ROADMAP.md).

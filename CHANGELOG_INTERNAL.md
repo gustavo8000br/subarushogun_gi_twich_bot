@@ -2,6 +2,26 @@
 
 [Português brasileiro](docs/pt-BR/CHANGELOG_INTERNAL.md)
 
+## Refund list focus and flaky CI (RAI-150) — 2026-12-23
+
+- **2026-12-23 — fix:** Fixed: after removing a person from the own refund list, keyboard focus moves immediately to the next row or heading. CI: browser tests recover from network changes on the runner.
+
+## Panel language picker accessibility — 2026-12-23
+
+- **2026-12-23 — fix (RAI-64, RAI-65, RAI-66):** `--danger` is now defined, so the language error notice gets the panel error color; the picker label, list and notices declare a single 12px size; while the language is being saved the list uses `aria-disabled` instead of `disabled`, keeps keyboard focus and ignores a second choice. Plan: `docs/stories/OPS-15/ux-plan-language-picker.md`.
+
+## Recommended Browser Source size (RAI-70) — 2026-12-23
+
+- **2026-12-23 — feature and fix (FT-61):** the widget form and the OBS runbook state the recommended Browser Source height (new key `panel.widget.recommended_height`; `height_hint` corrected); a revoked widget with a fixed height no longer hides its status in a short source. Not validated: OBS/CEF, pixels, screen reader, native Spanish. Open: a stale status can still be hidden when the fixed height exceeds the source. Unreleased: goes into the public stage changelog at the next version.
+
+## One disposable PostgreSQL per test run — 2026-12-23
+
+- **2026-12-23 — tests (RAI-110, TS-07):** Vitest starts one disposable PostgreSQL per run and gives each test file its own database, cloned from a template built with the real migrations; files that restart the server keep their own container. Containers go from 22 to 3 and the suite is about 10% faster on the measured host. No product change. Record: [docs/process/ts-07-shared-postgres.md](docs/process/ts-07-shared-postgres.md).
+
+## Historical FND-7 status tests removed — 2026-12-23
+
+- **2026-12-23 — test maintenance (owner):** removed 3 tests from `fnd7-documentation-contract` that pinned status text of closed stories (FND-7 QA score and acceptance notes, FND-6 roadmap status). The 3 tests for current user documentation stay unchanged. No product change.
+
 ## Patched deepmerge-ts under Prisma Config — 2026-12-23
 
 - **2026-12-23 — security:** the scoped npm override moves `deepmerge-ts` under `@prisma/config` from 8.0.2 to 8.0.3 (stack exhaustion advisory, not reported by `npm audit`); Prisma stays at 6.19.3. No code or data change.
@@ -41,6 +61,10 @@
 ## Node.js 24.24.0 security bump — 2026-12-23
 
 - **2026-12-23 — Node pin 24.22.3 -> 24.24.0 (security release, same 24 line):** Node 24.24.0 (2026-12-09) is a security release with 16 CVEs (4 High: http2 FileHandle lifetime, TLS renegotiation authorization, TLS bracketed IPv6 identity, PEM public key parsing; 11 Medium; 1 Low); it also includes the 24.23.0 changes and ships npm 11.21.3. The pin moved in every place checked by `tests/unit/node-pin-consistency.test.js`, plus the Windows validation script and kit and the docs (en and pt-BR). Local developers must run `nvm install 24.24.0` (`npm run dev` refuses another Node). No data change, no migration; rollback is a plain revert. Windows/macOS evidence comes only from CI.
+
+## GitHub Actions updated — 2026-12-23
+
+- **2026-12-23 — CI:** `actions/checkout` 7.0.1, `actions/setup-node` 7.2.0, `actions/upload-artifact` 7.0.2 and `sigstore/cosign-installer` 4.1.4, all pinned by commit; the Cosign CLI stays at v2.5.0. CD and release steps only run after merge.
 
 ## Tracking moved to Linear — 2026-12-23
 

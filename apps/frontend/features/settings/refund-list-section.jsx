@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 // OPS-31 P5 (FT-74, AC 10; UX plan 2.6 and 7.5): the own refund list of the channel. The panel shows the label and the date
 // added, never the Twitch account number; the typed login is resolved once by the API when adding.
@@ -69,7 +69,8 @@ export function RefundListSection({ t, request, locale }) {
     if (!confirming && dialog.current?.open) dialog.current.close();
   }, [confirming]);
 
-  useEffect(() => {
+  // Layout effect: focus moves in the same commit that removes the row, so it never rests on <body> for a frame (RAI-150).
+  useLayoutEffect(() => {
     if (pendingFocus.current === 'heading') heading.current?.focus();
     else if (pendingFocus.current) rows.current.get(pendingFocus.current)?.focus();
     pendingFocus.current = null;

@@ -791,8 +791,9 @@ panel.widget.style.shadow_x	Shadow offset X (px)
 panel.widget.style.shadow_y	Shadow offset Y (px)
 panel.widget.style.width	Width (px or auto)
 panel.widget.style.height	Height (px or auto)
-panel.widget.height_hint	Minimum height for this font size: {min} px (text plus 20 px for the status line). In OBS, set the Browser Source height to at least {min} px, or the status line is cut off.
+panel.widget.height_hint	Minimum height for this font size: {min} px (text plus 20 px for the status line). A widget height below {min} px cuts off the status line. For the OBS Browser Source, use the recommended height below.
 panel.widget.height_below_min	This height is below {min} px. The status line may be cut off while it is shown.
+panel.widget.recommended_height	Recommended Browser Source height: {height} px (widget height plus top and bottom margins). A shorter source can cut off the bottom of the widget. Width: at least the widget width plus the side margins; with width auto, leave room for the longest text.
 panel.widget.style.margin_top	Top margin (px)
 panel.widget.style.margin_right	Right margin (px)
 panel.widget.style.margin_bottom	Bottom margin (px)

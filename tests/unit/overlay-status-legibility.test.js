@@ -87,7 +87,7 @@ describe('LA-13 status legibility', () => {
 
 describe('height keys in the three catalogs and runbook', () => {
   const placeholders = (text) => (text.match(/\{[a-z]+\}/g) ?? []).sort().join();
-  for (const [key, expectedPlaceholders] of [['panel.widget.height_hint', '{min},{min}'], ['panel.widget.height_below_min', '{min}']]) {
+  for (const [key, expectedPlaceholders] of [['panel.widget.height_hint', '{min},{min}'], ['panel.widget.height_below_min', '{min}'], ['panel.widget.recommended_height', '{height}']]) {
     it(`${key} exists in en, es and pt-BR with {min}`, () => {
       for (const locale of ['en', 'es', 'pt-BR']) {
         const line = read(`apps/shared/localization/catalogs/panel/${locale}.tsv`).split('\n').find((l) => l.startsWith(`${key}\t`));
@@ -101,6 +101,7 @@ describe('height keys in the three catalogs and runbook', () => {
       const text = read(path);
       expect(text).toMatch(/ceil\(.* x 1[.,]4\) \+ 20/);
       expect(text).toContain('65 px');
+      expect(text).toContain('81 px');
       expect(text).toContain('/overlay.html');
       expect(text).toMatch(/Never stream with `dev:start`|Nunca transmita com `dev:start`/);
     }
