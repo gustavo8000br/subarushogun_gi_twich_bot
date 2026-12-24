@@ -4,6 +4,8 @@
 
 **Status:** Rascunho (redigida pelo `@sm` em 2026-11-06). Ainda não validada: o `@po` valida a seguir; a issue **#117** foi criada pelo `@devops` em 2026-11-06 antes do GO (Pronta ainda exige o GO do `@po`). **Issue:** [#117](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/117) (texto em [issue-body-changes-2026-11-06c](../../process/issue-body-changes-2026-11-06c.md)). **Escopo da 0.4.0-beta:** **candidata**; o dono decide se entra na 0.4.0-beta ou depois (pergunta pendente no texto da issue).
 
+> **Conferido em 2026-12-23:** o card RAI-88 está em Backlog; não há entrega registrada.
+
 **Fonte:** decisões do dono de 2026-11-06 e a nota de pesquisa do `@analyst` [2026-11-06-queue-calendar](../../research/2026-11-06-queue-calendar/README.md) (autoavaliação 8,9/10; as páginas oficiais dos jogos não puderam ser lidas, por isso **cada linha do catálogo exige a confirmação do dono na contagem regressiva do jogo** antes de entrar; seções citadas abaixo como "nota §N").
 **Relacionadas:** OPS-31 (#115, devolução por grupo e avisos de chat; **esta story depende dela**), OPS-22 (recuperação financeira; a outbox e a leitura de verificação são reaproveitadas), OPS-23 (SSE), OPS-20 (substituída pela OPS-31), a [nota de devolução por grupo](../../research/2026-11-06-queue-group-refund/README.md).
 **Itens registrados:** **ST-25** do inventário (esta story) e fatias **FT-79..FT-85**. Veja [backlog-inventory](../../process/backlog-inventory.md).

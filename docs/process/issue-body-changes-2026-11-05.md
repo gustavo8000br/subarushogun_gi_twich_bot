@@ -1,5 +1,7 @@
 # Issue body changes after the QA gate of 2026-11-05
 
+> **Historical record (marked 2026-12-23).** Text prepared for GitHub issues, which Linear replaced on 2026-12-23; do not apply it. For current state see the Linear cards and [current-state](../current-state.md).
+
 [Português (pt-BR)](../pt-BR/process/issue-body-changes-2026-11-05.md)
 
 **Date:** 2026-11-05. **Author:** `@sm` (River). **For:** `@devops`, who applies the text below to the main body of each issue (never as a comment; never untick an owner box; re-read the body just before writing). Nothing was applied by `@sm`. The blocks are in Portuguese because they go to the issue bodies; the English mirror goes below the Portuguese text as the [issue body template](issue-body-template.md) says.

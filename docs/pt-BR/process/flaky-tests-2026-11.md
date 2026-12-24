@@ -1,5 +1,7 @@
 # Testes instáveis sob carga (registro, 2026-11-19)
 
+> **Registro histórico (marcado em 2026-12-23).** Retrato da sua data; caminhos, branches, números de issue e gates citados podem não valer mais. O trabalho do PR #190 (RAI-150) sobre CI instável é posterior a este registro. Para o estado atual, veja os cards do Linear e o [current-state](../current-state.md).
+
 Status: **registro aberto, sem correção ainda.** A decisão de abrir story/issue é do `@sm`/`@devops` (o quadro e as issues não são editados aqui). Cópia em inglês: [`docs/process/flaky-tests-2026-11.md`](../../process/flaky-tests-2026-11.md).
 
 | Teste | Sintoma | Onde foi observado | Frequência observada |

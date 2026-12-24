@@ -3,6 +3,9 @@
 [Português (pt-BR)](../../pt-BR/stories/OPS-23/story.md)
 
 **Status:** Ready (`@po` GO 2026-10-27, see [po-validation.md](po-validation.md)). Implementation only after `@po` GO, the planning gates below (including `@ux-design-expert` at 9.0 or more and the `@analyst` SSE note), an issue created by `@devops`, and the OPS-15 sequence. **Issue:** #81 (created by `@devops`; no issue comments).
+
+> **Checked on 2026-12-23:** card RAI-32 is Todo; there is no SSE (`EventSource` / `text/event-stream`) in the code yet.
+
 **Source:** Live battery defect D-7 ("pages do not update dynamically"; [live-battery-2026-10-26-results.md](../OPS-15/live-battery-2026-10-26-results.md)); `@architect` review, sections 1 and 3 and slices S-C, S-E, S-G ([panel-defects-architecture-review.md](../OPS-15/panel-defects-architecture-review.md)); owner decisions of 2026-10-27 (below). SSE research by `@analyst` (2026-10-27): [sse-research.md](../OPS-15/sse-research.md) (GAP closed; its findings are folded into the ACs below as design inputs).
 **Related:** OPS-15 (Next panel migration — this story is a dependency of the cutover; its slice FT-23 depends on the shared state delivered here); OPS-21 (session recovery in the Next client touches the same client code); OPS-22 (independent).
 **Coordination required:** `$aiox-po`, `$aiox-architect` (event model, process boundary, proxy and auth), `$aiox-analyst` (SSE note), `$aiox-ux-design-expert` (score ≥ 9.0/10, recorded here before implementation), `$aiox-data-engineer` (only if a database-level change notification is chosen), independent `$aiox-qa`, `$aiox-devops` (issue).

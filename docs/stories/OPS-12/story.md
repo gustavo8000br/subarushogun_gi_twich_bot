@@ -3,6 +3,9 @@
 [Português brasileiro](../../pt-BR/stories/OPS-12/story.md)
 
 **Status:** Ready for Review — planning deferred until `.release-stage` is `rc`. The design workflow has not started.
+
+> **Checked on 2026-12-23:** card RAI-115 is in Backlog; `.release-stage` is still `beta`.
+
 **Priority:** Planned for the release-candidate stage.
 **Executor:** `$aiox-ux-design-expert` leads UX planning; `$aiox-master` orchestrates the AIOX planning workflow. `$aiox-dev` implements only after the plan and acceptance criteria are approved.
 **Quality gates:** `$aiox-architect` reviews technical feasibility and boundaries; independent `$aiox-qa` reviews acceptance criteria and implementation evidence. UX review by `$aiox-ux-design-expert` is required for the visual and interaction design.

@@ -1,5 +1,7 @@
 # Backend migration study (cost of rewriting the backend vs hardening it)
 
+> **Historical record (marked 2026-12-23).** Snapshot of its date; file paths, branches, issue numbers and gates it cites may no longer apply. For current state see the Linear cards and [current-state](../current-state.md).
+
 [Português brasileiro](../pt-BR/process/backend-migration-study.md)
 
 **Date:** 2026-10-27. **Author:** `@architect` (Aria). **Branch:** `feat/ops-15-next-panel`. **Mode:** read-only analysis + web research. No code, config, test or story was changed. No server, Docker or test was run (a dev instance was in use).

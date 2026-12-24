@@ -1,5 +1,7 @@
 # Issue body changes after the live test of 2026-11-06 (reconciliation of OPS-15)
 
+> **Historical record (marked 2026-12-23).** Text prepared for GitHub issues, which Linear replaced on 2026-12-23; do not apply it. For current state see the Linear cards and [current-state](../current-state.md).
+
 [Português (pt-BR)](../pt-BR/process/issue-body-changes-2026-11-06.md)
 
 **Date:** 2026-11-06. **Author:** `@sm` (River). **For:** `@devops`, who applies the text below to the main body of the issue (never as a comment; never tick or untick an owner box; re-read the body just before writing). Nothing was applied by `@sm`. The blocks are in Portuguese because they go to the issue bodies; the English mirror goes below the Portuguese text as the [issue body template](issue-body-template.md) says. Sources: `docs/stories/OPS-15/qa-gate-2026-11-06.md` (section 9), `docs/stories/OPS-15/po-validation-bugs-pre-bump.md`, the `@qa` report g1106d (local, not versioned) and the [recorded decisions](../human_decisions/done/recorded-project-decisions.md).
