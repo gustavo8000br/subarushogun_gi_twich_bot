@@ -1,0 +1,39 @@
+schema: 1
+story: RAI-156
+gate: CONCERNS
+score: 9.0/10
+status_reason: >-
+  A sonda do ping agora exige medições válidas nos dois limites da janela antes de
+  informar mismatch, e testes focados cobrem falhas em um ou nos dois limites.
+  O card RAI-156 do Linear não tem story correspondente no repositório; por isso,
+  não foi possível registrar QA Results nem aplicar a transição de ciclo da story.
+reviewer: Quinn
+reviewed_revision: >-
+  diff da worktree: apps/infra/src/ping-probe.mjs, tests/unit/ping-probe.test.js,
+  docs/process/ping-probe.md, docs/pt-BR/process/ping-probe.md,
+  CHANGELOG_INTERNAL.md, docs/pt-BR/CHANGELOG_INTERNAL.md
+updated: '2026-12-24'
+acceptance_criteria:
+  - id: RAI-156-AC1
+    result: PASS
+    evidence: >-
+      evaluatePingProbe retorna inconclusive/window_not_covered quando amostras
+      falhas são as únicas entradas em um ou nos dois limites da janela; o novo
+      teste unitário cobre os três casos. O caso existente de mismatch com limites
+      medidos permanece.
+quality_gates:
+  - command: npm run review:static
+    result: PASS
+    details: O OpenGrep examinou 183 arquivos JavaScript com 3 regras e não encontrou achados.
+  - command: lint, typecheck e suíte de testes
+    result: NOT_RUN
+    details: >-
+      Não foram repetidos nesta revisão de QA; são verificações de CI conforme a
+      política do projeto. O resultado deve ser consultado na execução de CI do PR.
+top_issues:
+  - severity: low
+    description: >-
+      Não existe story RAI-156 no repositório, em inglês ou pt-BR. Portanto, esta
+      revisão não pôde acrescentar QA Results nem aplicar a transição de status.
+waiver:
+  active: false
