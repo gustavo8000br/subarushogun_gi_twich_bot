@@ -2,6 +2,10 @@
 
 [Português brasileiro](docs/pt-BR/CHANGELOG_INTERNAL.md)
 
+## Browser-only failure capture hardening (RAI-154) — 2026-12-24
+
+- **2026-12-24 — CI:** A failure screenshot is published only when the page's rendered content (including split text and shadow DOM) is clean, instead of being redacted in the page; capture is time-bounded, a hung script is killed after 5 minutes, and the capture has behaviour tests. [RAI-154]
+
 ## `@qa` review restored — 2026-12-24
 
 - **2026-12-24 — governance (owner):** The 2026-12-23 rule "no `@qa` gate" was a recording error. `@qa` reviews every PR with code, tests or workflows before merge without rerunning CI; FAIL blocks; non-blocking concerns become cards; the standing merge authorization now also requires the verdict. Documentation-only PRs need green CI only.

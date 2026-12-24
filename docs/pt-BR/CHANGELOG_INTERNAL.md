@@ -2,6 +2,10 @@
 
 [English](../../CHANGELOG_INTERNAL.md)
 
+## Endurecimento da captura de falhas browser-only (RAI-154) — 2026-12-24
+
+- **2026-12-24 — CI:** Um screenshot de falha só é publicado quando o conteúdo renderizado da página (inclusive texto partido e shadow DOM) está limpo, em vez de ser redigido na página; a captura tem tempo limite, um script travado é encerrado após 5 minutos e a captura ganhou testes de comportamento. [RAI-154]
+
 ## Revisão do `@qa` restaurada — 2026-12-24
 
 - **2026-12-24 — governança (proprietário):** A regra "sem gate do `@qa`" de 2026-12-23 foi um erro de registro. O `@qa` revisa todo PR com código, testes ou workflows antes do merge, sem repetir o CI; FAIL bloqueia; ressalvas não bloqueantes viram cards; a autorização permanente de merge passa a exigir também o veredito. PR só de documentação precisa apenas do CI verde.
