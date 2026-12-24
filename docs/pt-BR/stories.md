@@ -4,7 +4,7 @@
 
 **Atualizado:** 2026-12-23 (versão `0.3.0-beta`). Esta página é só um **índice**: ID, título, issue, status e link. Cada story em `docs/pt-BR/stories/<ID>/story.md` é a fonte de critérios de aceite, evidências e lista de arquivos. Isto não fecha stories nem autoriza release. O texto longo que ficava aqui (evidências de TDD das FND-1 a FND-7, notas de planejamento e lista de arquivos do planejamento) está em [histórico de stories](archive/stories-history.md).
 
-Veja também: [roteiro atual](project-completion-roadmap.md) · [inventário do backlog](process/backlog-inventory.md) (seção 2.1: escopo da 0.4.0-beta) · [handoff da sessão](session-handoff.md). A OPS-14 (#65, instruções de chamada localizadas) ainda não tem arquivo de story: veja o [roteiro](project-completion-roadmap.md). A análise [TWITCH-CAPABILITY-GAP-ANALYSIS](stories/TWITCH-CAPABILITY-GAP-ANALYSIS.md) cruza os recursos oficiais da Twitch com as stories. O planejamento original (FND-0) está em [spec](stories/FND-0/spec/spec.md).
+Veja também: [roteiro atual](project-completion-roadmap.md) · [inventário do backlog](process/backlog-inventory.md) (seção 2.1: escopo da 0.4.0-beta) · [handoff da sessão](session-handoff.md). A OPS-14 (#65, instruções de chamada localizadas): [story](stories/OPS-14/story.md) Ready. A análise [TWITCH-CAPABILITY-GAP-ANALYSIS](stories/TWITCH-CAPABILITY-GAP-ANALYSIS.md) cruza os recursos oficiais da Twitch com as stories. O planejamento original (FND-0) está em [spec](stories/FND-0/spec/spec.md).
 
 Desde 2026-12-23 as stories são acompanhadas no Linear ([linear-tracking](process/linear-tracking.md)); a coluna Issue guarda o link histórico do GitHub, e stories novas registram ali o ID `RAI-N`. O estado atual de cada card é o do Linear, que prevalece sobre esta tabela.
 
@@ -13,7 +13,7 @@ Desde 2026-12-23 as stories são acompanhadas no Linear ([linear-tracking](proce
 | ID | Título | Issue | Status | Story |
 |---|---|---|---|---|
 | OPS-15 | Painel Next.js e overlay do OBS (cutover mergeado no PR #101) | [#69](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/69) | Em andamento (gates de fechamento) | [OPS-15](stories/OPS-15/story.md) |
-| OPS-18 | Conta atual como overlay único de identidade do jogador | [#77](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/77) | Feita no Linear (RAI-17); o arquivo da story ainda diz Em andamento | [OPS-18](stories/OPS-18/story.md) |
+| OPS-18 | Conta atual como overlay único de identidade do jogador | [#77](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/77) | Feita (Linear RAI-17) | [OPS-18](stories/OPS-18/story.md) |
 | OPS-19 | Confirmar o resgate da Twitch quando o atendimento começa | [#78](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/78) | Em andamento | [OPS-19](stories/OPS-19/story.md) |
 | OPS-22 | Recuperar o estado financeiro `unknown` e excluir filas com segurança | [#80](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/80) | Em andamento no Linear (RAI-24); story em revisão | [OPS-22](stories/OPS-22/story.md) |
 | FND-9 | Modos de fila manual e por resgate | [#19](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/19) | Pronta para revisão; aceitação do proprietário pendente | [FND-9](stories/FND-9/story.md) |
@@ -67,6 +67,7 @@ Desde 2026-12-23 as stories são acompanhadas no Linear ([linear-tracking](proce
 | OPS-31 | Fila natural e devolução de pontos do canal por grupo (proposta do dono, 0.4.0-beta+) | [#115](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/115) | Pronta; fatias mescladas (PRs #133–#158), não concluída | [OPS-31](stories/OPS-31/story.md) |
 | OPS-32 | Calendário de ciclos da fila: reinício automático por jogo, presets por jogo e guia "Filas antigas" (candidata à 0.4.0-beta) | [#117](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/117) | Rascunho | [OPS-32](stories/OPS-32/story.md) |
 | OPS-34 | Checagem de tipos dos arquivos de teste (`tests/`) dentro de `npm run typecheck` (P-03; pós-beta, com a migração para TypeScript) | [#121](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/121) | Rascunho | [OPS-34](stories/OPS-34/story.md) |
+| OPS-14 | Mensagens localizadas de chamada e anúncio de início do atendimento | [#65](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/65) | Ready | [OPS-14](stories/OPS-14/story.md) |
 | OPS-16 | Explicar as variáveis da mensagem de chamada personalizada | [#72](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/72) | Backlog | [OPS-16](stories/OPS-16/story.md) |
 | OPS-12 | Planejamento da UX do instalador para o release candidate | [#60](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/60) | Pronta para revisão; adiada até o `rc` | [OPS-12](stories/OPS-12/story.md) |
 | DOC-2 | Capturas de tela do produto e pré-voo visual de UX | [#40](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/40) | Planejada | [DOC-2](stories/DOC-2/story.md) |
