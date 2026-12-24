@@ -13,7 +13,7 @@ Since 2026-12-23 stories are tracked in Linear ([linear-tracking](process/linear
 | ID | Title | Issue | Status | Story |
 |---|---|---|---|---|
 | OPS-15 | Next.js panel and OBS overlay (cutover merged in PR #101) | [#69](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/69) | In Progress (closing gates) | [OPS-15](stories/OPS-15/story.md) |
-| OPS-18 | Current Account as the single player identity overlay | [#77](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/77) | Done in Linear (RAI-17); story file still says In Progress | [OPS-18](stories/OPS-18/story.md) |
+| OPS-18 | Current Account as the single player identity overlay | [#77](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/77) | Done (Linear RAI-17) | [OPS-18](stories/OPS-18/story.md) |
 | OPS-19 | Confirm the Twitch reward when service starts | [#78](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/78) | In Progress | [OPS-19](stories/OPS-19/story.md) |
 | OPS-22 | Recover the `unknown` financial state and delete queues safely | [#80](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/80) | In Progress in Linear (RAI-24); story InReview | [OPS-22](stories/OPS-22/story.md) |
 | FND-9 | Manual and reward-backed queue modes | [#19](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/19) | Ready for Review; owner acceptance pending | [FND-9](stories/FND-9/story.md) |

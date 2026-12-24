@@ -6,6 +6,14 @@
 
 - **2026-12-24 — tests:** Moved `queue-repository-chat.test.js` (mocked Prisma) from `tests/integration` to `tests/unit`; `fnd7-documentation-contract` no longer pins the pending physical Mac acceptance sentence, so that status can be updated, and it still checks the certificate trust commands. No product change.
 
+## Documentation audit, third round (RAI-111) — 2026-12-24
+
+- **2026-12-24 — docs:** Reconciled story checkboxes that have evidence, corrected stale statuses (OPS-15, OPS-18, DOC-3), recorded OPS-20/21/27 delivery, fixed internal links and added the bilingual [audit report](docs/audits/documentation-consistency.md). The audit remains partial.
+
+## Live `ping` probe (RAI-131, TS-24) — 2026-12-24
+
+- **2026-12-24 — tests:** Added a read-only probe that samples `/health` `twitch_api_ping_ms` and compares it with the number replied to `!fila ping` inside the 30 s window ([usage](docs/process/ping-probe.md)); the live run is still pending. [RAI-131]
+
 ## Git guard turned off — 2026-12-24
 
 - **2026-12-24 — governance (owner):** The Git guard is turned off completely: neither the project settings nor any agent wires it, and the read agents keep the read-only guard; role separation stays as a written rule, and each agent keeps to its own AIOX role.
