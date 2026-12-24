@@ -27,6 +27,30 @@ Linear) continua como regra escrita no `AGENTS.md`. Continuam o
 `gh repo delete`, `gh release delete` e leituras de `.env*`, `runtime-secrets/`,
 `backups/`, `data/`, `*.pem`, `*.key`, a proteção da `main` no GitHub e o CI.
 
+### Alcance e limites do `permissions.deny` (2026-12-24)
+
+As regras de `Bash` casam o texto do comando; `*` casa qualquer texto, com
+espaços, em qualquer posição ([documentação](https://code.claude.com/docs/en/permissions)).
+Cobrem, em qualquer posição dos argumentos: `git push` com `--force*` (inclui
+`--force-with-lease=…`), `-f*`, `-uf`, `--mirror`, `--no-verify` e refspec `+ref`;
+`git reset --hard`; `git clean` com `--force`, `-f*` e os grupos `-df`, `-xf`,
+`-Xf`, `-qf`, `-dxf`, `-xdf`, `-dXf`, `-Xdf`; `--no-verify` em `commit`, `merge`,
+`rebase` e `am`; `git commit -n…` logo após `commit`. O `deny` vale em cada parte
+de comando composto e após atribuições de variável (`X=1 git push …`).
+
+**Não coberto** (a própria documentação diz que a regra não é fronteira de segurança):
+
+- opção global antes do subcomando (`git -C dir push --force`, `git -c k=v push -f`);
+- flag entre aspas, abreviada (`--forc`, `--no-ver`), em variável ou em outra
+  combinação curta (`-vuf`, `-idf`);
+- `git commit -m x -n` (o `-n` só é barrado logo após `commit`, para não barrar mensagens);
+- alias, `sh -c`, script, `GIT_CONFIG_*` e configuração (`remote.*.mirror`, `core.hooksPath`);
+- remoção de ref remota por `git push --delete` ou `:ref`.
+
+**Falso positivo conhecido:** mensagem de commit ou merge que contenha
+` --no-verify` é negada; use `git commit -F <arquivo>`. Teste:
+`tests/unit/claude-governance-contract.test.js`.
+
 Nenhum agente em `.claude/agents/` o liga no frontmatter. Os três agentes de
 leitura mantêm o `read-only-bash-guard.cjs`. Para religar, devolva a
 `.claude/settings.json` as duas entradas `PreToolUse` com o comando

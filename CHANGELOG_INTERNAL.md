@@ -2,6 +2,10 @@
 
 [Português brasileiro](docs/pt-BR/CHANGELOG_INTERNAL.md)
 
+## Destructive Git deny rules in any position — 2026-12-24
+
+- **2026-12-24 — governance (owner):** `permissions.deny` now also blocks force, mirror and `--no-verify` flags when they come after other arguments (`git push origin x --force` used to pass), plus `+ref` pushes and more `reset --hard`/`clean -f` forms; no rule was removed. Not covered: `git -C`/`-c` before the subcommand, quoted or abbreviated flags, aliases and scripts ([limits](.claude/hooks/README.md)).
+
 ## Browser-only failure capture hardening (RAI-154) — 2026-12-24
 
 - **2026-12-24 — CI:** A failure screenshot is published only when the page's rendered content (including split text and shadow DOM) is clean, instead of being redacted in the page; capture is time-bounded, a hung script is killed after 5 minutes, and the capture has behaviour tests. [RAI-154]
