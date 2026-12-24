@@ -106,12 +106,12 @@ Every command accepted today keeps the same effect, except the account name abov
 - **500-character help:** criterion 5 rewritten.
 - **Defects:** `es` `reiniciar` goes to its own card (`@devops` creates it; small, live today, independent of the dependencies). The community subcommand defect stays here (same label resolution code).
 
-**Before implementation:** (a) OPS-14 merged; (b) owner answers below; (c) `@architect` on where the list lives, `@data-engineer` confirms no persistence; (d) UX plan for the Commands page, minimum 9.0.
+**Before implementation:** (a) OPS-14 merged; ~~(b) owner answers below~~ (answered on 2026-12-24); (c) `@architect` on where the list lives, `@data-engineer` confirms no persistence; (d) UX plan for the Commands page, minimum 9.0.
 
-**Owner decisions:**
+**Owner decisions (2026-12-24, pop-up):** recorded in the [project decisions](../../human_decisions/done/recorded-project-decisions.md).
 
-1. **Reply language.** Panel in pt-BR, viewer types `!<key> position`. A (recommended): answer "@ana, você está na posição 3." (panel language). B: answer in English; this may count as inference, ruled out by D-01, and is ambiguous for `presente`, `lista`, `mover`, `ping`.
-2. **Community catalog words.** Extra catalog translating `lista` as `liste`. A (recommended): `!<key> liste` works only when that catalog is the panel language, and the project words work too. B: ignore community words; `!<key> liste` gets no answer.
+1. **D1 — reply language:** the bot replies in the panel language, whatever language the command was typed in. Example: panel in pt-BR, `!<key> position` is answered "@ana, você está na posição 3.".
+2. **D2 — community catalog words:** a word from a community catalog works only when that catalog is the panel language; the project words keep working too. Example: `!<key> liste` works only with that catalog as the panel language.
 
 **Done when:** criteria 2 to 6 met with named tests and green CI.
 
@@ -134,3 +134,4 @@ Every command accepted today keeps the same effect, except the account name abov
 | 2026-11-04 | Recorded the owner decision D-01 = B (2026-10-30): fixed words per supported language, closed list kept by the project, no streamer configuration. Status Backlog -> Draft. Acceptance criterion 1 marked decided; no word, alias, schema or API is approved. | `@sm` |
 | 2026-12-24 | Validation: GO 9/10, Draft -> Ready; criterion 5 rewritten; `es` defect moved to its own card. | `@po` |
 | 2026-12-24 | Refinement: current behaviour checked in the code, proposed closed list, collisions, compatibility, scope and open items. Still Draft. | `@sm` |
+| 2026-12-24 | Owner decisions D1 (replies in the panel language) and D2 (community catalog words only when it is the panel language) recorded; status stays Ready. | `@po` |

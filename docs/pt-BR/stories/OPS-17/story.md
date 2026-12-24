@@ -106,12 +106,12 @@ Todo comando aceito hoje continua com o mesmo efeito, salvo o nome de conta acim
 - **Ajuda de 500 caracteres:** critério 5 reescrito.
 - **Defeitos:** o `reiniciar` em `es` vai em card próprio (o `@devops` cria; pequeno, ativo hoje, independe das dependências). O dos subcomandos da comunidade fica aqui (mesmo código de resolução de palavras).
 
-**Antes de implementar:** (a) OPS-14 mesclada; (b) respostas do proprietário abaixo; (c) `@architect` decide onde a lista vive, `@data-engineer` confirma que não há persistência; (d) plano de UX da página Comandos, mínimo 9,0.
+**Antes de implementar:** (a) OPS-14 mesclada; ~~(b) respostas do proprietário abaixo~~ (respondidas em 2026-12-24); (c) `@architect` decide onde a lista vive, `@data-engineer` confirma que não há persistência; (d) plano de UX da página Comandos, mínimo 9,0.
 
-**Decisões do proprietário:**
+**Decisões do proprietário (2026-12-24, pop-up):** registradas nas [decisões de projeto](../../../decisoes_humanas/concluidas/decisoes-de-projeto-registradas.md).
 
-1. **Idioma da resposta.** Painel em pt-BR, viewer digita `!<fila> position`. A (recomendada): responder "@ana, você está na posição 3." (idioma do painel). B: responder em inglês; pode contar como inferência, vetada pela D-01, e é ambíguo para `presente`, `lista`, `mover`, `ping`.
-2. **Palavras de catálogo da comunidade.** Catálogo extra que traduz `lista` como `liste`. A (recomendada): `!<fila> liste` vale só quando esse catálogo é o idioma do painel, e as palavras do projeto também valem. B: ignorar palavras da comunidade; `!<fila> liste` fica sem resposta.
+1. **D1 — idioma da resposta:** o bot responde no idioma do painel, qualquer que seja o idioma em que o comando foi digitado. Exemplo: painel em pt-BR, `!<fila> position` recebe "@ana, você está na posição 3.".
+2. **D2 — palavras de catálogo da comunidade:** a palavra de um catálogo da comunidade vale só quando esse catálogo for o idioma do painel; as palavras do projeto também continuam valendo. Exemplo: `!<fila> liste` vale só com esse catálogo como idioma do painel.
 
 **Pronto quando:** critérios 2 a 6 atendidos com testes nomeados e CI verde.
 
@@ -134,3 +134,4 @@ Todo comando aceito hoje continua com o mesmo efeito, salvo o nome de conta acim
 | 2026-11-04 | Registrada a decisão D-01 = B do proprietário (2026-10-30): palavras fixas por idioma suportado, lista fechada mantida pelo projeto, sem configuração da pessoa streamer. Status Backlog -> Rascunho. Critério de aceite 1 marcado como decidido; nenhuma palavra, apelido, schema nem API é aprovado. | `@sm` |
 | 2026-12-24 | Validação: GO 9/10, Rascunho -> Ready; critério 5 reescrito; defeito de `es` movido para card próprio. | `@po` |
 | 2026-12-24 | Refinamento: comportamento atual conferido no código, lista fechada proposta, colisões, compatibilidade, escopo e pendências. Segue Rascunho. | `@sm` |
+| 2026-12-24 | Registradas as decisões do proprietário D1 (respostas no idioma do painel) e D2 (palavra de catálogo da comunidade só quando for o idioma do painel); o status segue Ready. | `@po` |
