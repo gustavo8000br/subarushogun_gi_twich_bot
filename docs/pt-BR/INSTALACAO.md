@@ -10,7 +10,7 @@ Este guia cobre requisitos do computador, primeira inicialização, confiança H
 - Arquitetura de host 64 bits compatível: `amd64`/`x86_64` ou `arm64`/`aarch64`. A imagem publicada do aplicativo atualmente atende Linux `amd64` e `arm64`.
 - Navegador atual no mesmo computador que possa confiar em uma autoridade certificadora local.
 - Internet para baixar imagens do GHCR e conectar à Twitch.
-- O repositório-fonte é público. O acesso à imagem GHCR é controlado separadamente; faça um pull anônimo para confirmar se o pacote é público. Se não for, o pull exige uma conta GitHub autorizada e um token clássico com `read:packages`. Nunca salve o token nos arquivos do projeto. O repositório público, por si só, não libera uma imagem privada.
+- O repositório-fonte e o pacote da imagem GHCR são públicos, então não é preciso login no GitHub (pull anônimo conferido em 2026-12-23). Somente se um pull falhar, siga o passo de login do seu sistema abaixo; nunca salve um token nos arquivos do projeto.
 - Node.js, npm, PostgreSQL, Git e compilador não são necessários no host para usar o instalador do usuário final. Ele baixa uma imagem pré-compilada; o usuário não compila o aplicativo localmente. Node.js `24.24.0` só é necessário para desenvolvimento.
 
 ### Sistemas host
@@ -21,7 +21,7 @@ Este guia cobre requisitos do computador, primeira inicialização, confiança H
 
 ### Estimativas aproximadas de hardware
 
-Estes são valores **aproximados para a alpha atual**, não mínimos garantidos. O uso real depende da versão do produto, sistema operacional, histórico de filas, logs e outros programas. Os requisitos podem mudar entre versões e serão revisados conforme o uso medido. Uma instalação normal baixa uma imagem pré-construída; o usuário não compila a imagem do aplicativo localmente.
+Estes são valores **aproximados para a beta atual**, não mínimos garantidos. O uso real depende da versão do produto, sistema operacional, histórico de filas, logs e outros programas. Os requisitos podem mudar entre versões e serão revisados conforme o uso medido. Uma instalação normal baixa uma imagem pré-construída; o usuário não compila a imagem do aplicativo localmente.
 
 - CPU: cerca de 2 núcleos lógicos disponíveis ao Docker para a operação normal.
 - Memória: cerca de 4 GB disponíveis ao Docker; 8 GB de RAM total é uma meta prática. O Docker Desktop para Mac exige ao menos 4 GB de RAM.
@@ -34,7 +34,7 @@ Os valores para Windows também refletem requisitos do Docker Desktop. Consulte 
 
 ## Primeira inicialização
 
-A OPS-5 entrega **um único instalador unificado por sistema operacional**. Cada arquivo abre um menu com **Instalar / Iniciar**, **Atualizar** e **Desinstalar**; não há downloads separados para atualização ou desinstalação. Baixe o arquivo do seu sistema na página pública de [GitHub Releases](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/releases). Cada release tem um instalador para Windows, macOS e Linux, além de notas para usuários em inglês e pt-BR extraídas das seções correspondentes dos dois changelogs públicos. A primeira pre-release, `v0.3.0-0d0b595-beta`, foi publicada em 2026-11-06; o aceite de operador nativo em Windows/macOS segue pendente. Artefatos CI são builds temporários de engenharia/QA, não o caminho de download para usuários. O instalador inclui sua configuração Compose, portanto o usuário final não precisa clonar o código-fonte. O pacote da imagem GHCR permite pulls anônimos (conferido em 2026-12-23), e o workflow de release confere um pull anônimo antes de publicar. No Linux, execute o arquivo `.sh` baixado conforme os passos na seção [Ubuntu/Linux](#ubuntulinux).
+A OPS-5 entrega **um único instalador unificado por sistema operacional**. Cada arquivo abre um menu com **Instalar / Iniciar**, **Atualizar** e **Desinstalar**; não há downloads separados para atualização ou desinstalação. Baixe o arquivo do seu sistema na página pública de [GitHub Releases](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/releases). Cada release tem um instalador para Windows, macOS e Linux, além de notas para usuários em inglês e pt-BR extraídas das seções correspondentes dos dois changelogs públicos. A última pre-release, `v0.4.0-916b385-beta`, foi publicada em 2026-12-24; o aceite de operador nativo em Windows/macOS segue pendente. Artefatos CI são builds temporários de engenharia/QA, não o caminho de download para usuários. O instalador inclui sua configuração Compose, portanto o usuário final não precisa clonar o código-fonte. O pacote da imagem GHCR permite pulls anônimos (conferido em 2026-12-23), e o workflow de release confere um pull anônimo antes de publicar. No Linux, execute o arquivo `.sh` baixado conforme os passos na seção [Ubuntu/Linux](#ubuntulinux).
 
 Na primeira abertura, ele pergunta idioma do produto (pt-BR, inglês ou espanhol) e porta local (3000 por padrão), e mostra os endereços exatos do painel e callback Twitch. Depois, o idioma pode ser alterado no painel. Se a porta 3000 estiver ocupada, escolha outra; o instalador não troca a porta silenciosamente.
 
@@ -78,6 +78,16 @@ Se Docker/Compose estiver ausente, o instalador pergunta antes de abrir as instr
    sudo update-ca-certificates
    ```
 
+   Isso atualiza somente o armazenamento do sistema; o navegador pode não usá-lo:
+
+   - **Chrome/Chromium:** no Linux, usa o NSS Shared DB ([documentação do Chromium](https://chromium.googlesource.com/chromium/src/+/HEAD/docs/linux/cert_management.md)). Importe o arquivo em `chrome://settings/certificates` (**Gerenciar certificados**) ou com `certutil`. Desde a versão 146, o banco padrão é `$HOME/.local/share/pki/nssdb`:
+
+     ```sh
+     certutil -d sql:$HOME/.local/share/pki/nssdb -A -t "C,," -n queuebot-localhost -i "$HOME/.local/share/subarushogun-gi-twitch-bot/.local/localhost-ca.crt"
+     ```
+
+   - **Firefox:** a opção que importa as raízes do sistema (`ImportEnterpriseRoots`) só funciona no Windows e no macOS. Para Linux, a Mozilla documenta a [política `Certificates` → `Install`](https://firefox-admin-docs.mozilla.org/reference/policies/certificates/).
+
 5. Abra a URL do painel impressa pelo instalador. O callback exibido corresponde à porta escolhida.
 
 ### macOS
@@ -92,6 +102,49 @@ Se Docker/Compose estiver ausente, o instalador pergunta antes de abrir as instr
    ```
 
 5. Abra os endereços do painel e callback impressos pelo instalador.
+
+## Pasta de instalação, parar, voltar e logs
+
+O instalador guarda `compose.yaml`, `.env` e a CA pública em uma única pasta de instalação:
+
+| Sistema | Pasta padrão |
+| --- | --- |
+| Windows | `%LOCALAPPDATA%\SubaruShogun\subarushogun-gi-twitch-bot` |
+| Linux | `$HOME/.local/share/subarushogun-gi-twitch-bot` (dentro de `$XDG_DATA_HOME`, se definido) |
+| macOS | `$HOME/Library/Application Support/SubaruShogun/subarushogun-gi-twitch-bot` |
+
+Para usar outra pasta, defina `QUEUEBOT_INSTALL_HOME` com um caminho absoluto **toda vez** que abrir o instalador (instalar, atualizar e desinstalar); a escolha não é salva. Use uma pasta exclusiva: **Desinstalar → Apagar todos os dados do produto** apaga a pasta inteira, inclusive outros arquivos que estejam nela.
+
+```sh
+# Linux/macOS
+QUEUEBOT_INSTALL_HOME="$HOME/queuebot" sh "$HOME/Downloads/subarushogun_twich_bot_setup.sh"
+```
+
+```powershell
+# Windows PowerShell
+$env:QUEUEBOT_INSTALL_HOME = 'D:\queuebot'
+.\subarushogun_twich_bot_setup.bat
+```
+
+O caminho da CA muda junto, para `<pasta>/.local/localhost-ca.crt`; use esse caminho nos comandos de confiança acima. Trocar a pasta não cria uma segunda instalação separada: o nome do projeto Docker e os volumes continuam os mesmos.
+
+Para parar o app e voltar sem remover dados, execute o Compose **dentro da pasta de instalação** (troque o caminho se escolheu outra):
+
+```sh
+# Linux (no macOS, use a pasta da tabela)
+cd "$HOME/.local/share/subarushogun-gi-twitch-bot"
+docker compose stop
+docker compose start
+```
+
+```powershell
+# Windows PowerShell
+Set-Location (Join-Path $env:LOCALAPPDATA 'SubaruShogun\subarushogun-gi-twitch-bot')
+docker compose stop
+docker compose start
+```
+
+Se o instalador sugerir `docker compose logs -f bot`, execute o comando nessa mesma pasta; em outro lugar o Compose não encontra o `compose.yaml` deste projeto.
 
 ## Conectar o canal Twitch
 

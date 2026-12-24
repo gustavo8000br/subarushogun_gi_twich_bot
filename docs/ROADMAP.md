@@ -2,7 +2,7 @@
 
 [Português brasileiro](pt-BR/ROADMAP.md) · [Back to README](../README.md)
 
-> **Current (2026-12-23):** `v0.3.0-0d0b595-beta` was published as a pre-release on 2026-11-06 (Next.js panel cutover, financial recovery, real `ping`). Merged into `main` afterwards and not yet released: OPS-31 chat notices, postpone/restore and the Absent group, the "next waiting" widget, own refund list storage and live-session tracking; panel language picker fixes; recommended Browser Source height. Card status lives in Linear (team `RAI`, [linear-tracking](process/linear-tracking.md)); the table below is the 2026-10-21 snapshot. See the [project roadmap](project-completion-roadmap.md) and the [story index](stories.md).
+> **Current (2026-12-24):** `v0.4.0-916b385-beta` was published as a pre-release on 2026-12-24 (chat notices, postpone/restore and the Absent group, the "next waiting" widget, own refund list storage, command words in Portuguese, English and Spanish, security updates); details in the [beta changelog](../CHANGELOG-beta.md). Native OBS, Windows, macOS, live Twitch use and screen readers were not validated in it. Card status lives in Linear (team `RAI`, [linear-tracking](process/linear-tracking.md)); the table below is the 2026-10-21 snapshot. See the [project roadmap](project-completion-roadmap.md) and the [story index](stories.md).
 
 Status checked against the story files on 2026-10-21. The product stage is `beta` (`.release-stage`); at that date no public release existed. Open items are planning/acceptance work, not a promise of release timing. The dependency order of the remaining work is kept in the [project completion roadmap](project-completion-roadmap.md); this table only summarizes each story's recorded status.
 

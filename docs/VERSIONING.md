@@ -12,7 +12,7 @@ Every PR that carries a bump receives its selected version before merge. Record 
 
 ## Current release plan
 
-The current shipping target is product base version `0.3.0`; `.release-stage` remains `beta`, and the unmaterialized checkout identity is `v0.3.0-0000000-beta`. This minor milestone ships the OPS-15 cutover to the Next.js panel, the OPS-22 financial recovery and the real `ping` command; defects and checks still pending are listed in its changelog section. The owner must verify this build locally; no live Twitch operation is claimed by automated tests. Beta release publication remains manually triggered by the owner; this version bump does not create a Git tag or GitHub Release. The owner published `v0.3.0-0d0b595-beta` as a pre-release on 2026-11-06 by dispatching the release workflow.
+The current shipping target is product base version `0.4.0`; `.release-stage` remains `beta`, and the unmaterialized checkout identity is `v0.4.0-0000000-beta`. This minor milestone ships the chat notices, the Absent group, command words in three languages and the security updates listed in its changelog section, together with the checks still pending. The owner must verify this build locally; no live Twitch operation is claimed by automated tests. Beta release publication remains manually triggered by the owner; a version bump by itself does not create a Git tag or GitHub Release. `v0.4.0-916b385-beta` was published as a pre-release on 2026-12-24 by the release workflow; the previous one was `v0.3.0-0d0b595-beta` (2026-11-06).
 
 ## GitHub release contents
 

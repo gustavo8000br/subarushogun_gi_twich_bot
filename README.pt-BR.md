@@ -10,7 +10,7 @@
 
 Um **chatbot da Twitch com painel local para o streamer** organizar filas de Genshin Impact. Execute no seu computador; o app mantém o PostgreSQL e os segredos operacionais em volumes Docker locais.
 
-> **Pré-release beta:** `v0.3.0-0d0b595-beta` foi publicada em 2026-11-06. As funções centrais de filas, chat, Twitch, painel, localização e widgets OBS estão implementadas. Escritas reais de recompensas/pontos não foram totalmente verificadas. Consulte o [roadmap atual](docs/pt-BR/ROADMAP.md).
+> **Beta:** a última pre-release publicada, com os instaladores, é a `v0.4.0-916b385-beta` (2026-12-24); veja o [changelog beta](docs/pt-BR/CHANGELOG-beta.md). Escritas reais de recompensas/pontos e avisos ao vivo no chat não foram verificados.
 
 ## Início rápido
 
@@ -40,13 +40,30 @@ Cada guia aponta para sua versão em português brasileiro. A interface, ajuda e
 
 - Funciona como chatbot da Twitch e painel local do streamer para várias filas personalizadas.
 - Recebe viewers por recompensas próprias de Pontos do Canal ou inclusão manual autorizada; viewer não pode se inscrever pelo chat nem pelo painel.
-- Acompanha ordem, chamadas, atendimento, estado das operações de pontos na Twitch e recuperação após interrupções.
-- Oferece widgets locais de Browser Source para OBS. A configuração OBS nativa validada usa Ubuntu 24.04 e OBS Studio 32.2.2 / CEF 127; a confiança do certificado no OBS para Windows/macOS não foi verificada.
+- Acompanha ordem, chamadas, atendimento, adiamento e restauração de ausentes, estado das operações de pontos (permitindo marcar conflitos como conferidos) e recuperação após interrupções.
+- Envia avisos no chat por fila (entrada, atendimento, estado da fila, reordenação) e anuncia todo início de atendimento.
+- Aceita palavras de comando em português, inglês ou espanhol em qualquer idioma do painel; responde no idioma do painel.
+- Oferece widgets locais de Browser Source para OBS, inclusive o próximo da fila. A configuração OBS nativa validada usa Ubuntu 24.04 e OBS Studio 32.2.2 / CEF 127; a confiança do certificado no OBS para Windows/macOS não foi verificada.
+- Guarda uma lista própria de estorno de pessoas de confiança; nenhuma fila a usa ainda.
 - Não solicita credenciais de Genshin, processa pagamentos nem envia mensagens privadas.
+
+## Comandos
+
+No chat (troque `<fila>` pelo nome da fila; todas as palavras e cargos estão no [manual do usuário](docs/MANUAL_DE_USUARIO-pt_BR.md)): `!<fila>`, `!<fila> posicao`, `!<fila> presente`, `!<fila> sair` para viewers; `!<fila> proximo`, `atender`, `concluir` para streamer e moderadores; `!fila comandos` e `!fila ping`.
+
+A partir do código-fonte (Node.js `24.24.0`, Docker Compose v2):
+
+| Comando | O que faz |
+| --- | --- |
+| `npm ci` | Instala as dependências fixadas |
+| `npm run dev` | Painel HTTPS em `https://localhost:3000` com hot reload e banco isolado |
+| `npm run dev:stop` | Para tudo e **apaga o banco de desenvolvimento**; use `-- --keep-data` para mantê-lo |
+| `npm run lint` · `npm run typecheck` · `npm test` | Verificações de qualidade |
+| `npm run build` | Constrói a imagem localmente |
 
 ## Estado do projeto
 
-O cutover do painel para Next.js saiu na `0.3.0-beta`; o trabalho mesclado depois dessa pre-release ainda não está no instalador publicado. O estado das stories fica no Linear e é resumido no [índice de stories](docs/pt-BR/stories.md) e no [roadmap](docs/pt-BR/ROADMAP.md). A OPS-5 gera um artefato de instalador por sistema desktop; verificações nativas na CI e aceite no computador do usuário são acompanhados separadamente, e o aceite de operador em Windows/macOS segue pendente.
+A versão `0.4.0-beta` está publicada como pre-release. O estado das stories fica no Linear e é resumido no [índice de stories](docs/pt-BR/stories.md) e no [roadmap](docs/pt-BR/ROADMAP.md). A OPS-5 gera um artefato de instalador por sistema desktop; verificações nativas na CI e aceite no computador do usuário são acompanhados separadamente, e o aceite de operador em Windows/macOS segue pendente.
 
 ## Como contribuir
 

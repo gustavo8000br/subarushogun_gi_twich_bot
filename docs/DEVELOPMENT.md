@@ -2,7 +2,7 @@
 
 [Português brasileiro](pt-BR/DESENVOLVIMENTO.md) · [Back to README](../README.md)
 
-Current version: `0.3.0-beta`. Platform status (2026-10-21): validated by a person on Ubuntu Linux only; Windows is planned; **macOS has not been validated** (CI runs only the installer smoke on `macos-15`).
+Current version: `0.4.0-beta`. Platform status (2026-10-21): validated by a person on Ubuntu Linux only; Windows is planned; **macOS has not been validated** (CI runs only the installer smoke on `macos-15`).
 
 ## 1. Requirements
 
@@ -96,7 +96,7 @@ The Dev Container (`.devcontainer/devcontainer.json`, `post-create.sh`) installs
 
 ## 7. CI and delivery
 
-`compose.yaml` is pull-only runtime configuration used by the installer. [CI](../.github/workflows/ci.yml) runs on pull requests and calls the shared quality gates; main image publication and tagged releases are separate workflows (see the [CI/CD guide](CI-CD.md)). End users install a prebuilt image with the platform installer; maintainers build locally with `npm run build`. Commits, push and PRs belong to `@devops`; CI on the pull request is the validation.
+`compose.yaml` is pull-only runtime configuration used by the installer. [CI](../.github/workflows/ci.yml) runs on pull requests and calls the shared quality gates; main image publication and tagged releases are separate workflows (see the [CI/CD guide](CI-CD.md)). End users install a prebuilt image with the platform installer; maintainers build locally with `npm run build`. Commits, push and PRs belong to `@devops`; CI on the pull request is the validation, and a pull request with code, tests or workflows also needs the `@qa` review before merge. Every pull request states which related documents it checked and updated ([`AGENTS.md`](../AGENTS.md)).
 
 ## 8. API diagnostic log levels
 

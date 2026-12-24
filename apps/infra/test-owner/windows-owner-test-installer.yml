@@ -44,7 +44,7 @@ jobs:
       - name: Resolve the exact public image digest
         id: image
         env:
-          IMAGE_TAG: v0.3.0-0d0b595-beta
+          IMAGE_TAG: v0.4.0-916b385-beta
         run: |
           set -euo pipefail
           manifest="$RUNNER_TEMP/image-manifest.json"

@@ -3,7 +3,7 @@
 Tempo total: cerca de 60 a 90 minutos (instalar 5-10 min por rodada). Use um canal de TESTE da Twitch. Nunca cole nem fotografe tokens, Client Secret, chave de transmissao, UID ou o link do widget (ele contem um segredo).
 
 Como abrir
-1. Use o subarushogun_twich_bot_setup.bat NOVO que ja esta nesta pasta, ao lado do script (corrigido para caminhos com acento, espaco e apostrofo). NAO baixe o da release v0.3.0-0d0b595-beta: e anterior a correcao.
+1. Use o subarushogun_twich_bot_setup.bat baixado da release v0.4.0-916b385-beta (https://github.com/gustavo8000br/subarushogun_gi_twich_bot/releases/tag/v0.4.0-916b385-beta); ele ja inclui a correcao para caminhos com acento, espaco e apostrofo.
 2. Abra o Docker Desktop e espere ficar pronto.
 3. Clique com o botao direito em Validar-SubaruShogun.ps1 > Executar com PowerShell; ou, no PowerShell:
    powershell -ExecutionPolicy Bypass -File .\Validar-SubaruShogun.ps1 -InstaladorPath "$env:USERPROFILE\Downloads\subarushogun_twich_bot_setup.bat"

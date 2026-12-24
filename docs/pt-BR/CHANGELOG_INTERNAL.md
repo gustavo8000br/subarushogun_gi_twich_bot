@@ -2,6 +2,10 @@
 
 [English](../../CHANGELOG_INTERNAL.md)
 
+## Documentação conferida em todo PR — 2026-12-24
+
+- **2026-12-24 — governança (proprietário):** todo PR confere os documentos ligados aos arquivos alterados, atualiza no mesmo PR e declara no checklist do corpo (`@dev` atualiza, `@qa` verifica, `@devops` não abre PR sem isso). README (en/pt-BR) atualizado para a `0.4.0-beta` da `main` (ainda não publicada) e os guias de desenvolvimento passam a citar a revisão do `@qa` e a versão atual.
+
 ## Comandos de chat multilíngues (OPS-17, RAI-113, RAI-153) — 2026-12-24
 
 - **2026-12-24 — produto:** O chat aceita as palavras de pt-BR, en e es em qualquer idioma do painel, a partir de uma lista fechada única usada pelo parser, pela ajuda no chat e por uma nova tabela na página Comandos; as respostas seguem no idioma do painel. Palavras de catálogo da comunidade valem só enquanto ele for o idioma do painel (as que colidem são ignoradas), e os subcomandos de fila dele passam a funcionar. Corrigidas a sintaxe exibida da restauração de conta em `es` (`restablecer`) e a de `serve` em `en`. Com a união, `reset` e `restablecer` não podem mais ser gravados como nome de conta. Sem mudança de schema ou API. Twitch real não verificada. [RAI-113] [RAI-153]

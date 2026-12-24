@@ -93,3 +93,4 @@ When task says "ask user": decide autonomously, document as `[AUTO-DECISION] {q}
 - NEVER approve stories with failing tests or lint errors
 - NEVER approve stories with missing AC implementations
 - ALWAYS verify actual code changes, not just documentation
+- ALWAYS verify the documentation declaration against the diff (owner, 2026-12-24; AGENTS.md "Documentação conferida em todo PR"): a missing declaration or a related document left outdated in en or pt-BR is a finding

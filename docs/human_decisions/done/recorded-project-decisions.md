@@ -102,3 +102,11 @@ Rule text: `AGENTS.md`, "Trabalho no Orca". Owner's words (pt-BR original): "eu 
 - **Effect:** a merge authorization relayed by the orchestrator to `@devops`, citing the rule, counts as the owner's authorization, including when the PR only tightens permissions.
 - **Still required:** green CI, `@qa` verdict on a PR with code, and the visual test on a visible change.
 - **Not covered:** loosening permissions, deleting data or branches, version bumps from `rc`.
+
+## Owner decision recorded on 2026-12-24 (documentation checked in every PR)
+
+Rule text: `AGENTS.md`, "Documentação conferida em todo PR". Owner's words (pt-BR original): "readme está desatualizado já. SEMPRE se atente à documentação que fica desatualizada! Quero que você deixe explícito que em cada PR dê uma validada em cada documentação que os arquivos mexem ou se mexeram, para atualizar a documentação também." ("The README is already outdated. ALWAYS watch for documentation that goes stale! Make it explicit that every PR checks each document related to the files it touches, so the documentation is updated too.")
+
+- **Every PR:** identifies the related documents (README, guides, `docs/`, `.env.example` comments, en and pt-BR), updates them in the same PR and declares what was checked and updated, or "nothing to update" with the reason.
+- **Roles:** `@dev` updates, `@qa` verifies, `@devops` does not open a PR without the declaration.
+- **What counts as documentation (owner request):** everything that explains the product or the project to a person or an agent (presentation, usage, news, in-app help, development, planning, rules, state); table in `AGENTS.md`, "O que conta como documentação". For all of it: en and pt-BR together, historical records are not rewritten, only verified facts are written and what was not validated is said. Code, internal comments and tests do not count, but a comment made false is fixed in the same PR.

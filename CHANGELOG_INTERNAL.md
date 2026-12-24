@@ -2,6 +2,10 @@
 
 [Português brasileiro](docs/pt-BR/CHANGELOG_INTERNAL.md)
 
+## Documentation checked in every PR — 2026-12-24
+
+- **2026-12-24 — governance (owner):** every PR checks the documents related to the changed files, updates them in the same PR and declares it in the body checklist (`@dev` updates, `@qa` verifies, `@devops` does not open a PR without it). README (en/pt-BR) refreshed to `0.4.0-beta` on `main` (not yet published) and the development guides now mention the `@qa` review and the current version.
+
 ## Multilingual chat commands (OPS-17, RAI-113, RAI-153) — 2026-12-24
 
 - **2026-12-24 — product:** Chat accepts the words of pt-BR, en and es in any panel language, from one closed list shared by the parser, chat help and a new table on the Commands page; replies stay in the panel language. Community catalog words apply only while that catalog is the panel language (colliding ones are ignored), and their queue subcommands now work. Fixed the displayed `es` account reset (`restablecer`) and `en` `serve` syntax. With the union, `reset` and `restablecer` can no longer be stored as an account name. No schema or API change. Live Twitch not verified. [RAI-113] [RAI-153]

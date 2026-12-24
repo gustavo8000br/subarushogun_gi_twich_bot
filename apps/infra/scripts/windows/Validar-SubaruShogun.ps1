@@ -12,7 +12,7 @@
   NUNCA le o arquivo .env nem envia nada para a internet. NAO cole credenciais nas observacoes.
 
 .PARAMETER InstaladorPath
-  Caminho do subarushogun_twich_bot_setup.bat baixado da pagina da release v0.3.0-0d0b595-beta.
+  Caminho do subarushogun_twich_bot_setup.bat baixado da pagina da release v0.4.0-916b385-beta.
 .PARAMETER Idioma
   pt-BR (padrao), en ou es.
 .PARAMETER SemConfirmacao
@@ -56,8 +56,8 @@ if ($Parse) {
   Write-Host 'Parse OK'; exit 0
 }
 
-$ReleaseUrl = 'https://github.com/gustavo8000br/subarushogun_gi_twich_bot/releases/tag/v0.3.0-0d0b595-beta'
-$ReleaseTag = 'v0.3.0-0d0b595-beta'
+$ReleaseUrl = 'https://github.com/gustavo8000br/subarushogun_gi_twich_bot/releases/tag/v0.4.0-916b385-beta'
+$ReleaseTag = 'v0.4.0-916b385-beta'
 $ComposeProject = 'subarushogun-gi-twitch-queue-bot'
 $InstallDir = Join-Path $env:LOCALAPPDATA 'SubaruShogun\subarushogun-gi-twitch-bot'
 $script:Results = New-Object System.Collections.ArrayList
@@ -288,7 +288,7 @@ if ($Somente.Count -eq 0) {
     }
     $kinds = @($found | Select-Object -Unique)
     if ($kinds.Count -gt 0) {
-      Add-Pre 'PRE-10' (D 'Caminho do usuario' 'User path') 'WARN' ((D 'o perfil/caminho tem: ' 'the profile/path has: ') + ($kinds -join ', ') + (D '. Informativo: o instalador foi corrigido para isso (.env em UTF-8 sem BOM e caminho do .bat por variavel de ambiente); use o .bat novo desta pasta, nao o da release v0.3.0-0d0b595-beta. Confira se a instalacao conclui e o .env mostra o caminho certo (sem ?).' '. Informational: the installer was fixed for this (UTF-8 .env without BOM, .bat path through an environment variable); use the new .bat from this folder, not the v0.3.0-0d0b595-beta release one. Check that the install finishes and the path is right (no ?).'))
+      Add-Pre 'PRE-10' (D 'Caminho do usuario' 'User path') 'WARN' ((D 'o perfil/caminho tem: ' 'the profile/path has: ') + ($kinds -join ', ') + (D '. Informativo: o instalador foi corrigido para isso (.env em UTF-8 sem BOM e caminho do .bat por variavel de ambiente); use o .bat da release v0.4.0-916b385-beta, que ja tem a correcao. Confira se a instalacao conclui e o .env mostra o caminho certo (sem ?).' '. Informational: the installer was fixed for this (UTF-8 .env without BOM, .bat path through an environment variable); use the .bat from the v0.4.0-916b385-beta release, which already has the fix. Check that the install finishes and the path is right (no ?).'))
     } else {
       Add-Pre 'PRE-10' (D 'Caminho do usuario' 'User path') 'PASS' (D 'sem acento, espaco ou apostrofo no perfil/caminho (informativo; o instalador novo trata esses casos)' 'no accent, space or apostrophe in the profile/path (informational; the new installer handles those cases)')
     }

@@ -2,7 +2,7 @@
 
 [Português brasileiro](pt-BR/current-state.md)
 
-**Updated:** 2026-12-23 (documentation audit, RAI-111). This file replaces "read the top of `docs/session-handoff.md`" as the entry point on resume: `docs/session-handoff.md` is a long historical log (about 230 KB) and must not be read whole. Keep this file under about 60 lines and update it whenever the state changes; the orchestrator's private memory handoff is not available to the other agents and is not a rule source.
+**Updated:** 2026-12-24 (release `v0.4.0-916b385-beta`). This file replaces "read the top of `docs/session-handoff.md`" as the entry point on resume: `docs/session-handoff.md` is a long historical log (about 230 KB) and must not be read whole. Keep this file under about 60 lines and update it whenever the state changes; the orchestrator's private memory handoff is not available to the other agents and is not a rule source.
 
 ## Where the work is
 
@@ -14,7 +14,7 @@
 
 - `v1.0.0-beta` needs at least 26 of 32 planned features tested and functional. Ledger: [`docs/process/open-acceptance-criteria-2026-11-10.md`](process/open-acceptance-criteria-2026-11-10.md).
 - Honest count (D-04): **20 firm + 3 provisional** (features 14, 23 and 24; 23 added by the `@qa` gate of OPS-19, PASS 9.3, 2026-11-14, pending a live Twitch observation of the fulfill), not 23. Money guard still open: features 7 and 9 are N. Windows (28 to 30) needs the owner's run.
-- `v0.3.0-0d0b595-beta` is the only published pre-release (2026-11-06); `main` is ahead of it. Next bump: the owner decides rc/stable; alpha/beta bumps follow `AGENTS.md`. The `restart: unless-stopped` line and the other unreleased changes wait for the next changelog section: [`docs/process/pending-changelog-entries.md`](process/pending-changelog-entries.md).
+- `v0.4.0-916b385-beta` is the latest published pre-release (2026-12-24; the first was `v0.3.0-0d0b595-beta`, 2026-11-06); details in the [beta changelog](../CHANGELOG-beta.md). Next bump: the owner decides rc/stable; alpha/beta bumps follow `AGENTS.md`. Changes after this release wait for the next changelog section: [`docs/process/pending-changelog-entries.md`](process/pending-changelog-entries.md).
 
 ## Rules that changed recently
 

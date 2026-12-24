@@ -10,7 +10,7 @@ This guide covers host requirements, first startup, local HTTPS trust, and Twitc
 - A supported 64-bit `amd64`/`x86_64` or `arm64`/`aarch64` host architecture. The published application image currently targets Linux `amd64` and `arm64`.
 - A current browser on the same computer that can trust a local certificate authority.
 - Internet access for GHCR image pulls and Twitch connectivity.
-- The source repository is public. GHCR image access is controlled separately; use an anonymous pull to confirm whether the package is public. If it is not, image pulls require an authorized GitHub account and a classic token with `read:packages`. Never put the token in project files. A public source repository alone does not grant access to a private image.
+- The source repository and the GHCR image package are public, so no GitHub login is needed (anonymous pull checked on 2026-12-23). Only if a pull fails, follow the login step for your system below; never put a token in project files.
 - Node.js, npm, PostgreSQL, Git, and a compiler are not needed on the host to run the end-user installer. It pulls a prebuilt image; users do not build the application locally. Node.js `24.24.0` is only needed for development.
 
 ### Host platforms
@@ -21,7 +21,7 @@ This guide covers host requirements, first startup, local HTTPS trust, and Twitc
 
 ### Approximate hardware estimates
 
-These are **approximate estimates for the current alpha**, not guaranteed minimums. Actual use depends on product version, operating system, queue history, logs, and other applications. Requirements may change between versions and will be reviewed as usage is measured. A normal installation pulls a prebuilt image; users do not build the application image locally.
+These are **approximate estimates for the current beta**, not guaranteed minimums. Actual use depends on product version, operating system, queue history, logs, and other applications. Requirements may change between versions and will be reviewed as usage is measured. A normal installation pulls a prebuilt image; users do not build the application image locally.
 
 - CPU: about 2 logical cores available to Docker for normal operation.
 - Memory: about 4 GB available to Docker; 8 GB system RAM is a practical target. Docker Desktop for Mac itself requires at least 4 GB RAM.
@@ -34,7 +34,7 @@ Windows figures also reflect Docker Desktop prerequisites. Check the current [Wi
 
 ## First startup
 
-OPS-5 provides **one unified installer file per operating system**. Each file opens a menu for **Install / Start**, **Update**, or **Uninstall**; there are no separate updater or uninstaller downloads. When available, download the platform file from the public [GitHub Releases page](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/releases). Each release contains one installer for Windows, macOS, and Linux, with user-facing notes in English and pt-BR taken from the matching sections of both public changelogs. The first pre-release, `v0.3.0-0d0b595-beta`, was published on 2026-11-06; native Windows/macOS operator acceptance is still pending. CI artifacts are temporary engineering/QA builds, not the end-user download path. The installer includes its Compose configuration, so end users do not clone the source repository. The GHCR image package allows anonymous pulls (checked on 2026-12-23), and the release workflow checks an anonymous pull before publishing. On Linux, run the downloaded `.sh` file from its saved location as shown under [Ubuntu/Linux](#ubuntulinux).
+OPS-5 provides **one unified installer file per operating system**. Each file opens a menu for **Install / Start**, **Update**, or **Uninstall**; there are no separate updater or uninstaller downloads. When available, download the platform file from the public [GitHub Releases page](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/releases). Each release contains one installer for Windows, macOS, and Linux, with user-facing notes in English and pt-BR taken from the matching sections of both public changelogs. The latest pre-release, `v0.4.0-916b385-beta`, was published on 2026-12-24; native Windows/macOS operator acceptance is still pending. CI artifacts are temporary engineering/QA builds, not the end-user download path. The installer includes its Compose configuration, so end users do not clone the source repository. The GHCR image package allows anonymous pulls (checked on 2026-12-23), and the release workflow checks an anonymous pull before publishing. On Linux, run the downloaded `.sh` file from its saved location as shown under [Ubuntu/Linux](#ubuntulinux).
 
 The first launch asks for the product language (pt-BR, English, or Spanish) and host port (3000 by default), then shows the exact panel and Twitch callback addresses. The product language can later be changed in the panel. If port 3000 is occupied, choose another port; the installer never changes it silently.
 
@@ -78,6 +78,16 @@ If Docker/Compose is unavailable, the installer asks before opening the official
    sudo update-ca-certificates
    ```
 
+   This updates the system store only; a browser may not use it:
+
+   - **Chrome/Chromium:** on Linux it uses the NSS Shared DB ([Chromium documentation](https://chromium.googlesource.com/chromium/src/+/HEAD/docs/linux/cert_management.md)). Import the file at `chrome://settings/certificates` (**Manage Certificates**), or with `certutil`. Since version 146 the default database is `$HOME/.local/share/pki/nssdb`:
+
+     ```sh
+     certutil -d sql:$HOME/.local/share/pki/nssdb -A -t "C,," -n queuebot-localhost -i "$HOME/.local/share/subarushogun-gi-twitch-bot/.local/localhost-ca.crt"
+     ```
+
+   - **Firefox:** the setting that imports system roots (`ImportEnterpriseRoots`) only works on Windows and macOS. For Linux, Mozilla documents the [`Certificates` → `Install` policy](https://firefox-admin-docs.mozilla.org/reference/policies/certificates/).
+
 5. Open the panel URL printed by the installer. The displayed callback matches the selected port.
 
 ### macOS
@@ -92,6 +102,49 @@ If Docker/Compose is unavailable, the installer asks before opening the official
    ```
 
 5. Open the panel and callback addresses printed by the installer.
+
+## Installation folder, stop, restart, and logs
+
+The installer keeps `compose.yaml`, `.env`, and the public CA in one installation folder:
+
+| System | Default folder |
+| --- | --- |
+| Windows | `%LOCALAPPDATA%\SubaruShogun\subarushogun-gi-twitch-bot` |
+| Linux | `$HOME/.local/share/subarushogun-gi-twitch-bot` (under `$XDG_DATA_HOME` when set) |
+| macOS | `$HOME/Library/Application Support/SubaruShogun/subarushogun-gi-twitch-bot` |
+
+To use another folder, set `QUEUEBOT_INSTALL_HOME` to an absolute path **every time** you open the installer (install, update, and uninstall); the choice is not saved. Use a dedicated folder: **Uninstall → Erase all product data** deletes the whole folder, including any other files in it.
+
+```sh
+# Linux/macOS
+QUEUEBOT_INSTALL_HOME="$HOME/queuebot" sh "$HOME/Downloads/subarushogun_twich_bot_setup.sh"
+```
+
+```powershell
+# Windows PowerShell
+$env:QUEUEBOT_INSTALL_HOME = 'D:\queuebot'
+.\subarushogun_twich_bot_setup.bat
+```
+
+The CA path changes with it, to `<folder>/.local/localhost-ca.crt`; use that path in the trust commands above. Changing the folder does not create a second, separate installation: the Docker project name and volumes stay the same.
+
+To stop the app and start it again without removing data, run Compose **inside the installation folder** (replace the path if you chose another one):
+
+```sh
+# Linux (on macOS, use the folder from the table)
+cd "$HOME/.local/share/subarushogun-gi-twitch-bot"
+docker compose stop
+docker compose start
+```
+
+```powershell
+# Windows PowerShell
+Set-Location (Join-Path $env:LOCALAPPDATA 'SubaruShogun\subarushogun-gi-twitch-bot')
+docker compose stop
+docker compose start
+```
+
+If the installer suggests `docker compose logs -f bot`, run it from that same folder; elsewhere Compose does not find this project's `compose.yaml`.
 
 ## Connect the Twitch channel
 
