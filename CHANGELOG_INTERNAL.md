@@ -4,7 +4,7 @@
 
 ## Documentation checked in every PR — 2026-12-24
 
-- **2026-12-24 — governance (owner):** every PR checks the documents related to the changed files, updates them in the same PR and declares it in the body checklist (`@dev` updates, `@qa` verifies, `@devops` does not open a PR without it). README (en/pt-BR) refreshed to `0.4.0-beta` on `main` (not yet published) and the development guides now mention the `@qa` review and the current version.
+- **2026-12-24 — governance (owner):** every PR checks the documents related to the changed files, updates them in the same PR and declares it in the body checklist (`@dev` updates, `@qa` verifies, `@devops` does not open a PR without it). README (en/pt-BR) refreshed to `0.4.0-beta` on `main` (published later that day as `v0.4.0-916b385-beta`) and the development guides now mention the `@qa` review and the current version.
 
 ## Multilingual chat commands (OPS-17, RAI-113, RAI-153) — 2026-12-24
 
@@ -92,7 +92,7 @@
 
 ## Recommended Browser Source size (RAI-70) — 2026-12-23
 
-- **2026-12-23 — feature and fix (FT-61):** the widget form and the OBS runbook state the recommended Browser Source height (new key `panel.widget.recommended_height`; `height_hint` corrected); a revoked widget with a fixed height no longer hides its status in a short source. Not validated: OBS/CEF, pixels, screen reader, native Spanish. Open: a stale status can still be hidden when the fixed height exceeds the source. Unreleased: goes into the public stage changelog at the next version.
+- **2026-12-23 — feature and fix (FT-61):** the widget form and the OBS runbook state the recommended Browser Source height (new key `panel.widget.recommended_height`; `height_hint` corrected); a revoked widget with a fixed height no longer hides its status in a short source. Not validated: OBS/CEF, pixels, screen reader, native Spanish. Open: a stale status can still be hidden when the fixed height exceeds the source. Released in `v0.4.0-916b385-beta` (2026-12-24).
 
 ## One disposable PostgreSQL per test run — 2026-12-23
 
@@ -156,7 +156,7 @@
 
 ## OPS-31 slices, quota tool and research flow (recorded on 2026-12-23) — 2026-11-05 to 2026-11-19
 
-- **Product, not yet released:** OPS-31 money fixes (P0), single financial gate (P1), chat notices and single chat limiter (P2), skip/restore with `expectedVersion` (P3), next-waiting widget source (P4), settlement model, refund groups, own refund list and per-queue policy storage (P5/P5b), group membership lookup (P6), security hardening of the session cookie and group lookup (X1), settlement texts and accessibility (X2), live-session tracking (P6b), postpone button and Absent group with restore (K72), and call message/timeout validation on queue creation (FT-02). PR numbers 129 to 158.
+- **Product (released in `v0.4.0-916b385-beta`, 2026-12-24):** OPS-31 money fixes (P0), single financial gate (P1), chat notices and single chat limiter (P2), skip/restore with `expectedVersion` (P3), next-waiting widget source (P4), settlement model, refund groups, own refund list and per-queue policy storage (P5/P5b), group membership lookup (P6), security hardening of the session cookie and group lookup (X1), settlement texts and accessibility (X2), live-session tracking (P6b), postpone button and Absent group with restore (K72), and call message/timeout validation on queue creation (FT-02). PR numbers 129 to 158.
 - **Tooling and governance:** multi-model governance and release hardening, portable Claude Code quota tool, dated research flow with weekly freshness workflow, Node 24.22.3 bump, dependency audit fixes, portable unit-test paths on Windows.
 
 ## Release fix: tag identity — 2026-11-05
