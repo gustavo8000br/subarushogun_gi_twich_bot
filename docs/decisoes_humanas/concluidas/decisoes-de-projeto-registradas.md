@@ -85,3 +85,12 @@ Story: [OPS-17](../../pt-BR/stories/OPS-17/story.md).
 
 - **D1, idioma da resposta:** o bot responde no idioma do painel, qualquer que seja o idioma do comando digitado pelo viewer.
 - **D2, palavras de catálogo da comunidade:** a palavra de um catálogo da comunidade vale só quando esse catálogo for o idioma do painel.
+
+## Decisões do dono registradas em 2026-12-24 (`@qa` restaurado)
+
+Registradas a partir da correção e das respostas do dono no pop-up; texto da regra: `AGENTS.md`, "Validação pelo CI e revisão do `@qa`". O dono **nunca** pediu para eliminar o `@qa`: a regra "sem gate do `@qa`" de 2026-12-23 foi um erro de registro. Os registros anteriores ficam como estão.
+
+- **Alcance:** o `@qa` revisa todo PR com código, testes ou workflows antes do merge; PR só de documentação entra com CI verde.
+- **Sem repetir o CI:** o `@qa` não roda de novo lint, typecheck nem a suíte; julga critérios de aceite, comportamento, casos de borda, qualidade dos testes e risco, conforme a sua definição AIOX.
+- **Veredito:** FAIL bloqueia e volta ao `@dev`; ressalva não bloqueante vira card.
+- **Autorização permanente de merge:** CI verde, veredito do `@qa` (PR com código) e teste visual (mudança visível).

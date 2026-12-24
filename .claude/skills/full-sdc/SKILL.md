@@ -9,7 +9,7 @@ argument-hint: "{story-path} [yolo|interactive]"
 agent: aiox-master
 ---
 
-> **Project override (owner, 2026-12-23):** skip the `review` phase (no `@qa` gate). After develop, `@devops` opens the PR, CI validates it and `@po` sets Done when all checks are green.
+> **Project override (owner, 2026-12-24):** after develop, `@devops` opens the PR, CI validates it and the `review` phase (`@qa`) runs on it without rerunning CI checks; FAIL returns to `@dev`. `@po` sets Done when checks are green and the verdict is not FAIL. Documentation-only PRs skip `review`.
 
 # full-sdc (lean EXECUTE)
 

@@ -8,7 +8,7 @@ argument-hint: "{story-path} [yolo|interactive]"
 agent: dev
 ---
 
-> **Project override (owner, 2026-12-23):** there is no `@qa` gate or re-review. Fix what CI reports and push through `@devops`.
+> **Project override (owner, 2026-12-24):** fix what `@qa` (FAIL) or CI reports, push through `@devops` and hand back to `@qa` for re-review.
 
 # apply-qa-fixes
 
