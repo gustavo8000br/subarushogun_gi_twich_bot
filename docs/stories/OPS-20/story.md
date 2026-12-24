@@ -4,7 +4,7 @@
 
 **Status:** Draft refined — planning in progress; implementation still waits for the OPS-15 migration to finish and for @dev implementation with UX ≥ 9.0 before any panel/copy change. **Issue:** [#76](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/76), created by `$aiox-devops`.
 
-> **Checked on 2026-12-23:** card RAI-106 is in Backlog. OPS-31 slices merged an own refund list and Twitch group lookup; how they cover this story's criteria was not reconciled.
+> **Checked on 2026-12-23:** card RAI-106 is in Backlog. OPS-31 slices merged an own refund list and Twitch group lookup; how they cover this story's criteria was not reconciled. Checked on 2026-12-24: the OPS-15 migration named in the status is merged (PR #101); the single per-queue rule of AC 1 (everyone, subscribers only, nobody) is not in `apps/api/prisma/schema.prisma`, which has OPS-31 refund groups instead (lines 44-47). Whether OPS-31 replaces this story is an owner or `@po` decision.
 
 **Source:** Owner interview with a streamer who will use the bot, 2026-10-21. Asked “Do you give the points back when a redemption ends?”, the streamer answered that points are returned **only to subscribers**, because subscribers already support the channel.
 **Related:** FND-3 durable financial outbox; FND-9 queue/reward lifecycle; OPS-15 queue settings parity (`refundIfRemovedWhileCalled`, `refundOnNoShow`, `refundIfViewerLeavesCalled`). Research: [research.md](research.md).

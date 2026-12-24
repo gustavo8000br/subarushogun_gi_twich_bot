@@ -2,6 +2,10 @@
 
 [Português brasileiro](docs/pt-BR/CHANGELOG_INTERNAL.md)
 
+## Documentation audit, third round (RAI-111) — 2026-12-24
+
+- **2026-12-24 — docs:** Reconciled story checkboxes that have evidence, corrected stale statuses (OPS-15, OPS-18, DOC-3), recorded OPS-20/21/27 delivery, fixed internal links and added the bilingual [audit report](docs/audits/documentation-consistency.md). The audit remains partial.
+
 ## Git guard turned off — 2026-12-24
 
 - **2026-12-24 — governance (owner):** The Git guard is turned off completely: neither the project settings nor any agent wires it, and the read agents keep the read-only guard; role separation stays as a written rule, and each agent keeps to its own AIOX role.

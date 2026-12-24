@@ -2,6 +2,10 @@
 
 [English](../../CHANGELOG_INTERNAL.md)
 
+## Auditoria documental, terceira rodada (RAI-111) — 2026-12-24
+
+- **2026-12-24 — docs:** Conciliadas as caixas de stories com evidência, corrigidos status antigos (OPS-15, OPS-18, DOC-3), registrada a entrega de OPS-20/21/27, corrigidos links internos e criado o [relatório de auditoria](audits/documentation-consistency.md) bilíngue. A auditoria continua parcial.
+
 ## Guarda-corpo de Git desligado — 2026-12-24
 
 - **2026-12-24 — governança (proprietário):** O guarda-corpo de Git está desligado por completo: nem as configurações do projeto nem os agentes o ligam, e os agentes de leitura mantêm o guarda somente leitura; a divisão de papéis segue como regra escrita e cada agente fica no seu papel AIOX.
