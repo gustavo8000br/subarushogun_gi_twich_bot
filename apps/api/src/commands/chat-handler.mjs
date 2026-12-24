@@ -202,7 +202,7 @@ export function createChatCommandHandler({ repository, domainService = repositor
       case 'proximo': {
         const requested = args[0] === undefined ? 1 : Number(args[0]);
         if (!Number.isInteger(requested) || requested < 1 || requested > 10) return reply(message, t('chat.queue.invalid_count'));
-        const selected = await domainService.callNext({ queueId: queue.id, count: requested, actorId: authorized.actorId });
+        const selected = await domainService.callNext({ queueId: queue.id, count: requested, actorId: authorized.actorId, origin: 'chat' });
         if (!selected.length) return reply(message, t('chat.queue.nobody_waiting'));
         for (const entry of selected) {
           await repository.enqueueCallNotification?.({ entryId: entry.id, queueId: queue.id, previousPosition: entry.previousPosition });

@@ -2,6 +2,10 @@
 
 [English](../../CHANGELOG_INTERNAL.md)
 
+## Origem da auditoria na chamada pelo chat (RAI-157) — 2026-12-24
+
+- **2026-12-24 — correção:** A chamada feita pelo chat (`!<fila> próximo`) agora é auditada com `origin: chat` em vez de `panel`, tanto na transição da entrada quanto na troca automática de conta que ela dispara; chamadas pelo painel continuam com `panel`. Registros antigos não são reescritos; sem mudança de schema ou API. [RAI-157]
+
 ## Índice de stories conferido — 2026-12-24
 
 - **2026-12-24 — documentação:** O índice de stories (en/pt-BR) foi conferido com o topo das stories, o Linear e a `main`: OPS-14, OPS-17, OPS-18 e FT-59 em Feitas; incluídas FND-0 e FT-59; OPS-16 registrada como absorvida pela OPS-14 (card RAI-141 depois movido para Done); removidos os rótulos vencidos de escopo "0.4.0-beta". Status no topo ajustado em OPS-14, OPS-17 e FT-59; nota na OPS-16.

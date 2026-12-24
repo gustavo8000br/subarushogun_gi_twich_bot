@@ -2,6 +2,10 @@
 
 [Português brasileiro](docs/pt-BR/CHANGELOG_INTERNAL.md)
 
+## Chat call audit origin (RAI-157) — 2026-12-24
+
+- **2026-12-24 — fix:** A call made from chat (`!<queue> next`) is now audited with `origin: chat` instead of `panel`, both in the entry transition and in the automatic account switch it triggers; panel calls keep `panel`. Past rows are not rewritten; no schema or API change. [RAI-157]
+
 ## Stories index checked — 2026-12-24
 
 - **2026-12-24 — documentation:** The stories index (en/pt-BR) was checked against story headers, Linear and `main`: OPS-14, OPS-17, OPS-18 and FT-59 are under Done; FND-0 and FT-59 added; OPS-16 recorded as merged into OPS-14 (card RAI-141 since moved to Done); outdated "0.4.0-beta" scope labels removed. Header status fixed in OPS-14, OPS-17 and FT-59; note on OPS-16.
