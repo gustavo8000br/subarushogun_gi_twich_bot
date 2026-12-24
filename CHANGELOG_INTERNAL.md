@@ -4,7 +4,7 @@
 
 ## Stories index checked — 2026-12-24
 
-- **2026-12-24 — documentation:** The stories index (en/pt-BR) was checked against story headers, Linear and `main`: OPS-14, OPS-17, OPS-18 and FT-59 are under Done; FND-0 and FT-59 added; OPS-16 recorded as merged into OPS-14 (card still in Backlog); outdated "0.4.0-beta" scope labels removed. Header status fixed in OPS-14, OPS-17 and FT-59; note on OPS-16.
+- **2026-12-24 — documentation:** The stories index (en/pt-BR) was checked against story headers, Linear and `main`: OPS-14, OPS-17, OPS-18 and FT-59 are under Done; FND-0 and FT-59 added; OPS-16 recorded as merged into OPS-14 (card RAI-141 since moved to Done); outdated "0.4.0-beta" scope labels removed. Header status fixed in OPS-14, OPS-17 and FT-59; note on OPS-16.
 
 ## Documentation checked in every PR — 2026-12-24
 
