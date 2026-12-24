@@ -2,6 +2,10 @@
 
 [English](../../CHANGELOG_INTERNAL.md)
 
+## Regras deny de Git destrutivo em qualquer posição — 2026-12-24
+
+- **2026-12-24 — governança (proprietário):** o `permissions.deny` agora também barra força, mirror e `--no-verify` depois de outros argumentos (`git push origin x --force` passava), além de push com `+ref` e mais formas de `reset --hard`/`clean -f`; nenhuma regra foi removida. Não coberto: `git -C`/`-c` antes do subcomando, flags entre aspas ou abreviadas, alias e scripts ([limites](../../.claude/hooks/README.md)).
+
 ## Artefatos das falhas browser-only (RAI-51) — 2026-12-24
 
 - **2026-12-24 — CI:** Um job browser-only com falha agora publica logs e screenshots redigidos (retenção de 3 dias), sem links de capacidade nem segredos (OPS-30, AC 4).

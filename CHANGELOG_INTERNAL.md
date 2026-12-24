@@ -2,6 +2,10 @@
 
 [Português brasileiro](docs/pt-BR/CHANGELOG_INTERNAL.md)
 
+## Destructive Git deny rules in any position — 2026-12-24
+
+- **2026-12-24 — governance (owner):** `permissions.deny` now also blocks force, mirror and `--no-verify` flags when they come after other arguments (`git push origin x --force` used to pass), plus `+ref` pushes and more `reset --hard`/`clean -f` forms; no rule was removed. Not covered: `git -C`/`-c` before the subcommand, quoted or abbreviated flags, aliases and scripts ([limits](.claude/hooks/README.md)).
+
 ## Browser-only failure artifacts (RAI-51) — 2026-12-24
 
 - **2026-12-24 — CI:** A failed browser-only job now uploads redacted logs and screenshots (3-day retention) without capability links or secrets (OPS-30, AC 4).
