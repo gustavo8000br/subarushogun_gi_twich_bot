@@ -2,6 +2,10 @@
 
 [English](../../CHANGELOG_INTERNAL.md)
 
+## Termo recompensa no painel em pt-BR (RAI-67) — 2026-12-23
+
+- **2026-12-23 — correção:** Painel em pt-BR: os textos que ainda diziam "reward" agora dizem "recompensa" (card da fila, edição da recompensa, nova fila e confirmação de nova tentativa de pausa). [RAI-67]
+
 ## Modelos Claude mais recentes e reverificação trimestral — 2026-12-23
 
 - **2026-12-23 — governança (proprietário):** o Sonnet 5.6 é o padrão e o Opus 5.6 fica para trabalho muito complexo; o Fable segue proibido em qualquer versão; os modelos mais novos são reverificados no máximo a cada 3 meses (próxima: 2027-03-23). As janelas documentadas de 1M entram no `core-config.yaml`.

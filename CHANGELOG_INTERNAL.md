@@ -2,6 +2,10 @@
 
 [Português brasileiro](docs/pt-BR/CHANGELOG_INTERNAL.md)
 
+## Reward term in the pt-BR panel (RAI-67) — 2026-12-23
+
+- **2026-12-23 — fix:** pt-BR panel: the remaining texts that said "reward" now say "recompensa" (queue card, edit reward dialog, new queue form and pause retry confirmation). [RAI-67]
+
 ## Latest Claude models and quarterly recheck — 2026-12-23
 
 - **2026-12-23 — governance (owner):** Sonnet 5.6 is the default and Opus 5.6 is reserved for very complex work; Fable stays banned in any version; the newest models are rechecked at most every 3 months (next: 2027-03-23). The documented 1M context windows are set in `core-config.yaml`.
