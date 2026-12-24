@@ -78,3 +78,10 @@ Registradas a partir da resposta no pop-up e das mensagens do dono; texto da reg
 - **Alcance:** desligado por completo (escolha do dono): o frontmatter dos agentes em `.claude/agents/` também não o liga. Os três agentes de leitura mantêm o `read-only-bash-guard.cjs`.
 - **Papéis:** "cada agente deve seguir exatamente o que o AIOX foi programado". Cada agente segue a sua definição AIOX e não assume o papel de outro. O `@devops` faz só Git, PR, CI, merge, release e Linear (e conflito de changelog, preservando as duas entradas); código, testes, documentação, texto de changelog e registro de decisões são do `@dev` ou do agente dono. Se o CI ou a revisão pedirem mudança, o `@devops` relata e para.
 - **Ponto em aberto:** a definição AIOX do `@devops` inclui gerar changelog no release, o que diverge da regra acima.
+
+## Decisões do dono registradas em 2026-12-24 (pop-up: OPS-17, RAI-113)
+
+Story: [OPS-17](../../pt-BR/stories/OPS-17/story.md).
+
+- **D1, idioma da resposta:** o bot responde no idioma do painel, qualquer que seja o idioma do comando digitado pelo viewer.
+- **D2, palavras de catálogo da comunidade:** a palavra de um catálogo da comunidade vale só quando esse catálogo for o idioma do painel.
