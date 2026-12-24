@@ -62,3 +62,10 @@ Recorded from the owner's pop-up answers; they apply to this project only. Rule 
 - **Visual evidence:** mandatory for visible changes to the panel or the widget.
 - **Known limit:** `CLAUDE.md` and `.claude/` were not changed.
 - **Merge into `main` (standing authorization, 2026-12-23, owner message and pop-up):** `@devops` may merge a work PR when CI is fully green and, if there is a visible change, the visual test in the Orca built-in browser has passed; PRs without a visible change need green CI only. Third-party PRs, tag, release, version bumps from `rc`, and deleting data, branches or volumes still need the owner's OK.
+
+## Owner decisions recorded on 2026-12-23 (Git guard without prompts)
+
+Recorded from the owner's pop-up answer, confirmed; rule text: `AGENTS.md`, "Guarda-corpo versionado".
+
+- **Git guard:** it no longer asks for confirmation, on `main` included. The main session and `@devops` pass; subagents other than `@devops` stay blocked and destructive commands stay denied.
+- **Unchanged:** merge, tag, release and deletion remain subject to the written rules.

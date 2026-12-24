@@ -52,7 +52,7 @@ Ao retomar uma sessão, leia primeiro `docs/current-state.md` (arquivo curto de 
 - Mudança que afete a experiência de pessoas usuárias exige plano e revisão com `aiox-ux-design-expert`, registrados na story, com score mínimo **9,0/10** antes de implementar. O score vale só para o escopo revisado; diferencie revisão estática de validação visual, browser e tecnologia assistiva.
 - Pesquise na internet antes de decisões técnicas (documentação oficial primeiro; comunidade como evidência complementar), cite links e registre limitações. Pesquisa não substitui teste no ambiente do projeto. A pesquisa é feita pelo `@analyst` (ou pelo `@architect`) como etapa explícita do fluxo pesquisa → planejamento → desenvolvimento, porque `@po`, `@data-engineer`, `@dev`, `@qa` e `@ux-design-expert` não têm ferramenta de internet.
 - Regra de ouro (2026-10-22): se o `@analyst` já pesquisou um tema e julgou que não precisa de mais pesquisa, não gaste tokens com nova pesquisa; consulte primeiro `docs/research-index.md` (notas existentes, veredito SUFICIENTE / REVISAR SE / LACUNA) e peça pesquisa nova apenas para uma LACUNA ou um gatilho de revisão que ocorreu.
-- Issues (cards do Linear): só o `@devops` escreve, sempre pela descrição; comentários só em casos raros (uma decisão ou bloqueio que não caiba na descrição, com a confirmação do proprietário, como no `AGENTS.md`, que o guarda-corpo também pede para `orca linear`). A mudança feita pelo proprietário prevalece.
+- Issues (cards do Linear): só o `@devops` escreve, sempre pela descrição; comentários só em casos raros (uma decisão ou bloqueio que não caiba na descrição, com a confirmação do proprietário, como no `AGENTS.md`). A mudança feita pelo proprietário prevalece.
 
 ## Evidências e banco de dados
 

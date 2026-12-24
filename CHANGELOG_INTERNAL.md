@@ -2,6 +2,10 @@
 
 [Português brasileiro](docs/pt-BR/CHANGELOG_INTERNAL.md)
 
+## Git guard without confirmations — 2026-12-24
+
+- **2026-12-24 — governance (owner):** The Git guard no longer asks for confirmation; destructive commands and non-devops subagents stay blocked.
+
 ## Browser-only script stability policy (RAI-51) — 2026-12-24
 
 - **2026-12-24 — tests:** Browser-only scripts now have a stability policy: `--repeat N` records every run and any failure fails (no retry); fixed an intermittent failure in the route-parity check.

@@ -2,6 +2,10 @@
 
 [English](../../CHANGELOG_INTERNAL.md)
 
+## Guarda-corpo de Git sem confirmações — 2026-12-24
+
+- **2026-12-24 — governança (proprietário):** O guarda-corpo de Git não pede mais confirmação; comandos destrutivos e subagentes que não são o @devops seguem bloqueados.
+
 ## Política de estabilidade dos scripts browser-only (RAI-51) — 2026-12-24
 
 - **2026-12-24 — testes:** Os scripts browser-only ganharam política de estabilidade: `--repeat N` registra todas as execuções e qualquer falha reprova (sem retry); corrigida uma falha intermitente na verificação route-parity.
