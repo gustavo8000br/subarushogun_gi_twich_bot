@@ -2,7 +2,7 @@
 
 [English](../project-completion-roadmap.md) · [Voltar ao README](../../README.pt-BR.md)
 
-**Atualizado:** 2026-11-05, para a `0.3.0-beta` (`.release-stage` = `beta`). Esta é uma página de navegação: as stories e as issues continuam sendo a fonte dos critérios de aceite e do status, e esta página não fecha stories, não aprova gates nem autoriza release. A lista pública para quem usa o produto está no [roteiro do projeto](ROADMAP.md); o backlog completo está no [inventário do backlog](process/backlog-inventory.md); a versão anterior (densa) desta página está no [arquivo](archive/project-completion-roadmap-2026-10-21.md).
+**Atualizado:** 2026-12-23, para a `0.3.0-beta` (`.release-stage` = `beta`). Esta é uma página de navegação: as stories e as issues continuam sendo a fonte dos critérios de aceite e do status, e esta página não fecha stories, não aprova gates nem autoriza release. A lista pública para quem usa o produto está no [roteiro do projeto](ROADMAP.md); o backlog completo está no [inventário do backlog](process/backlog-inventory.md); a versão anterior (densa) desta página está no [arquivo](archive/project-completion-roadmap-2026-10-21.md).
 
 ## 1. Onde estamos (v0.3.0-beta)
 
@@ -10,6 +10,7 @@
 - **Recuperação financeira.** [OPS-22](stories/OPS-22/story.md): o estado financeiro `unknown` pode ser resolvido e a exclusão de fila termina com segurança, com cancelamento verificado. Gate de QA independente de 2026-11-06: 9,2/10, CONCERNS aprovado ([gate](stories/OPS-15/qa-gate-2026-11-06.md)).
 - **`ping` real.** O comando de chat `ping` informa a latência real da Twitch (primeira fatia da [OPS-26](stories/OPS-26/story.md)).
 - **Teste ao vivo (gate de 2026-11-06):** OBS nativo, criação de fila e de resgate, resgate, atendimento, exclusão e parada, no canal de teste exclusivo do proprietário, sem falha.
+- **Mesclado depois da pre-release (ainda não publicado):** fatias da OPS-31 (correções de dinheiro, portão financeiro, avisos de chat, adiar/restaurar, grupo Ausentes, widget "próxima pessoa em espera", armazenamento do acerto e lista própria de devolução, consulta de grupo, acompanhamento da sessão de live), correções do seletor de idioma do painel e altura recomendada da fonte Navegador. A OPS-31 não está concluída.
 - **Ainda sem prova:** execuções nativas no Windows e no macOS, e cancelamento financeiro ao vivo na Twitch em produção. O Linux (Ubuntu) é a única plataforma validada por uma pessoa.
 
 ## 2. O que falta para considerar a OPS-15 e as stories Prontas encerradas
@@ -33,7 +34,7 @@ O proprietário escolheu este escopo em 2026-11-05 (fonte: [inventário do backl
 | Backend em TypeScript, JSX do painel tipado, Biome | [OPS-24](stories/OPS-24/story.md) (#91), TS-16 |
 | Comandos de sistema no chat | comando `status` ([OPS-26](stories/OPS-26/story.md), #108), TS-14 |
 | Robustez | timeout de leitura nas requisições do painel (FT-44); `retryOutboxManually` para linhas legadas (FT-41-L1); acompanhamentos da OPS-22 TS-19, TS-20 |
-| CI | job para os 14 scripts `*-browser-only` ([OPS-30](stories/OPS-30/story.md), #105); instalação limpa ([OPS-29](stories/OPS-29/story.md), #106); regras de varredura estática ([OPS-28](stories/OPS-28/story.md), #107); `queue: max` nos workflows (TS-21) |
+| CI | os scripts `*-browser-only` já rodam no `browser-only.yml` não bloqueante ([OPS-30](stories/OPS-30/story.md)); instalação limpa ([OPS-29](stories/OPS-29/story.md)); regras de varredura estática ([OPS-28](stories/OPS-28/story.md)); `queue: max` nos workflows (TS-21) |
 | Qualidade do gate de 2026-11-06 | TS-22 a TS-26, FT-64 |
 | Achados de widget e painel (UX) | FT-61, FT-62 (OK do proprietário), FT-63, FT-67; notas de roteiro e de `dev:start` FT-65, FT-66 |
 
@@ -42,7 +43,7 @@ Ordem de dependência no escopo: primeiro as fatias iniciais da OPS-24, depois a
 ## 4. Pendências do proprietário
 
 - **OW-18:** antes de transmitir com a cena de produção, trocar a fonte "Nome da fila" pelo novo link do widget (links nunca são escritos na documentação).
-- **Tag e release da `v0.3.0-beta`:** o merge foi feito (D-06 atendida); a tag e o release continuam reservados ao proprietário (D-07).
+- **Tag e release:** a `v0.3.0-0d0b595-beta` foi publicada como pre-release em 2026-11-06; cada nova tag/release continua reservada ao proprietário.
 - Sessões de aceitação nativa no Windows/macOS (o proprietário as fornecerá depois).
 - Aceitação da FND-9 e decisão sobre a story da OPS-14 (veja a seção 2).
 - ~~Desativar o workflow do GitHub Project "Close issues when status changes".~~ Desnecessário desde 2026-12-23: o quadro é o Linear ([linear-tracking](process/linear-tracking.md)).

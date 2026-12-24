@@ -5,24 +5,27 @@
 ```text
 apps/
   api/
-    prisma/               schema Prisma, config JS e migrations SQL
+    prisma/            schema Prisma e migrations SQL
     src/
-      bootstrap/ domain/ persistence/ outbox/ twitch/
-      reconciliation/ commands/ chat/ http/ workers/
+      commands/ domain/ http/ observability/ outbox/ persistence/ twitch/
+      server.mjs runtime.mjs
+  frontend/            painel e overlay OBS em Next.js App Router (app/, features/, components/, lib/, scripts/, styles/)
+  shared/              catálogos de localização, módulos de apresentação do painel, utilitários de navegador
   infra/
-    scripts/               validação/materialização de versão e operações
-    src/                   bootstrap de secrets e utilitários runtime
-  web/
-    public/                HTML, CSS e JavaScript vanilla
+    installer/         fontes do instalador do usuário final
+    scripts/           bootstrap, migrations, saúde, versão, empacotamento e ferramentas do repositório
+    src/               utilitários de infraestrutura
 tests/
   unit/
-  integration/             contratos Compose e PostgreSQL isolado
+  integration/         contratos com PostgreSQL isolado e Compose
+  e2e/                 scripts de navegador (veja e2e/browser-only-manifest.json)
+  platform/            smoke nativo do instalador
 docs/
-  framework/               convenções de tecnologia/árvore/testes
-  stories/                 specs AIOX, stories de implementação e evidências
-  pt-BR/                   documentação equivalente em português
+  framework/           convenções de tecnologia, código e testes
+  stories/             specs, stories de implementação e evidências do AIOX
+  pt-BR/               documentação equivalente em português
 Dockerfile
-compose.yaml
+compose.yaml  compose.build.yaml  compose.dev.yaml
 package.json
 package-lock.json
 ```

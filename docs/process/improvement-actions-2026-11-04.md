@@ -1,5 +1,7 @@
 # Improvement actions 2026-11-04 — the 9.5 ruler, exit criteria and numbered actions
 
+> **Historical record (marked 2026-12-23).** Snapshot of its date; file paths, branches, issue numbers and gates it cites may no longer apply. For current state see the Linear cards and [current-state](../current-state.md).
+
 [Português brasileiro](../pt-BR/process/improvement-actions-2026-11-04.md)
 
 **Date:** 2026-11-04. **Author:** `@sm` (River). **Branch:** `feat/ops-15-next-panel`. **Scope:** documentation only; nothing was created or edited on GitHub (`@devops` does that next). **Input:** [improvement-ideas-2026-11-04.md](improvement-ideas-2026-11-04.md) (10 ideas, scores are Orion's estimates). **Owner request (2026-11-04):** register the ideas in cards and stories and organize them into actions agents follow; target **9.5** for each.

@@ -6,6 +6,8 @@
 
 **Status:** Ready (drafted by `@sm` on 2026-11-06). `@po` **GO 8.7/10** on 2026-11-06 ([po-validation](po-validation.md)); moved to Ready on 2026-11-06 once the issue existed (project rule: Ready = GO + issue). **Issue:** [#115](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/115) (created by `@devops`; body in [issue-body-changes-2026-11-06b](../../process/issue-body-changes-2026-11-06b.md)).
 
+**Update (2026-12-23):** several slices are already merged into `main` (PRs #133 to #158: money fixes, financial gate, chat notices, skip/restore, "next waiting" widget, settlement storage and own refund list, group lookup, live-session tracking). The story is not complete; no queue settles by group yet. Card: RAI-77.
+
 **Source:** owner request of 2026-11-06 and the `@analyst` research note [2026-11-06-queue-group-refund](../../research/2026-11-06-queue-group-refund/README.md) (feasibility SUFFICIENT, 9.1/10; sections cited below as "note §N").
 **Related:** OPS-20 (refund by subscriber status; `@architect` and `@data-engineer` treat it and this story as one design, note §8.1), OPS-22 (financial recovery; the outbox and its read-verify are reused unchanged), OPS-26 (system chat commands), OPS-23 (SSE; the widget "next"), FT-70 (document the duplicate-entry refund), FT-68/FT-69.
 **Registered items:** inventory **ST-24** (this story) and slices **FT-71..FT-78**; proposed scope of the 0.4.0-beta+ (owner, 2026-11-06). See [backlog-inventory](../../process/backlog-inventory.md).

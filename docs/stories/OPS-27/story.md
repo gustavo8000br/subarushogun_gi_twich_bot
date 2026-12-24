@@ -3,6 +3,9 @@
 [Português (pt-BR)](../../pt-BR/stories/OPS-27/story.md)
 
 **Status:** Ready (`@po` GO 9.0/10 on 2026-11-05 with issue #104, see [po-validation.md](po-validation.md); drafted by `@sm` on 2026-11-04). Ready means validated for planning; the slice gates below still apply. **Issue:** [#104](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/104) (created by `@devops` before 2026-11-05 from [improvement-issue-bodies-2026-11-04.md](../../process/improvement-issue-bodies-2026-11-04.md); no issue comments).
+
+> **Checked on 2026-12-23:** card RAI-45 is Todo; delivery of the slices was not checked in this pass.
+
 **Source:** idea #5 of the [improvement survey](../../process/improvement-ideas-2026-11-04.md) (owner request, 2026-11-04). Evidence: a Claude session URL reached 45 commits of this public repository; the protection that existed was only text in `AGENTS.md` (rule "never expose the session URL"). A text rule does not stop an agent whose tool adds a default attribution line. Orion's decision (2026-11-04): this idea starts first, right after the OPS-22 package.
 **Related:** OPS-28 (OpenGrep rules for code; secrets in source code are shared ground, see "Dependencies"); OPS-24 (script language and Biome); OPS-30 and OPS-29 (they also add CI jobs; workflow edits are serialized); [improvement-actions-2026-11-04.md](../../process/improvement-actions-2026-11-04.md) (9.5 ruler, idea #5, actions AÇ-21..AÇ-26).
 **Registered items:** inventory ST-20 (this story), FT-45 and FT-46 (slices); see [backlog-inventory](../../process/backlog-inventory.md).

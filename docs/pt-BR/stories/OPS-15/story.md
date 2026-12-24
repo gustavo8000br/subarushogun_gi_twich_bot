@@ -3,6 +3,9 @@
 [English](../../../stories/OPS-15/story.md)
 
 **Status:** In Progress — implementação autorizada após os gates de planejamento; implementação e gates finais de cutover continuam abertos. Revisão UX: 9,5/10, achados fechados para o planejamento; linha de base geral UX 8,8/10. Revisão de arquitetura: 9,5/10 PASS somente para o planejamento. QA do planejamento: 10/10 PASS. QA geral da implementação: CONCERNS, 8,0/10 (2026-10-19); QA delimitada da recuperação de chamada QRA-13: PASS, 9,1/10. Nenhuma das notas conclui a OPS-15.
+
+> **Conferido em 2026-12-23:** o cutover está na `main` (PR #101); o card RAI-35 está In Progress. As caixas abertas não foram reconciliadas nesta passada.
+
 **Prioridade:** Alta — migração transversal do frontend do navegador.
 **Issue:** [#69](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/69), criada pelo `$aiox-devops` antes da implementação.
 **Executor:** `$aiox-dev` após aprovação da story e da arquitetura.

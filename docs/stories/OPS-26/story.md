@@ -3,6 +3,9 @@
 [Português (pt-BR)](../../pt-BR/stories/OPS-26/story.md)
 
 **Status:** Draft (drafted by `@sm` on 2026-10-27; not yet validated by `@po`). **Issue:** pending (`@devops` creates it when the story is ready; no issue comments).
+
+> **Checked on 2026-12-23:** card RAI-126 is in Backlog. Slice A (real `ping`, D-8) is on `main` (`e4c8fef`, PR #101); the `status` part remains.
+
 **Source:** defect **D-8** found in the live battery of 2026-10-26: the chat answered `Pong 🏓 Bot ativo · v0.2.0-0000000-beta · Twitch: latência indisponível` ([live-battery-2026-10-26-results.md](../OPS-15/live-battery-2026-10-26-results.md), LB-23) while `/health` reported `twitch_api_ping_ms: 219` on the same instance (owner report, 2026-10-27); the owner has seen "unavailable" several times. Owner request of 2026-10-27: a streamer-only `status` command.
 **Related:** OPS-15 (the Next panel; this story starts only after its branch is merged); OPS-22 (financial operations shown by `status`); OPS-23 (SSE; none of its code is reused here); OPS-14 / #65 (localized chat behavior, no story file in the repository); the command catalog and localization catalogs (pt-BR, en, es).
 **Registered items:** inventory ST-19 (this story, which carries defect D-8), TS-13 and TS-14 (tests; part of this story since 2026-10-30, with no cards of their own), OW-17 (owner live check of `ping`/`status`); see [backlog-inventory](../../process/backlog-inventory.md).

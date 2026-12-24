@@ -31,6 +31,10 @@ If the `@analyst` has already researched a topic and judged that no more researc
 - **REFRESH IF**: valid until an explicit trigger fires.
 - **GAP**: UNVERIFIED items still block a decision.
 
+## Checked on 2026-12-23
+
+- Past `Review after` (research only the delta since `Verified on` before reusing): rows 20, 21, 23, 25, 27, 28, 29 and 31. No new research was done and no row or date was changed.
+
 ## Status on 2026-11-18
 
 - No row is older than 3 months (oldest note: 2026-10-02).

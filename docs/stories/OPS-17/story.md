@@ -3,6 +3,9 @@
 [Português brasileiro](../../pt-BR/stories/OPS-17/story.md)
 
 **Status:** Draft — viewer language policy decided by the owner on 2026-10-30 (policy B, see "Decided policy"); the rest of the refinement is still required before `@po` validation; separate from OPS-15 and OPS-16.
+
+> **Checked on 2026-12-23:** card RAI-113 is in Backlog.
+
 **Type:** Twitch chat command behavior; persistence/schema changes require `$aiox-data-engineer` coordination.
 **Related:** [GitHub issue #73](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/73).
 

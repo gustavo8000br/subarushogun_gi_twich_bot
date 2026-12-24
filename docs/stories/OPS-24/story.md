@@ -3,6 +3,9 @@
 [Português (pt-BR)](../../pt-BR/stories/OPS-24/story.md)
 
 **Status:** Ready (`@po` GO 2026-10-27, see [po-validation.md](po-validation.md)). Implementation only after `@po` GO, the planning gates below, an issue created by `@devops`, and the sequencing rules in "Dependencies". **Issue:** #91 (created by `@devops`; no issue comments).
+
+> **Checked on 2026-12-23:** card RAI-116 is Todo; the backend is still `.mjs` and lint is still ESLint.
+
 **Source:** owner decisions of 2026-10-27 (below); `@analyst` research note [typescript-migration-research.md](../OPS-15/typescript-migration-research.md) (slices TS-0..TS-5, risks, Q7 rule locations, Q8 Biome); `@architect` study [backend-migration-study.md](../../process/backend-migration-study.md) (hardening plan H-01..H-09, "do not rewrite in another language").
 **Related:** OPS-15 (cutover must not freeze); OPS-22 (financial recovery — goes first, owns the bug that motivated typing); OPS-23 (SSE — waits only for TS-0 and TS-2, see "Dependencies"); OPS-21 (panel API contract — shares `http/*` and `queue-repository`); FT-01 and FT-28 (frontend write set touched by the Biome formatting commit).
 **Registered item (owner, 2026-10-30):** inventory **TS-16** is part of this story: type the Next panel JSX (`apps/frontend/**/*.jsx`) and return it to `typecheck:web` (59 errors in 14 files, listed in [frontend-jsx-typecheck-backlog.md](frontend-jsx-typecheck-backlog.md)). The frontend is typed through JSDoc and stays `.jsx`, so the "frontend as TypeScript" exclusion below is unchanged. Depends on FT-30 (tooling) and FT-42 (wave 4 repoints the `web` job); `@architect` orders it. No AC is added here; the backlog file is the starting list. See [backlog-inventory](../../process/backlog-inventory.md).
