@@ -2,6 +2,10 @@
 
 [English](../../CHANGELOG_INTERNAL.md)
 
+## Plano de entrega e ações no quadro do Linear — 2026-12-24
+
+- **2026-12-24 — documentação:** Incluídos o plano de entrega e as ações no quadro do Linear (en/pt-BR), indexados no README de processo. O roadmap agora mostra a OPS-20 como substituída pela OPS-31. Sem mudança no produto.
+
 ## Teste da ligação do catálogo e diagnóstico do fallback (OPS-14, RAI-158) — 2026-12-24
 
 - **2026-12-24 — observabilidade:** A falha ao localizar a mensagem de chamada padrão agora registra `default_call_message_fallback` com um código de motivo seguro, e testes cobrem a ligação de `getPanelCatalogs` em `runtime.mjs`/`server.mjs`. O comportamento no chat não mudou. [RAI-158]

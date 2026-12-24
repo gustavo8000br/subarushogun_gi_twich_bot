@@ -2,6 +2,10 @@
 
 [Português brasileiro](docs/pt-BR/CHANGELOG_INTERNAL.md)
 
+## Delivery plan and Linear board actions — 2026-12-24
+
+- **2026-12-24 — documentation:** Added the delivery plan and the Linear board actions (en/pt-BR), both indexed in the process README. The roadmap now shows OPS-20 as superseded by OPS-31. No product change.
+
 ## Catalog wiring test and fallback diagnostic (OPS-14, RAI-158) — 2026-12-24
 
 - **2026-12-24 — observability:** A failed localization of the default call message now logs `default_call_message_fallback` with a safe reason code, and tests cover the `getPanelCatalogs` wiring in `runtime.mjs`/`server.mjs`. Chat behaviour is unchanged. [RAI-158]

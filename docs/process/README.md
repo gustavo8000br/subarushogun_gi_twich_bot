@@ -7,6 +7,8 @@ Marked on 2026-12-23. "History" documents describe their own date and are not in
 | Document | State |
 |---|---|
 | [linear-tracking](linear-tracking.md) | current |
+| [delivery-plan](delivery-plan.md) | current |
+| [linear-board-actions](linear-board-actions.md) | current |
 | [issue-body-template](issue-body-template.md) | current |
 | [research-learning-flow](research-learning-flow.md) | current |
 | [pending-changelog-entries](pending-changelog-entries.md) | current |

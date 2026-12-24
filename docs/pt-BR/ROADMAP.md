@@ -36,7 +36,7 @@ Estado conferido com os arquivos das stories em 2026-10-21. O estágio do produt
 | OPS-17 — Comandos de chat multilíngues para viewers ([#73](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/73)) | Backlog; requer refinamento |
 | OPS-18 — Conta atual como único overlay de identidade do jogador ([#77](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/77)) | Em andamento |
 | OPS-19 — Confirmar reward da Twitch ao iniciar atendimento ([#78](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/78)) | Em andamento |
-| OPS-20 — Escolher quem pode receber devolução de pontos ([#76](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/76)) | Rascunho; começa depois da migração do painel na OPS-15 |
+| OPS-20 — Escolher quem pode receber devolução de pontos ([#76](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/76)) | Substituída pela OPS-31 (desenho D-31-9); não será implementada à parte |
 | DOC-2 — Capturas bilíngues corretas do produto ([#40](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/40)) | Aberta; capturas/GIF planejados depois da FND-9; revisão visual registrada |
 | DOC-3 — Auditoria completa de consistência documental e padrão UX ([#48](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/48)) | Planejada após FND-9 e DOC-2; issue e story bilíngue publicadas |
 
