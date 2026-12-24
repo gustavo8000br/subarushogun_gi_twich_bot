@@ -2,7 +2,7 @@
 
 [English](../../../stories/OPS-17/story.md)
 
-**Status:** Ready — validada pelo `@po` em 2026-12-24; a implementação espera os itens de "Validação do `@po`".
+**Status:** InReview — implementada em 2026-12-24; aguarda o PR, o CI e o `@qa`.
 
 > **Conferido em 2026-12-23:** o card RAI-113 está em Backlog.
 
@@ -88,7 +88,7 @@ Todo comando aceito hoje continua com o mesmo efeito, salvo o nome de conta acim
 ## Escopo
 
 - **Dentro:** aceitar a lista fechada nos três idiomas; subcomandos do catálogo da comunidade; tabela de variantes na página Comandos; textos, docs e testes correspondentes.
-- **Fora:** sinônimos novos, configuração pela pessoa streamer, detecção de idioma, schema/API, o defeito `reiniciar` em `es` (card próprio).
+- **Fora:** sinônimos novos, configuração pela pessoa streamer, detecção de idioma, schema/API. O texto `reiniciar` em `es` (RAI-153) entra (ver o parecer do `@architect`).
 
 ## Dependências, tamanho, valor e riscos
 
@@ -115,6 +115,34 @@ Todo comando aceito hoje continua com o mesmo efeito, salvo o nome de conta acim
 
 **Pronto quando:** critérios 2 a 6 atendidos com testes nomeados e CI verde.
 
+## Parecer do `@architect`: arquitetura e dados (2026-12-24)
+
+**Veredito: aprovado.** Leitura estática da `origin/main` `0e27e32` e da worktree da OPS-14 (alterações sem commit, só leitura); nenhum teste rodado.
+
+**Dados:** sem schema, migration, contrato de API nem valor novo persistido. O critério 7 não se aplica e o `@data-engineer` não precisa ser chamado. As políticas de comando são indexadas pela definição do comando, e a deduplicação e o cooldown não dependem da palavra digitada. Nome de conta já gravado não é reescrito.
+
+**Onde a lista vive:** um módulo puro, `apps/shared/panel/chat-command-words.mjs` (palavras por idioma e por nível: raiz, ação global, restaurar conta, ação de fila, confirmação). `parser.mjs`, `help.mjs` e a página Comandos leem dele; as constantes duplicadas em `parser.mjs` e `help.mjs` saem. É código, não catálogo: o casamento não precisa de I/O, continua funcionando se o catálogo não puder ser lido e não pode ser alterado por catálogo da comunidade. As chaves `chat.command.*` continuam sendo as palavras exibidas por idioma; um teste de contrato exige que sejam iguais à tabela em `pt-BR`, `en` e `es`.
+
+**Resolução:**
+1. A união do projeto vale em qualquer idioma do painel, por posição. Nenhum idioma é detectado, e as respostas continuam no idioma do painel (D1).
+2. Palavras da comunidade entram só quando o idioma do painel não é um dos três do projeto (D2). Palavra do projeto sempre vence. Palavra da comunidade já usada no mesmo nível por outra ação é ignorada; uma função pura devolve as ignoradas e o handler as reporta uma vez por processo, por código de diagnóstico, sem texto do chat.
+3. A raiz da comunidade mantém a precedência que tem hoje sobre uma chave de fila com o mesmo texto.
+4. A confirmação da limpeza aceita qualquer palavra de confirmação da união (checagem de aridade no `parser.mjs`).
+5. Defeito dos subcomandos da comunidade: o handler passa as chaves como o parser as lê (`queue.<ação>`), com teste.
+
+**Chaves de fila:** `fila`, `queue` e `cola` já são reservadas; subcomandos são o segundo termo. `queue-keys.mjs` não muda.
+
+**OPS-14 (implementar sobre ela, depois do merge):**
+- `chat-handler.mjs`: `atender` não envia mais resposta direta (quem avisa é o aviso durável `service_started`); o teste multilíngue de `serve`/`atender` confere a transição e a ausência de resposta direta.
+- A mensagem de chamada padrão mostra `!<fila> presente` ou `present` no idioma gravado; com a união ela continua válida se o idioma do painel mudar.
+- Os catálogos do painel também mudam, então os números de linha se deslocam. `parser.mjs`, `help.mjs` e `catalog.mjs` não são tocados por ela.
+
+**RAI-153 (`es` `reiniciar`): incluído, substitui a nota de "card próprio" da validação do `@po`.** Corrige-se só o texto exibido: `panel.command.syntax.global_conta_reset` em `es.tsv` passa a `!cola cuenta restablecer`, coberto pelo teste de contrato. `reiniciar` não é aceito como apelido (seria sinônimo novo). O `@devops` fecha o card com o PR da OPS-17.
+
+**Testes nomeados:** tabela igual aos catálogos e à sintaxe do painel; cada palavra em cada idioma do painel; idiomas misturados; `reset`/`restablecer`; palavras da comunidade (ativa, inativa, colisão); permissões e cooldown iguais para palavra de outro idioma; resposta no idioma do painel.
+
+**Ainda falta antes de implementar:** OPS-14 mesclada e o plano de UX da página Comandos (mínimo 9,0).
+
 ## Limites de escopo
 
 - Detecção automática de idioma não está implícita.
@@ -123,8 +151,34 @@ Todo comando aceito hoje continua com o mesmo efeito, salvo o nome de conta acim
 
 ## Lista de arquivos
 
+- `docs/stories/OPS-17/ux-plan.md`, `docs/pt-BR/stories/OPS-17/ux-plan.md` (plano de UX).
 - `docs/stories/OPS-17/story.md`, `docs/pt-BR/stories/OPS-17/story.md` (refinamento).
-- Implementação: a preencher.
+- Implementação:
+  - `apps/shared/panel/chat-command-words.mjs`
+  - `apps/api/src/commands/parser.mjs`
+  - `apps/api/src/commands/help.mjs`
+  - `apps/api/src/commands/chat-handler.mjs`
+  - `apps/frontend/features/commands/command-permissions-page-content.jsx`
+  - `apps/frontend/styles/panel.css`
+  - `apps/shared/localization/catalogs/panel/{en,es,pt-BR}.tsv`
+  - `apps/shared/localization/discover-catalog-module.mjs`
+  - `apps/shared/panel/panel-catalog.mjs`
+  - `tests/unit/ops17-multilingual-commands.test.js`
+  - `tests/unit/next-command-words-section.test.jsx`
+  - `tests/unit/command-parser.test.js`
+  - `tests/unit/chat-command-handler.test.js`
+  - `docs/USER_GUIDE-en_US.md`
+  - `docs/MANUAL_DE_USUARIO-pt_BR.md`
+  - `CHANGELOG_INTERNAL.md`
+  - `docs/pt-BR/CHANGELOG_INTERNAL.md`
+
+## Evidência da implementação (`@dev`, 2026-12-24)
+
+- Critérios 2 a 6 cobertos por testes nomeados (`ops17-multilingual-commands`, `next-command-words-section`); corrigidos o RAI-153 (`es`) e a sintaxe `en` `attend` → `serve`.
+- `tests/unit` (3225 aprovados, 12 pulados), os cinco arquivos de integração de localização (29 aprovados), lint, typecheck, `validate:localization`, `validate:port-denylist`, `review:static` (0 achados).
+- Teste visual no navegador interno do Orca, Next em modo dev com API falsa e dados fictícios: desktop 1280x900, 390x844 e 320x844 em pt-BR, es e en, mais um idioma da comunidade em 390x844: PASSOU.
+- Não validado: Twitch real, API/PostgreSQL reais, OBS/CEF, tecnologia assistiva, contraste medido por ferramenta, os scripts Playwright browser-only (CI).
+- Testes do contrato antigo foram atualizados: a raiz global de outro idioma e `!<fila> clear confirmar` agora são aceitos.
 
 ## Histórico de alterações
 
@@ -135,3 +189,20 @@ Todo comando aceito hoje continua com o mesmo efeito, salvo o nome de conta acim
 | 2026-12-24 | Validação: GO 9/10, Rascunho -> Ready; critério 5 reescrito; defeito de `es` movido para card próprio. | `@po` |
 | 2026-12-24 | Refinamento: comportamento atual conferido no código, lista fechada proposta, colisões, compatibilidade, escopo e pendências. Segue Rascunho. | `@sm` |
 | 2026-12-24 | Registradas as decisões do proprietário D1 (respostas no idioma do painel) e D2 (palavra de catálogo da comunidade só quando for o idioma do painel); o status segue Ready. | `@po` |
+| 2026-12-24 | Parecer de arquitetura e dados: aprovado; lista de palavras em módulo compartilhado; sem schema; OPS-14 considerada; RAI-153 incluído. | `@architect` |
+| 2026-12-24 | Plano de UX da página Comandos ([ux-plan.md](ux-plan.md)): revisão independente 9,2/10 (só estática). | `@ux-design-expert` |
+| 2026-12-24 | Implementação iniciada (Ready -> InProgress) e concluída (InProgress -> InReview). | `@dev` |
+
+## Resultados de QA
+
+### Data da revisão: 2026-12-24
+
+### Revisado por: Quinn (Arquiteto de Testes)
+
+- **Veredito: CONCERNS.** A implementação sem commit revisada corresponde à lista fechada aprovada e ao desenho de módulo compartilhado do arquiteto. Testes nomeados cobrem paridade com catálogos, variantes nos idiomas do projeto, palavras misturadas, ativação/colisões de catálogo comunitário, paridade da definição de permissões, respostas no idioma do painel, tamanho da ajuda e renderização da tabela. Os testes existentes foram atualizados para a ampliação intencional do parser (`!queue` nos outros idiomas do painel e confirmação de limpeza entre idiomas); isso segue a política aprovada.
+- O tratamento de colisões preserva a ação do projeto, as raízes de fila continuam reservadas e as palavras aceitas para restaurar a conta têm o impacto documentado sobre nomes de conta. A evidência da implementação informa que não houve mudança de schema/API/persistência; permissões e cooldown continuam vinculados à política do comando.
+- O plano de UX registra revisão estática 9,2/10 e verificações em viewports no navegador, mas a meta de contraste 4,5:1 não foi medida. Registrar esta lacuna de verificação de baixa severidade; nenhum CI foi executado novamente nesta revisão.
+
+### Status do gate
+
+Gate: CONCERNS → docs/qa/gates/OPS-17-multilingual-viewer-chat-commands.yml

@@ -92,14 +92,14 @@ describe('Twitch chat command handler', () => {
     expect(h.twitch.sendChatMessage).toHaveBeenCalledTimes(3);
   });
 
-  it('uses the persisted locale to select the only accepted global root', async () => {
+  it('accepts the global root of any project language (OPS-17)', async () => {
     const h = setup();
     h.repository.getProductLocale = vi.fn(async () => ({ locale: 'en', revision: 2 }));
     await h.handler({ id: 'localized-ping', text: '!queue ping', userId: 'mod-1', userLogin: 'mod', displayName: 'Mod', channelId: 'broadcaster-1', badges: [{ setId: 'moderator' }] });
-    await h.handler({ id: 'wrong-locale-root', text: '!fila ping', userId: 'mod-1', userLogin: 'mod', displayName: 'Mod', channelId: 'broadcaster-1', badges: [{ setId: 'moderator' }] });
+    await h.handler({ id: 'other-locale-root', text: '!fila ping', userId: 'mod-2', userLogin: 'mod', displayName: 'Mod', channelId: 'broadcaster-1', badges: [{ setId: 'moderator' }] });
     expect(h.repository.getProductLocale).toHaveBeenCalledTimes(2);
-    expect(h.probeTwitchApi).toHaveBeenCalledTimes(1);
-    expect(h.twitch.sendChatMessage).toHaveBeenCalledTimes(1);
+    expect(h.probeTwitchApi).toHaveBeenCalledTimes(2);
+    expect(h.twitch.sendChatMessage).toHaveBeenCalledTimes(2);
     expect(h.twitch.sendChatMessage).toHaveBeenCalledWith(expect.stringContaining('Pong 🏓'));
   });
 
@@ -399,6 +399,7 @@ describe('Twitch chat command handler', () => {
       ['pt-BR', '!abismo limpar confirmar'],
       ['en', '!abismo clear confirm'],
       ['en', '!abismo clear CONFIRM'],
+      ['en', '!abismo clear confirmar'],
     ])('[%s] "%s" confirms exactly once and never re-requests', async (locale, text) => {
       const h = setupWithClearSpy(locale);
       await h.handler({ id: `ft21-${locale}-${text}`, text, ...mod });
@@ -410,7 +411,6 @@ describe('Twitch chat command handler', () => {
       ['pt-BR', '!abismo limpar sim'],
       ['pt-BR', '!abismo limpar confirma'],
       ['en', '!abismo clear yes'],
-      ['en', '!abismo clear confirmar'],
     ])('[%s] "%s" stays INVALID_SYNTAX and clears nothing', async (locale, text) => {
       const h = setupWithClearSpy(locale);
       await h.handler({ id: `ft21-invalid-${locale}-${text}`, text, ...mod });

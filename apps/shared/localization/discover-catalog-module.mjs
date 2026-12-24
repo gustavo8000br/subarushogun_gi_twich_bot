@@ -56,6 +56,7 @@ const MODULE_PLACEHOLDERS = Object.freeze({
     'panel.command.audience.everyone_includes': Object.freeze(['roles']),
     'panel.command.audience.proposed': Object.freeze(['roles']),
     'panel.commands.revision': Object.freeze(['version']),
+    'panel.commands.words.examples': Object.freeze(['mixed', 'queue']),
     'panel.queue_settings.call_placeholders': Object.freeze(['user', 'queue', 'position', 'uid', 'account']),
     'panel.queue.confirm.delete_local': Object.freeze(['title', 'count']),
     'panel.queue.confirm.delete_converted': Object.freeze(['title', 'count']),
