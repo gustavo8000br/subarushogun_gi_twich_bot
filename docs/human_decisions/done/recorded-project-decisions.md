@@ -79,6 +79,13 @@ Recorded from the owner's pop-up answer and messages; rule text: `AGENTS.md`, "G
 - **Roles:** "cada agente deve seguir exatamente o que o AIOX foi programado". Each agent follows its AIOX definition and never takes another agent's role. `@devops` does only Git, PR, CI, merge, release and Linear (and changelog conflicts, keeping both entries); code, tests, documentation, changelog text and decision records belong to `@dev` or the owning agent. If CI or review asks for a change, `@devops` reports and stops.
 - **Open point:** the AIOX definition of `@devops` includes changelog generation on release, which differs from the rule above.
 
+## Owner decisions recorded on 2026-12-24 (pop-up: OPS-17, RAI-113)
+
+Story: [OPS-17](../../stories/OPS-17/story.md).
+
+- **D1, reply language:** the bot replies in the panel language, whatever language the viewer's command was typed in.
+- **D2, community catalog words:** a word from a community catalog works only when that catalog is the panel language.
+
 ## Owner decisions recorded on 2026-12-24 (`@qa` restored)
 
 Recorded from the owner's correction and pop-up answers; rule text: `AGENTS.md`, "Validação pelo CI e revisão do `@qa`". The owner **never** asked to remove `@qa`: the 2026-12-23 rule "no `@qa` gate" was a recording error. Older records stay as written.
