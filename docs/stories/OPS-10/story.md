@@ -58,7 +58,7 @@ so that pull requests never present image publishing as a skipped check and only
 - [x] Correct bilingual GHCR tag/digest wording and update CI/CD references.
 - [x] Isolate OpenGrep's install directory so preexisting binaries cannot skip signature verification; pin release installers to the verified OCI digest.
 - [x] Update version to `0.13.0` while retaining `alpha`; update bilingual changelogs, roadmap, story indexes, and CI/CD documentation.
-- [ ] Run independent `$aiox-qa` review and record evidence/gate. *(Does not apply since 2026-12-23: no `@qa` gate; CI validates.)*
+- [ ] Run independent `$aiox-qa` review and record evidence/gate. *(Applies again: `@qa` review was restored on 2026-12-24.)*
 - [x] Confirm PR checks and ruleset behavior from GitHub; do not merge with failing/missing required checks. *(Verified 2026-12-24 through the GitHub API: `main` requires `CI quality gates / Required quality gate`.)*
 
 ## Technical Notes

@@ -65,7 +65,7 @@ Required justification:
 
 ### G5: QA Review (@qa)
 
-> **Project override (owner, 2026-12-23):** not executed; GitHub Actions CI is the validation.
+> **Project override (owner, 2026-12-24):** executed as part of the `@qa` PR review (code, tests or workflows), without rerunning CI checks.
 - **Type:** Automated, Blocks Merge
 - **Trigger:** PR/merge request
 - **Action:** Check if new artifacts could have reused existing

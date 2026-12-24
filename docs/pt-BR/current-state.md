@@ -6,7 +6,7 @@
 
 ## Onde está o trabalho
 
-- Nunca publique a branch antiga `chore/emergency-snapshot-2026-11-12`: o histórico dela tem um commit WIP com arquivos de memória. O trabalho novo vai numa branch nova a partir da `main` (fluxo: `main` -> branch Conventional Commits -> PR -> `main`); commits, push e PR são do `@devops`; não há gate do `@qa`, o CI do GitHub Actions no PR é a validação (proprietário, 2026-12-23).
+- Nunca publique a branch antiga `chore/emergency-snapshot-2026-11-12`: o histórico dela tem um commit WIP com arquivos de memória. O trabalho novo vai numa branch nova a partir da `main` (fluxo: `main` -> branch Conventional Commits -> PR -> `main`); commits, push e PR são do `@devops`; o CI do GitHub Actions valida o PR e o `@qa` revisa todo PR com código, testes ou workflows antes do merge, sem repetir o CI (proprietário, 2026-12-24).
 - Confirme `pwd`, `git rev-parse --show-toplevel` e `git branch --show-current` antes de editar; não presuma nomes de branch de documentos antigos.
 - A parada por cota de 2026-11-14 ([`resume-agents-2026-11-14.md`](handoffs/resume-agents-2026-11-14.md)) é histórica: seus pacotes entraram na `main` pelos PRs #122 e #123. Síntese da auditoria: [`audit-2026-11-13.md`](audits/audit-2026-11-13.md).
 

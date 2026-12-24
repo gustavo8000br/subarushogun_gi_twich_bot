@@ -201,7 +201,7 @@ The Orion's prompt to the `@analyst` always contains, in short readable sections
 | `@analyst` (Atlas) | Executes the flow: reads index and memory, researches (deep, multi-source), saves incrementally, writes the note (en + pt-BR), updates both indexes, writes lessons, reports. |
 | `@architect` | May research too (same note and index rules); reviews this flow, the `AGENTS.md` text and the CLI spec; decides open questions of section 14. |
 | `@dev` | Implements the CLI, the parser and the contract test (sections 10 and 11) and applies the `AGENTS.md` text; cannot edit `.claude/agents/` (governance path); no research. |
-| `@qa` | No part in validating code (owner, 2026-12-23); CI runs the contract test. |
+| `@qa` | Reviews PRs with code, tests or workflows (owner, 2026-12-24); CI runs the contract test. |
 | `@po`, `@data-engineer`, `@ux-design-expert` | No web tool: read the notes and the index; if a note cannot answer, return the exact question to the Orion (existing rule). |
 | `@devops` | Commits the notes, the indexes and the memory directory once the package is ready; checks for secrets in memory files during review (PR checklist line); owns the weekly workflow `.github/workflows/research-freshness.yml` (exists). |
 

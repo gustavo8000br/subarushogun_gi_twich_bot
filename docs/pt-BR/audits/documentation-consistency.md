@@ -21,11 +21,11 @@
 ## Adiado
 
 - Caixas abertas que dependem do proprietário, Twitch ao vivo, OBS nativo, hosts Windows/macOS ou leitor de tela.
-- Caixas do `@qa`: o gate não se aplica mais (2026-12-23); ficam desmarcadas como registro.
+- Caixas do `@qa`: a revisão do `@qa` foi restaurada em 2026-12-24; ficam desmarcadas como registro.
 - Checklists de pacotes da OPS-31 e a maioria das tarefas de migração da OPS-15: não conferidos um a um.
 - Caixas de planejamento da OPS-23 à OPS-32: nenhuma evidência encontrada ou procurada que as feche.
 - Se a OPS-31 substitui a OPS-20, e se a auditoria de testes legados da OPS-15 é dispensada: decisão do proprietário ou do `@po`.
-- Itens de aceite da DOC-3 não feitos: inventário completo caminho a caminho (AC 1) e revisão de UX (AC 4); o AC 8 (`@qa`) não se aplica desde 2026-12-23.
+- Itens de aceite da DOC-3 não feitos: inventário completo caminho a caminho (AC 1) e revisão de UX (AC 4); o AC 8 (`@qa`).
 - Capturas de tela e imagens: o repositório não tem capturas do produto (DOC-2).
 
 ## Validação

@@ -58,5 +58,5 @@ Ordem de dependência no escopo: primeiro as fatias iniciais da OPS-24, depois a
 ## 6. Regras de proteção
 
 - Sem merge de PR, tag, release, bump para rc/stable nem operação financeira ao vivo sem a autorização que as regras do repositório exigem.
-- Mudanças voltadas à pessoa usuária passam pelo `@ux-design-expert` (mínimo 9,0/10); mudanças de banco pelo `@data-engineer`; o CI do GitHub Actions valida cada pull request (sem gate do `@qa`, proprietário 2026-12-23).
+- Mudanças voltadas à pessoa usuária passam pelo `@ux-design-expert` (mínimo 9,0/10); mudanças de banco pelo `@data-engineer`; o CI do GitHub Actions valida cada pull request e o `@qa` revisa os que têm código, testes ou workflows (proprietário, 2026-12-24).
 - Registre o trabalho na story responsável nos dois idiomas.

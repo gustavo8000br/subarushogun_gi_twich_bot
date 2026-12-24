@@ -181,6 +181,36 @@ describe('project rules contract (multi-model operation)', () => {
   });
 });
 
+describe('@qa review contract (owner, 2026-12-24)', () => {
+  it('requires the @qa verdict for code PRs in the active rules, without rerunning CI', () => {
+    const agents = read('AGENTS.md');
+    for (const phrase of ['revisa todo PR com código, testes ou workflows antes do merge', 'PR só de documentação entra com CI verde', 'não roda de novo', '`FAIL` bloqueia o merge e volta ao `@dev`', 'vira card', 'veredito que não seja `FAIL`']) {
+      expect(agents).toContain(phrase);
+    }
+    expect(read('.claude/agents/aiox-qa.md')).toContain('Do not rerun lint, typecheck or the test suite');
+    expect(read('.claude/agents/aiox-devops.md')).toContain('a `@qa` verdict other than FAIL');
+  });
+
+  it('leaves no active rule saying there is no @qa gate', () => {
+    const files = [
+      'AGENTS.md', 'CLAUDE.md', '.claude/CLAUDE.md',
+      ...agentFiles.map((name) => `.claude/agents/${name}`),
+      ...['story-lifecycle', 'workflow-execution', 'ids-principles'].map((name) => `.claude/rules/${name}.md`),
+      ...['aiox-commit', 'review-story', 'close-story', 'full-sdc', 'apply-qa-fixes'].map((name) => `.claude/skills/${name}/SKILL.md`),
+      'docs/DEVELOPMENT.md', 'docs/pt-BR/DESENVOLVIMENTO.md', 'docs/current-state.md', 'docs/pt-BR/current-state.md',
+      ...['', 'pt-BR/'].flatMap((lang) => [
+        'project-completion-roadmap', 'audits/documentation-consistency',
+        ...['10', '18', '19', '21'].map((id) => `stories/OPS-${id}/story`),
+      ].map((name) => `docs/${lang}${name}.md`)),
+    ];
+    for (const file of files) {
+      // Dated changelog rows are history, not active rules.
+      const text = read(file).replace(/^\| 20\d\d-.*$/gm, '').replace(/a regra "sem gate do `@qa`" foi um erro de registro/g, '');
+      expect(text, file).not.toMatch(/sem gate do `@qa`|não há gate do `@qa`|no `@qa` (gate|verdict)|there is no `@qa`|DOES NOT APPLY|`@qa` não valida|`@qa`( planning)? gate no longer applies|gate do `@qa` não se aplica|gate de planejamento do `@qa` não se aplica|CI (replaces the|substitui o gate do) `@qa`|`@qa`\)? (does not apply|não se aplica)|gate (no longer applies|não se aplica mais) \(2026/i);
+    }
+  });
+});
+
 describe('governance hardening contract (audit F7-F15)', () => {
   const READ_FIVE = ['aiox-search.md', 'aiox-grep.md', 'aiox-audit.md'];
   const WRITE_AGENTS = agentFiles.filter((name) => !READ_FIVE.includes(name));
