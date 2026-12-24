@@ -243,6 +243,7 @@ A issue previa `0.2.0-beta`, o que está desatualizado (o `package.json` está e
 - `docs/pt-BR/stories/OPS-14/story.md`
 - `apps/api/src/domain/default-call-message.mjs` (RAI-158)
 - `tests/unit/rai158-call-message-catalog-wiring.test.js` (RAI-158)
+- `tests/unit/rai163-server-catalog-wiring.test.js` (RAI-163)
 - `apps/api/src/commands/chat-handler.mjs`
 - `apps/api/src/domain/chat-notice-composer.mjs`
 - `apps/api/src/domain/default-call-message.mjs`
@@ -277,6 +278,8 @@ A issue previa `0.2.0-beta`, o que está desatualizado (o `package.json` está e
 
 **2026-12-24, Quinn (@qa): CONCERNS, RAI-158, 8,5/10.** Os dois critérios estão cobertos: propagação do catálogo/logger no runtime e códigos seguros de motivo do fallback. O teste de server.mjs verifica texto-fonte em vez de executar a ligação; um logEvent que lança erro pode interromper o fallback; e a File List omite queue-routes.mjs, chat-worker.mjs e runtime.mjs, que foram alterados. Essas lacunas permanecem para chegar a 10/10. O CI não foi repetido; consultar o resultado de CI no PR. [Gate](../../qa/gates/RAI-158-runtime-catalog-wiring.pt-BR.yml).
 
+**2026-12-24, Quinn (@qa): PASS, RAI-163, 9,0/10.** Os dois critérios passam: o teste do servidor executa o módulo com bordas simuladas e exercita os callbacks de catálogo das rotas/runtime; um logger que lança erro não impede o fallback nos casos de falha cobertos. O CI não foi repetido; consultar o resultado de CI no PR. A ressalva baixa restante para 10/10 é que a ligação no servidor verifica se `logEvent` é uma função, sem afirmar que a própria instância do logger estruturado foi propagada. [Gate](../../qa/gates/RAI-163-catalog-wiring-and-logger-safety.pt-BR.yml).
+
 **2026-12-24, Quinn (`@qa`): CONCERNS.** Revisada a worktree sem commit sobre `c1e30f2`. [Gate](../../qa/gates/OPS-14-call-message-service-start.yml). Vale somente com o CI verde.
 
 - AC 1 a 4 e 6 atendidos; conforme o parecer do `@architect` e o plano de UX (leitura estática). AC 5 parcial.
@@ -297,3 +300,4 @@ A issue previa `0.2.0-beta`, o que está desatualizado (o `package.json` está e
 | 2026-12-24 | Plano de UX escrito; revisor independente `aiox-ux` deu 8,7 e, após correções, 9,3/10 (revisão estática do texto). Sem implementação. | `@ux-design-expert` |
 | 2026-12-24 | Implementado test-first (AC 1 a 6), com integração em PostgreSQL descartável e verificação visual no navegador do Orca. Sem verificação real na Twitch. | `@dev` |
 | 2026-12-24 | RAI-158: teste da ligação do catálogo no runtime e diagnóstico seguro do fallback (fecha os dois achados baixos do QA sobre ligação e `catch` silencioso). | `@dev` |
+| 2026-12-24 | RAI-163: a ligação em `server.mjs` é testada pelo comportamento e uma falha do logger não impede mais a frase padrão. | `@dev` |
