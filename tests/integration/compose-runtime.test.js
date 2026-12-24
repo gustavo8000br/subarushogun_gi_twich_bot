@@ -5,7 +5,7 @@ import https from 'node:https';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createServer } from 'node:net';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, onTestFinished } from 'vitest';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
 import { cleanupIsolatedComposeProject } from '../helpers/isolated-compose-cleanup.mjs';
@@ -16,6 +16,8 @@ const acceptanceId = `${process.pid}-${randomUUID().slice(0, 8)}`;
 const projectName = `queuebot-accept-${acceptanceId}`;
 const imageTag = `ops15-accept-${acceptanceId}`;
 const composeFile = `${root}/compose.yaml`;
+// Mirrors the overlay catalog cache lifetime in apps/api/src/server.mjs (getOverlayCatalogs).
+const OVERLAY_CATALOG_CACHE_TTL_MS = 5_000;
 const buildComposeFile = `${root}/compose.build.yaml`;
 let hostPort;
 let composeStarted = false;
@@ -562,6 +564,21 @@ describe('isolated Compose first-run and restart acceptance', () => {
     expect(initialProjection.json().productLocale).toBe('pt-BR');
 
     const moduleNames = ['chat', 'lifecycle', 'overlay', 'panel', 'setup'];
+    // RAI-161: the next tests share this database and catalog directory; undo both even when an assertion below fails.
+    const originalState = await request('/api/state', { headers });
+    expect(originalState.status).toBe(200);
+    const originalLocale = originalState.json().product_locale.locale;
+    onTestFinished(async () => {
+      for (const moduleName of moduleNames) rmSync(join(communityCatalogDirectory, moduleName, 'de.tsv'), { force: true });
+      const current = (await request('/api/state', { headers })).json().product_locale;
+      if (current.locale === originalLocale) return;
+      const restored = await request('/api/localization/locale', {
+        method: 'PATCH',
+        headers: { ...headers, 'x-csrf-token': session.csrfToken, 'idempotency-key': randomUUID(), 'content-type': 'application/json' },
+        body: { locale: originalLocale, expectedRevision: current.revision },
+      });
+      expect(restored.status).toBe(200);
+    });
     for (const moduleName of moduleNames) {
       const source = join(root, 'apps', 'shared', 'localization', 'catalogs', moduleName, 'en.tsv');
       const contents = readFileSync(source, 'utf8').replace(/\r\n/g, '\n');
@@ -600,20 +617,23 @@ describe('isolated Compose first-run and restart acceptance', () => {
     expect(localeChange.status).toBe(200);
     expect(localeChange.json()).toMatchObject({ locale: 'de' });
 
-    const overlayDeadline = Date.now() + 5_000;
+    // RAI-161: the cache was filled before the locale change, so a read STARTED one TTL after the change must rebuild it.
+    // Bounding when the last read starts (not when it ends) keeps the contract without a millisecond race against the TTL.
+    const localeChangedAt = Date.now();
+    let readStartedAt;
     let refreshedProjection;
     do {
+      readStartedAt = Date.now();
       refreshedProjection = await readOverlay();
       if (refreshedProjection.status === 200
         && refreshedProjection.json().messages['overlay.status.unavailable'] === 'Community source unavailable') break;
       await new Promise((resolve) => setTimeout(resolve, 200));
-    } while (Date.now() < overlayDeadline);
+    } while (readStartedAt - localeChangedAt < OVERLAY_CATALOG_CACHE_TTL_MS);
     expect(refreshedProjection.status).toBe(200);
     expect(refreshedProjection.json()).toMatchObject({
       productLocale: 'de',
       messages: { 'overlay.status.unavailable': 'Community source unavailable' },
     });
-    expect(Date.now()).toBeLessThanOrEqual(overlayDeadline);
 
     const invalidPanelCatalog = readFileSync(panelCatalog, 'utf8').replace('panel.navigation.overview', 'panel.navigation.removed');
     writeFileSync(panelCatalog, invalidPanelCatalog);
