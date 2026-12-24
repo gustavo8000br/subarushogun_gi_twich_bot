@@ -2,6 +2,10 @@
 
 [English](../../CHANGELOG_INTERNAL.md)
 
+## Núcleo da verificação de vazamento (RAI-46) — 2026-12-23
+
+- **2026-12-23 — funcionalidade:** Adicionado o núcleo puro da verificação de vazamento (links de sessão, trailer de commit e textos com formato de credencial), com lista de exceções justificada; nenhum hook ou CI o executa ainda.
+
 ## Foco na lista de reembolso e CI instável (RAI-150) — 2026-12-23
 
 - **2026-12-23 — correção:** Corrigido: ao remover uma pessoa da lista própria de reembolso, o foco do teclado vai imediatamente para a próxima linha ou o título. CI: testes de navegador se recuperam de mudanças de rede no runner.

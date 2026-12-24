@@ -2,6 +2,10 @@
 
 [Português brasileiro](docs/pt-BR/CHANGELOG_INTERNAL.md)
 
+## Leak check pure core (RAI-46) — 2026-12-23
+
+- **2026-12-23 — feature:** Added the pure core of the leak check (session links, commit trailer and credential-shaped strings) with a reasoned allowlist; no hook or CI runs it yet.
+
 ## Refund list focus and flaky CI (RAI-150) — 2026-12-23
 
 - **2026-12-23 — fix:** Fixed: after removing a person from the own refund list, keyboard focus moves immediately to the next row or heading. CI: browser tests recover from network changes on the runner.
