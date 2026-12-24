@@ -4,7 +4,7 @@
 
 **Updated:** 2026-12-23 (version `0.3.0-beta`). This page is only an **index**: ID, title, issue, status and link. Each story at `docs/stories/<ID>/story.md` is the source of acceptance criteria, evidence and file list. This does not close stories or authorize a release. The long text that used to live here (TDD evidence for FND-1 to FND-7, planning notes and the planning file list) is in the [stories history](archive/stories-history.md).
 
-See also: [current roadmap](project-completion-roadmap.md) · [backlog inventory](process/backlog-inventory.md) (section 2.1: 0.4.0-beta scope) · [session handoff](session-handoff.md). OPS-14 (#65, localized call instructions) has no story file yet: see the [roadmap](project-completion-roadmap.md). The [TWITCH-CAPABILITY-GAP-ANALYSIS](stories/TWITCH-CAPABILITY-GAP-ANALYSIS.md) crosses the official Twitch features with the stories. The original planning (FND-0) is in the [spec](stories/FND-0/spec/spec.md).
+See also: [current roadmap](project-completion-roadmap.md) · [backlog inventory](process/backlog-inventory.md) (section 2.1: 0.4.0-beta scope) · [session handoff](session-handoff.md). OPS-14 (#65, localized call instructions): [story](stories/OPS-14/story.md) Ready. The [TWITCH-CAPABILITY-GAP-ANALYSIS](stories/TWITCH-CAPABILITY-GAP-ANALYSIS.md) crosses the official Twitch features with the stories. The original planning (FND-0) is in the [spec](stories/FND-0/spec/spec.md).
 
 Since 2026-12-23 stories are tracked in Linear ([linear-tracking](process/linear-tracking.md)); the Issue column keeps the historical GitHub link, and new stories record their `RAI-N` ID there. The current card state is the Linear one, which prevails over this table.
 
@@ -67,6 +67,7 @@ Since 2026-12-23 stories are tracked in Linear ([linear-tracking](process/linear
 | OPS-31 | Natural queue notices and refund of channel points by group (owner proposal, 0.4.0-beta+) | [#115](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/115) | Ready; slices merged (PRs #133–#158), not complete | [OPS-31](stories/OPS-31/story.md) |
 | OPS-32 | Queue cycle calendar: automatic reset by game, per-game presets and the "Old queues" tab (candidate for the 0.4.0-beta) | [#117](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/117) | Draft | [OPS-32](stories/OPS-32/story.md) |
 | OPS-34 | Type-check the test files (`tests/`) inside `npm run typecheck` (P-03; post-beta, with the TypeScript migration) | [#121](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/121) | Draft | [OPS-34](stories/OPS-34/story.md) |
+| OPS-14 | Localized queue-call messages and service-start announcement | [#65](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/65) | Ready | [OPS-14](stories/OPS-14/story.md) |
 | OPS-16 | Explain the custom queue call-message variables | [#72](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/72) | Backlog | [OPS-16](stories/OPS-16/story.md) |
 | OPS-12 | Installer UX planning for the release candidate | [#60](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/60) | Ready for Review; deferred until `rc` | [OPS-12](stories/OPS-12/story.md) |
 | DOC-2 | Product screenshots and visual UX preflight | [#40](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/40) | Planned | [DOC-2](stories/DOC-2/story.md) |
