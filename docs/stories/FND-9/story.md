@@ -83,7 +83,7 @@
 - [x] 6. Implement protected panel controls after backend contracts (AC: 13, 14)
   - [x] Add localized queue-mode selection and conversion confirmation/status states after API behavior tests pass.
   - [x] Use text-safe rendering; apply session, CSRF, operation key, and version checks; provide actionable safe errors. Independent UX review remains open for the planned audit.
-- [ ] 7. Recovery, QA, documentation, and completion (AC: 15–17)
+- [x] 7. Recovery, QA, documentation, and completion (AC: 15–17) *(2026-12-24: all subtasks below are checked; owner acceptance stays separate.)*
   - [x] Test recovery after restarts and partial Twitch failures; retain existing queue/reward flows.
   - [x] Verify converted queue local deletion, durable cancellation blockers, retry/restart recovery, and key release with isolated PostgreSQL coverage for unknown/conflict financial states, racing/late redemption, and finalization after a service restart.
   - [x] Run independent @qa review and project gates for this regression. @qa: 10/10 PASS; full suite and required local gates passed. Report Twitch live checks separately.
@@ -93,7 +93,7 @@
 - [x] 8. Helix pause contract and recovery (AC: 18)
   - [x] Test the supported pause PATCH, archived/closed queues, retry after a lost response, and reconciliation when Twitch retains `is_in_stock=true`.
   - [x] Remove the unsupported stock write/snapshot; verify pause through the installed Twurple auth provider and official Helix fields.
-- [ ] 9. Safely cancel a pending managed reward deletion (AC: 11, 12, 13, 14, 19)
+- [x] 9. Safely cancel a pending managed reward deletion (AC: 11, 12, 13, 14, 19) *(2026-12-24: all subtasks below are checked; owner acceptance stays separate.)*
   - [x] Add real PostgreSQL cases for outbox locking, an in-flight operation, financial conflict preservation, remote verification success/absence/divergence, restart during verification, and a later deletion request reusing the canceled intent; cover transient verification failure at the domain boundary.
   - [x] Implement two-phase cancel verification: reserve the outbox operation under the queue lock, read the exact Twitch reward outside the transaction, then atomically cancel only the reward deletion and restore the queue closed/archived after observing a matching paused reward.
   - [x] Add the protected panel action, safe localized confirmation/result copy, operation-state handling, and bilingual story/changelog updates.

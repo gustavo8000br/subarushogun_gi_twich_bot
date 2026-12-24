@@ -59,8 +59,8 @@ Artefatos do planejamento ficam nas pastas `spec/` em inglês e pt-BR. Arquivos 
 - [x] Atualizar documentação de integração/story e changelogs bilíngues.
 - [x] Passar `npm run lint`, `npm run typecheck`, `npm test`, `npm run review:static`, validação de versão, Compose e `git diff --check`.
 - [x] Registrar revisão independente e gate QA da story.
-- [ ] PR mesclado e corpo/status da issue atualizado por @devops; sem comentários em issue salvo decisão/bloqueio que os exija.
-- [ ] Manter `.release-stage` inalterado; promoção beta aguarda conclusão de OPS-8, FND-9 e DOC-2.
+- [x] PR mesclado e corpo/status da issue atualizado por @devops; sem comentários em issue salvo decisão/bloqueio que os exija. *(Conferido em 2026-12-24: PR #43 com merge; issue #41 fechada.)*
+- [ ] Manter `.release-stage` inalterado; promoção beta aguarda conclusão de OPS-8, FND-9 e DOC-2. *(Obsoleto em 2026-12-24: o estágio já é `beta`; fica desmarcado como registro.)*
 
 ## Histórico de alterações
 
