@@ -3,7 +3,7 @@
 [Português brasileiro](../pt-BR/framework/coding-standards.md)
 
 - Use JavaScript ESM with JSDoc and descriptive English identifiers for code, tables, columns, audit events and technical logs.
-- Keep user-facing product copy and Twitch chat responses in Brazilian Portuguese.
+- Route every user-facing string and Twitch chat response through the localization catalogs (`pt-BR` default and fallback, `en`, `es`).
 - Keep modules in `apps/frontend`, `apps/api`, `apps/shared`, `apps/infra`; root files are limited to Compose/Docker/npm entrypoints and project docs/config.
 - Keep domain transition rules in domain services. HTTP handlers, chat handlers, timers, EventSub and workers must not write status directly.
 - Validate every external/user input at its boundary. Treat chat/redemption text as untrusted; persist only allowlisted fields. Render user values with `textContent`.
