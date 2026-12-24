@@ -2,6 +2,14 @@
 
 [Português brasileiro](docs/pt-BR/CHANGELOG_INTERNAL.md)
 
+## Models per AIOX step — 2026-12-24
+
+- **2026-12-24 — governance (owner):** platform, model, effort and fallback for each role now come from [`agent-models.yaml`](docs/process/agent-models.yaml), edited only by the owner; the orchestrator no longer picks them. Dev, PO, SM, PM, data engineer and DevOps use Claude Sonnet (Opus when complex for dev, PM and data engineer); architect and UX use Opus; analyst uses Antigravity, with Grok as a second opinion; `@qa` uses Codex with Sonnet as fallback; DevOps falls back to Codex. Haiku left the policy and Fable stays prohibited. (HD-04.8, HD-04.9)
+
+## Lean project rules — 2026-12-24
+
+- **2026-12-24 — governance (owner):** `AGENTS.md` is now the short single source (about 10 KB), `CLAUDE.md` imports it and detail moved to `docs/process/` (en/pt-BR), with decision history in `HD-04`. Removed: Haiku and the three read agents, the read-only guard, lanes, advisor, the 11-item report and four rule files; the other rules were shortened. New: `@qa` always scores 0-10 and merge needs 8.0 or more; Codex reviews again after fixes (a Claude worker stands in without quota, and says so); no personal accounts or live streams on this machine. `permissions.deny` unchanged.
+
 ## Stories index checked — 2026-12-24
 
 - **2026-12-24 — documentation:** The stories index (en/pt-BR) was checked against story headers, Linear and `main`: OPS-14, OPS-17, OPS-18 and FT-59 are under Done; FND-0 and FT-59 added; OPS-16 recorded as merged into OPS-14 (card RAI-141 since moved to Done); outdated "0.4.0-beta" scope labels removed. Header status fixed in OPS-14, OPS-17 and FT-59; note on OPS-16.

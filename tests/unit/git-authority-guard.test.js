@@ -1,13 +1,12 @@
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { basename, join, sep } from 'node:path';
+import { basename, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterAll, describe, expect, it } from 'vitest';
 
 const require = createRequire(import.meta.url);
 const guard = require('../../.claude/hooks/git-authority-guard.cjs');
-const readOnly = require('../../.claude/hooks/read-only-bash-guard.cjs');
 const shellWords = require('../../.claude/hooks/lib/shell-words.cjs');
 
 const cls = (command) => guard.classifyCommand(command)?.cls ?? null;
@@ -233,113 +232,6 @@ describe('git-authority-guard: identity and decision', () => {
   });
 });
 
-describe('read-only-bash-guard', () => {
-  const projectRoot = fileURLToPath(new URL('../../', import.meta.url));
-  const ok = (command, role = 'search') => readOnly.checkCommand(command, role, { root: projectRoot, cwd: projectRoot }).ok;
-
-  it.each([
-    'git status --porcelain=v1 -uall',
-    'git diff HEAD --binary | sha256sum',
-    'git -C . log --oneline -5',
-    'git grep -n "foo" -- apps',
-    'git branch --show-current',
-    'git worktree list',
-    'grep -rn "=>" apps/api/src',
-    'grep -n "foo$" apps/a.mjs',
-    'rg -n "foo" apps | head -20',
-    'sed -n 1,40p apps/a.mjs',
-    'find apps -name "*.mjs" | wc -l',
-    'ls apps 2>/dev/null',
-    'cat .env.example',
-  ])('allows %s', (command) => {
-    expect(ok(command)).toBe(true);
-  });
-
-  it.each([
-    'ls > out.txt',
-    'ls >> out.txt',
-    'cat a.txt | tee b.txt',
-    'rm -rf apps',
-    'mv a b',
-    'git commit -m x',
-    'git add -- a',
-    'git push origin x',
-    'git branch -D x',
-    'git branch new-branch',
-    'git log --output=x.txt',
-    'git -c core.pager=x log',
-    'git stash',
-    'git worktree add x',
-    'find . -name x -delete',
-    'find . -exec rm {} ;',
-    "sed -i 's/a/b/' f",
-    'sed -n "w out" f',
-    'sort -o out f',
-    'cat .env',
-    'cat .env.local',
-    'cat runtime-secrets/token',
-    'cat data/x',
-    'cat backups/x',
-    'cat key.pem',
-    'echo $(id)',
-    'echo `id`',
-    'X=1 git status',
-    'sleep 5 &',
-    'sh -c "ls"',
-    'bash -c ls',
-    'eval ls',
-    'xargs ls',
-    'curl http://x',
-    'docker ps',
-    'npm run lint',
-    'npm test',
-    'node -e "1"',
-    'tail -f log',
-  ])('denies %s for search', (command) => {
-    expect(ok(command)).toBe(false);
-  });
-
-  it('allows only the listed checks for audit', () => {
-    for (const command of [
-      'npm run lint',
-      'npm run typecheck',
-      'npm run typecheck:api',
-      'npm run validate:localization',
-      'npm run validate:version',
-      'npm run validate:port-denylist',
-      'npm run review:static',
-    ]) {
-      expect(ok(command, 'audit'), command).toBe(true);
-    }
-    for (const command of [
-      'npx vitest run tests/unit/a.test.js',
-      'npx vitest run tests/unit/a.test.js tests/unit/b.test.jsx',
-      'npm test',
-      'npm run test:unit',
-      'npm run dev:start',
-      'npx vitest run tests/integration/x.test.js',
-      'npx vitest run',
-      'npx vitest run tests/unit/../integration/x.test.js',
-      'npx vitest run tests/unit/a.test.js; docker ps',
-      'npm run lint > out.txt',
-    ]) {
-      expect(ok(command, 'audit'), command).toBe(false);
-    }
-  });
-
-  it('keeps the audit checks out of the search and grep roles', () => {
-    for (const role of ['search', 'grep']) {
-      expect(ok('npm run lint', role)).toBe(false);
-      expect(ok('npx vitest run tests/unit/a.test.js', role)).toBe(false);
-    }
-  });
-
-  it('treats an empty command as nothing to run', () => {
-    expect(readOnly.checkCommand('', 'search').ok).toBe(true);
-    expect(readOnly.checkCommand(undefined, 'search').ok).toBe(true);
-  });
-});
-
 describe('hook processes (stdin contract)', () => {
   const hook = (file, payload, args = []) => {
     const run = spawnSync(process.execPath, [fileURLToPath(new URL(`../../.claude/hooks/${file}`, import.meta.url)), ...args], {
@@ -366,11 +258,6 @@ describe('hook processes (stdin contract)', () => {
   });
   it('blocks when the input is not readable JSON', () => {
     expect(hook('git-authority-guard.cjs', 'not json')).toMatchObject({ status: 2, decision: 'deny' });
-    expect(hook('read-only-bash-guard.cjs', 'not json', ['--role=search'])).toMatchObject({ status: 2, decision: 'deny' });
-  });
-  it('lets the read-only guard pass a read command and block a write', () => {
-    expect(hook('read-only-bash-guard.cjs', bash('git status --porcelain=v1 -uall'), ['--role=search'])).toMatchObject({ status: 0, decision: null });
-    expect(hook('read-only-bash-guard.cjs', bash('rm -rf apps'), ['--role=grep'])).toMatchObject({ status: 2, decision: 'deny' });
   });
 });
 
@@ -509,91 +396,6 @@ describe('git-authority-guard: deny by default for non-devops (audit F2, F3, F5,
     expect(run('aiox-devops', 'GIT_CONFIG_COUNT=1 git status')?.decision).toBe('deny');
   });
 
-  describe('read-only guard path, credential and executing options (audit F4)', () => {
-    const ok = (command, role = 'search') => readOnly.checkCommand(command, role, { root: projectRoot, cwd: projectRoot }).ok;
-    mkdirSync(join(sandbox, 'cred'), { recursive: true });
-    writeFileSync(join(sandbox, 'cred', '.npmrc'), 'x');
-    let symlinkCreated = false;
-    try {
-      symlinkSync(process.execPath, join(sandbox, 'link'));
-      symlinkCreated = true;
-    } catch {
-      // symlinks may be unavailable on this platform
-    }
-    // Quoted, with POSIX separators: on Windows the path has spaces and backslashes, which a shell would split or unescape.
-    const execPathArg = `'${process.execPath.split(sep).join('/')}'`;
-
-    it.each([
-      [() => `cat ${execPathArg}`],
-      [() => 'cat ~/.npmrc'],
-      [() => 'cat ~/.config/gh/hosts.yml'],
-      [() => 'ls -R ~'],
-      [() => 'ls ..'],
-      [() => 'cat ../x'],
-      [() => 'ls -la /'],
-      [() => 'find / -name x'],
-      [() => 'cat $HOME/.npmrc'],
-      [() => 'echo $GH_TOKEN'],
-      [() => 'cat .npmrc'],
-      [() => 'cat .git/config'],
-      [() => 'cat .claude/settings.local.json'],
-      [() => `cat ${rel('cred')}/.np*`],
-      [() => 'cat < package.json'],
-      [() => 'sort --compress-program=sh f'],
-      [() => 'sort --compress=sh f'],
-      [() => 'sort -T x f'],
-      [() => 'sort --o=out f'],
-      [() => 'sort -uo out f'],
-      [() => 'ugrep --filter="x:cat" foo apps'],
-      [() => 'ugrep --save-config foo'],
-      [() => 'ugrep --pager foo'],
-      [() => 'file -C'],
-      [() => 'file --compile x'],
-      [() => 'git diff --textconv'],
-      [() => 'git show --ext-diff HEAD'],
-      [() => 'git --git-dir=x log'],
-      [() => 'git --config-env=core.pager=X log'],
-      [() => 'rg --pre cat foo'],
-      [() => 'rg -z foo'],
-      [() => 'rg --search-zip foo'],
-      [() => "jq -n 'env'"],
-      [() => "jq -n '$ENV'"],
-      [() => 'sed -n "r /x" f'],
-      [() => 'sed -n "1R f2" f'],
-      // recursion reaches secret files that are never typed (audit F4)
-      [() => 'grep -rn token .'],
-      [() => 'grep -r token'],
-      [() => 'rg token'],
-      [() => 'ugrep -r token .'],
-      [() => 'grep --recursive token .'],
-    ])('%#: denies', (build) => {
-      expect(ok(build())).toBe(false);
-    });
-
-    // Without the link (Windows without symlink privilege) the command reads a missing file inside the repository.
-    it.skipIf(!symlinkCreated)('denies a symlink that resolves outside the repository', () => {
-      expect(ok(`cat ${rel('link')}`)).toBe(false);
-    });
-
-    it.each([
-      'cat package.json',
-      'grep -rn "/api/v1" apps',
-      'git diff HEAD -- apps',
-      'git log main...HEAD --oneline',
-      'git config --get user.name',
-      'git remote -v',
-      'git worktree list',
-      'git stash list',
-      'git show HEAD:package.json',
-      'git -C . status',
-      'ls .',
-      'grep -rn "foo" apps',
-      'rg -n foo docs',
-    ])('still allows %s', (command) => {
-      expect(ok(command)).toBe(true);
-    });
-  });
-
   it('exits 2 for a subagent unlisted verb through the hook process', () => {
     const child = spawnSync(process.execPath, [fileURLToPath(new URL('../../.claude/hooks/git-authority-guard.cjs', import.meta.url))], {
       input: JSON.stringify({ tool_name: 'Bash', tool_input: { command: 'gh codespace delete' }, agent_type: 'aiox-dev' }),
@@ -604,7 +406,47 @@ describe('git-authority-guard: deny by default for non-devops (audit F2, F3, F5,
   });
 });
 
-describe('git-authority-guard: audit 2026-11-14 findings (G-1, G-2, G-4, R-1, M5)', () => {
+// The read-only guard left with its three agents (HD-04.3). These are the protections that stay:
+// governance paths and environment overrides in the Git guard, secret reads in `permissions.deny`.
+describe('guard-rails that survive the read-only guard removal', () => {
+  const projectRoot = fileURLToPath(new URL('../../', import.meta.url));
+  const verdict = (tool_name, tool_input) => guard.evaluate({ tool_name, tool_input, cwd: projectRoot, agent_type: 'aiox-dev' }, {});
+
+  it.each([
+    '.claude/settings.json',
+    'docs/../.claude/hooks/git-authority-guard.cjs',
+    './.claude/agents/../agents/aiox-qa.md',
+    join(projectRoot, '.claude', 'settings.local.json'),
+  ])('denies a subagent write to a governance file reached as %s', (file_path) => {
+    expect(verdict('Write', { file_path })?.decision).toBe('deny');
+  });
+
+  it.each([
+    'echo x > docs/../.claude/settings.json',
+    'GIT_SSH_COMMAND=x git fetch',
+    'export GIT_EXTERNAL_DIFF=x; git diff',
+    'git -c core.pager=x log',
+  ])('denies %s', (command) => {
+    expect(verdict('Bash', { command })?.decision).toBe('deny');
+  });
+
+  // Only the Read tool is covered: no guard blocks a shell read of these paths (`cat .env`).
+  it('keeps every secret path denied to the Read tool', () => {
+    const { permissions } = JSON.parse(readFileSync(new URL('../../.claude/settings.json', import.meta.url), 'utf8'));
+    expect(permissions.deny.filter((rule) => rule.startsWith('Read('))).toEqual([
+      'Read(./.env)',
+      'Read(./.env.local)',
+      'Read(./.env.*.local)',
+      'Read(./runtime-secrets/**)',
+      'Read(./backups/**)',
+      'Read(./data/**)',
+      'Read(./**/*.pem)',
+      'Read(./**/*.key)',
+    ]);
+  });
+});
+
+describe('git-authority-guard: audit 2026-11-14 findings (G-1, G-2, G-4, M5)', () => {
   it.each([
     'ls .claude/hooks 2>&1',
     'cat .claude/agents/x.md 2>&1 | head',
@@ -649,20 +491,6 @@ describe('git-authority-guard: audit 2026-11-14 findings (G-1, G-2, G-4, R-1, M5
   it('G-1: a subagent is denied for a push hidden in a substitution', () => {
     const verdict = guard.evaluate({ tool_name: 'Bash', tool_input: { command: 'echo "$(git push origin x)"' }, agent_type: 'aiox-dev' }, {});
     expect(verdict?.decision).toBe('deny');
-  });
-
-  it.each([
-    'git show HEAD:.env',
-    'git show :.env',
-    'git cat-file -p HEAD:.env',
-    'git diff HEAD -- .env',
-  ])('R-1: read-only guard denies %s', (command) => {
-    expect(readOnly.checkCommand(command, 'search', { root: process.cwd(), cwd: process.cwd() }).ok).toBe(false);
-  });
-
-  it('R-1: git show of a tracked normal path stays allowed', () => {
-    expect(readOnly.checkCommand('git show HEAD:package.json', 'search', { root: process.cwd(), cwd: process.cwd() }).ok).toBe(true);
-    expect(readOnly.checkCommand('git show HEAD:.env.example', 'search', { root: process.cwd(), cwd: process.cwd() }).ok).toBe(true);
   });
 });
 

@@ -8,7 +8,7 @@ argument-hint: "{story-path} [yolo|interactive]"
 agent: qa
 ---
 
-> **Project override (owner, 2026-12-24):** use this skill for every PR with code, tests or workflows. Do not rerun lint, typecheck or the suite (GitHub Actions CI does that); judge acceptance criteria, behaviour, edge cases, test quality and risk. `@po` sets Done; FAIL returns to `@dev` (AGENTS.md "Validação pelo CI e revisão do `@qa`").
+> **Project override (owner, 2026-12-24):** use this skill for every PR with code, tests or workflows. Do not rerun lint, typecheck or the suite (GitHub Actions CI does that); judge acceptance criteria, behaviour, edge cases, test quality and risk. `@po` sets Done; FAIL returns to `@dev` (AGENTS.md "Validação pelo CI e revisão do `@qa`"). Always give a 0-10 score; merge needs 8.0 or more.
 
 # review-story
 

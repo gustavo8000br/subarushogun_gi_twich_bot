@@ -67,3 +67,13 @@ orca linear save-issue --team RAI --title "..." --parent-id RAI-5 --state Todo -
 orca linear save-issue RAI-2 --body-file corpo.md
 orca linear status set RAI-2 --to "In Review"
 ```
+
+## 7. Cards, roadmaps e caixas do proprietário
+
+- Toda story nova tem card no Linear **antes** da implementação; registre o ID `RAI-N` na story (en e pt-BR) e no índice. Story sem card não está pronta.
+- Todo roadmap novo tem um card pai; cada fatia planejada tem a própria sub-issue nativa; registre IDs e relação nos documentos bilíngues. Menção em texto ou checklist não substitui sub-issue. Exceção: sub-issues de fatias ainda não Ready são criadas pelo `@devops` quando a story ficar Ready; até lá a lacuna fica no ledger e não se alega rastreabilidade completa.
+- Ao auditar ou retomar, confira no Linear se cards e relações existem de fato; registre a lacuna e peça ao `@devops` que corrija.
+- O `@devops` atualiza descrição e estado quando uma story Done é publicada por PR mesclado.
+- Todo card tem `## Decisões do dono` (um bloco por decisão: pergunta, motivo em até 2 linhas, 2 a 4 opções com a recomendada primeiro e marcada "(recomendado)", `Observação (opcional):`, `Efeito no quadro:`; ou a linha `Nenhuma decisão pendente.`), marcado só pelo proprietário, e `## Gates` (story Ready/`@po`, `@architect`, `@data-engineer`, plano de UX, commit, CI, veredito do `@qa` quando o PR tem código, testes ou workflows), marcado só pelo `@devops`.
+- A cada sincronização do quadro o `@devops` lê as marcas do proprietário em todos os cards abertos, registra a decisão em `docs/human_decisions/`, move o card, avisa o orquestrador e marca o bloco como processado sem desmarcar nada. Duas marcas ou texto livre voltam ao orquestrador. Sem marca: decisão **reservada** (merge fora da autorização permanente, tag/release, bumps a partir de `rc`, aceite de risco ou de plataforma sem validação, apagar dados ou branches, credenciais) espera o proprietário; decisão **padrão** recebe a opção recomendada quando chegar à frente da fila, registrada como "aplicada por padrão" e reversível pelo proprietário.
+- Decisões sem card de origem ficam em "Decisões do dono" (RAI-127), ver [`owner-decisions-panel.md`](owner-decisions-panel.md). Cards aguardando decisão apontam o card e o bloco. Antes de gravar um corpo, releia e preserve as marcas do proprietário.

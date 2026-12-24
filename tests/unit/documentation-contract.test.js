@@ -56,7 +56,7 @@ describe('foundation operator documentation contract', () => {
 
   it('requires DevOps to update the linked issue after publishing a completed story', async () => {
     const instructions = await read('AGENTS.md');
-    expect(instructions).toContain('O @devops atualiza a descrição e o estado do card Linear correspondente quando publicar uma story marcada como Done por PR');
+    expect(instructions).toContain('O `@devops` atualiza a descrição e o estado do card Linear correspondente quando publicar uma story marcada como Done por PR');
     expect(instructions).toContain('comentários só são publicados se forem necessários');
   });
 
@@ -67,7 +67,8 @@ describe('foundation operator documentation contract', () => {
     ]);
     expect(agents).toContain('substitui as GitHub Issues e o GitHub Project #5');
     expect(agents).toContain('A mudança do proprietário prevalece');
-    expect(claude).toContain('orca linear');
+    expect(claude).toContain('@AGENTS.md');
+    expect(agents).toContain('orca linear');
     expect(devops).toContain('orca linear save-issue');
     expect(devops).not.toContain('gh issue edit');
     for (const document of [english, portuguese]) {
@@ -356,14 +357,12 @@ describe('foundation operator documentation contract', () => {
   });
 
   it('requires every PR to check and declare the related documentation', async () => {
-    const [agentsRules, claudeRules, dev, qa, devops, englishReadme, portugueseReadme, packageJson] = await Promise.all([
-      read('AGENTS.md'), read('CLAUDE.md'), read('.claude/agents/aiox-dev.md'), read('.claude/agents/aiox-qa.md'),
+    const [agentsRules, reviewRules, dev, qa, devops, englishReadme, portugueseReadme, packageJson] = await Promise.all([
+      read('AGENTS.md'), read('docs/pt-BR/process/review-and-merge.md'), read('.claude/agents/aiox-dev.md'), read('.claude/agents/aiox-qa.md'),
       read('.claude/agents/aiox-devops.md'), read('README.md'), read('README.pt-BR.md'), read('package.json'),
     ]);
-    for (const document of [agentsRules, claudeRules]) {
-      expect(document).toContain('Documentação conferida em todo PR (proprietário, 2026-12-24)');
-      expect(document).toContain('nada a atualizar');
-    }
+    expect(agentsRules).toContain('### Documentação conferida em todo PR');
+    for (const document of [agentsRules, reviewRules]) expect(document).toContain('nada a atualizar');
     expect(agentsRules).toContain('### O que conta como documentação');
     for (const definition of [dev, qa, devops]) expect(definition).toContain('Documentação conferida em todo PR');
     const { version } = JSON.parse(packageJson);

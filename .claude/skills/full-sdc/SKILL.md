@@ -9,7 +9,7 @@ argument-hint: "{story-path} [yolo|interactive]"
 agent: aiox-master
 ---
 
-> **Project override (owner, 2026-12-24):** after develop, `@devops` opens the PR, CI validates it and the `review` phase (`@qa`) runs on it without rerunning CI checks; FAIL returns to `@dev`. `@po` sets Done when checks are green and the verdict is not FAIL. Documentation-only PRs skip `review`.
+> **Project override (owner, 2026-12-24):** after develop, `@devops` opens the PR, CI validates it and the `review` phase (`@qa`) runs on it without rerunning CI checks; FAIL returns to `@dev`. `@po` sets Done when checks are green and the verdict is not FAIL. Documentation-only PRs skip `review`. Always give a 0-10 score; merge needs 8.0 or more.
 
 # full-sdc (lean EXECUTE)
 

@@ -76,7 +76,7 @@ Native OBS/CEF and live Twitch checks are manual (CI cannot run them), done with
 | Database schema | Go through `@data-engineer`; Prisma migration + isolated PostgreSQL integration test |
 | Chat commands | Update the command catalog and the three-language messages; keep `ping`/`status` as system commands |
 | Scripts, ports, Compose | Update this guide, `README.md`, the pt-BR twin and the contract tests (`tests/unit/documentation-contract.test.js`) |
-| Version or changelog | Follow `docs/VERSIONING.md` and `AGENTS.md`; update the changelog in en and pt-BR together; `npm run validate:version` |
+| Version or changelog | Follow `docs/VERSIONING.md` and [`process/releases-and-changelogs.md`](process/releases-and-changelogs.md); update the changelog in en and pt-BR together; `npm run validate:version` |
 | Any doc | Keep en and pt-BR in parity and the links relative |
 
 ## 5. Project layout

@@ -373,9 +373,6 @@ models:
     claude-sonnet-5-6:
       contextWindow: 1000000
       avgTokensPerPrompt: 1500
-    claude-haiku-5-5:
-      contextWindow: 1000000
-      avgTokensPerPrompt: 1200
 frameworkDocsLocation: docs/framework
 projectDocsLocation: docs/architecture/project-decisions
 squadsLocation: squads
