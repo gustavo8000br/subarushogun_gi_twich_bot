@@ -201,7 +201,7 @@ O prompt do Orion ao `@analyst` sempre traz, em seções curtas e legíveis:
 | `@analyst` (Atlas) | Executa o fluxo: lê índice e memória, pesquisa (profunda, multi-fonte), salva aos poucos, escreve a nota (en + pt-BR), atualiza os dois índices, grava lições, relata. |
 | `@architect` | Também pode pesquisar (mesmas regras de nota e índice); revisa este fluxo, o texto do `AGENTS.md` e a especificação do CLI; decide as perguntas abertas da seção 14. |
 | `@dev` | Implementa o CLI, o parser e o teste de contrato (seções 10 e 11) e aplica o texto do `AGENTS.md`; não pode editar `.claude/agents/` (caminho de governança); não pesquisa. |
-| `@qa` | Não participa da validação de código (proprietário, 2026-12-23); o CI roda o teste de contrato. |
+| `@qa` | Revisa PRs com código, testes ou workflows (proprietário, 2026-12-24); o CI roda o teste de contrato. |
 | `@po`, `@data-engineer`, `@ux-design-expert` | Sem ferramenta web: leem as notas e o índice; se uma nota não responde, devolvem a pergunta exata ao Orion (regra existente). |
 | `@devops` | Comita as notas, os índices e o diretório de memória quando o pacote está pronto; confere segredos nos arquivos de memória na revisão (linha no checklist do PR); é dono do workflow semanal `.github/workflows/research-freshness.yml` (existe). |
 

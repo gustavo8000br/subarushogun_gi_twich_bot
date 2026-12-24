@@ -14,6 +14,15 @@ export function parseRunnerArgs(argv) {
   return options;
 }
 
+// A hung renderer can leave a script waiting forever: it is killed, which counts as a failed run.
+export function killAfter(child, ms, onExpire) {
+  const timer = setTimeout(() => {
+    onExpire?.();
+    child.kill('SIGKILL');
+  }, ms);
+  child.once('exit', () => clearTimeout(timer));
+}
+
 // Whole rounds (not N runs of one script in a row), so that order-dependent instability also shows up.
 export async function runRounds(scripts, repeat, run) {
   const results = [];

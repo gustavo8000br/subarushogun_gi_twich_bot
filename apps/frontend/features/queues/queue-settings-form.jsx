@@ -2,6 +2,7 @@
 
 import { Fragment, useEffect, useState } from 'react';
 import { getDefaultQueueCallMessage } from '../../../shared/panel/queue-call-message.mjs';
+import CallMessageGuidance, { callMessageGuidanceIds } from './call-message-guidance.jsx';
 import { QUEUE_SETTING_KEYS, queueSettingsMatch, reconcileQueueSettingsDraft } from './queue-settings.mjs';
 
 function queueSettings(queue, t) {
@@ -52,6 +53,7 @@ export default function QueueSettingsForm({ queue, t, saving, feedback, onSave }
   const [open, setOpen] = useState(false);
   const baseline = draftBase.settings;
   const dirty = !queueSettingsMatch(settings, baseline);
+  const callMessageId = `queue-settings-${queue.id}-call-message`;
 
   useEffect(() => {
     const nextSettings = queueSettings(queue, t);
@@ -84,7 +86,11 @@ export default function QueueSettingsForm({ queue, t, saving, feedback, onSave }
         <fieldset className="settings-section">
           <legend>{t('panel.queue_settings.section_attendance')}</legend>
           <label>{t('panel.queue_settings.call_deadline')}<input type="number" name="callTimeoutMin" min="1" max="120" value={settings.callTimeoutMin} onChange={(event) => update('callTimeoutMin', event.target.value)} disabled={saving} /></label>
-          <label>{t('panel.queue_settings.call_message')}<textarea name="callMessage" rows={2} maxLength={350} value={settings.callMessage} onChange={(event) => update('callMessage', event.target.value)} disabled={saving} /><small className="form-hint">{t('panel.queue_settings.call_placeholders', { values: { user: '{user}', queue: '{queue}', position: '{position}', uid: '{uid}', account: '{account}' } })}</small></label>
+          <div className="call-message-field">
+            <label htmlFor={callMessageId}>{t('panel.queue_settings.call_message')}</label>
+            <textarea id={callMessageId} name="callMessage" rows={2} maxLength={350} value={settings.callMessage} onChange={(event) => update('callMessage', event.target.value)} disabled={saving} aria-describedby={callMessageGuidanceIds(callMessageId, settings.callMessage).join(' ')} />
+            <CallMessageGuidance t={t} idPrefix={callMessageId} value={settings.callMessage} slug={queue.slug} noteKey="panel.queue_settings.call_message_legacy_note" />
+          </div>
         </fieldset>
         <fieldset className="settings-section">
           <legend>{t('panel.queue_settings.section_privacy')}</legend>

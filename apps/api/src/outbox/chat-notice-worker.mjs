@@ -18,8 +18,13 @@ export function createChatNoticeWorker({ repository, twitch, getTwitch, getChatC
       const kind = payload.kind;
       const definition = CHAT_NOTICE_KINDS[kind];
       const finish = (state) => repository.finishChatNotice(task.ids ?? [task.id], { ...state, leaseToken: task.leaseToken });
+      if (kind === 'service_started' && task.entryStatus !== 'in_progress') {
+        await finish({ status: 'cancelled', errorCode: 'notice_stale' });
+        log(kind, 'dropped', { reason: 'stale' });
+        return 'cancelled';
+      }
       // The switch is read again at send time: turning it off also stops notices already queued.
-      if (!definition || !task.queue || task.queue[definition.switch] !== true) {
+      if (!definition || !task.queue || (definition.switch && task.queue[definition.switch] !== true)) {
         await finish({ status: 'cancelled', errorCode: 'notice_switched_off' });
         log(kind, 'dropped', { reason: 'switched_off' });
         return 'cancelled';

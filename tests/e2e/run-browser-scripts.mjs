@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { ensureLocalTlsCertificate } from '../../apps/infra/src/bootstrap-secret.mjs';
 import { createLineSanitizer } from './browser-failure-artifacts.mjs';
-import { parseRunnerArgs, runRounds, summarizeRuns } from './browser-run-policy.mjs';
+import { killAfter, parseRunnerArgs, runRounds, summarizeRuns } from './browser-run-policy.mjs';
 
 // Runs every script listed in browser-only-manifest.json against a disposable Next dev server (HTTPS, loopback only).
 // The scripts intercept every API response with fixtures: no PostgreSQL, Docker, Twitch, OBS or secrets are involved.
@@ -59,6 +59,8 @@ const serverClosed = new Promise((done) => server.once('close', done));
 let serverExited = false;
 server.on('exit', () => { serverExited = true; });
 
+const SCRIPT_TIMEOUT_MS = 5 * 60_000;
+
 function probe() {
   return new Promise((done) => {
     const req = request(`${origin}/`, { rejectUnauthorized: false, timeout: 5000 }, (res) => { res.resume(); done(true); });
@@ -76,6 +78,7 @@ function runScript(file, round) {
       cwd: root, env: { ...process.env, APP_ORIGIN: origin, BROWSER_ONLY_SHOTS: directory }, stdio: ['ignore', 'pipe', 'pipe'],
     });
     const output = tee(child);
+    killAfter(child, SCRIPT_TIMEOUT_MS, () => process.stdout.write(`${file} exceeded the time limit and was killed.\n`));
     const finish = (code) => {
       if (code === 0) rmSync(directory, { recursive: true, force: true });
       else writeFileSync(resolve(directory, 'script.log'), output.text);

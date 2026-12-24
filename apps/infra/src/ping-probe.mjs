@@ -38,7 +38,7 @@ export function projectHealthSample(atMs, httpStatus, body) {
 }
 
 /**
- * `mismatch` is only reported when the samples cover the window on both sides of the reply.
+ * `mismatch` is only reported when measured samples cover the window on both sides of the reply.
  * @param {{ samples: Sample[], reply: Reply | null, windowMs?: number }} input
  */
 export function evaluatePingProbe({ samples, reply, windowMs = WINDOW_MS }) {
@@ -57,7 +57,8 @@ export function evaluatePingProbe({ samples, reply, windowMs = WINDOW_MS }) {
     .sort((a, b) => Math.abs(offset(a)) - Math.abs(offset(b)));
   if (closest) return { verdict: 'match', ...base, matchedAt: closest.at, deltaSeconds: Math.round(offset(closest) / 1000) };
   if (measured.length === 0) return { verdict: 'inconclusive', reason: 'no_sample', ...base };
-  const covered = offset(samples[0]) <= -windowMs && offset(samples[samples.length - 1]) >= windowMs;
+  const covered = samples.some((entry) => entry.pingMs !== null && offset(entry) <= -windowMs)
+    && samples.some((entry) => entry.pingMs !== null && offset(entry) >= windowMs);
   return covered ? { verdict: 'mismatch', ...base } : { verdict: 'inconclusive', reason: 'window_not_covered', ...base };
 }
 

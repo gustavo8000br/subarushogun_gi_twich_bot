@@ -5,16 +5,16 @@ You are working with Synkra AIOX, an AI-Orchestrated System for Full Stack Devel
 > **Nota do projeto (SubaruShogun Twitch Bot): precedência do `AGENTS.md`.** Este arquivo é o texto do
 > framework; onde ele divergir de `AGENTS.md` e de `CLAUDE.md` da raiz, vale o `AGENTS.md`. Em especial:
 > criação e merge de PR, push, tag e release são **só do `@devops`** (tag e release ainda pedem o OK do
-> proprietário; o merge de PR de trabalho tem autorização permanente de 2026-12-23, com CI todo verde e, se
-> houver mudança visível, teste visual aprovado: `AGENTS.md`, "Trabalho no Orca"; PR de terceiros ainda
-> pede o OK); a validação do código é do **CI do GitHub Actions** no PR, sem gate do `@qa`
-> (proprietário, 2026-12-23; o `@dev` testa durante a implementação; os passos de QA gate deste texto não se aplicam); `@dev` e demais agentes não rodam `git add`, `git commit`, `git merge` nem `git push`.
+> proprietário; o merge de PR de trabalho tem autorização permanente de 2026-12-23, com CI todo verde, veredito
+> do `@qa` no PR com código e, se houver mudança visível, teste visual aprovado: `AGENTS.md`, "Trabalho no Orca"; PR de terceiros ainda
+> pede o OK); a validação do código é do **CI do GitHub Actions** no PR e o `@qa` revisa todo PR
+> com código, testes ou workflows antes do merge, sem repetir o CI (proprietário, 2026-12-24; o `@dev` testa durante a implementação; PR só de documentação entra com CI verde); `@dev` e demais agentes não rodam `git add`, `git commit`, `git merge` nem `git push`.
 > As trilhas de "Git & GitHub Integration" e "Testing Requirements" abaixo são genéricas do framework.
 >
 > **Divergência de configuração:** `boundary.frameworkProtection` está `false` em
 > `.aiox-core/core-config.yaml` neste projeto, então as deny rules das camadas L1/L2 descritas na seção
 > "Framework vs Project Boundary" **não estão ativas**; o guarda-corpo de Git está desligado por
-> completo desde 2026-12-23 (ver `.claude/hooks/README.md`); a proteção vem de `permissions.deny`, da `main` protegida e do CI no PR.
+> completo desde 2026-12-23 (ver `.claude/hooks/README.md`); a proteção vem de `permissions.deny`, da `main` protegida, do CI no PR e da revisão do `@qa`.
 
 <!-- AIOX-MANAGED-START: core-framework -->
 ## Core Framework Understanding

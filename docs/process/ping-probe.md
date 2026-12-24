@@ -29,7 +29,7 @@ The output is one JSON line per sample (`at`, `httpStatus`, `twitchApi`, `pingMs
 | `verdict` | Exit code | Meaning |
 | --- | --- | --- |
 | `match` | 0 | A sample within 30 s of the typed number has the same value |
-| `mismatch` | 1 | Samples cover 30 s before and after, and none has the value |
+| `mismatch` | 1 | Measured samples cover 30 s before and after (failed ones do not count), and none has the value |
 | `inconclusive` | 2 | `no_reply`, `no_sample` or `window_not_covered`: run again |
 
 ## Limits

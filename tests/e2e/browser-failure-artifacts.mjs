@@ -19,10 +19,13 @@ export function redact(text) {
   return REDACTIONS.reduce((result, [source, flags, replacement]) => result.replace(new RegExp(source, flags), replacement), text);
 }
 
+// Anything longer is cut by sanitizeLog, so it was not checked in full.
+export const SCAN_LIMIT = MAX_INPUT_BYTES / 4;
+
 export function sanitizeLog(text) {
   // Keep the end, where the failure is, well below the leak check input limit.
   // eslint-disable-next-line no-control-regex
-  const plain = text.slice(-MAX_INPUT_BYTES / 4).replace(/\u001b\[[0-9;]*m/g, '');
+  const plain = text.slice(-SCAN_LIMIT).replace(/\u001b\[[0-9;]*m/g, '');
   const clean = redact(plain);
   const flagged = new Set(scanText({ text: clean, location: { kind: 'file', name: 'artifact.log' } }).findings.map(({ line }) => line));
   return clean.split(/\r\n|\r|\n/).map((line, index) => (flagged.has(index + 1) ? '[line removed by leak check]' : line)).join('\n');
@@ -30,7 +33,7 @@ export function sanitizeLog(text) {
 
 // Streaming form of sanitizeLog for the job log, which is public too. Only whole lines are emitted, so a secret split
 // between two chunks is rejoined before it is redacted; a line over the limit is dropped, never cut.
-export function createLineSanitizer(write, limit = MAX_INPUT_BYTES / 4) {
+export function createLineSanitizer(write, limit = SCAN_LIMIT) {
   let pending = '';
   let dropping = false;
   const emit = (line) => write(`${line.length > limit ? '[line removed: too long]' : sanitizeLog(line)}\n`);

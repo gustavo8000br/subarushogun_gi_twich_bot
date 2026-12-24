@@ -113,7 +113,29 @@ describe('OPS-31 P2 chat notices on isolated PostgreSQL', () => {
     expect(await noticesOf(quiet.id)).toHaveLength(0);
   });
 
-  it('existing queues (switches off) write no notice for any trigger', async () => {
+  it('OPS-14: the service start writes one announcement in the transition, even with the switches off; repeats and failures write none; it goes stale when the service ends', async () => {
+    await drainNotices();
+    const queue = await newQueue({ noticeJoined: false, noticeService: false, noticeState: false });
+    await repository.importRedemption(redemptionEvent(queue));
+    const entry = await prisma.entry.findFirst({ where: { queueId: queue.id } });
+    const service = createQueueDomainService({ repository });
+    await expect(service.transitionEntry({ entryId: entry.id, to: 'in_progress', origin: 'panel', reason: 'service_started' })).rejects.toThrow();
+    expect(await noticesOf(queue.id)).toHaveLength(0);
+    await service.transitionEntry({ entryId: entry.id, to: 'called', origin: 'panel', reason: 'operator_called' });
+    await service.transitionEntry({ entryId: entry.id, to: 'in_progress', origin: 'chat', actorId: 'mod', reason: 'service_started' });
+    await expect(service.transitionEntry({ entryId: entry.id, to: 'in_progress', origin: 'panel', reason: 'service_started' })).rejects.toThrow();
+    const notices = await noticesOf(queue.id);
+    expect(notices).toHaveLength(1);
+    expect(notices[0].payload).toMatchObject({ kind: 'service_started', entryId: entry.id, user: 'viewer' });
+    const claimed = await repository.claimNextChatNotice({ now });
+    expect(claimed).toMatchObject({ entryStatus: 'in_progress' });
+    await repository.finishChatNotice(claimed.ids, { status: 'retry', nextAttemptAt: now, leaseToken: claimed.leaseToken });
+    await service.transitionEntry({ entryId: entry.id, to: 'completed', origin: 'panel', reason: 'service_completed' });
+    expect(await repository.claimNextChatNotice({ now })).toMatchObject({ entryStatus: 'completed' });
+    await drainNotices();
+  });
+
+  it('existing queues (switches off) write no switchable notice for any trigger', async () => {
     const queue = await newQueue({ noticeJoined: false, noticeService: false, noticeState: false });
     await repository.importRedemption(redemptionEvent(queue));
     const entry = await prisma.entry.findFirst({ where: { queueId: queue.id } });
@@ -121,7 +143,7 @@ describe('OPS-31 P2 chat notices on isolated PostgreSQL', () => {
     await service.transitionEntry({ entryId: entry.id, to: 'called', origin: 'panel', reason: 'operator_called' });
     await service.transitionEntry({ entryId: entry.id, to: 'in_progress', origin: 'panel', reason: 'service_started' });
     await service.transitionEntry({ entryId: entry.id, to: 'completed', origin: 'panel', reason: 'service_completed' });
-    expect(await noticesOf(queue.id)).toHaveLength(0);
+    expect(await kindsOf(queue.id)).toEqual(['service_started']);
   });
 
   it('U71-03 a conclusion writes one service_ended notice; a removal does not', async () => {
@@ -134,7 +156,7 @@ describe('OPS-31 P2 chat notices on isolated PostgreSQL', () => {
     await service.transitionEntry({ entryId: first.id, to: 'in_progress', origin: 'panel', reason: 'service_started' });
     await service.transitionEntry({ entryId: first.id, to: 'completed', origin: 'panel', reason: 'service_completed' });
     await service.transitionEntry({ entryId: second.id, to: 'removed', origin: 'panel', reason: 'operator_removed' });
-    expect(await kindsOf(queue.id)).toEqual(['joined', 'joined', 'service_ended']);
+    expect(await kindsOf(queue.id)).toEqual(['joined', 'joined', 'service_started', 'service_ended']);
   });
 
   it('U71-04 / PG71-01 open state: close and reopen each write one notice, latest wins; a clear merges inside the window and a new window writes a new row', async () => {

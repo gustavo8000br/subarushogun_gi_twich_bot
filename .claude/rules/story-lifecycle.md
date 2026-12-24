@@ -18,17 +18,17 @@ Draft → Ready → InProgress → InReview → Done
 |--------|---------|-------|--------|
 | Draft | @sm creates story | @sm | Story file created |
 | Ready | @po validates (GO) | @po | **MUST update status field in story file from Draft → Ready** |
-| InProgress | @dev starts implementation; red CI returns story | @dev | **MUST update status field: Ready → InProgress on dev start, or InReview → InProgress on red CI** |
+| InProgress | @dev starts implementation; red CI or `@qa` FAIL returns story | @dev | **MUST update status field: Ready → InProgress on dev start, or InReview → InProgress on red CI or `@qa` FAIL** |
 | InReview | @dev completes implementation | @dev | **MUST update status field from InProgress → InReview before @devops opens the PR** |
-| Done | All CI checks green on the PR | @po | **MUST update status field from InReview → Done in the same PR, before merge** |
+| Done | All CI checks green on the PR and, for code, tests or workflows, `@qa` verdict other than FAIL | @po | **MUST update status field from InReview → Done in the same PR, before merge** |
 
 **CRITICAL:** The `Draft → Ready` transition is the responsibility of @po during `*validate-story-draft`. When verdict is GO (including conditional GO after fixes are applied), @po MUST update the story's Status field to `Ready` and log the transition in the Change Log. A story left in `Draft` after a GO verdict is a process violation.
 
 **CRITICAL:** The `Ready → InProgress` and `InProgress → InReview` transitions are the responsibility of @dev during `*dev-develop-story`. @dev MUST log both transitions in the Change Log using the mandatory status-transition block in `dev-develop-story.md`.
 
-**CRITICAL (owner, 2026-12-23):** there is no `@qa` gate. GitHub Actions CI is the validation: all checks green lets @po move the story `InReview → Done`; a red check returns it to `InProgress` (@dev).
+**CRITICAL (owner, 2026-12-24):** GitHub Actions CI validates and `@qa` reviews every PR with code, tests or workflows (documentation-only PRs need CI only). Green CI plus a `@qa` verdict other than FAIL lets @po move the story `InReview → Done`; a red check or a FAIL returns it to `InProgress` (@dev). See AGENTS.md "Validação pelo CI e revisão do `@qa`".
 
-**CRITICAL:** @devops does not change story status. @devops opens the PR with the story in `InReview`; merge needs the owner and green CI.
+**CRITICAL:** @devops does not change story status. @devops opens the PR with the story in `InReview`; merge follows the standing authorization in AGENTS.md (green CI, `@qa` verdict on a code PR, visual test on a visible change).
 
 ## Phase 1: Create (@sm)
 
@@ -86,9 +86,9 @@ only reports findings and never edits project files. Record the command, result,
 and any remaining accepted findings in the story evidence. Human QA review remains
 a separate gate.
 
-## Phase 4: QA Gate (@qa) — DOES NOT APPLY
+## Phase 4: QA Gate (@qa)
 
-> **Project override (owner, 2026-12-23):** this phase and the QA Loop below are framework text and are not executed here. Validation is GitHub Actions CI (AGENTS.md "Validação pelo CI").
+> **Project override (owner, 2026-12-24):** this phase and the QA Loop apply to every PR with code, tests or workflows. `@qa` does not rerun lint, typecheck or the suite (check 2 and 4 are read from GitHub Actions CI); it judges acceptance criteria, behaviour, edge cases, test quality and risk. FAIL blocks; a non-blocking concern becomes a Linear card; WAIVED needs the owner's explicit decision. Documentation-only PRs skip this phase.
 
 **Task:** `qa-gate.md`
 
