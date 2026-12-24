@@ -85,3 +85,12 @@ Story: [OPS-17](../../stories/OPS-17/story.md).
 
 - **D1, reply language:** the bot replies in the panel language, whatever language the viewer's command was typed in.
 - **D2, community catalog words:** a word from a community catalog works only when that catalog is the panel language.
+
+## Owner decisions recorded on 2026-12-24 (`@qa` restored)
+
+Recorded from the owner's correction and pop-up answers; rule text: `AGENTS.md`, "Validação pelo CI e revisão do `@qa`". The owner **never** asked to remove `@qa`: the 2026-12-23 rule "no `@qa` gate" was a recording error. Older records stay as written.
+
+- **Scope:** `@qa` reviews every PR with code, tests or workflows before merge; documentation-only PRs merge with green CI.
+- **No CI rerun:** `@qa` does not rerun lint, typecheck or the suite; it judges acceptance criteria, behaviour, edge cases, test quality and risk, following its AIOX definition.
+- **Verdict:** FAIL blocks and returns to `@dev`; a non-blocking concern becomes a card.
+- **Standing merge authorization:** green CI, `@qa` verdict (PR with code) and visual test (visible change).

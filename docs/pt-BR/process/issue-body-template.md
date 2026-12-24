@@ -53,6 +53,7 @@ Efeito no quadro: <mudança>
 - [ ] Plano de UX (`@ux-design-expert`, nota mínima 9,0)
 - [ ] Commit (`@devops`)
 - [ ] CI verde
+- [ ] Veredito do `@qa` (PR com código, testes ou workflows)
 ````
 
 ## Regras dos blocos

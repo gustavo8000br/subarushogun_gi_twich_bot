@@ -2,6 +2,10 @@
 
 [English](../../CHANGELOG_INTERNAL.md)
 
+## Revisão do `@qa` restaurada — 2026-12-24
+
+- **2026-12-24 — governança (proprietário):** A regra "sem gate do `@qa`" de 2026-12-23 foi um erro de registro. O `@qa` revisa todo PR com código, testes ou workflows antes do merge, sem repetir o CI; FAIL bloqueia; ressalvas não bloqueantes viram cards; a autorização permanente de merge passa a exigir também o veredito. PR só de documentação precisa apenas do CI verde.
+
 ## Artefatos das falhas browser-only (RAI-51) — 2026-12-24
 
 - **2026-12-24 — CI:** Um job browser-only com falha agora publica logs e screenshots redigidos (retenção de 3 dias), sem links de capacidade nem segredos (OPS-30, AC 4).

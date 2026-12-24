@@ -2,6 +2,10 @@
 
 [Português brasileiro](docs/pt-BR/CHANGELOG_INTERNAL.md)
 
+## `@qa` review restored — 2026-12-24
+
+- **2026-12-24 — governance (owner):** The 2026-12-23 rule "no `@qa` gate" was a recording error. `@qa` reviews every PR with code, tests or workflows before merge without rerunning CI; FAIL blocks; non-blocking concerns become cards; the standing merge authorization now also requires the verdict. Documentation-only PRs need green CI only.
+
 ## Browser-only failure artifacts (RAI-51) — 2026-12-24
 
 - **2026-12-24 — CI:** A failed browser-only job now uploads redacted logs and screenshots (3-day retention) without capability links or secrets (OPS-30, AC 4).
