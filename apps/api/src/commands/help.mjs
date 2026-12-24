@@ -10,8 +10,12 @@ function isAllowed(entry, roles, policies, allowVipManagement) {
   }).allowed;
 }
 
-function bounded(text, suffix = '… Catálogo completo no painel.') {
+const DEFAULT_PANEL_SUFFIX = 'Catálogo completo no painel.';
+
+/** Cuts to the 500 characters of a chat message; the ending says, in the product language, where the rest is. */
+function bounded(text, panelSuffix = DEFAULT_PANEL_SUFFIX) {
   if (text.length <= 500) return text;
+  const suffix = `… ${panelSuffix}`;
   return `${text.slice(0, 500 - suffix.length - 1).trimEnd()} ${suffix}`;
 }
 
@@ -36,7 +40,7 @@ function localizedQueueSyntax(entry, queueSlug, translate, locale = 'pt-BR') {
   const queueLabel = t('chat.syntax.queue', locale === 'en' ? '<queue>' : locale === 'es' ? '<cola>' : '<fila>');
   const command = entry.key.slice('queue:'.length);
   const verb = t(`chat.command.queue.${command}`, chatCommandWord(`queue.${command}`, locale));
-  const user = t('chat.syntax.user', 'usuario');
+  const user = t('chat.syntax.user', 'usuário');
   const position = t('chat.syntax.position', 'posição');
   const confirm = t('chat.command.queue.confirmar', chatCommandWord('queue.confirmar', locale));
   const suffix = {
@@ -57,7 +61,8 @@ export function renderGlobalCommandHelp({ roles, locale = 'pt-BR', policies = {}
   const sections = [];
   if (global.length) sections.push(`${t('chat.help.global_heading', 'Gerais')}: ${global.join(', ')}`);
   if (queue.length) sections.push(`${t('chat.help.queue_heading', 'Em cada fila')}: ${queue.join(', ')}`);
-  return bounded(`${sections.join(' · ')} · ${t('chat.help.panel_suffix', 'Catálogo completo no painel.')}`, t('chat.help.panel_suffix', 'Catálogo completo no painel.'));
+  const panelSuffix = t('chat.help.panel_suffix', DEFAULT_PANEL_SUFFIX);
+  return bounded(`${sections.join(' · ')} · ${panelSuffix}`, panelSuffix);
 }
 
 /** @param {{queueSlug:string,roles:string[],policies?:Record<string,string[]>,allowVipManagement?:boolean,locale?:string,translate?:(key:string)=>string}} input */
@@ -68,7 +73,7 @@ export function renderQueueCommandHelp({ queueSlug, roles, policies = {}, allowV
     .filter((entry) => entry.scope === 'queue' && isAllowed(entry, roles, policies, allowVipManagement))
     .map((entry) => localizedQueueSyntax(entry, queueSlug, translate, locale));
   if (!available.length) return t('chat.help.queue_none', 'Não há comandos disponíveis para seu cargo nesta fila.');
-  return bounded(`${t('chat.help.queue_for', 'Comandos de')} ${queueSlug}: ${available.join(', ')}.`);
+  return bounded(`${t('chat.help.queue_for', 'Comandos de')} ${queueSlug}: ${available.join(', ')}.`, t('chat.help.panel_suffix', DEFAULT_PANEL_SUFFIX));
 }
 
 // Same shape as the product VERSION validated by `validate:version` (apps/infra/src/version-files.mjs): `v<semver>-<commit7>-<stage>`.
@@ -92,5 +97,5 @@ export function renderPingResponse({ productVersion, ping, translate }) {
   }
   return bounded(measured
     ? translate('chat.ping.response', { version, latency: String(Math.round(ping.ms)) })
-    : translate('chat.ping.error', { version, code }));
+    : translate('chat.ping.error', { version, code }), translate('chat.help.panel_suffix'));
 }

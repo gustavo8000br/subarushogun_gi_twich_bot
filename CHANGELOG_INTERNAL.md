@@ -2,6 +2,10 @@
 
 [Português brasileiro](docs/pt-BR/CHANGELOG_INTERNAL.md)
 
+## Call message retry limit and localized help suffix (RAI-152) — 2026-12-24
+
+- **2026-12-24 — fix:** `chat.call` stops in outbox `failed` after 8 attempts (`lastError` keeps `chat_send_failed` or `chat_delivery_not_confirmed[:dropReasonCode]`); local limiter refusals do not end it; a thrown 429 keeps its `retryAfterSeconds` when attached (Twurple 8.2.0 does not expose it, so real thrown errors use backoff). The truncated help and `ping` suffix is localized. No schema change. Showing the failure in the panel is still pending (architecture and UX). Manuals corrected: the panel never showed this failure. [RAI-152]
+
 ## Chat call audit origin (RAI-157) — 2026-12-24
 
 - **2026-12-24 — fix:** A call made from chat (`!<queue> next`) is now audited with `origin: chat` instead of `panel`, both in the entry transition and in the automatic account switch it triggers; panel calls keep `panel`. Past rows are not rewritten; no schema or API change. [RAI-157]

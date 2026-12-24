@@ -2,6 +2,10 @@
 
 [English](../../CHANGELOG_INTERNAL.md)
 
+## Limite de reenvio da chamada e sufixo de ajuda localizado (RAI-152) — 2026-12-24
+
+- **2026-12-24 — correção:** `chat.call` para em `failed` na outbox depois de 8 tentativas (`lastError` mantém `chat_send_failed` ou `chat_delivery_not_confirmed[:dropReasonCode]`); recusas do limitador local não encerram a chamada; um 429 lançado mantém o `retryAfterSeconds` quando anexado (o Twurple 8.2.0 não o expõe, então erros reais lançados usam backoff). O sufixo da ajuda truncada e do `ping` é localizado. Sem mudança de schema. Mostrar a falha no painel continua pendente (arquitetura e UX). Manuais corrigidos: o painel nunca mostrou essa falha. [RAI-152]
+
 ## Origem da auditoria na chamada pelo chat (RAI-157) — 2026-12-24
 
 - **2026-12-24 — correção:** A chamada feita pelo chat (`!<fila> próximo`) agora é auditada com `origin: chat` em vez de `panel`, tanto na transição da entrada quanto na troca automática de conta que ela dispara; chamadas pelo painel continuam com `panel`. Registros antigos não são reescritos; sem mudança de schema ou API. [RAI-157]
