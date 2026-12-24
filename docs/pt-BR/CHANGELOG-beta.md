@@ -4,6 +4,49 @@
 
 Tipos: 🟧 Segurança · 🟩 Adicionado · 🟦 Alterado · 🟨 Obsoleto · 🟥 Removido · 🟪 Corrigido. Mudanças incompatíveis aparecem primeiro, numa caixa de aviso.
 
+## v0.4.0-beta
+
+> [!WARNING]
+> **Mudanças incompatíveis**
+>
+> - `reset` e `restablecer` não podem mais ser salvos como nome da conta atual, em nenhum idioma do painel: digitar um deles depois do comando de conta (por exemplo `!fila conta restablecer`) agora restaura o nome padrão. Se você usava uma dessas palavras como nome, escolha outra.
+
+**Ainda não validado nesta versão.** OBS nativo, Windows, macOS, uso com a Twitch ao vivo (inclusive os novos avisos no chat, a mensagem de chamada localizada e as palavras dos comandos) e uso com leitor de tela não foram validados. Testes automatizados não comprovam operações ao vivo na Twitch.
+
+### 🟧 Segurança
+
+- O valor do cookie de sessão do painel não é mais gravado nos registros do app; as ações são atribuídas a um identificador separado.
+- O Node.js passou para 24.24.0 e o PostgreSQL para 18.7, e bibliotecas vulneráveis foram atualizadas.
+
+### 🟩 Adicionado
+
+- O público pode digitar os comandos do chat em português, inglês ou espanhol em qualquer idioma do painel, até misturando (`!queue filas`). A página Comandos tem uma nova tabela com todas as palavras aceitas. O bot continua respondendo no idioma do painel, e a ajuda do chat mostra só as palavras desse idioma.
+- Avisos no chat por fila: posição de quem entra e motivo de um resgate recusado; atendimento terminado, ausente, adiado ou de volta; fila fechada, reaberta ou limpa; e, se quiser, quem mudou de lugar ao reordenar. Filas novas começam com todos ligados, menos o de reordenação; filas existentes continuam sem eles até você ligar. A opção sobre o que aconteceu com os pontos da pessoa fica salva, mas ainda não envia nada.
+- O botão "Adiar" na pessoa chamada a mantém na fila, e o novo grupo "Ausentes" permite restaurar quem perdeu a chamada, a menos que os pontos já tenham sido devolvidos ou concluídos.
+- Uma nova fonte de widget mostra a próxima pessoa em espera em uma fila.
+- As Configurações têm a sua lista própria de devolução, com pessoas de confiança. Nenhuma fila a usa ainda.
+
+### 🟦 Alterado
+
+- Uma fila sem mensagem de chamada, ou ainda com o texto padrão antigo, agora chama no idioma atual e inclui o comando de presença da fila. As configurações da fila mostram o que será realmente enviado e explicam cada campo substituível.
+- O bot agora anuncia o início do atendimento citando a pessoa e a fila. Esse aviso é sempre enviado e substitui a resposta curta ao comando de atender.
+- As mensagens no chat agora têm um limite para não inundar o chat, com a chamada de "sua vez" em primeiro lugar.
+- O formulário do widget mostra a altura recomendada da fonte Navegador do OBS e avisa quando a altura corta a linha de status. Os pesos da fonte têm nomes, as ações dizem qual widget afetam e fechar o editor com alterações não salvas pede confirmação.
+- Operações explica uma divergência com a Twitch (o que foi pedido e o que a Twitch mostra) e permite marcar como revisada uma operação em conflito ou que falhou, sem mudar nada na Twitch.
+- Os campos de formulário têm bordas mais fortes, e o seletor de idioma do painel mostra o nome completo do idioma e é mais fácil de usar com tecnologia assistiva.
+- O banco de dados e o bot agora reiniciam sozinhos depois de uma falha ou de reiniciar o computador, a menos que você os tenha parado.
+- O painel em português agora diz "recompensa" em todos os lugares, no lugar de "reward".
+
+### 🟪 Corrigido
+
+- O app não para mais quando o banco de dados reinicia, e o desligamento não trava mais em uma requisição presa.
+- O painel agora explica quando foi aberto em um endereço diferente de `localhost`, deixa de esperar quando o app local não responde e permite copiar o código de referência do erro.
+- Criar uma fila agora valida a mensagem de chamada e o prazo da chamada, como a edição já fazia.
+- Agir sobre uma entrada que mudou nesse meio-tempo agora é recusado com um pedido para atualizar, e salvar permissões de comandos alteradas em outro lugar mantém a sua edição até você recarregar.
+- O instalador do Windows preserva nomes de pasta com acentos no arquivo de configurações.
+- Em espanhol, a página Comandos agora mostra a palavra de restaurar a conta que de fato funciona (`restablecer`).
+- Os comandos de chat trazidos por um arquivo de idioma da comunidade agora funcionam também nas ações da fila, enquanto esse idioma for o do painel.
+
 ## v0.3.0-beta
 
 > [!WARNING]

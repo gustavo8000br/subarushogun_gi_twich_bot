@@ -4,6 +4,49 @@
 
 Types: 🟧 Security · 🟩 Added · 🟦 Changed · 🟨 Deprecated · 🟥 Removed · 🟪 Fixed. Incompatible changes appear first in a warning box.
 
+## v0.4.0-beta
+
+> [!WARNING]
+> **Incompatible changes**
+>
+> - `reset` and `restablecer` can no longer be saved as the current account name, in any panel language: typing either one after the account command (for example `!queue account reset`) now restores the default name. If you used one of these words as a name, choose another.
+
+**Not validated yet in this version.** Native OBS, Windows, macOS, live Twitch use (including the new chat notices, localized call message and command words) and screen-reader use were not validated. Automated tests do not prove live Twitch operations.
+
+### 🟧 Security
+
+- The panel session cookie value is no longer written to the app's records; actions are attributed to a separate identifier.
+- Node.js moved to 24.24.0 and PostgreSQL to 18.7, and vulnerable libraries were updated.
+
+### 🟩 Added
+
+- Viewers can type chat commands in Portuguese, English or Spanish in any panel language, even mixed (`!queue filas`). The Commands page has a new table with every accepted word. The bot still replies in the panel language, and chat help shows only that language's words.
+- Chat notices per queue: position on joining and why a redemption was refused; service ended, absent, postponed or restored; queue closed, reopened or cleared; and, optionally, who changed place after a reorder. New queues start with all of them on except the reorder notice; existing queues keep them off until you turn them on. The option about what happened to a viewer's points is saved but sends nothing yet.
+- A "Postpone" button on the called viewer keeps them in the queue, and a new "Absent" group lets you restore someone who missed the call, unless their points were already refunded or completed.
+- A new widget source shows the next person waiting in a queue.
+- Settings has your own refund list of trusted people. No queue uses it yet.
+
+### 🟦 Changed
+
+- A queue without a call message, or still using the old default text, now calls viewers in the current language and includes the queue's presence command. The queue settings show what will actually be sent and explain each placeholder.
+- The bot now announces the start of service by naming the viewer and the queue. This notice is always sent and replaces the short reply to the start-service command.
+- Chat messages are now rate limited so they do not flood the chat, with the "your turn" call first.
+- The widget form shows the recommended OBS Browser Source height and warns when the height cuts the status line. Font weights have names, widget actions say which widget they affect, and closing the editor with unsaved changes asks for confirmation.
+- Operations explains a disagreement with Twitch (what was asked and what Twitch shows) and lets you mark a conflicting or failed operation as reviewed, without changing anything on Twitch.
+- Form fields have stronger borders, and the panel language picker shows the full language name and is easier to use with assistive technology.
+- The database and the bot now restart automatically after a failure or a computer restart, unless you stopped them.
+- The Portuguese panel now says "recompensa" everywhere instead of "reward".
+
+### 🟪 Fixed
+
+- The app no longer stops when the database restarts, and shutting it down no longer hangs on a stuck request.
+- The panel now explains when it was opened on an address other than `localhost`, stops waiting when the local app does not answer, and offers to copy the error reference code.
+- Creating a queue now validates the call message and the call timeout, as editing already did.
+- Acting on a queue entry that changed in the meantime is now refused with a request to refresh, and saving command permissions changed elsewhere keeps your edit until you reload.
+- The Windows installer keeps accented folder names in its settings file.
+- In Spanish, the Commands page now shows the account reset word that actually works (`restablecer`).
+- Chat commands added by a community language file now work for queue actions too, while that language is the panel language.
+
 ## v0.3.0-beta
 
 > [!WARNING]
