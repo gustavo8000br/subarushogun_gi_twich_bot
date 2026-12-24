@@ -2,6 +2,10 @@
 
 [English](../../CHANGELOG_INTERNAL.md)
 
+## Modelos Claude mais recentes e reverificação trimestral — 2026-12-23
+
+- **2026-12-23 — governança (proprietário):** o Sonnet 5.6 é o padrão e o Opus 5.6 fica para trabalho muito complexo; o Fable segue proibido em qualquer versão; os modelos mais novos são reverificados no máximo a cada 3 meses (próxima: 2027-03-23). As janelas documentadas de 1M entram no `core-config.yaml`.
+
 ## Build nativo da imagem ARM64 (RAI-150) — 2026-12-23
 
 - **2026-12-23 — ci:** o `main-cd.yml` compila cada arquitetura em um runner nativo próprio, sem QEMU, depois que a publicação da main estourou o limite de 35 min. A causa QEMU não está provada; só um merge valida a publicação.

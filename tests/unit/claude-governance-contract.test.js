@@ -154,6 +154,10 @@ describe('project rules contract (multi-model operation)', () => {
   it('gives Claude Code the read-agent rules and the per-session advisor rule', () => {
     const claude = read('CLAUDE.md');
     expect(claude).toContain('## Agentes de leitura, faixas e advisor');
+    for (const phrase of ['Sonnet 5.6', 'Opus 5.6', 'Fable está proibido']) {
+      expect(claude).toContain(phrase);
+    }
+    expect(claude).not.toMatch(/(Sonnet|Opus) 5\.5/);
     expect(claude).toContain('claude --model sonnet --advisor opus');
     expect(claude).not.toContain('feat/ops-15-next-panel');
     expect(claude).not.toMatch(/\bum agente por vez\b/i);
