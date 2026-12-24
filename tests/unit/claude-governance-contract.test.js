@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
@@ -13,7 +13,6 @@ const listField = (block, key) => {
   return match ? match[1].split('\n').map((line) => line.replace(/^\s*-\s*/, '').trim()).filter(Boolean) : [];
 };
 const READ_AGENTS = { 'aiox-search.md': 'search', 'aiox-grep.md': 'grep', 'aiox-audit.md': 'audit' };
-const PROJECT_GUARD = '$CLAUDE_PROJECT_DIR/.claude/hooks/git-authority-guard.cjs';
 
 describe('.claude agents contract', () => {
   it('has the ten AIOX agents plus the three read agents', () => {
@@ -48,7 +47,7 @@ describe('.claude agents contract', () => {
       }
       expect(block, name).not.toMatch(/^memory:/m);
       expect(block, name).toContain(`read-only-bash-guard.cjs" --role=${role}`);
-      expect(block, name).toContain('git-authority-guard.cjs');
+      expect(block, name).not.toContain('git-authority-guard');
       expect(field(block, 'maxTurns'), name).toMatch(/^\d+$/);
     }
   });
@@ -58,14 +57,14 @@ describe('.claude agents contract', () => {
     expect(read('.claude/agents/aiox-grep.md')).toContain('## Impact points');
     const audit = read('.claude/agents/aiox-audit.md');
     expect(audit).toContain('## Fingerprint');
-    expect(audit).toContain('Triage only. Final verdict: @qa.');
+    expect(audit).toContain('Triage only. Validation: GitHub Actions CI.');
     expect(audit).toContain('STALE');
   });
 
-  it('wires every agent to the project guard and never to the framework copy', () => {
+  it('wires no agent to the Git guard (off, owner 2026-12-23) nor to the framework copy', () => {
     for (const name of agentFiles) {
       const text = read(`.claude/agents/${name}`);
-      expect(text, name).toContain(PROJECT_GUARD);
+      expect(text, name).not.toContain('git-authority-guard');
       expect(text, name).not.toContain('enforce-git-push-authority');
       expect(text, name).not.toContain('the lead handles git');
     }
@@ -80,7 +79,7 @@ describe('.claude agents contract', () => {
 
   it('tells every non-devops AIOX agent not to run Git writes', () => {
     for (const name of agentFiles.filter((file) => !(file in READ_AGENTS) && file !== 'aiox-devops.md')) {
-      expect(read(`.claude/agents/${name}`), name).toContain('exclusive to `@devops`, after the `@qa` verdict');
+      expect(read(`.claude/agents/${name}`), name).toContain('exclusive to `@devops` (AGENTS.md');
     }
   });
 });
@@ -88,11 +87,12 @@ describe('.claude agents contract', () => {
 describe('.claude settings and hooks contract', () => {
   const settings = JSON.parse(read('.claude/settings.json'));
 
-  it('wires the project guard on Bash and on writes, with the project dir variable', () => {
-    const entry = settings.hooks.PreToolUse.find((item) => item.matcher.includes('Bash'));
-    expect(entry.matcher).toBe('Bash|Write|Edit|MultiEdit|NotebookEdit');
-    expect(entry.hooks[0].command).toBe('node "$CLAUDE_PROJECT_DIR/.claude/hooks/git-authority-guard.cjs"');
-    expect(entry.hooks[0].type).toBe('command');
+  it('keeps the Git guard off in the project settings, with the script kept (owner, 2026-12-23)', () => {
+    expect(settings.hooks).toBeUndefined();
+    expect(JSON.stringify(settings)).not.toContain('git-authority-guard');
+    expect(existsSync(new URL('../../.claude/hooks/git-authority-guard.cjs', import.meta.url))).toBe(true);
+    expect(read('AGENTS.md')).toContain('Guarda-corpo versionado: desligado');
+    expect(read('AGENTS.md')).toContain('Cada agente no seu papel');
   });
 
   it('denies destructive Git commands and secret reads for everyone', () => {
@@ -126,10 +126,52 @@ describe('.claude settings and hooks contract', () => {
   });
 });
 
+// Deny rule matching as documented in https://code.claude.com/docs/en/permissions:
+// `*` matches any text (spaces included) anywhere, `:*` is a trailing ` *`, and a
+// trailing ` *` that is the only wildcard also matches the bare command.
+const denyMatcher = (rule) => {
+  let pattern = rule.slice('Bash('.length, -1).replace(/:\*$/, ' *');
+  const optionalTail = pattern.endsWith(' *') && pattern.indexOf('*') === pattern.length - 1;
+  if (optionalTail) pattern = pattern.slice(0, -2);
+  const body = pattern.split('*').map((part) => part.replace(/[.+?^${}()|[\]\\]/g, '\\$&')).join('[\\s\\S]*');
+  return new RegExp(`^${body}${optionalTail ? '(?: [\\s\\S]*)?' : ''}$`);
+};
+
+describe('.claude destructive Git deny rules', () => {
+  const { deny } = JSON.parse(read('.claude/settings.json')).permissions;
+  const matchers = deny.filter((rule) => rule.startsWith('Bash(')).map(denyMatcher);
+  const denied = (command) => matchers.some((matcher) => matcher.test(command));
+
+  it.each([
+    'git push --force', 'git push --force origin x', 'git push origin x --force', 'git push origin --force x',
+    'git push -f', 'git push origin x -f', 'git push -f origin x', 'git push -fu origin x', 'git push -uf origin x',
+    'git push origin x -uf', 'git push --force-with-lease', 'git push --force-with-lease=x:abc origin x',
+    'git push origin x --force-with-lease', 'git push origin x --force-with-lease=x:abc', 'git push origin x --force-if-includes',
+    'git push --mirror', 'git push backup --mirror', 'git push origin +main', 'git push origin x --no-verify',
+    'git push --no-verify origin x', 'git reset --hard', 'git reset --hard HEAD~1', 'git reset -q --hard',
+    'git reset HEAD~1 --hard', 'git clean -f', 'git clean -fd', 'git clean -ffdx', 'git clean -df', 'git clean -xdf',
+    'git clean -dXf', 'git clean -d -f', 'git clean -x --force', 'git clean --force', 'git commit --no-verify -m x',
+    'git commit -m x --no-verify', 'git commit -n -m x', 'git commit -nm x', 'git merge --no-verify main',
+    'git merge main --no-verify', 'git rebase main --no-verify', 'git am --no-verify x.patch',
+  ])('denies %s', (command) => {
+    expect(denied(command)).toBe(true);
+  });
+
+  it.each([
+    'git push', 'git push origin x', 'git push -u origin my-feature', 'git push origin fix-f', 'git push --follow-tags',
+    'git push -n origin x', 'git reset HEAD file', 'git reset --soft HEAD~1',
+    'git clean -n', 'git clean -nd docs/-reference', 'git commit -m "fix: x"', 'git commit --amend --no-edit',
+    'git merge -n main', 'git fetch --force', 'git checkout -f main', 'gh pr checks 12 --watch', 'gh run watch 1',
+    'rm -f x.txt', 'docker rm -f x', 'tail -f x.log', 'npm ci --force',
+  ])('allows %s', (command) => {
+    expect(denied(command)).toBe(false);
+  });
+});
+
 describe('project rules contract (multi-model operation)', () => {
   it('states lanes, read agents, the single model rule and the guard in AGENTS.md', () => {
     const agents = read('AGENTS.md');
-    for (const phrase of ['Execução por faixas', 'Arquivos quentes', 'Fila de gates do `@qa`', 'Agentes de leitura', 'Haiku 5.5', 'git-authority-guard.cjs', 'Fable 5.1 está proibido']) {
+    for (const phrase of ['Execução por faixas', 'Arquivos quentes', 'Validação pelo CI', 'Sem fila de gates', 'Agentes de leitura', 'Haiku 5.5', 'git-authority-guard.cjs', 'Fable está proibido', 'claude-sonnet-5-6', 'claude-opus-5-6', 'próxima verificação']) {
       expect(agents).toContain(phrase);
     }
     expect(agents).not.toMatch(/\bum agente por vez\b/i);
@@ -154,6 +196,10 @@ describe('project rules contract (multi-model operation)', () => {
   it('gives Claude Code the read-agent rules and the per-session advisor rule', () => {
     const claude = read('CLAUDE.md');
     expect(claude).toContain('## Agentes de leitura, faixas e advisor');
+    for (const phrase of ['Sonnet 5.6', 'Opus 5.6', 'Fable está proibido']) {
+      expect(claude).toContain(phrase);
+    }
+    expect(claude).not.toMatch(/(Sonnet|Opus) 5\.5/);
     expect(claude).toContain('claude --model sonnet --advisor opus');
     expect(claude).not.toContain('feat/ops-15-next-panel');
     expect(claude).not.toMatch(/\bum agente por vez\b/i);
@@ -167,10 +213,43 @@ describe('project rules contract (multi-model operation)', () => {
 
   it('keeps the framework config aligned with the model policy and manual worktrees', () => {
     const config = read('.aiox-core/core-config.yaml');
-    expect(config).toContain('active: claude-sonnet-5-5');
+    expect(config).toContain('active: claude-sonnet-5-6');
+    for (const model of ['claude-opus-5-6', 'claude-sonnet-5-6', 'claude-haiku-5-5']) {
+      expect(config).toMatch(new RegExp(`${model}:\\s+contextWindow: 1000000\\b`));
+    }
     expect(config).toContain('autoCreate: manual');
     expect(config).not.toMatch(/claude-(sonnet|opus|haiku)-4/);
     expect(config).not.toMatch(/fable/i);
+  });
+});
+
+describe('@qa review contract (owner, 2026-12-24)', () => {
+  it('requires the @qa verdict for code PRs in the active rules, without rerunning CI', () => {
+    const agents = read('AGENTS.md');
+    for (const phrase of ['revisa todo PR com código, testes ou workflows antes do merge', 'PR só de documentação entra com CI verde', 'não roda de novo', '`FAIL` bloqueia o merge e volta ao `@dev`', 'vira card', 'veredito que não seja `FAIL`']) {
+      expect(agents).toContain(phrase);
+    }
+    expect(read('.claude/agents/aiox-qa.md')).toContain('Do not rerun lint, typecheck or the test suite');
+    expect(read('.claude/agents/aiox-devops.md')).toContain('a `@qa` verdict other than FAIL');
+  });
+
+  it('leaves no active rule saying there is no @qa gate', () => {
+    const files = [
+      'AGENTS.md', 'CLAUDE.md', '.claude/CLAUDE.md',
+      ...agentFiles.map((name) => `.claude/agents/${name}`),
+      ...['story-lifecycle', 'workflow-execution', 'ids-principles'].map((name) => `.claude/rules/${name}.md`),
+      ...['aiox-commit', 'review-story', 'close-story', 'full-sdc', 'apply-qa-fixes'].map((name) => `.claude/skills/${name}/SKILL.md`),
+      'docs/DEVELOPMENT.md', 'docs/pt-BR/DESENVOLVIMENTO.md', 'docs/current-state.md', 'docs/pt-BR/current-state.md',
+      ...['', 'pt-BR/'].flatMap((lang) => [
+        'project-completion-roadmap', 'audits/documentation-consistency',
+        ...['10', '18', '19', '21'].map((id) => `stories/OPS-${id}/story`),
+      ].map((name) => `docs/${lang}${name}.md`)),
+    ];
+    for (const file of files) {
+      // Dated changelog rows are history, not active rules.
+      const text = read(file).replace(/^\| 20\d\d-.*$/gm, '').replace(/a regra "sem gate do `@qa`" foi um erro de registro/g, '');
+      expect(text, file).not.toMatch(/sem gate do `@qa`|não há gate do `@qa`|no `@qa` (gate|verdict)|there is no `@qa`|DOES NOT APPLY|`@qa` não valida|`@qa`( planning)? gate no longer applies|gate do `@qa` não se aplica|gate de planejamento do `@qa` não se aplica|CI (replaces the|substitui o gate do) `@qa`|`@qa`\)? (does not apply|não se aplica)|gate (no longer applies|não se aplica mais) \(2026/i);
+    }
   });
 });
 
@@ -194,12 +273,10 @@ describe('governance hardening contract (audit F7-F15)', () => {
     expect(read('CLAUDE.md')).toContain('repositório privado de memória');
   });
 
-  it('fixes the fingerprint with the untracked-content hash in the audit, devops and AGENTS.md', () => {
-    for (const file of ['.claude/agents/aiox-audit.md', '.claude/agents/aiox-devops.md', 'AGENTS.md']) {
-      const text = read(file);
-      expect(text, file).toContain('git ls-files --others --exclude-standard');
-      expect(text, file).toMatch(/sha256sum <[^>]+> \| sha256sum/);
-    }
+  it('fixes the fingerprint with the untracked-content hash in the audit', () => {
+    const text = read('.claude/agents/aiox-audit.md');
+    expect(text).toContain('git ls-files --others --exclude-standard');
+    expect(text).toMatch(/sha256sum <[^>]+> \| sha256sum/);
   });
 
   it('keeps bypassPermissions on the ten write agents with a written justification and the pending V-HOOK', () => {
@@ -227,17 +304,17 @@ describe('governance hardening contract (audit F7-F15)', () => {
     }
     expect(readme).not.toMatch(/read-protection\.py|sql-governance\.py|mind-clone-governance\.py/);
     const settings = JSON.parse(read('.claude/settings.json'));
-    expect(Object.keys(settings.hooks)).toEqual(['PreToolUse']);
+    expect(settings.hooks).toBeUndefined();
     // The old owner hook is documented but must not be wired in the project settings.
     expect(JSON.stringify(settings)).not.toContain('enforce-git-push-authority');
-    expect(JSON.stringify(settings)).toContain('git-authority-guard.cjs');
+    expect(readme).toContain('Guarda-corpo desligado');
   });
 
   it('records the precedence of AGENTS.md and the frameworkProtection divergence in .claude/CLAUDE.md', () => {
     const text = read('.claude/CLAUDE.md');
     expect(text).toContain('`AGENTS.md`');
     expect(text).toMatch(/@devops/);
-    expect(text).toMatch(/@qa/);
+    expect(text).toContain('CI do GitHub Actions');
     expect(text).toContain('Synkra AIOX is a meta-framework');
     expect(read('.aiox-core/core-config.yaml')).toMatch(/frameworkProtection:\s*false/);
     expect(text).toMatch(/frameworkProtection.{0,40}false/s);

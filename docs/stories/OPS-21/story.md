@@ -3,6 +3,9 @@
 [Português brasileiro](../../pt-BR/stories/OPS-21/story.md)
 
 **Status:** Ready (`@po` GO 2026-10-22, 9/10) — remaining planning gates pending (`@data-engineer`, `@ux-design-expert` for slices 3 and 6, `@qa`). Implementation by `@dev` only after the gates, an issue created by `@devops`, and when the OPS-15 panel migration state allows it; slices 1–2 may go first. **Issue:** pending `@devops` (to be created before implementation; no issue comments).
+
+> **Checked on 2026-12-23:** card RAI-16 is in Backlog. `@qa` review was restored on 2026-12-24; delivery of the slices was not checked in this pass. Checked on 2026-12-24: not delivered; `apps/` has no `IDEMPOTENCY_KEY_REQUIRED` or `IDEMPOTENCY_STORE_UNAVAILABLE` code (slice 1, AC 2).
+
 **Source:** Structural review findings S-04, S-05, S-06 and S-14 ([structural-review.md](../OPS-15/structural-review.md)); research by `@analyst` ([api-contract-research.md](../OPS-15/api-contract-research.md)); architect decision ([api-contract-decision.md](../OPS-15/api-contract-decision.md), D4.1–D4.9 and D5.1–D5.4, 7 slices in §9, complexity 17 COMPLEX in §10, questions for `@data-engineer` in §7, owner decisions in §8).
 **Related:** OPS-15 (Next panel migration; the vanilla panel removal is reserved and needs explicit owner authorization); FND-3 (durable outbox); FND-9 (queue/reward lifecycle).
 **Coordination required:** `$aiox-po` (validation), `$aiox-data-engineer` (migration and §7 answers), `$aiox-ux-design-expert` (score ≥ 9.0/10 for slices 3 and 6), independent `$aiox-qa`, `$aiox-devops` (issue), `$aiox-architect` (consulted on per-route promotion).
@@ -109,7 +112,7 @@ Each AC traces to the decision document. Evidence follows the project rules: uni
 - [x] `@data-engineer` answers to decision §7 (Q1–Q6) and migration design, required before slice 4 ([data-model.md](data-model.md), 2026-10-22; planning GO with conditions in §13; design only, nothing executed).
 - [ ] `@ux-design-expert` plan and review, score ≥ 9.0/10, required for slices 3 and 6, recorded in this story (static review distinct from visual, browser and assistive-technology validation).
 - [ ] `@qa` test plan: PostgreSQL isolated, evidence separation, Red-first per slice.
-- [ ] `@devops` creates the GitHub issue (and links this story); no issue comments.
+- [ ] `@devops` creates the GitHub issue (and links this story); no issue comments. *(2026-12-24: tracked as Linear card RAI-16; there is no GitHub issue.)*
 
 ### Slice entry criteria (decision §9)
 

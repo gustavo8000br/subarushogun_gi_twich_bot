@@ -1,0 +1,26 @@
+schema: 1
+story: 'permissions.deny destructive Git expansion'
+gate: CONCERNS
+score: 8.0/10
+reviewer: Quinn (Test Architect)
+reviewed_revision: 'working-tree:gustavo8000br/d2-deny (uncommitted)'
+updated: '2026-12-24'
+status_reason: 'The added rules close meaningful argument-order gaps while preserving common push, reset, clean, and commit commands. The test is a locally reimplemented matcher rather than an integration check of Claude Code permission enforcement, and some bypass forms and legitimate-command false positives remain.'
+top_issues:
+  - id: TEST-001
+    severity: medium
+    finding: 'The contract test tests its own denyMatcher approximation, so it can pass even if actual Claude Code matching differs; no runtime enforcement evidence is recorded.'
+    suggested_action: 'Keep claims scoped to the documented pattern semantics and verify representative cases against the actual Claude Code permission matcher when available.'
+  - id: TEST-002
+    severity: medium
+    finding: 'Global git options before the subcommand, quoted/abbreviated flags, wrappers/scripts, and push deletion or :ref refspecs remain bypasses; substring matching can also deny benign arguments containing a denied sequence.'
+    suggested_action: 'Document the remaining limits as advisory coverage, and add focused tests for identified false positives and exclusions without broadening legitimate-command blocks.'
+waiver: { active: false }
+quality_score: 80
+evidence:
+  tests_reviewed: 'tests/unit/claude-governance-contract.test.js: deny and allow cases; test implementation inspected, not executed'
+  files_reviewed: ['.claude/settings.json', '.claude/hooks/README.md', 'tests/unit/claude-governance-contract.test.js']
+  relevant_findings: 'Rules cover force variants including --force-with-lease, mirrors, +ref, hard reset and multiple clean force spellings; normal push and selected unrelated commands have allow cases.'
+limitations:
+  - 'A test-local glob approximation cannot establish actual Claude Code runtime enforcement.'
+  - 'The added deny patterns can reject benign commands whose arguments contain matching substrings, including commit/merge messages containing --no-verify; README documents one such case.'

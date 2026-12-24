@@ -39,7 +39,7 @@
 | Linha existe, um gatilho listado disparou (por exemplo um novo major do Twurple) | qualquer | **Pesquisar já**, só o que o gatilho toca (delta). |
 | Linha existe, passou de `revisar depois de`, até 3 meses de idade | atingido | **Pesquisa de delta** (changelog, notas de versão, advisories desde `verificado em`) e renovar as datas. |
 | Linha existe, passou do prazo, mais de 3 meses de idade | atingido | **Pesquisa de delta** com rede mais larga; se o delta mostrar mudança estrutural, tratar a parte afetada como tema novo. |
-| Linha `LACUNA` | qualquer | Pesquisar só se a lacuna fechar com pesquisa documental; se só um teste ao vivo fecha, devolver uma **tarefa de teste** ao `@qa`/`@dev`, não pesquisa web. |
+| Linha `LACUNA` | qualquer | Pesquisar só se a lacuna fechar com pesquisa documental; se só um teste ao vivo fecha, devolver uma **tarefa de teste** ao `@dev`, não pesquisa web. |
 | Sem linha | n/a | Pesquisa nova, método completo (3.2). |
 
 4. Se o tema é volátil (seção 5), confira os gatilhos mesmo antes do prazo. Conferir um gatilho é ler um changelog ou advisory, não uma pesquisa.
@@ -201,9 +201,9 @@ O prompt do Orion ao `@analyst` sempre traz, em seções curtas e legíveis:
 | `@analyst` (Atlas) | Executa o fluxo: lê índice e memória, pesquisa (profunda, multi-fonte), salva aos poucos, escreve a nota (en + pt-BR), atualiza os dois índices, grava lições, relata. |
 | `@architect` | Também pode pesquisar (mesmas regras de nota e índice); revisa este fluxo, o texto do `AGENTS.md` e a especificação do CLI; decide as perguntas abertas da seção 14. |
 | `@dev` | Implementa o CLI, o parser e o teste de contrato (seções 10 e 11) e aplica o texto do `AGENTS.md`; não pode editar `.claude/agents/` (caminho de governança); não pesquisa. |
-| `@qa` | Roda o teste de contrato na bateria completa; nunca repesquisa. |
+| `@qa` | Revisa PRs com código, testes ou workflows (proprietário, 2026-12-24); o CI roda o teste de contrato. |
 | `@po`, `@data-engineer`, `@ux-design-expert` | Sem ferramenta web: leem as notas e o índice; se uma nota não responde, devolvem a pergunta exata ao Orion (regra existente). |
-| `@devops` | Comita as notas, os índices e o diretório de memória após o veredito do `@qa`; confere segredos nos arquivos de memória na revisão (linha no checklist do PR); é dono do workflow semanal `.github/workflows/research-freshness.yml` (existe). |
+| `@devops` | Comita as notas, os índices e o diretório de memória quando o pacote está pronto; confere segredos nos arquivos de memória na revisão (linha no checklist do PR); é dono do workflow semanal `.github/workflows/research-freshness.yml` (existe). |
 
 ## 10. Especificação do CLI: `npm run research:stale`
 
@@ -271,11 +271,11 @@ Summary: 38 rows | OK 29 | DUE-SOON 6 | WAIVED 3 | OVERDUE 0 | WAIVER-EXPIRED 0 
 
 | Camada | Onde | O que confere | Relógio? | Falha quando |
 |---|---|---|---|---|
-| Contrato de formato | `npm test` (bateria do `@qa`) | T1 a T5, T6', T7 a T13 e fixtures do parser com `today` injetado | Não | formato, paridade en/pt-BR, links, segredos |
+| Contrato de formato | `npm test` (CI) | T1 a T5, T6', T7 a T13 e fixtures do parser com `today` injetado | Não | formato, paridade en/pt-BR, links, segredos |
 | Aviso de prazo | `npm run research:stale` (padrão) | situação de cada linha | Sim | nunca por prazo: lista `OVERDUE` / `WAIVER-EXPIRED` como aviso, saída 0 |
 | Porteiro de prazo | `npm run research:stale -- --strict --check-both` | vencida sem dispensa válida | Sim | saída 1 para `OVERDUE` ou `WAIVER-EXPIRED` |
 
-O porteiro (`--strict`) roda (1) em **workflow agendado semanal** `.github/workflows/research-freshness.yml` (segunda-feira 12:00 UTC mais disparo manual, cron próprio, somente leitura, **sem criar issue nem comentário**; a falha do job notifica; o workflow existe e é do `@devops`; só roda de verdade no GitHub); (2) pelo `@qa` quando o pacote toca `docs/research*`, `docs/pt-BR/research*`, `.claude/agent-memory/aiox-analyst/**` ou o próprio CLI, e nos gates de `rc`/`stable`; (3) o Orion roda `--topic` antes de despachar.
+O porteiro (`--strict`) roda (1) em **workflow agendado semanal** `.github/workflows/research-freshness.yml` (segunda-feira 12:00 UTC mais disparo manual, cron próprio, somente leitura, **sem criar issue nem comentário**; a falha do job notifica; o workflow existe e é do `@devops`; só roda de verdade no GitHub); (2) por quem abre o pull request quando ele toca `docs/research*`, `docs/pt-BR/research*`, `.claude/agent-memory/aiox-analyst/**` ou o próprio CLI, e antes de `rc`/`stable`; (3) o Orion roda `--topic` antes de despachar.
 
 ### 10.7 Exemplos
 
@@ -284,7 +284,7 @@ npm run research:stale                                # tabela legível, índice
 npm run research:stale -- --json --today 2026-12-20
 npm run research:stale -- --topic "helix lookup"      # uma string entre aspas, antes de pesquisar
 npm run research:stale -- --check-both                # paridade en/pt-BR
-npm run research:stale -- --strict --check-both       # porteiro de prazo (job semanal, @qa)
+npm run research:stale -- --strict --check-both       # porteiro de prazo (job semanal, autor do PR)
 ```
 
 ## 11. Especificação: teste de contrato
@@ -307,7 +307,7 @@ Arquivo: `tests/unit/research-index-contract.test.js` (Vitest, ESM; lê os dois 
 | T12 | varredura de segredos e de URL de sessão (`claude.ai/code/session`, `Claude-Session:`, `gh[pousr]_[A-Za-z0-9]{20,}`, `sk-[A-Za-z0-9]{20,}`, `Bearer [A-Za-z0-9._-]{20,}`, `-----BEGIN [A-Z ]*PRIVATE KEY`, `[?&](token/access_token/client_secret)=`) em `.claude/agent-memory/**`, `docs/research/**` (+pt-BR), nos índices e nos arquivos do fluxo; exceção por arquivo para os próprios arquivos do fluxo, que citam os nomes como proibição | padrão encontrado |
 | T13 | marcadores: `AGENTS.md` contém `research:stale` e `Revisar depois de`; `.claude/agents/aiox-analyst.md` contém `research:stale`; `maxTurns` do analyst `>= 100` (para o 150 não regredir em silêncio; o `tests/unit/claude-governance-contract.test.js` já exige `maxTurns` numérico) | regra removida em silêncio |
 
-Tempo esperado: menos de 1 s. O `@dev` roda `npx vitest run tests/unit/research-index-contract.test.js`; o `@qa` roda a bateria completa.
+Tempo esperado: menos de 1 s. O `@dev` roda `npx vitest run tests/unit/research-index-contract.test.js`; o CI roda a bateria completa.
 
 ## 12. `maxTurns` e salvamento incremental
 
@@ -324,16 +324,16 @@ Os números são estimativa minha a partir do tamanho das duas últimas pesquisa
 1. **Reaproveitar (não pesquisar).** O Orion pergunta sobre o reembolso da fila por grupo. Linha 27 do índice (`SUFICIENTE`, verificada em 2026-11-05, `VOL`, revisar depois de 2026-12-17). Hoje é antes da data e nenhum gatilho disparou: ler a nota, não pesquisar. (A nota da Helix de 2026-11-18 reaproveitou a linha 27 assim e pesquisou só as perguntas novas.)
 2. **Delta (prazo vencido), sob demanda ou em lote.** A linha 3 (OBS Browser Source, verificada em 2026-10-06, `VOL`) está vencida em 2026-11-18. O `@analyst` lê só as notas de versão do OBS desde 2026-10-06, confirma ou corrige as restrições e move as duas datas (e acrescenta uma entrada em `## Registro de renovações` na nota). Sem consumidor, a linha espera a missão leve em lote agendada antes de 2026-12-02.
 3. **Gatilho disparado.** Linha 37 (advisory do Next): o gatilho "o `latest` do npm passa da 16.4.6" dispara quando o `latest` virar 16.4.7. O `@analyst` lê só os novos advisories e notas de versão, dentro do prazo.
-4. **LACUNA que é teste, não pesquisa.** Linha 15 (Prime da OPS-20 e expiração de UNFULFILLED pendentes): o índice diz que mais pesquisa web dificilmente a fecha. A resposta ao Orion é "tarefa de teste para o `@qa`" (passo A7 do RT-A), não uma busca.
+4. **LACUNA que é teste, não pesquisa.** Linha 15 (Prime da OPS-20 e expiração de UNFULFILLED pendentes): o índice diz que mais pesquisa web dificilmente a fecha. A resposta ao Orion é "tarefa de teste para o `@dev`" (passo A7 do RT-A), não uma busca.
 5. **Lições de uma execução real.** A pesquisa do Next.js achou o aviso só lendo o código instalado e reproduzindo a execução; a da Helix achou que o Markdown bruto atual da referência diferia da cópia Wayback de 2025. Ambas estão em `research-method-lessons.md` (criado com este fluxo).
 
 ## 14. Decisões do `@architect` (parecer de 2026-11-18) e limites restantes
 
 1. **Prazo volátil:** manter 6 semanas (42 dias); todas as linhas `VOL` já o carregam. Critério de revisão após um mês de medição: se mais de 50% das renovações `VOL` terminarem em "nada mudou", propor 8 semanas.
-2. **Verificação dependente do relógio:** fora do `npm test`; `--strict` roda toda semana, com o `@qa` em pacotes que tocam pesquisa e nos gates de `rc`/`stable` (seção 10.6).
+2. **Verificação dependente do relógio:** fora do `npm test`; `--strict` roda toda semana, pelo autor do PR em pacotes que tocam pesquisa e antes de `rc`/`stable` (seção 10.6).
 3. **Teto da dispensa:** 30 dias, sempre contados a partir de `Revisar depois de`.
 4. **Tokens de veredito em pt-BR:** `SUFICIENTE` / `REVISAR SE` / `LACUNA` confirmados.
-5. **Quem aplica o quê:** o Orion aplica `.claude/agents/aiox-analyst.md` (caminho de governança); o `@dev` aplica `AGENTS.md`, o CLI, o parser e os testes; o `@qa` valida; o `@devops` comita e cria o workflow semanal.
+5. **Quem aplica o quê:** o Orion aplica `.claude/agents/aiox-analyst.md` (caminho de governança); o `@dev` aplica `AGENTS.md`, o CLI, o parser e os testes; o CI valida; o `@devops` comita e cria o workflow semanal.
 6. **Segredos na memória versionada:** teste T12 mais uma linha no checklist do PR.
 7. **Arquivo morto do índice:** adiado. Gatilho (qualquer um): mais de 10 linhas `RETIRED`, mais de 80 linhas, ou arquivo do índice acima de 60 KB. Método: mover só linhas `RETIRED` para `docs/research-index-archive.md` (+ pt-BR), mesmas 14 colunas, `#` nunca reaproveitado, linha de aviso com o link no índice vivo; o CLI lê o arquivo morto só em `--topic`.
 8. **Medir depois do uso:** registrar turnos, chamadas e buscas evitadas por pesquisa durante um mês e então rever `maxTurns` e o prazo volátil (medir antes de otimizar).

@@ -8,6 +8,8 @@ argument-hint: "{story-path} [yolo|interactive]"
 agent: dev
 ---
 
+> **Project override (owner, 2026-12-24):** fix what `@qa` (FAIL) or CI reports, push through `@devops` and hand back to `@qa` for re-review.
+
 # apply-qa-fixes
 
 Lean SDC skill. **Task is source of truth.**

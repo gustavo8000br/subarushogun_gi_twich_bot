@@ -2,7 +2,7 @@ import { spawnSync } from 'node:child_process';
 import { describeDockerResult } from './isolated-postgres-cleanup.mjs';
 
 /** Single tag for every disposable PostgreSQL integration test (same image as Compose). */
-export const ISOLATED_POSTGRES_IMAGE = 'postgres:18.6-bookworm';
+export const ISOLATED_POSTGRES_IMAGE = 'postgres:18.7-bookworm';
 /** Label applied to every disposable test container, for `docker ps -a --filter label=queuebot.test`. */
 export const ISOLATED_POSTGRES_LABEL = 'queuebot.test=disposable';
 /** Budget for a cold `docker pull` of the image (~630 MB). */

@@ -3,6 +3,9 @@
 [Português (pt-BR)](../../pt-BR/stories/OPS-30/story.md)
 
 **Status:** Draft (drafted by `@sm` on 2026-11-04; not yet validated by `@po`). **Issue:** [#105](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/105) (created by `@devops` before 2026-11-05 from [improvement-issue-bodies-2026-11-04.md](../../process/improvement-issue-bodies-2026-11-04.md); no issue comments).
+
+> **Checked on 2026-12-23:** card RAI-49 is in Backlog, but `.github/workflows/browser-only.yml` already runs the `*-browser-only` scripts on pull requests (decision D-13), outside the required aggregate. Closing the story was not reconciled.
+
 **Source:** idea #1 of the [improvement survey](../../process/improvement-ideas-2026-11-04.md) (owner request, 2026-11-04); inventory item **TS-17**, whose own story this is (owner decision of 2026-10-30: own story, going through `@qa`). Evidence: no workflow runs the browser scripts; `queue-lifecycle` stayed broken in 4 of 4 runs without any alert (finding M-2, a harness defect fixed in `8bb05d8`).
 **Related:** TS-15 (flaky Chromium queue-deletion test, done), OPS-15 wave 4 / FT-42 (repoints the `web` job, renamed `frontend`), OPS-27 and OPS-29 (they also change CI jobs; workflow edits are serialized), [improvement-actions-2026-11-04.md](../../process/improvement-actions-2026-11-04.md) (9.5 ruler, idea #1, actions AÇ-01..AÇ-05).
 **Registered items:** inventory ST-23 (this story), TS-17 (the test item it delivers), FT-51 and FT-52 (slices); see [backlog-inventory](../../process/backlog-inventory.md).
@@ -105,15 +108,29 @@ Current score (Orion's estimate): **4.0**. Target: **9.5**. The `@qa` attests th
 6. Static analysis: `npm run review:static` in the gates. PASS.
 - Result: ready for `@po`. Stability numbers are marked as proposals for `@architect`.
 
+## Stability evidence (FT-52, 2026-12-23, `@dev`)
+
+Class: local runs (Chrome 158, Next dev over HTTPS, fixtures). CI runs on 5 distinct commits: **pending**.
+
+- Run of `--repeat 10` over the 26 scripts: 25 passed 10/10; `route-parity` failed 5 of 10 (runs 1, 2, 3, 5, 8) with `page.goto` interrupted by `chrome-error://chromewebdata/`.
+- **Root cause (harness, not product):** `panel-browser-harness.mjs` aborted the cross-origin OAuth navigation with the default reason, so Chrome loaded its error page asynchronously, and that load could interrupt the script's next `goto`. **Fix:** `route.abort('aborted')`, which cancels the navigation without an error page. No wait, retry or looser assertion was added.
+
 ## File List
 
 - `docs/stories/OPS-30/story.md` (new)
 - `docs/pt-BR/stories/OPS-30/story.md` (new)
 - `docs/stories.md` and `docs/pt-BR/stories.md` (index entry)
 - `docs/process/backlog-inventory.md` and `docs/process/kanban-board-design.md` and pt-BR twins (items ST-23, FT-51, FT-52; TS-17 points here)
+- FT-52: `tests/e2e/browser-run-policy.mjs` (new), `tests/e2e/run-browser-scripts.mjs`, `tests/e2e/fixtures/panel-browser-harness.mjs`, `tests/unit/browser-only-ci-contract.test.js`, `docs/CI-CD.md`, `docs/process/flaky-tests-2026-11.md` (and pt-BR twins)
 
 Implementation files will be listed here by `@dev` after the gates.
+
+- AC 4 (2026-12-24, `@dev`): `.github/workflows/browser-only.yml`, `tests/e2e/run-browser-scripts.mjs`, `tests/e2e/browser-failure-artifacts.mjs` (new), `tests/e2e/browser-failure-capture.mjs` (new), `tests/unit/browser-only-ci-contract.test.js`, `docs/CI-CD.md` and pt-BR twin, `CHANGELOG_INTERNAL.md` and twin. Evidence: contract and local run; CI upload pending.
 
 ## Change Log
 
 - 2026-11-04 — `@sm` (River): story drafted from idea #1 of the improvement survey and from inventory TS-17. Status Draft. Slices FT-51 and FT-52 registered.
+
+## QA Results
+
+- 2026-12-24 — `@qa` (Quinn), AC 4 (PR #205, `1ba44f6`): **CONCERNS**, non-blocking. [Gate](../../qa/gates/OPS-30-browser-only-failure-artifacts.yml), [report](../../qa/gates/2026-12-24-qa-review-pr205-207-and-merged-182-203.md). Other ACs not reviewed.

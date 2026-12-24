@@ -4,15 +4,17 @@ You are working with Synkra AIOX, an AI-Orchestrated System for Full Stack Devel
 
 > **Nota do projeto (SubaruShogun Twitch Bot): precedência do `AGENTS.md`.** Este arquivo é o texto do
 > framework; onde ele divergir de `AGENTS.md` e de `CLAUDE.md` da raiz, vale o `AGENTS.md`. Em especial:
-> criação e merge de PR, push, tag e release são **só do `@devops`** (merge, tag e release ainda pedem o
-> OK do proprietário); a bateria completa de testes antes do push é **só do `@qa`** (o `@dev` testa durante
-> a implementação); `@dev` e demais agentes não rodam `git add`, `git commit`, `git merge` nem `git push`.
+> criação e merge de PR, push, tag e release são **só do `@devops`** (tag e release ainda pedem o OK do
+> proprietário; o merge de PR de trabalho tem autorização permanente de 2026-12-23, com CI todo verde, veredito
+> do `@qa` no PR com código e, se houver mudança visível, teste visual aprovado: `AGENTS.md`, "Trabalho no Orca"; PR de terceiros ainda
+> pede o OK); a validação do código é do **CI do GitHub Actions** no PR e o `@qa` revisa todo PR
+> com código, testes ou workflows antes do merge, sem repetir o CI (proprietário, 2026-12-24; o `@dev` testa durante a implementação; PR só de documentação entra com CI verde); `@dev` e demais agentes não rodam `git add`, `git commit`, `git merge` nem `git push`.
 > As trilhas de "Git & GitHub Integration" e "Testing Requirements" abaixo são genéricas do framework.
 >
 > **Divergência de configuração:** `boundary.frameworkProtection` está `false` em
 > `.aiox-core/core-config.yaml` neste projeto, então as deny rules das camadas L1/L2 descritas na seção
-> "Framework vs Project Boundary" **não estão ativas**; a proteção real vem dos hooks de
-> `.claude/hooks/` (ver o README ali), de `permissions.deny` em `.claude/settings.json` e do `@qa`.
+> "Framework vs Project Boundary" **não estão ativas**; o guarda-corpo de Git está desligado por
+> completo desde 2026-12-23 (ver `.claude/hooks/README.md`); a proteção vem de `permissions.deny`, da `main` protegida, do CI no PR e da revisão do `@qa`.
 
 <!-- AIOX-MANAGED-START: core-framework -->
 ## Core Framework Understanding
@@ -99,7 +101,7 @@ When an agent is active:
 - Use TypeScript/JavaScript best practices
 
 ### Testing Requirements
-- Run the tests of the touched area before marking tasks complete (`@dev`); the full battery runs once, with `@qa`, at the end of the story (AGENTS.md)
+- Run the tests of the touched area before marking tasks complete (`@dev`); the full battery runs in GitHub Actions CI on the pull request (AGENTS.md)
 - Ensure linting passes: `npm run lint`
 - Verify type checking: `npm run typecheck`
 - Add tests for new features
@@ -305,7 +307,7 @@ await story.save();
 
 ### Development Commands
 - `npm run dev` - Start development
-- `npm test` - Run tests (full battery: `@qa` only; `@dev` runs the touched area with `npx vitest run <file>`)
+- `npm test` - Run tests (`@dev` runs the touched area with `npx vitest run <file>`; CI runs the full battery)
 - `npm run lint` - Check code style
 - `npm run build` - Build project
 <!-- AIOX-MANAGED-END: common-commands -->

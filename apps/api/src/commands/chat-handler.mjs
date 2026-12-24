@@ -1,6 +1,7 @@
 import { authorizeCommand } from './authorization.mjs';
 import { parseChatCommand } from './parser.mjs';
 import { getCommandDefinition, resolveCommandPolicy } from './catalog.mjs';
+import { resolveChatCommandWords } from '../../../shared/panel/chat-command-words.mjs';
 import { renderGlobalCommandHelp, renderPingResponse, renderQueueCommandHelp } from './help.mjs';
 import { translateCatalog, translatePluralCatalog } from '../../../shared/browser/translate-catalog.mjs';
 
@@ -76,8 +77,6 @@ const CHAT_FALLBACKS = Object.freeze({
   'chat.queue.select_user': 'Informe o usuário porque há mais de uma pessoa possível.',
   'chat.queue.person_not_active': 'Essa pessoa não está ativa nesta fila.',
   'chat.queue.complete_pending': 'Atendimento concluído. O consumo dos pontos está pendente de confirmação.',
-  'chat.queue.service_started_pending': 'Atendimento iniciado. A confirmação do resgate na Twitch está pendente.',
-  'chat.queue.service_started': 'Atendimento iniciado.',
   'chat.queue.service_completed': 'Atendimento concluído.',
   'chat.queue.move_failed': 'Não foi possível mover essa pessoa.',
   'chat.queue.move_done': 'Posição atualizada.',
@@ -136,6 +135,8 @@ function mention(entry, showUid) {
 
 /** @param {{repository: any, domainService?: any, twitch: any, settings?: any, clearConfirmation?: any, broadcasterId: string, allowVipManagement?: boolean, productVersion?:string, probeTwitchApi?:()=>Promise<any>, getChatCatalogs?:()=>Promise<Record<string,Record<string,string>>>, onError?: (code: string) => unknown}} dependencies */
 export function createChatCommandHandler({ repository, domainService = repository, twitch, settings = {}, clearConfirmation = null, broadcasterId, allowVipManagement = false, productVersion = 'unknown', probeTwitchApi = async () => ({ state: 'not_connected', code: 'TWITCH_NOT_CONNECTED' }), getChatCatalogs = async () => ({}), onError = () => undefined }) {
+  let reportedIgnoredWords = false;
+
   function reply(message, text) {
     const body = safeMessage(text);
     if (!body) return;
@@ -223,9 +224,9 @@ export function createChatCommandHandler({ repository, domainService = repositor
         if (!entry) return reply(message, t('chat.queue.person_not_active'));
         const to = parsed.command === 'atender' ? 'in_progress' : 'completed';
         const result = await domainService.transitionEntry({ entryId: entry.id, to, origin: 'chat', actorId: authorized.actorId, reason: parsed.command === 'atender' ? 'service_started' : 'service_completed' });
-        return reply(message, result.financialDecision === 'request_fulfill'
-          ? t(parsed.command === 'atender' ? 'chat.queue.service_started_pending' : 'chat.queue.complete_pending')
-          : parsed.command === 'atender' ? t('chat.queue.service_started') : t('chat.queue.service_completed'));
+        // OPS-14 (AC 3): the start is announced by the durable `service_started` notice, never by a second direct reply.
+        if (parsed.command === 'atender') return undefined;
+        return reply(message, result.financialDecision === 'request_fulfill' ? t('chat.queue.complete_pending') : t('chat.queue.service_completed'));
       }
       case 'mover': {
         const user = await twitch.getUserByLogin(normalizedLogin(args[0]));
@@ -302,10 +303,7 @@ export function createChatCommandHandler({ repository, domainService = repositor
     const commandLabels = {};
     for (const [key, value] of Object.entries(selectedCatalog)) {
       if (!key.startsWith('chat.command.')) continue;
-      const labelKey = key.slice('chat.command.'.length);
-      if (labelKey === 'root') commandLabels.root = value;
-      else if (labelKey.startsWith('global.')) commandLabels[labelKey] = value;
-      else if (labelKey.startsWith('queue.')) commandLabels[labelKey.slice('queue.'.length)] = value;
+      commandLabels[key.slice('chat.command.'.length)] = value;
     }
     const parsed = parseChatCommand(message.text, { locale: productLocale, labels: commandLabels });
     if (parsed.kind !== 'command') return;
@@ -313,7 +311,14 @@ export function createChatCommandHandler({ repository, domainService = repositor
       ...chatCatalogs,
       'pt-BR': { ...CHAT_FALLBACKS, ...(chatCatalogs['pt-BR'] ?? {}) },
     };
-    const t = (key, values = {}) => translateCatalog(catalogsWithFallback, productLocale, key, { values, placeholders: CHAT_PLACEHOLDERS });
+    // OPS-17: a community word ignored by collision is never shown; the project word that works takes its place.
+    const { ignored } = resolveChatCommandWords({ locale: productLocale, labels: commandLabels });
+    const ignoredKeys = new Set(ignored.map((key) => `chat.command.${key}`));
+    if (ignored.length && !reportedIgnoredWords) {
+      reportedIgnoredWords = true;
+      onError('chat_community_word_ignored');
+    }
+    const t = (key, values = {}) => translateCatalog(catalogsWithFallback, ignoredKeys.has(key) ? 'pt-BR' : productLocale, key, { values, placeholders: CHAT_PLACEHOLDERS });
     const tPlural = (key, count) => translatePluralCatalog(catalogsWithFallback, productLocale, key, count, { placeholders: CHAT_PLACEHOLDERS });
     const definition = getCommandDefinition(parsed);
     let policies = {};

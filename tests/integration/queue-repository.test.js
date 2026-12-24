@@ -5,12 +5,9 @@ import { fileURLToPath } from 'node:url';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '@prisma/client';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import {
-  ISOLATED_POSTGRES_AFTER_ALL_TIMEOUT_MS, ISOLATED_POSTGRES_CLEANUP_CALL_TIMEOUT_MS, cleanupIsolatedPostgres,
-} from '../helpers/isolated-postgres-cleanup.mjs';
-import {
-  ISOLATED_POSTGRES_BEFORE_ALL_TIMEOUT_MS, ISOLATED_POSTGRES_IMAGE, ISOLATED_POSTGRES_LABEL, ensurePostgresImage, runDockerCommand,
-} from '../helpers/isolated-postgres-image.mjs';
+import { ISOLATED_POSTGRES_AFTER_ALL_TIMEOUT_MS } from '../helpers/isolated-postgres-cleanup.mjs';
+import { ISOLATED_POSTGRES_BEFORE_ALL_TIMEOUT_MS } from '../helpers/isolated-postgres-image.mjs';
+import { createTestDatabase } from '../helpers/shared-postgres.mjs';
 import { createQueueDomainService } from '../../apps/api/src/domain/queue-service.mjs';
 import { normalizeQueueKeys } from '../../apps/api/src/domain/queue-keys.mjs';
 import { createQueueRepository } from '../../apps/api/src/persistence/queue-repository.mjs';
@@ -22,18 +19,13 @@ import { createTwitchReconciler } from '../../apps/api/src/twitch/reconciliation
 import { twurpleHttpError } from '../helpers/twurple-real-instances.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
-const containerName = `queuebot-repo-${process.pid}-${randomUUID().slice(0, 8)}`;
+/** @type {Awaited<ReturnType<typeof createTestDatabase>> | undefined} */
+let testDatabase;
 let prisma;
 let repository;
 let queueService;
 let credentialRepository;
 const tombstoneCursorKey = 'twitch_converted_tombstone_reconciliation_cursor';
-
-function docker(args) {
-  const result = spawnSync('docker', args, { cwd: root, encoding: 'utf8', timeout: 30_000 });
-  if (result.status !== 0) throw new Error(result.stderr || result.stdout || `docker ${args[0]} failed`);
-  return result.stdout.trim();
-}
 
 async function createConvertedTombstone(id) {
   return prisma.queue.create({ data: {
@@ -802,22 +794,8 @@ describe('PostgreSQL queue repository', () => {
   });
 
   beforeAll(async () => {
-    ensurePostgresImage();
-    docker(['run', '--detach', '--rm', '--pull', 'never', '--label', ISOLATED_POSTGRES_LABEL, '--name', containerName,
-      '--env', 'POSTGRES_USER=queuebot', '--env', 'POSTGRES_PASSWORD=isolated-test-password', '--env', 'POSTGRES_DB=queuebot',
-      '--publish', '127.0.0.1::5432', '--tmpfs', '/var/lib/postgresql:rw,noexec,nosuid,size=512m',
-      ISOLATED_POSTGRES_IMAGE]);
-    const published = docker(['port', containerName, '5432/tcp']).split(':').at(-1);
-    const connectionString = `postgresql://queuebot:isolated-test-password@127.0.0.1:${published}/queuebot?schema=public`;
-    let ready = false;
-    for (let attempt = 0; attempt < 60; attempt += 1) {
-      const probe = spawnSync('docker', ['exec', containerName, 'pg_isready', '-U', 'queuebot', '-d', 'queuebot'], {
-        cwd: root, encoding: 'utf8', timeout: 3000,
-      });
-      if (probe.status === 0) { ready = true; break; }
-      await new Promise((resolve) => setTimeout(resolve, 1000));
-    }
-    expect(ready, 'isolated PostgreSQL did not become healthy').toBe(true);
+    testDatabase = await createTestDatabase({ label: 'repo', migrated: false });
+    const connectionString = testDatabase.connectionString;
     const migration = spawnSync(process.execPath, ['node_modules/prisma/build/index.js', 'migrate', 'deploy'], {
       cwd: root, encoding: 'utf8', timeout: 60_000,
       env: { ...process.env, DATABASE_URL: connectionString },
@@ -838,10 +816,7 @@ describe('PostgreSQL queue repository', () => {
 
   afterAll(async () => {
     await prisma?.$disconnect();
-    await cleanupIsolatedPostgres({
-      containerName,
-      runDocker: (args) => runDockerCommand(args, { timeout: ISOLATED_POSTGRES_CLEANUP_CALL_TIMEOUT_MS }),
-    });
+    testDatabase?.drop();
   }, ISOLATED_POSTGRES_AFTER_ALL_TIMEOUT_MS);
 
   it('appends manual entries and preserves one continuous waiting order', async () => {
@@ -929,6 +904,19 @@ describe('PostgreSQL queue repository', () => {
     const called = await queueService.callNext({ queueId: queue.id, count: 1 });
     expect(called.map(({ id }) => id)).toEqual([priority.entry.id]);
     expect(await repository.listWaiting(queue.id)).toMatchObject([{ id: standard.entry.id, position: 1, priorityClass: 'standard' }]);
+  });
+
+  it('records the operator actorId in the audit of every batch-called entry (RAI-144)', async () => {
+    const queue = await repository.createQueue({ slug: `call-actor-${randomUUID().slice(0, 8)}`, title: 'Call actor', cost: 1 });
+    for (const login of ['first', 'second']) {
+      await repository.addManualEntry({ queueId: queue.id, twitchUserId: `${login}-${randomUUID()}`, userLogin: login, displayName: login });
+    }
+
+    const called = await queueService.callNext({ queueId: queue.id, count: 2, actorId: 'mod-batch' });
+
+    const audits = await prisma.auditLog.findMany({ where: { queueId: queue.id, event: 'entry.transitioned', reason: 'operator_call' } });
+    expect(audits.map(({ entryId }) => entryId).sort()).toEqual(called.map(({ id }) => id).sort());
+    expect(audits.map(({ actorId }) => actorId)).toEqual(['mod-batch', 'mod-batch']);
   });
 
   it('persists queue creation and a managed reward creation intent atomically', async () => {

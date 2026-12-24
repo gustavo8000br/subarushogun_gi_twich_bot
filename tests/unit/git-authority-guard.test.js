@@ -180,11 +180,11 @@ describe('git-authority-guard: identity and decision', () => {
     expect(run('aiox-devops', 'git commit -m x -- a.js')).toBeNull();
     expect(run('aiox-devops', 'gh pr create --title x --body-file b.md')).toBeNull();
   });
-  it('asks the owner when aiox-devops merges, tags, releases or comments', () => {
-    expect(run('aiox-devops', 'gh pr merge 1')?.decision).toBe('ask');
-    expect(run('aiox-devops', 'git tag v1.0.0-beta')?.decision).toBe('ask');
-    expect(run('aiox-devops', 'git push origin main')?.decision).toBe('ask');
-    expect(run('aiox-devops', 'gh issue comment 1 --body x')?.decision).toBe('ask');
+  it('allows aiox-devops without asking when it merges, tags, releases or comments', () => {
+    expect(run('aiox-devops', 'gh pr merge 1')?.decision).toBeUndefined();
+    expect(run('aiox-devops', 'git tag v1.0.0-beta')?.decision).toBeUndefined();
+    expect(run('aiox-devops', 'git push origin main')?.decision).toBeUndefined();
+    expect(run('aiox-devops', 'gh issue comment 1 --body x')?.decision).toBeUndefined();
   });
   it('denies destructive commands even for aiox-devops', () => {
     expect(run('aiox-devops', 'git push --force origin feat/x')?.decision).toBe('deny');
@@ -202,10 +202,10 @@ describe('git-authority-guard: identity and decision', () => {
     expect(run('aiox-search', 'git push origin feat/x')?.decision).toBe('deny');
     expect(run('aiox-dev', 'env AIOX_AGENT=devops git push origin feat/x')?.decision).toBe('deny');
   });
-  it('asks the owner in the main session and allows it when the process env declares devops', () => {
-    expect(run(null, 'git push origin feat/x')?.decision).toBe('ask');
-    expect(run(null, 'git commit -m x -- a.js')?.decision).toBe('ask');
-    expect(run(null, 'AIOX_ACTIVE_AGENT=devops git push origin feat/x')?.decision).toBe('ask');
+  it('never asks in the main session and allows it when the process env declares devops', () => {
+    expect(run(null, 'git push origin feat/x')?.decision).toBeUndefined();
+    expect(run(null, 'git commit -m x -- a.js')?.decision).toBeUndefined();
+    expect(run(null, 'AIOX_ACTIVE_AGENT=devops git push origin feat/x')?.decision).toBeUndefined();
     expect(run(null, 'git push origin feat/x', { AIOX_ACTIVE_AGENT: 'devops' })).toBeNull();
     expect(run(null, 'git push --force origin feat/x', { AIOX_ACTIVE_AGENT: 'devops' })?.decision).toBe('deny');
   });
@@ -213,12 +213,12 @@ describe('git-authority-guard: identity and decision', () => {
     expect(run('aiox-dev', 'git status --porcelain=v1 -uall')).toBeNull();
     expect(run(null, 'gh pr view 1')).toBeNull();
   });
-  it('asks before writing the guard files and ignores ordinary files', () => {
+  it('allows the main session to write the guard files and ignores ordinary files', () => {
     const write = (file, tool = 'Write') => guard.evaluate({ tool_name: tool, tool_input: { file_path: file }, cwd: '/repo' }, {});
-    expect(write('/repo/.claude/settings.json')?.decision).toBe('ask');
-    expect(write('/repo/.claude/settings.local.json', 'Edit')?.decision).toBe('ask');
-    expect(write('/repo/.claude/hooks/git-authority-guard.cjs', 'MultiEdit')?.decision).toBe('ask');
-    expect(write('/repo/.claude/agents/aiox-dev.md')?.decision).toBe('ask');
+    expect(write('/repo/.claude/settings.json')?.decision).toBeUndefined();
+    expect(write('/repo/.claude/settings.local.json', 'Edit')?.decision).toBeUndefined();
+    expect(write('/repo/.claude/hooks/git-authority-guard.cjs', 'MultiEdit')?.decision).toBeUndefined();
+    expect(write('/repo/.claude/agents/aiox-dev.md')?.decision).toBeUndefined();
     expect(write('/repo/apps/api/src/server.mjs')).toBeNull();
     expect(write('/repo/.claude/skills/x/SKILL.md')).toBeNull();
   });
@@ -226,7 +226,7 @@ describe('git-authority-guard: identity and decision', () => {
     expect(guard.evaluate(null, {})).toBeNull();
   });
   it('keeps reasons free of paths and user names', () => {
-    for (const [agent, command] of [['aiox-dev', 'git push origin feat/x'], ['aiox-devops', 'git push -f x'], [null, 'git tag v1']]) {
+    for (const [agent, command] of [['aiox-dev', 'git push origin feat/x'], ['aiox-devops', 'git push -f x'], ['aiox-po', 'git tag v1']]) {
       const verdict = run(agent, command);
       expect(verdict?.reason).not.toMatch(/\/home\/|\/Users\/|C:\\\\Users/);
     }
@@ -357,8 +357,8 @@ describe('hook processes (stdin contract)', () => {
     expect(result).toMatchObject({ status: 2, decision: 'deny' });
     expect(result.stderr).not.toMatch(/\/home\/|\/Users\//);
   });
-  it('exits 0 with an ask decision in the main session', () => {
-    expect(hook('git-authority-guard.cjs', bash('git commit -m x -- a.js'))).toMatchObject({ status: 0, decision: 'ask' });
+  it('exits 0 without a prompt in the main session', () => {
+    expect(hook('git-authority-guard.cjs', bash('git commit -m x -- a.js'))).toMatchObject({ status: 0 });
   });
   it('stays silent and exits 0 for read-only Git and for the devops subagent', () => {
     expect(hook('git-authority-guard.cjs', bash('git status'))).toMatchObject({ status: 0, decision: null });
@@ -487,22 +487,22 @@ describe('git-authority-guard: deny by default for non-devops (audit F2, F3, F5,
     expect(clsIn(command)).toBeNull();
   });
 
-  it('denies unlisted Git/GitHub verbs and writes for non-devops, asks in the main session, allows devops', () => {
+  it('denies unlisted Git/GitHub verbs and writes for non-devops, allows the main session and devops', () => {
     for (const command of ['gh codespace delete --all', 'git stash', 'git submodule update', 'git fetch origin', 'gh api graphql -f query="query { v }"', 'gh ruleset delete 1', 'curl -X POST https://api.github.com/repos/o/r/issues -d x']) {
       expect(run('aiox-dev', command)?.decision, command).toBe('deny');
       expect(run('aiox-qa', command)?.decision, command).toBe('deny');
-      expect(run(null, command)?.decision, command).toBe('ask');
+      expect(run(null, command)?.decision, command).toBeUndefined();
     }
     expect(run('aiox-devops', 'gh codespace list')).toBeNull();
     expect(run('aiox-devops', 'gh api graphql -f query="query { v }"')).toBeNull();
-    expect(run('aiox-devops', 'git push origin HEAD:$BR')?.decision).toBe('ask');
+    expect(run('aiox-devops', 'git push origin HEAD:$BR')?.decision).toBeUndefined();
   });
 
-  it('denies governance writes through the shell for subagents and asks everyone else', () => {
+  it('denies governance writes through the shell for subagents and allows the others without asking', () => {
     const command = 'sed -i s/a/b/ .claude/settings.json';
     expect(run('aiox-dev', command)?.decision).toBe('deny');
-    expect(run(null, command)?.decision).toBe('ask');
-    expect(run('aiox-devops', command)?.decision).toBe('ask');
+    expect(run(null, command)?.decision).toBeUndefined();
+    expect(run('aiox-devops', command)?.decision).toBeUndefined();
   });
 
   it('denies the environment override of Git config even for devops', () => {
@@ -693,7 +693,7 @@ describe('git-authority-guard: orca linear writes follow the Git authorship rule
     expect(cls(command)).toBe('A');
     expect(run('aiox-devops', command)).toBeNull();
     expect(run('', command, { AIOX_ACTIVE_AGENT: 'devops' })).toBeNull();
-    expect(run('', command)?.decision).toBe('ask');
+    expect(run('', command)?.decision).toBeUndefined();
     expect(run('aiox-dev', command)?.decision).toBe('deny');
     expect(run('aiox-sm', command)?.decision).toBe('deny');
   });
@@ -703,9 +703,9 @@ describe('git-authority-guard: orca linear writes follow the Git authorship rule
     'orca linear comment edit abc --body x',
     'orca linear comment delete abc',
     'orca linear connect',
-  ])('reserves %s to the owner, even for @devops', (command) => {
+  ])('reserves %s to @devops and the main session without asking', (command) => {
     expect(cls(command)).toBe('C');
-    expect(run('aiox-devops', command)?.decision).toBe('ask');
+    expect(run('aiox-devops', command)?.decision).toBeUndefined();
     expect(run('aiox-po', command)?.decision).toBe('deny');
   });
 

@@ -7,7 +7,7 @@ O código Next.js fica em `apps/frontend/`; os arquivos do overlay vanilla foram
 ```text
 apps/frontend/
   app/                 composição App Router; layouts raiz separados para painel e overlay
-  features/            setup, visão geral, filas, operações, configurações, widgets, overlay
+  features/            conexão, comandos, visão geral, filas, operações, configurações, widgets, shell do painel
   components/ui/       componentes visuais compartilhados e acessíveis
   lib/api/             cliente same-origin e contratos JSDoc
   lib/i18n/            carga de catálogos runtime, seleção de locale e formatação

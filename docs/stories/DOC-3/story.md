@@ -2,7 +2,10 @@
 
 [Português brasileiro](../../pt-BR/stories/DOC-3/story.md)
 
-**Status:** Planned; issue [#48](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/48). Work starts only after FND-9 and DOC-2 are complete.  
+**Status:** In Progress (RAI-111; audit report: [documentation-consistency](../../audits/documentation-consistency.md)); issue [#48](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/48). The original sequence (after FND-9 and DOC-2) is superseded by the update below.
+
+**Update (2026-12-23, RAI-111):** the owner asked to audit and update all documentation against the current `main` now; this wider request prevails over the FND-9/DOC-2 dependency above. A first documentation pass ran in this branch; the story acceptance criteria (bilingual audit report, UX review) are not closed by it.
+
 **Capability:** Product and contributor documentation quality
 
 ## Story

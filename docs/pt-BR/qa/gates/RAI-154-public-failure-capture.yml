@@ -1,0 +1,24 @@
+schema: 1
+story: RAI-154
+gate: PASS
+score: 9.2/10
+status_reason: >-
+  O FAIL anterior exagerou o risco de conteúdo longo: a saída truncada de sanitizeLog já diferia do texto renderizado
+  completo, então a verificação de igualdade recusava a captura. Agora a implementação declara esse limite de falha
+  fechada explicitamente e testa tanto uma página acima do limite quanto um segredo antes do sufixo retido pelo
+  sanitizador. O prazo da captura desconecta o trabalho CDP, verifica a expiração antes das operações seguintes,
+  limita o screenshot ao tempo restante e tem testes para respostas CDP tardias. Nenhum check do CI foi repetido
+  nesta revisão.
+reviewer: Quinn
+reviewed_revision: 'working-files-sha256:9cb592eb970eaf03edd95b502013954a755bcf6022222630151eefbd86b0de51'
+updated: '2026-12-24T18:59:21Z'
+top_issues: []
+waiver: { active: false }
+evidence:
+  review: 'Revisão estática da implementação RAI-154 e do código dos testes de regressão; nenhum check do CI foi repetido.'
+  tests: 'Os testes focados revisados cobrem texto limpo, strings partidas, campos, nós opacos, frames, mutação, erros, conteúdo acima do limite com segredo no início, respostas CDP travadas e tardias, abertura da sessão após a expiração, tempo restante do screenshot e encerramento do processo filho. O @dev informou que os testes focados passaram; esta revisão não os executou.'
+  workflow: 'O runner encerra um script browser-only após 5 minutos e informa o timeout; o resultado do CI não foi verificado novamente.'
+limitations:
+  - 'O gerador obrigatório da saudação do QA não pôde executar porque falta a dependência execa no checkout.'
+  - 'Nenhuma verificação em navegador real nem reexecução do CI foi feita; os snapshots dos testes são sintéticos.'
+  - 'Não havia arquivo de story RAI-154 na worktree para aplicar a transição de status da story.'

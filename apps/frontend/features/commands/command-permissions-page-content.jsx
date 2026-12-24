@@ -3,11 +3,16 @@
 import { useCallback, useEffect, useState } from 'react';
 import { apiClient } from '../../lib/api/client.mjs';
 import { usePanel } from '../panel-shell/panel-provider.jsx';
+import { CHAT_COMMAND_WORD_ROWS, PROJECT_LOCALES, chatCommandWord } from '../../../shared/panel/chat-command-words.mjs';
 import { followerAuthorizationRequest, groupCommandPolicies, mergeCommandPolicyState, projectCommandCatalog } from '../../../shared/panel/command-catalog-view.mjs';
 
 const ROLE_KEYS = Object.freeze({ everyone: 'panel.command.role.everyone', follower: 'panel.command.role.follower', subscriber: 'panel.command.role.subscriber', vip: 'panel.command.role.vip', moderator: 'panel.command.role.moderator', streamer: 'panel.command.role.streamer' });
 const GROUP_KEYS = Object.freeze({ configurable: 'panel.commands.group.configurable', moderator: 'panel.commands.group.moderator', streamer: 'panel.commands.group.streamer', fixed: 'panel.commands.group.fixed' });
 const OAUTH_ORIGIN = 'https://id.twitch.tv';
+// Endonyms: each column is headed in its own language, so these are not catalog entries.
+const LANGUAGE_NAMES = Object.freeze({ 'pt-BR': 'Português (Brasil)', en: 'English', es: 'Español' });
+const QUEUE_MARKERS = Object.freeze({ 'pt-BR': '<fila>', en: '<queue>', es: '<cola>' });
+const WORD_GROUPS = Object.freeze(['root', 'global', 'queue', 'confirm']);
 
 function commandCopy(t, command, type) {
   const key = command.key.replaceAll(':', '_');
@@ -44,8 +49,42 @@ function CommandCard({ command, t, draft, disabled, onChange }) {
   </article>;
 }
 
-/** @param {{t:(key:string, options?:object)=>string, request:(path:string, options?:object)=>Promise<any>, onNavigate:(url:string)=>void}} props */
-export function CommandPermissionsPageView({ t, request, onNavigate = (url) => window.location.assign(url) }) {
+function CommandWords({ t, locale }) {
+  const panelClass = (column) => column === locale ? 'is-panel-language' : undefined;
+  const mixed = `!${chatCommandWord('root', 'en')} ${chatCommandWord('global.queues', 'pt-BR')}`;
+  const queue = `!${QUEUE_MARKERS[locale] ?? QUEUE_MARKERS['pt-BR']} ${chatCommandWord('queue.sair', 'en')}`;
+  return <section className="panel command-words" aria-labelledby="command-words-title">
+    <h2 id="command-words-title">{t('panel.commands.words.title')}</h2>
+    <details>
+      <summary>{t('panel.commands.words.toggle')}</summary>
+      <p>{t('panel.commands.words.intro')}</p>
+      <p>{t('panel.commands.words.examples', { values: { mixed, queue } })}</p>
+      <p>{t('panel.commands.words.spelling')}</p>
+      <p>{t('panel.commands.words.replies')}</p>
+      <p>{t('panel.commands.words.access_note')}</p>
+      {PROJECT_LOCALES.includes(locale) ? null : <p>{t('panel.commands.words.community')}</p>}
+      <div className="command-words-scroll" role="region" aria-labelledby="command-words-caption" tabIndex={0}>
+        <table>
+          <caption id="command-words-caption" className="visually-hidden">{t('panel.commands.words.title')}</caption>
+          <thead><tr>
+            <th scope="col">{t('panel.commands.words.column_action')}</th>
+            {PROJECT_LOCALES.map((column) => <th scope="col" lang={column} key={column} className={panelClass(column)}>{LANGUAGE_NAMES[column]}{column === locale ? <span> {t('panel.commands.words.panel_language')}</span> : null}</th>)}
+          </tr></thead>
+          {WORD_GROUPS.map((group) => <tbody key={group}>
+            <tr><th scope="rowgroup" colSpan={4}>{t(`panel.commands.words.group_${group}`)}</th></tr>
+            {CHAT_COMMAND_WORD_ROWS.filter((row) => row.group === group).map((row) => <tr key={row.id}>
+              <th scope="row">{t(`panel.commands.words.action.${row.id}`)}</th>
+              {PROJECT_LOCALES.map((column) => <td lang={column} key={column} className={panelClass(column)}><code>{row.words[column]}</code></td>)}
+            </tr>)}
+          </tbody>)}
+        </table>
+      </div>
+    </details>
+  </section>;
+}
+
+/** @param {{t:(key:string, options?:object)=>string, locale?:string, request:(path:string, options?:object)=>Promise<any>, onNavigate:(url:string)=>void}} props */
+export function CommandPermissionsPageView({ t, locale = 'pt-BR', request, onNavigate = (url) => window.location.assign(url) }) {
   const [catalog, setCatalog] = useState(null);
   const [draft, setDraft] = useState({});
   const [loading, setLoading] = useState(true);
@@ -123,6 +162,7 @@ export function CommandPermissionsPageView({ t, request, onNavigate = (url) => w
     <section className="panel command-permissions-guide" aria-labelledby="commands-guide-title">
       <h2 id="commands-guide-title">{t('panel.commands.policy_title')}</h2><p>{t('panel.commands.policy_help')}</p>
     </section>
+    <CommandWords t={t} locale={locale} />
     {loading ? <p className="status-card" role="status">{t('panel.commands.loading')}</p> : null}
     {!loading && catalog && catalog.commands.length > 0 ? <form className="command-permissions-form" onSubmit={(event) => { event.preventDefault(); void save(); }}>
       {!catalog.followerScopeReady ? <div className="command-scope-summary">
@@ -162,7 +202,7 @@ function FollowerReauthorization({ catalog, request, onNavigate, onError, t }) {
 }
 
 export default function CommandPermissionsPageContent() {
-  const { status, t } = usePanel();
+  const { status, t, localeState } = usePanel();
   if (status !== 'ready') return null;
-  return <CommandPermissionsPageView t={t} request={apiClient.request} />;
+  return <CommandPermissionsPageView t={t} locale={localeState.locale} request={apiClient.request} />;
 }

@@ -3,6 +3,9 @@
 [English](../../../stories/OPS-20/story.md)
 
 **Status:** Rascunho refinado — planejamento em andamento; a implementação ainda aguarda o término da migração da OPS-15 e a implementação por @dev com UX ≥ 9,0 antes de qualquer mudança de painel/texto. **Issue:** [#76](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/76), criada pelo `$aiox-devops`.
+
+> **Conferido em 2026-12-23:** o card RAI-106 está em Backlog. Fatias da OPS-31 entraram com lista própria de devolução e consulta de grupos da Twitch; a cobertura dos critérios desta story não foi reconciliada. Conferido em 2026-12-24: a migração da OPS-15 citada no status já entrou (PR #101); a regra única por fila do AC 1 (todos, só inscritos, ninguém) não está em `apps/api/prisma/schema.prisma`, que tem os grupos de devolução da OPS-31 (linhas 44-47). Se a OPS-31 substitui esta story é decisão do proprietário ou do `@po`.
+
 **Origem:** Conversa do proprietário com um streamer que vai usar o bot, 2026-10-21. À pergunta “Você devolve os pontos quando termina um resgate?”, o streamer respondeu que só devolve **para quem é sub**, porque quem é sub já colabora com a live.
 **Relacionadas:** outbox financeiro durável FND-3; ciclo de fila/recompensa FND-9; paridade das configurações de fila da OPS-15 (`refundIfRemovedWhileCalled`, `refundOnNoShow`, `refundIfViewerLeavesCalled`). Pesquisa: [research.md](research.md).
 **Coordenação necessária:** `$aiox-data-engineer` (migration, snapshot e plano de rollback), `$aiox-ux-design-expert` (score ≥ 9,0/10 antes de qualquer mudança de painel/texto), `$aiox-architect` (fronteira de domínio) e `$aiox-qa` independente.

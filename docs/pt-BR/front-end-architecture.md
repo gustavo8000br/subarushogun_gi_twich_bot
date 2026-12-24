@@ -18,7 +18,7 @@ O código-fonte do navegador permanece em JavaScript ESM com JSDoc. O build Next
 apps/frontend/
   app/(panel)/         rotas do painel: visão geral, conexão, nova fila, filas, operações, comandos, configurações, widgets
   app/(overlay)/       rota e layout isolados do overlay OBS
-  features/            shell do painel, visão geral, filas, operações, configurações, widgets, overlay
+  features/            shell do painel, conexão, comandos, visão geral, filas, operações, configurações, widgets
   components/ui/       componentes compartilhados de apresentação acessível
   lib/api/             cliente API same-origin e contratos de requests
   lib/i18n/            catálogos runtime, locale e helpers de formatação
@@ -26,7 +26,7 @@ apps/frontend/
   scripts/             configuração runtime do Next, servidor HTTPS de produção, launcher de desenvolvimento
 ```
 
-Os 12 módulos compartilhados pelo runtime Next e pela API (renderer do overlay, `PANEL_PLACEHOLDERS` e helpers de apresentação) ficam em `apps/shared/panel/` (S-03); uma regra ESLint `no-restricted-imports` e `tests/unit/shared-panel-boundary.test.js` proíbem qualquer caminho `apps/web` (o diretório não existe mais). Desde a Onda 1 do cutover, o Fastify não os serve mais por HTTP (o prefixo transitório `/shared/panel/` foi removido); o Next os importa do sistema de arquivos (por exemplo, `apps/frontend/features/panel-shell/panel-shell.jsx:8`). Desde a Onda 2 do cutover os catálogos de primeira parte ficam em `apps/shared/localization/catalogs`; a API, o validador e o fallback estático do Next os resolvem por `apps/shared/localization/first-party-catalogs.mjs`, e `tests/unit/shared-panel-boundary.test.js` também falha com qualquer string de caminho `apps/web` no código Next, shared, API ou infra (TS-04).
+Os módulos compartilhados pelo runtime Next e pela API (renderer do overlay, `PANEL_PLACEHOLDERS` e helpers de apresentação) ficam em `apps/shared/panel/` (S-03); uma regra ESLint `no-restricted-imports` e `tests/unit/shared-panel-boundary.test.js` proíbem qualquer caminho `apps/web` (o diretório não existe mais). Desde a Onda 1 do cutover, o Fastify não os serve mais por HTTP (o prefixo transitório `/shared/panel/` foi removido); o Next os importa do sistema de arquivos (por exemplo, `apps/frontend/features/panel-shell/panel-shell.jsx:8`). Desde a Onda 2 do cutover os catálogos de primeira parte ficam em `apps/shared/localization/catalogs`; a API, o validador e o fallback estático do Next os resolvem por `apps/shared/localization/first-party-catalogs.mjs`, e `tests/unit/shared-panel-boundary.test.js` também falha com qualquer string de caminho `apps/web` no código Next, shared, API ou infra (TS-04).
 
 Manter composição de rotas/layouts fina. Módulos de feature consomem projeções explícitas da API e nunca implementam transições de domínio. Painel e a rota `/overlay` usam entradas separadas para o OBS não baixar o bundle do painel. Conteúdo não confiável permanece como texto e nunca é renderizado como HTML. Consultar estado local na cadência limitada existente; não adicionar WebSocket ao painel. Mutações mantêm CSRF de sessão, chave de idempotência e revisão esperada aplicável.
 

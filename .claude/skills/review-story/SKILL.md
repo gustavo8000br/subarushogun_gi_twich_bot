@@ -8,6 +8,8 @@ argument-hint: "{story-path} [yolo|interactive]"
 agent: qa
 ---
 
+> **Project override (owner, 2026-12-24):** use this skill for every PR with code, tests or workflows. Do not rerun lint, typecheck or the suite (GitHub Actions CI does that); judge acceptance criteria, behaviour, edge cases, test quality and risk. `@po` sets Done; FAIL returns to `@dev` (AGENTS.md "Validação pelo CI e revisão do `@qa`").
+
 # review-story
 
 Lean SDC skill. **Task is source of truth** for gate schema and review depth.

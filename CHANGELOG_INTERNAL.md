@@ -2,13 +2,145 @@
 
 [Português brasileiro](docs/pt-BR/CHANGELOG_INTERNAL.md)
 
+## Multilingual chat commands (OPS-17, RAI-113, RAI-153) — 2026-12-24
+
+- **2026-12-24 — product:** Chat accepts the words of pt-BR, en and es in any panel language, from one closed list shared by the parser, chat help and a new table on the Commands page; replies stay in the panel language. Community catalog words apply only while that catalog is the panel language (colliding ones are ignored), and their queue subcommands now work. Fixed the displayed `es` account reset (`restablecer`) and `en` `serve` syntax. With the union, `reset` and `restablecer` can no longer be stored as an account name. No schema or API change. Live Twitch not verified. [RAI-113] [RAI-153]
+
+## Destructive Git deny rules in any position — 2026-12-24
+
+- **2026-12-24 — governance (owner):** `permissions.deny` now also blocks force, mirror and `--no-verify` flags when they come after other arguments (`git push origin x --force` used to pass), plus `+ref` pushes and more `reset --hard`/`clean -f` forms; no rule was removed. Not covered: `git -C`/`-c` before the subcommand, quoted or abbreviated flags, aliases and scripts ([limits](.claude/hooks/README.md)).
+
+## Browser-only failure capture hardening (RAI-154) — 2026-12-24
+
+- **2026-12-24 — CI:** A failure screenshot is published only when the page's rendered content (including split text and shadow DOM) is clean, instead of being redacted in the page; capture is time-bounded, a hung script is killed after 5 minutes, and the capture has behaviour tests. [RAI-154]
+
+## `ping` probe verdict with failed samples (RAI-156) — 2026-12-24
+
+- **2026-12-24 — fix:** The `!fila ping` probe no longer counts failed samples as window coverage: without a measurement on both sides of the window it reports `inconclusive` instead of `mismatch`. [RAI-156]
+
+## Localized call message and service-start announcement (OPS-14, RAI-112) — 2026-12-24
+
+- **2026-12-24 — product:** Queues created without a call message now store the localized default with the queue presence command; an empty or old default text (`{user}, sua vez!`) is translated at send time, with no database write. Starting a service (panel/API or chat) enqueues one durable `chat.notice` `service_started` in the transition transaction, with no per-queue switch and cancelled if the entry already left service; `atender` no longer replies on success. Both queue forms explain the five placeholders. No schema change. Live Twitch delivery not verified. [RAI-112]
+
+## Batch call audit actor (RAI-144) — 2026-12-24
+
+- **2026-12-24 — fix:** The `entry.transitioned` audit written by `callNext` now stores the operator `actorId` (panel and chat), with a PostgreSQL integration test. [RAI-144]
+
+## `@qa` review restored — 2026-12-24
+
+- **2026-12-24 — governance (owner):** The 2026-12-23 rule "no `@qa` gate" was a recording error. `@qa` reviews every PR with code, tests or workflows before merge without rerunning CI; FAIL blocks; non-blocking concerns become cards; the standing merge authorization now also requires the verdict. Documentation-only PRs need green CI only.
+
+## Browser-only failure artifacts (RAI-51) — 2026-12-24
+
+- **2026-12-24 — CI:** A failed browser-only job now uploads redacted logs and screenshots (3-day retention) without capability links or secrets (OPS-30, AC 4).
+
+## OPS-22 mutation proofs rerun (RAI-61) — 2026-12-24
+
+- **2026-12-24 — tests:** Reran the OPS-22 plan mutations M2, M3, M5, M7, M8, M11, M15, M16 and M19 (14 variants); added the one missing test (payload merge on reward retry). No product change. [RAI-61]
+
+## Test suite maintenance (RAI-103) — 2026-12-24
+
+- **2026-12-24 — tests:** Moved `queue-repository-chat.test.js` (mocked Prisma) from `tests/integration` to `tests/unit`; `fnd7-documentation-contract` no longer pins the pending physical Mac acceptance sentence, so that status can be updated, and it still checks the certificate trust commands. No product change.
+
+## Documentation audit, third round (RAI-111) — 2026-12-24
+
+- **2026-12-24 — docs:** Reconciled story checkboxes that have evidence, corrected stale statuses (OPS-15, OPS-18, DOC-3), recorded OPS-20/21/27 delivery, fixed internal links and added the bilingual [audit report](docs/audits/documentation-consistency.md). The audit remains partial.
+
+## Live `ping` probe (RAI-131, TS-24) — 2026-12-24
+
+- **2026-12-24 — tests:** Added a read-only probe that samples `/health` `twitch_api_ping_ms` and compares it with the number replied to `!fila ping` inside the 30 s window ([usage](docs/process/ping-probe.md)); the live run is still pending. [RAI-131]
+
+## Git guard turned off — 2026-12-24
+
+- **2026-12-24 — governance (owner):** The Git guard is turned off completely: neither the project settings nor any agent wires it, and the read agents keep the read-only guard; role separation stays as a written rule, and each agent keeps to its own AIOX role.
+
+## Git guard without confirmations — 2026-12-24
+
+- **2026-12-24 — governance (owner):** The Git guard no longer asks for confirmation; destructive commands and non-devops subagents stay blocked.
+
+## Browser-only script stability policy (RAI-51) — 2026-12-24
+
+- **2026-12-24 — tests:** Browser-only scripts now have a stability policy: `--repeat N` records every run and any failure fails (no retry); fixed an intermittent failure in the route-parity check.
+
+## Leak check pure core (RAI-46) — 2026-12-23
+
+- **2026-12-23 — feature:** Added the pure core of the leak check (session links, commit trailer and credential-shaped strings) with a reasoned allowlist; no hook or CI runs it yet.
+
+## Reward term in the pt-BR panel (RAI-67) — 2026-12-23
+
+- **2026-12-23 — fix:** pt-BR panel: the remaining texts that said "reward" now say "recompensa" (queue card, edit reward dialog, new queue form and pause retry confirmation). [RAI-67]
+
+## Latest Claude models and quarterly recheck — 2026-12-23
+
+- **2026-12-23 — governance (owner):** Sonnet 5.6 is the default and Opus 5.6 is reserved for very complex work; Fable stays banned in any version; the newest models are rechecked at most every 3 months (next: 2027-03-23). The documented 1M context windows are set in `core-config.yaml`.
+
+## Native ARM64 image build (RAI-150) — 2026-12-23
+
+- **2026-12-23 — ci:** `main-cd.yml` builds each architecture on its own native runner, without QEMU, after the main publication hit the 35 min timeout. QEMU as the cause is not proven; only a merge validates the publication.
+
+## Refund list focus and flaky CI (RAI-150) — 2026-12-23
+
+- **2026-12-23 — fix:** Fixed: after removing a person from the own refund list, keyboard focus moves immediately to the next row or heading. CI: browser tests recover from network changes on the runner.
+
+## Panel language picker accessibility — 2026-12-23
+
+- **2026-12-23 — fix (RAI-64, RAI-65, RAI-66):** `--danger` is now defined, so the language error notice gets the panel error color; the picker label, list and notices declare a single 12px size; while the language is being saved the list uses `aria-disabled` instead of `disabled`, keeps keyboard focus and ignores a second choice. Plan: `docs/stories/OPS-15/ux-plan-language-picker.md`.
+
+## Recommended Browser Source size (RAI-70) — 2026-12-23
+
+- **2026-12-23 — feature and fix (FT-61):** the widget form and the OBS runbook state the recommended Browser Source height (new key `panel.widget.recommended_height`; `height_hint` corrected); a revoked widget with a fixed height no longer hides its status in a short source. Not validated: OBS/CEF, pixels, screen reader, native Spanish. Open: a stale status can still be hidden when the fixed height exceeds the source. Unreleased: goes into the public stage changelog at the next version.
+
+## One disposable PostgreSQL per test run — 2026-12-23
+
+- **2026-12-23 — tests (RAI-110, TS-07):** Vitest starts one disposable PostgreSQL per run and gives each test file its own database, cloned from a template built with the real migrations; files that restart the server keep their own container. Containers go from 22 to 3 and the suite is about 10% faster on the measured host. No product change. Record: [docs/process/ts-07-shared-postgres.md](docs/process/ts-07-shared-postgres.md).
+
+## Historical FND-7 status tests removed — 2026-12-23
+
+- **2026-12-23 — test maintenance (owner):** removed 3 tests from `fnd7-documentation-contract` that pinned status text of closed stories (FND-7 QA score and acceptance notes, FND-6 roadmap status). The 3 tests for current user documentation stay unchanged. No product change.
+
+## Patched deepmerge-ts under Prisma Config — 2026-12-23
+
+- **2026-12-23 — security:** the scoped npm override moves `deepmerge-ts` under `@prisma/config` from 8.0.2 to 8.0.3 (stack exhaustion advisory, not reported by `npm audit`); Prisma stays at 6.19.3. No code or data change.
+
+## Patched effect under Prisma Config — 2026-12-23
+
+- **2026-12-23 — security:** scoped npm override moves `effect` under `@prisma/config` from 3.21.0 to 3.22.6 (GHSA-7589-6fvf-x4pw); Prisma CLI, client and PostgreSQL adapter stay at 6.19.3. `npm audit` goes from 3 high to 0. No code or data change; remove the override when Prisma ships a patched `effect`.
+
+## PostgreSQL 18.7 — 2026-12-23
+
+- **2026-12-23 — security:** the PostgreSQL image pin moves from `18.6-bookworm` to `18.7-bookworm` (several CVEs and index corruption fixes). No dump/restore is needed; the release notes say which indexes may need `REINDEX`: https://www.postgresql.org/docs/release/18.7/
+
+## Linear guard: HTTP API and MCP — 2026-12-23
+
+- **2026-12-23 — governance (owner):** `git-authority-guard.cjs` also covers Linear MCP tools and HTTP calls to `linear.app` with the same authorship classes; `.claude/settings.json` wires the hook on Linear MCP tool names. Limits are listed in `.claude/hooks/README.md`. No product change.
+
+## Framework dependencies patched — 2026-12-23
+
+- **2026-12-23 — security (project customization of `.aiox-core`):** `tar` 8.1.12, `glob` 15.0.10, `semver` 7.8.6, `highlight.js` 11.13.0, plus lockfile fixes; `npm audit` goes from 6 to 0. `tar` 8 and `glob` 15 need a newer Node than the framework `engines` field states (the project pins 24.24.0). A framework update may overwrite these manifests: check and reapply.
+
+## Validation moved to CI — 2026-12-23
+
+- **2026-12-23 — owner decision:** `@qa` no longer validates any code; GitHub Actions CI on the pull request is the validation. Removed the `@qa` gate, verdict, 9.0 minimum score, gate queue and "commit only after QA" rules from `AGENTS.md`, `CLAUDE.md`, project agents, skills, rules, the Git guard message and active docs (en and pt-BR). `@devops` still owns commit, push and PR; merge still needs the owner. Framework files (`.aiox-core/**` and generated IDE mirrors) and historical records are unchanged.
+
+## Health dashboard dependencies patched — 2026-12-23
+
+- **2026-12-23 — security (project customization of `.aiox-core`):** `react-router-dom` 6.30.3 to 7.18.8 plus patch and lockfile fixes in the health dashboard; `npm audit` goes from 15 to 0. A framework update may overwrite these manifests: check and reapply.
+
 ## Changelog references and Linear guard — 2026-12-23
 
 - **2026-12-23 — governance (owner):** public changelogs carry no issue or PR reference (rule and contract test; the one internal defect ID in the `v0.3.0-beta` entry was reworded). `git-authority-guard.cjs` now covers `orca linear` writes with the Git authorship classes. No product change.
 
+## mcp-builder Python floor — 2026-12-23
+
+- **2026-12-23 — security:** `mcp-builder` requirements move from `mcp>=1.1.0` to `mcp>=1.28.1,<2`; the old floor allowed versions with known advisories and 2.x breaks the script imports.
+
 ## Node.js 24.24.0 security bump — 2026-12-23
 
 - **2026-12-23 — Node pin 24.22.3 -> 24.24.0 (security release, same 24 line):** Node 24.24.0 (2026-12-09) is a security release with 16 CVEs (4 High: http2 FileHandle lifetime, TLS renegotiation authorization, TLS bracketed IPv6 identity, PEM public key parsing; 11 Medium; 1 Low); it also includes the 24.23.0 changes and ships npm 11.21.3. The pin moved in every place checked by `tests/unit/node-pin-consistency.test.js`, plus the Windows validation script and kit and the docs (en and pt-BR). Local developers must run `nvm install 24.24.0` (`npm run dev` refuses another Node). No data change, no migration; rollback is a plain revert. Windows/macOS evidence comes only from CI.
+
+## GitHub Actions updated — 2026-12-23
+
+- **2026-12-23 — CI:** `actions/checkout` 7.0.1, `actions/setup-node` 7.2.0, `actions/upload-artifact` 7.0.2 and `sigstore/cosign-installer` 4.1.4, all pinned by commit; the Cosign CLI stays at v2.5.0. CD and release steps only run after merge.
 
 ## Tracking moved to Linear — 2026-12-23
 
@@ -17,6 +149,11 @@
 ## Node.js 24.22.3 security patch bump — 2026-11-19
 
 - **2026-11-19 — Node pin 24.20.0 -> 24.22.3 (security patch, same 24 line):** Node 24.22.1 and 24.22.3 are security releases (16 CVEs, 7 High; one, CVE-2026-123864, may apply through the Next.js frontend `node:https` server, 127.0.0.1 only). The pin moved in `package.json`/`package-lock.json` `engines.node`, `.nvmrc`, both `Dockerfile` stages (`node:24.22.3-alpine3.24`), the Dev Container, `dev-preflight`, the CI/CD workflows and the owner test installer model, the Windows validation script and kit, and the docs (en and pt-BR). Local developers must run `nvm install 24.22.3` (`npm run dev` refuses another Node). New `tests/unit/node-pin-consistency.test.js` reads `engines.node` and checks every other place, so the next bump is a single mechanical replacement. No data change, no migration; rollback is a plain revert. Windows/macOS evidence comes only from CI.
+
+## OPS-31 slices, quota tool and research flow (recorded on 2026-12-23) — 2026-11-05 to 2026-11-19
+
+- **Product, not yet released:** OPS-31 money fixes (P0), single financial gate (P1), chat notices and single chat limiter (P2), skip/restore with `expectedVersion` (P3), next-waiting widget source (P4), settlement model, refund groups, own refund list and per-queue policy storage (P5/P5b), group membership lookup (P6), security hardening of the session cookie and group lookup (X1), settlement texts and accessibility (X2), live-session tracking (P6b), postpone button and Absent group with restore (K72), and call message/timeout validation on queue creation (FT-02). PR numbers 129 to 158.
+- **Tooling and governance:** multi-model governance and release hardening, portable Claude Code quota tool, dated research flow with weekly freshness workflow, Node 24.22.3 bump, dependency audit fixes, portable unit-test paths on Windows.
 
 ## Release fix: tag identity — 2026-11-05
 

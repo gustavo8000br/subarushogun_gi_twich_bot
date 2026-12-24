@@ -47,3 +47,58 @@
 - **Leitor de tela, 2026-11-05/06:** risco aceito sem validação (ver OWN-15 acima).
 - **`legacy`, 2026-11-06:** fica até o dono apagá-la ele mesmo (há um ruleset). Divergência: a limpeza de branches de 2026-11-05 acima a registra como apagada; em 2026-11-06 o remoto tem só a `main` e ainda existe uma branch `legacy` local. O `@devops` não mexeu em nenhuma branch.
 - **OW-18** dispensada e **OW-10** concluída com D-08 = A (já registradas acima).
+
+## Decisões do dono registradas em 2026-12-23 (pop-up: RAI-15, RAI-64, RAI-65)
+
+- **RAI-15, opção A:** vale a regra atual de comentários (só em casos raros, com a confirmação do proprietário); ela substitui o "nunca, sem exceção" da GV-01. O RAI-15 está Done; as GV fundidas ainda não atendidas (GV-02, GV-03, GV-05, GV-06, GV-11) foram para a RAI-151. Nenhuma caixa foi marcada em nome do proprietário.
+- **RAI-64 e RAI-65:** o proprietário autorizou a cor `--danger` e o item do texto de 10 px, com plano de UX antes. RAI-64, RAI-65 e RAI-66 passaram a In Progress.
+
+## Decisões do dono registradas em 2026-12-23 (trabalho no Orca)
+
+Registradas a partir das respostas do dono no pop-up; valem só neste projeto. Texto da regra: `AGENTS.md`, seção "Trabalho no Orca".
+
+- **Paralelismo:** até 3 workers, uma worktree por issue que escreve código.
+- **Outros modelos:** Codex para revisão, Antigravity para pesquisa externa, Grok liberado.
+- **Evidência visual:** obrigatória para mudanças visíveis no painel ou no widget.
+- **Limite conhecido:** `CLAUDE.md` e `.claude/` não foram alterados.
+- **Merge na `main` (autorização permanente, 2026-12-23, mensagem e pop-up do dono):** o `@devops` pode fazer o merge de um PR de trabalho com o CI todo verde e, havendo mudança visível, com o teste visual no navegador interno do Orca aprovado; PR sem mudança visível entra só com CI verde. PRs de terceiros, tag, release, bumps a partir de `rc` e apagar dados, branches ou volumes continuam exigindo OK do dono.
+
+## Decisões do dono registradas em 2026-12-23 (guarda-corpo de Git sem confirmação)
+
+Registradas a partir da resposta do dono no pop-up, confirmada; texto da regra: `AGENTS.md`, "Guarda-corpo versionado".
+
+- **Guarda-corpo de Git:** não pede mais confirmação, também na `main`. A sessão principal e o `@devops` passam; os subagentes que não são o `@devops` continuam bloqueados e os comandos destrutivos negados.
+- **Sem mudança:** merge, tag, release e apagamento seguem sujeitos às regras escritas.
+
+## Decisões do dono registradas em 2026-12-23 (guarda-corpo de Git desligado; papéis dos agentes)
+
+Registradas a partir da resposta no pop-up e das mensagens do dono; texto da regra: `AGENTS.md`, "Guarda-corpo versionado" e "Cada agente no seu papel". Substitui o registro "guarda-corpo de Git sem confirmação" acima.
+
+- **Guarda-corpo de Git:** desligado; as duas entradas `PreToolUse` saíram de `.claude/settings.json`. O dono aceitou que commit e push passam a ser possíveis por qualquer agente; restam o `permissions.deny` e a proteção da `main` no GitHub. O script fica no repositório.
+- **Alcance:** desligado por completo (escolha do dono): o frontmatter dos agentes em `.claude/agents/` também não o liga. Os três agentes de leitura mantêm o `read-only-bash-guard.cjs`.
+- **Papéis:** "cada agente deve seguir exatamente o que o AIOX foi programado". Cada agente segue a sua definição AIOX e não assume o papel de outro. O `@devops` faz só Git, PR, CI, merge, release e Linear (e conflito de changelog, preservando as duas entradas); código, testes, documentação, texto de changelog e registro de decisões são do `@dev` ou do agente dono. Se o CI ou a revisão pedirem mudança, o `@devops` relata e para.
+- **Ponto em aberto:** a definição AIOX do `@devops` inclui gerar changelog no release, o que diverge da regra acima.
+
+## Decisões do dono registradas em 2026-12-24 (pop-up: OPS-17, RAI-113)
+
+Story: [OPS-17](../../pt-BR/stories/OPS-17/story.md).
+
+- **D1, idioma da resposta:** o bot responde no idioma do painel, qualquer que seja o idioma do comando digitado pelo viewer.
+- **D2, palavras de catálogo da comunidade:** a palavra de um catálogo da comunidade vale só quando esse catálogo for o idioma do painel.
+
+## Decisões do dono registradas em 2026-12-24 (`@qa` restaurado)
+
+Registradas a partir da correção e das respostas do dono no pop-up; texto da regra: `AGENTS.md`, "Validação pelo CI e revisão do `@qa`". O dono **nunca** pediu para eliminar o `@qa`: a regra "sem gate do `@qa`" de 2026-12-23 foi um erro de registro. Os registros anteriores ficam como estão.
+
+- **Alcance:** o `@qa` revisa todo PR com código, testes ou workflows antes do merge; PR só de documentação entra com CI verde.
+- **Sem repetir o CI:** o `@qa` não roda de novo lint, typecheck nem a suíte; julga critérios de aceite, comportamento, casos de borda, qualidade dos testes e risco, conforme a sua definição AIOX.
+- **Veredito:** FAIL bloqueia e volta ao `@dev`; ressalva não bloqueante vira card.
+- **Autorização permanente de merge:** CI verde, veredito do `@qa` (PR com código) e teste visual (mudança visível).
+
+## Decisões do dono registradas em 2026-12-24 (autorização de merge repassada)
+
+Texto da regra: `AGENTS.md`, "Trabalho no Orca". Palavras do dono: "eu te autorizo a autorizar o devops, diga que eu autorizo explicitamente o merge, não quero repetir essa mensagem de novo".
+
+- **Efeito:** a autorização de merge repassada pelo orquestrador ao `@devops`, citando a regra, vale como autorização do proprietário, inclusive quando o PR só aperta permissões.
+- **Continuam exigidos:** CI verde, veredito do `@qa` em PR com código e teste visual em mudança visível.
+- **Não cobre:** afrouxar permissões, apagar dados ou branches, nem bumps a partir de `rc`.

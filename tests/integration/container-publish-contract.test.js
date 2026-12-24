@@ -12,35 +12,52 @@ const image = 'ghcr.io/$GITHUB_REPOSITORY';
 
 describe('GHCR multi-platform publish contract', () => {
   it('publishes each Linux architecture and a combined manifest only after main CI passes', () => {
-    expect(workflow).toContain('publish-image:');
-    expect(workflow).toMatch(/publish-image:[\s\S]*?needs:\s*\[quality-gates\]/);
+    const build = parsedWorkflow.jobs['build-image'];
+    const publish = parsedWorkflow.jobs['publish-image'];
+    expect(build.needs).toEqual(['quality-gates']);
+    expect(publish.needs).toEqual(['quality-gates', 'build-image']);
     expect(workflow).toMatch(/branches:\s*\n\s*- main/);
-    expect(workflow).toContain('packages: write');
-    expect(workflow).toContain('docker login ghcr.io');
-    expect(workflow).toContain('--platform linux/amd64');
+    for (const job of [build, publish]) {
+      expect(job.permissions).toEqual({ contents: 'read', packages: 'write' });
+      expect(job.steps.some((step) => step.run?.includes('docker login ghcr.io'))).toBe(true);
+    }
     expect(workflow).toContain(`--tag "${image}:main-linux-amd64"`);
-    expect(workflow).toContain('--platform linux/arm64');
     expect(workflow).toContain(`--tag "${image}:main-linux-arm64"`);
     expect(workflow).toContain(`--tag "${image}:main"`);
-    expect(workflow).toContain(`"${image}:main-linux-amd64"`);
-    expect(workflow).toContain(`"${image}:main-linux-arm64"`);
+  });
+
+  it('builds each architecture on its own native runner without emulation', () => {
+    const build = parsedWorkflow.jobs['build-image'];
+    expect(build.strategy['fail-fast']).toBe(false);
+    expect(build.strategy.matrix.include).toEqual([
+      { arch: 'amd64', runner: 'ubuntu-24.04' },
+      { arch: 'arm64', runner: 'ubuntu-24.04-arm' },
+    ]);
+    expect(build['runs-on']).toBe('${{ matrix.runner }}');
+    expect(build['timeout-minutes']).toBeLessThanOrEqual(35);
+    expect(workflow).not.toContain('setup-qemu-action');
+    const step = build.steps.find((candidate) => candidate.name === 'Build and publish ${{ matrix.arch }} image');
+    expect(step.env).toEqual({ ARCH: '${{ matrix.arch }}' });
+    expect(step.run).toContain('--platform "linux/$ARCH"');
+    expect(step.run).toContain('--build-arg "PRODUCT_VERSION=$PRODUCT_VERSION"');
+    expect(step.run).toContain('--label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY"');
+    expect(step.run).toContain('--cache-from "type=gha,scope=container-linux-$ARCH"');
+    expect(step.run).toContain('--cache-to "type=gha,scope=container-linux-$ARCH,mode=max"');
   });
 
   it('uses the exact seven-character materialized product identity for versioned platform and manifest tags', () => {
     expect(workflow).toContain('materialize-version.mjs');
-    expect(workflow).toContain(`${image}:$PRODUCT_VERSION-linux-amd64`);
-    expect(workflow).toContain(`${image}:$PRODUCT_VERSION-linux-arm64`);
+    expect(workflow).toContain(`--tag "${image}:$PRODUCT_VERSION-linux-$ARCH"`);
     expect(workflow).toContain(`--tag "${image}:$PRODUCT_VERSION"`);
   });
 
   it('promotes moving architecture tags only from immutable images after confirming the source is current', () => {
-    expect(workflow).toContain(`--tag "${image}:$GITHUB_SHA-linux-amd64"`);
-    expect(workflow).toContain(`--tag "${image}:$GITHUB_SHA-linux-arm64"`);
+    const buildRuns = parsedWorkflow.jobs['build-image'].steps.map((step) => step.run ?? '').join('\n');
+    expect(buildRuns).toContain(`--tag "${image}:$GITHUB_SHA-linux-$ARCH"`);
+    expect(buildRuns).not.toContain(`${image}:main`);
     expect(workflow).toContain('Promote current architecture images and moving main manifest');
     expect(workflow).toContain(`"${image}:$GITHUB_SHA-linux-amd64"`);
     expect(workflow).toContain(`"${image}:$GITHUB_SHA-linux-arm64"`);
-    expect(workflow).not.toMatch(/Build and publish AMD64 image[\s\S]*?--tag "\$\{image\}:main-linux-amd64"/);
-    expect(workflow).not.toMatch(/Build and publish ARM64 image[\s\S]*?--tag "\$\{image\}:main-linux-arm64"/);
   });
 
   it('publishes the exact versioned manifest even when a newer main commit supersedes this run', () => {

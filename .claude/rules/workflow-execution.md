@@ -32,6 +32,7 @@ Uma task validada é lei: deve ser executada conforme configurada, com todas as 
 - **Status:** Ready → InProgress
 
 #### Phase 4: QA Gate (@qa)
+> **Project override (owner, 2026-12-24):** applies to every PR with code, tests or workflows, without rerunning lint, typecheck or the suite (GitHub Actions CI does that); documentation-only PRs skip it. See AGENTS.md "Validação pelo CI e revisão do `@qa`".
 - **Task:** `qa-gate.md`
 - **7 quality checks** (see `story-lifecycle.md`)
 - **Decision:** PASS / CONCERNS / FAIL / WAIVED

@@ -66,8 +66,6 @@ chat.user.not_found	That Twitch user was not found.
 chat.queue.select_user	Specify a user because more than one person is eligible.
 chat.queue.person_not_active	That person is not active in this queue.
 chat.queue.complete_pending	Service completed. Point consumption is awaiting confirmation.
-chat.queue.service_started	Service started.
-chat.queue.service_started_pending	Service started. Twitch redemption confirmation is pending.
 chat.queue.service_completed	Service completed.
 chat.queue.move_failed	Could not move that person.
 chat.queue.move_done	Position updated.
@@ -100,6 +98,7 @@ chat.notice.refused.unavailable	@{user}, {queue} cannot take redemptions right n
 chat.notice.refused.invalid_uid	@{user}, the UID sent with your redemption for {queue} was not valid. This redemption was refused and the return of your points was requested.
 chat.notice.queue_closed	{queue} is closed. New redemptions will be refused and the points returned.
 chat.notice.queue_reopened	{queue} is open again. Redeem the reward to join.
+chat.notice.service_started	@{user}, your service in {queue} has started.
 chat.notice.service_ended	@{user}, your service in {queue} is finished. Thank you!
 chat.notice.cleared.one	{queue} was cleared. {count} person removed.
 chat.notice.cleared.other	{queue} was cleared. {count} people removed.

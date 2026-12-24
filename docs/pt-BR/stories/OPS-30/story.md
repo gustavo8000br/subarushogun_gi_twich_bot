@@ -3,6 +3,9 @@
 [English](../../../stories/OPS-30/story.md)
 
 **Status:** Draft (redigida pelo `@sm` em 2026-11-04; ainda não validada pelo `@po`). **Issue:** [#105](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/105) (criada pelo `@devops` antes de 2026-11-05 a partir de [improvement-issue-bodies-2026-11-04.md](../../process/improvement-issue-bodies-2026-11-04.md); sem comentários em issues).
+
+> **Conferido em 2026-12-23:** o card RAI-49 está em Backlog, mas `.github/workflows/browser-only.yml` já roda os scripts `*-browser-only` nos pull requests (decisão D-13), fora do agregado obrigatório. O encerramento da story não foi reconciliado.
+
 **Origem:** ideia nº 1 do [levantamento de melhorias](../../process/improvement-ideas-2026-11-04.md) (pedido do proprietário, 2026-11-04); item **TS-17** do inventário, cuja story própria é esta (decisão do proprietário de 2026-10-30: story própria, passando pelo `@qa`). Evidência: nenhum workflow roda os scripts de navegador; o `queue-lifecycle` ficou quebrado em 4 de 4 execuções sem nenhum alerta (achado M-2, defeito do harness corrigido em `8bb05d8`).
 **Relacionadas:** TS-15 (teste instável de exclusão de fila no Chromium, concluído), OPS-15 onda 4 / FT-42 (reaponta o job `web`, renomeado `frontend`), OPS-27 e OPS-29 (também mudam jobs de CI; as edições de workflow são em série), [improvement-actions-2026-11-04.md](../../process/improvement-actions-2026-11-04.md) (régua de 9,5, ideia nº 1, ações AÇ-01..AÇ-05).
 **Itens registrados:** inventário ST-23 (esta story), TS-17 (o item de teste que ela entrega), FT-51 e FT-52 (fatias); ver [backlog-inventory](../../process/backlog-inventory.md).
@@ -105,15 +108,29 @@ Nota atual (estimativa do Orion): **4,0**. Meta: **9,5**. O `@qa` atesta a nota 
 6. Análise estática: `npm run review:static` nos gates. PASS.
 - Resultado: pronta para o `@po`. Os números de estabilidade estão marcados como propostas para o `@architect`.
 
+## Evidência de estabilidade (FT-52, 2026-12-23, `@dev`)
+
+Classe: execuções locais (Chrome 158, Next dev em HTTPS, fixtures). Execuções de CI em 5 commits distintos: **pendentes**.
+
+- Execução com `--repeat 10` nos 26 scripts: 25 passaram 10/10; o `route-parity` falhou 5 de 10 (rodadas 1, 2, 3, 5, 8), com o `page.goto` interrompido por `chrome-error://chromewebdata/`.
+- **Causa raiz (harness, não o produto):** o `panel-browser-harness.mjs` abortava a navegação OAuth para outra origem com o motivo padrão, então o Chrome carregava a página de erro de forma assíncrona, e essa carga podia interromper o `goto` seguinte do script. **Correção:** `route.abort('aborted')`, que cancela a navegação sem página de erro. Nenhuma espera, repetição ou asserção mais frouxa foi adicionada.
+
 ## File List
 
 - `docs/stories/OPS-30/story.md` (novo)
 - `docs/pt-BR/stories/OPS-30/story.md` (novo)
 - `docs/stories.md` e `docs/pt-BR/stories.md` (entrada no índice)
 - `docs/process/backlog-inventory.md` e `docs/process/kanban-board-design.md` e as versões pt-BR (itens ST-23, FT-51, FT-52; a TS-17 aponta para cá)
+- FT-52: `tests/e2e/browser-run-policy.mjs` (new), `tests/e2e/run-browser-scripts.mjs`, `tests/e2e/fixtures/panel-browser-harness.mjs`, `tests/unit/browser-only-ci-contract.test.js`, `docs/CI-CD.md`, `docs/process/flaky-tests-2026-11.md` (and pt-BR twins)
 
 Os arquivos de implementação serão listados aqui pelo `@dev` depois dos gates.
+
+- AC 4 (2026-12-24, `@dev`): `.github/workflows/browser-only.yml`, `tests/e2e/run-browser-scripts.mjs`, `tests/e2e/browser-failure-artifacts.mjs` (novo), `tests/e2e/browser-failure-capture.mjs` (novo), `tests/unit/browser-only-ci-contract.test.js`, `docs/CI-CD.md` e par em inglês, `CHANGELOG_INTERNAL.md` e par. Evidência: contrato e execução local; upload no CI pendente.
 
 ## Change Log
 
 - 2026-11-04 — `@sm` (River): story redigida a partir da ideia nº 1 do levantamento de melhorias e do item TS-17 do inventário. Status Draft. Fatias FT-51 e FT-52 registradas.
+
+## QA Results
+
+- 2026-12-24 — `@qa` (Quinn), AC 4 (PR #205, `1ba44f6`): **CONCERNS**, não bloqueante. [Gate](../../../qa/gates/OPS-30-browser-only-failure-artifacts.yml), [relatório](../../qa/gates/2026-12-24-qa-review-pr205-207-and-merged-182-203.md). Os demais critérios não foram revisados.

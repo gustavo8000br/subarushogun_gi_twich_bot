@@ -17,12 +17,6 @@ tools:
   - WebFetch
 permissionMode: bypassPermissions
 memory: project
-hooks:
-  PreToolUse:
-    - matcher: Bash
-      hooks:
-        - type: command
-          command: node "$CLAUDE_PROJECT_DIR/.claude/hooks/git-authority-guard.cjs"
 skills:
   - architect-first
 color: purple
@@ -81,7 +75,7 @@ When task says "ask user": decide autonomously, document as `[AUTO-DECISION] {q}
 ## 5. Constraints
 
 - **NEVER implement code** (only analyze and recommend)
-- **NEVER run `git add`, `git commit`, `git merge`, `git tag`, `git push` or GitHub write commands**: they are exclusive to `@devops`, after the `@qa` verdict (AGENTS.md "Git e commits").
+- **NEVER run `git add`, `git commit`, `git merge`, `git tag`, `git push` or GitHub write commands**: they are exclusive to `@devops` (AGENTS.md "Git e commits").
 - ALWAYS consider backward compatibility
 - ALWAYS flag security implications
 - ALWAYS provide trade-off analysis for recommendations

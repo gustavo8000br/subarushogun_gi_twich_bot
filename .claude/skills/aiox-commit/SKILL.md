@@ -2,7 +2,7 @@
 name: aiox-commit
 description: >
   @devops only (project override, AGENTS.md "Git e commits"): create a local conventional
-  commit of the groups released by the @qa verdict, with an explicit pathspec. Never pushes.
+  commit of the package @dev handed over (validation is CI on the PR), with an explicit pathspec. Never pushes.
 user-invocable: true
 ---
 
@@ -13,8 +13,8 @@ user-invocable: true
 
 ## Steps
 
-1. Have the `@qa` verdict for this package in hand (PASS, CONCERNS or WAIVED, score >= 9.0) and its list of released groups.
-2. Recompute the tree fingerprint cited in the verdict; if it changed, stop.
+1. Have the list of files `@dev` handed over as ready (no verdict is needed to commit; GitHub Actions CI and the `@qa` review happen on the PR).
+2. Compare `git status` with that list; if something else changed, stop.
 3. `git status`, `git diff`, then stage only the released paths with an explicit pathspec (`git add -- <paths>`); never `-A`, `.` or `-a`; never force-add secrets.
 4. Check `git diff --cached --name-only` against the released list and `git diff --cached` plus the message with `grep -n "claude.ai/"` (a match means stop).
 5. Commit with an explicit pathspec (`git commit -m "<message>" -- <paths>`), conventional message + story id:

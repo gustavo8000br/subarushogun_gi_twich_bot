@@ -51,7 +51,8 @@ export async function openPanel({ state = {}, setup = {}, queues = [], health, h
     const url = new URL(request.url());
     if (url.origin !== origin.origin) {
       external.push({ url: url.href, method: request.method() });
-      return route.abort();
+      // 'aborted' cancels the navigation; the default reason loads chrome-error:// later and interrupts the next goto.
+      return route.abort('aborted');
     }
     if (!url.pathname.startsWith('/api/') && url.pathname !== '/health') return route.continue();
     const body = (() => { try { return request.postDataJSON(); } catch { return null; } })();

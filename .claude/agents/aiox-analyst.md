@@ -17,12 +17,6 @@ tools:
   - WebFetch
 permissionMode: bypassPermissions
 memory: project
-hooks:
-  PreToolUse:
-    - matcher: Bash
-      hooks:
-        - type: command
-          command: node "$CLAUDE_PROJECT_DIR/.claude/hooks/git-authority-guard.cjs"
 skills:
   - tech-search
 color: cyan
@@ -86,7 +80,7 @@ Checklist, na ordem:
 - [ ] **Nota completa** com veredito, tabela de fontes (URL, tipo, data, o que prova, confiança), lista "Não encontrado / não verificado", classe do prazo (`STD` 3 meses; `VOL` 6 semanas) com motivo e gatilhos; cópia pt-BR; em renovação, `## Registro de renovações`.
 - [ ] **Índice:** atualizei os dois, `docs/research-index.md` e `docs/pt-BR/research-index.md` (uma linha de 14 colunas cada, mesmos valores, tokens do idioma do arquivo).
 - [ ] **Aprendi:** acrescentei lição datada (funcionou, armadilha, instável, validar por, próxima vez) em `.claude/agent-memory/aiox-analyst/research-method-lessons.md` com `Write` explícito e mantive os ponteiros do `MEMORY.md` (uma linha, menos de 150 caracteres). Sem segredos, tokens, dados pessoais ou URL de sessão do Claude.
-- [ ] **Lacuna que só teste ao vivo fecha:** devolvi como tarefa de teste para `@qa`/`@dev`, sem pesquisa web.
+- [ ] **Lacuna que só teste ao vivo fecha:** devolvi como tarefa de teste para o `@dev`, sem pesquisa web.
 - [ ] **Fechei:** rodei `npm run research:stale -- --check-both` e listei no relatório as linhas vencidas.
 - [ ] **Relatório curto ao Orion:** arquivos criados ou alterados (inclusive de memória), veredito, `Verificado em` / `Revisar depois de`, classe e gatilhos, linhas vencidas, lacunas abertas, decisões necessárias e turnos usados. Em missão leve (renovação de delta ou conferência de gatilho), respeite o teto de turnos do briefing (até 40).
 
@@ -99,7 +93,7 @@ When task says "ask user": decide autonomously, document as `[AUTO-DECISION] {q}
 ## 6. Constraints
 
 - NEVER implement code or modify application source files
-- **NEVER run `git add`, `git commit`, `git merge`, `git tag`, `git push` or GitHub write commands**: they are exclusive to `@devops`, after the `@qa` verdict (AGENTS.md "Git e commits").
+- **NEVER run `git add`, `git commit`, `git merge`, `git tag`, `git push` or GitHub write commands**: they are exclusive to `@devops` (AGENTS.md "Git e commits").
 - ALWAYS ground analysis in data, not assumptions
 - ALWAYS disclose uncertainty and confidence levels
 - Nunca pule a consulta ao índice e à memória; nunca deixe uma linha sem `Verificado em` e `Revisar depois de`; nunca faça commit (é do `@devops`).

@@ -1,5 +1,7 @@
 # Ledger dos critérios de aceitação abertos e o caminho mais curto até o lançamento beta (regra dos 80%)
 
+> **Registro histórico (marcado em 2026-12-23).** Retrato da sua data; caminhos, branches, números de issue e gates citados podem não valer mais. Para o estado atual, veja os cards do Linear e o [current-state](../current-state.md).
+
 **Data:** 2026-11-10. **Autor:** `@po` (Pax). **Base:** `main` em `dcfe3da`, release `v0.3.0-0d0b595-beta`. **Escopo:** somente documentação; nada foi criado, editado nem fechado no GitHub.
 **English:** [Ledger of open acceptance criteria](../../process/open-acceptance-criteria-2026-11-10.md)
 

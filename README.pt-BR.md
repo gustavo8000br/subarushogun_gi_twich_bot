@@ -10,12 +10,12 @@
 
 Um **chatbot da Twitch com painel local para o streamer** organizar filas de Genshin Impact. Execute no seu computador; o app mantém o PostgreSQL e os segredos operacionais em volumes Docker locais.
 
-> **Beta (ainda sem release pública):** as stories centrais de filas, chat, Twitch, painel, localização e widgets OBS estão implementadas. Escritas reais de recompensas/pontos ainda não foram verificadas em um canal Twitch elegível. Consulte o [roadmap atual](docs/pt-BR/ROADMAP.md).
+> **Pré-release beta:** `v0.3.0-0d0b595-beta` foi publicada em 2026-11-06. As funções centrais de filas, chat, Twitch, painel, localização e widgets OBS estão implementadas. Escritas reais de recompensas/pontos não foram totalmente verificadas. Consulte o [roadmap atual](docs/pt-BR/ROADMAP.md).
 
 ## Início rápido
 
 1. Instale/inicie Docker Engine ou Docker Desktop com Compose v2; se necessário, o instalador oferece instruções oficiais do fornecedor.
-2. Quando uma release pública estiver disponível, baixe e execute o instalador para seu sistema em [GitHub Releases](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/releases). Nenhuma release pública foi publicada ainda; não há data definida e a publicação depende do proprietário. O app do usuário usa imagem pré-compilada; não exige Node.js, npm, clone do código nem build local. Consulte a [disponibilidade do instalador](docs/pt-BR/INSTALADORES.md).
+2. Baixe e execute o instalador para seu sistema em [GitHub Releases](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/releases) (as builds atuais são marcadas como pre-release). O app do usuário usa imagem pré-compilada; não exige Node.js, npm, clone do código nem build local. Consulte a [disponibilidade do instalador](docs/pt-BR/INSTALADORES.md).
 3. Escolha **Instalar / Iniciar**, confie no certificado local e abra a URL do painel mostrada pelo instalador, conforme [Instalação](docs/pt-BR/INSTALACAO.md).
 4. Conecte seu aplicativo Twitch em **Conexão do canal**. O [manual do usuário](docs/MANUAL_DE_USUARIO-pt_BR.md) explica filas, comandos, widgets OBS, recuperação, atualização e desinstalação.
 
@@ -46,7 +46,7 @@ Cada guia aponta para sua versão em português brasileiro. A interface, ajuda e
 
 ## Estado do projeto
 
-FND-1 a FND-8 e OPS-1 a OPS-11 estão concluídas; FND-9 e OPS-13 aguardam aceite do proprietário, e a migração do painel para Next.js (OPS-15) está em andamento. O estado atual de cada story está no [roadmap](docs/pt-BR/ROADMAP.md). A OPS-5 gera um artefato de instalador por sistema desktop; verificações nativas na CI e aceitação no computador do usuário são acompanhadas separadamente no [roadmap](docs/pt-BR/ROADMAP.md). Os antigos helpers Windows da FND-1 foram substituídos por este instalador; o aceite Windows do artefato atual é acompanhado separadamente.
+O cutover do painel para Next.js saiu na `0.3.0-beta`; o trabalho mesclado depois dessa pre-release ainda não está no instalador publicado. O estado das stories fica no Linear e é resumido no [índice de stories](docs/pt-BR/stories.md) e no [roadmap](docs/pt-BR/ROADMAP.md). A OPS-5 gera um artefato de instalador por sistema desktop; verificações nativas na CI e aceite no computador do usuário são acompanhados separadamente, e o aceite de operador em Windows/macOS segue pendente.
 
 ## Como contribuir
 

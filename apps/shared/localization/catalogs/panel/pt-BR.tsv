@@ -168,6 +168,15 @@ panel.queue_settings.title	Opções da fila
 panel.queue_settings.call_deadline	Prazo para iniciar atendimento (minutos; vazio desativa)
 panel.queue_settings.call_message	Mensagem de chamada
 panel.queue_settings.call_placeholders	Campos aceitos: {user}, {queue}, {position}, {uid}, {account}.
+panel.queue_settings.call_message_legacy_note	Este é o texto padrão antigo (ou o campo está vazio). Com este valor salvo, no chat sai a mensagem abaixo, no idioma atual, com o comando de presença. Para enviar outro texto, edite o campo e salve.
+panel.queue_settings.call_message_legacy_note_new	Este é o texto padrão antigo (ou o campo está vazio). Se criar a fila assim, no chat sai a mensagem abaixo, no idioma atual, com o comando de presença. Para enviar outro texto, edite o campo.
+panel.queue_settings.call_message_effective_label	O que sai no chat
+panel.queue_settings.call_token.user	@ e o login de quem foi chamado.
+panel.queue_settings.call_token.queue	O título da fila.
+panel.queue_settings.call_token.position	Lugar na espera antes da chamada (1 = primeiro). Sai ? quando não é conhecido.
+panel.queue_settings.call_token.uid	Acrescenta “ · UID 123456789” (escreva sem espaço antes). Vazio se a fila não solicita UID, se “Mostrar UID na chamada” está desligado ou se a pessoa não tem.
+panel.queue_settings.call_token.account	O rótulo da conta atual (não é a conta da Twitch).
+panel.queue_settings.call_message_presence_command	Comando de presença desta fila: {command}
 panel.queue_settings.show_uid_list	Mostrar UID na lista do chat
 panel.queue_settings.show_uid_overlay	Permitir UID na projeção de overlay
 panel.queue_settings.show_uid_call	Mostrar UID na chamada
@@ -318,7 +327,7 @@ panel.queue.action.resolve_reward	Vincular recompensa
 panel.queue.action_blocked.reward_unresolved	Os controles estão pausados até vincular e confirmar uma recompensa da Twitch. Use “Vincular recompensa” para continuar.
 panel.queue.action_blocked.reward_creation_pending	Os controles serão liberados quando a Twitch confirmar a criação da recompensa.
 panel.queue.action_blocked.remote_operation_pending	Os controles aguardam a conclusão da operação pendente na Twitch.
-panel.queue.action_blocked.queue_mode_transition_pending	As chamadas e os controles da fila ficam pausados até a Twitch confirmar que a reward está pausada. A inclusão manual continua disponível enquanto a alteração não é resolvida.
+panel.queue.action_blocked.queue_mode_transition_pending	As chamadas e os controles da fila ficam pausados até a Twitch confirmar que a recompensa está pausada. A inclusão manual continua disponível enquanto a alteração não é resolvida.
 panel.queue.action_blocked.queue_not_active	Esta fila está sendo excluída e não pode ser alterada.
 panel.queue.delete_blocked.reward_unresolved	Exclusão indisponível: a recompensa ainda não foi identificada. Recupere o vínculo primeiro para evitar excluir a recompensa errada.
 panel.queue.delete_blocked.reward_creation_pending	Exclusão indisponível enquanto a Twitch confirma a criação da recompensa.
@@ -599,7 +608,7 @@ panel.widget.outline_width	Contorno (px)
 panel.widget.shadow_blur	Desfoque da sombra
 panel.widget.shadow_offset_x	Deslocamento X da sombra
 panel.widget.shadow_offset_y	Deslocamento Y da sombra
-panel.reward_settings.eyebrow	CUSTOM REWARD DA FILA
+panel.reward_settings.eyebrow	RECOMPENSA PERSONALIZADA DA FILA
 panel.reward_settings.reward_name	Nome da recompensa
 panel.reward_settings.cost	Custo em pontos
 panel.reward_settings.description	Descrição
@@ -681,6 +690,41 @@ panel.command.follower_reauthorize	Reautorizar acesso de seguidores
 panel.commands.revision	Revisão do catálogo {version}
 panel.commands.empty	Nenhum comando de chat está registrado.
 panel.commands.cancel	Descartar alterações
+panel.commands.words.title	Palavras dos comandos por idioma
+panel.commands.words.intro	O chat aceita as palavras dos três idiomas, inclusive misturadas, seja qual for o idioma do painel. O nome da fila não muda.
+panel.commands.words.examples	Exemplos: {mixed} e {queue}.
+panel.commands.words.spelling	Maiúsculas não fazem diferença. Depois da primeira palavra, acentos também não.
+panel.commands.words.replies	O bot sempre responde no idioma do painel, e a ajuda no chat mostra só as palavras desse idioma.
+panel.commands.words.community	O idioma do painel vem de um catálogo da comunidade. As palavras dele também valem enquanto ele for o idioma do painel; a ajuda no chat mostra a cada pessoa as que o cargo permite. Uma palavra que colide com outro comando é ignorada.
+panel.commands.words.toggle	Mostrar a tabela de palavras
+panel.commands.words.access_note	A tabela inclui comandos restritos a moderadores e streamer; os cartões de comando desta página, quando carregados, mostram quem pode usar cada um.
+panel.commands.words.column_action	Ação
+panel.commands.words.panel_language	(idioma do painel)
+panel.commands.words.group_root	Primeira palavra
+panel.commands.words.group_global	Depois de !fila / !queue / !cola
+panel.commands.words.group_queue	Depois do nome da fila
+panel.commands.words.group_confirm	Para confirmar a limpeza
+panel.commands.words.action.root	Comando geral
+panel.commands.words.action.global_commands	Ver comandos
+panel.commands.words.action.global_ping	Testar o bot
+panel.commands.words.action.global_queues	Ver filas
+panel.commands.words.action.global_account	Conta atual
+panel.commands.words.action.global_account_reset	Restaurar a conta padrão
+panel.commands.words.action.queue_list	Ver a fila
+panel.commands.words.action.queue_commands	Ver comandos da fila
+panel.commands.words.action.queue_position	Ver minha posição
+panel.commands.words.action.queue_leave	Sair
+panel.commands.words.action.queue_present	Confirmar presença
+panel.commands.words.action.queue_add	Adicionar pessoa
+panel.commands.words.action.queue_remove	Remover pessoa
+panel.commands.words.action.queue_next	Chamar próximos
+panel.commands.words.action.queue_serve	Atender
+panel.commands.words.action.queue_complete	Concluir
+panel.commands.words.action.queue_move	Mover
+panel.commands.words.action.queue_open	Abrir
+panel.commands.words.action.queue_close	Fechar
+panel.commands.words.action.queue_clear	Limpar
+panel.commands.words.action.queue_confirm	Confirmar
 panel.health.twitch_chat	Chat/EventSub da Twitch
 panel.health.twitch_rewards	Recompensas de Pontos do Canal
 panel.health.chat.connected	Conectado
@@ -705,12 +749,12 @@ panel.queue.sync.local	fila local
 panel.queue.action.manual_mode	Usar fila local
 panel.queue.action.manual_mode_retry	Repetir solicitação segura de pausa
 panel.queue.confirm.manual_mode	A recompensa será pausada na Twitch; os registros de resgate e os pedidos de devolução de pontos existentes serão preservados. A fila só muda para manual após a confirmação da Twitch. Continuar?
-panel.queue.confirm.manual_mode_retry	Repetir a solicitação segura para pausar esta reward Twitch? A fila continua vinculada à reward até a Twitch confirmar a pausa; os registros de resgate e os pedidos de devolução de pontos existentes serão preservados.
+panel.queue.confirm.manual_mode_retry	Repetir a solicitação segura para pausar esta recompensa da Twitch? A fila continua vinculada à recompensa até a Twitch confirmar a pausa; os registros de resgate e os pedidos de devolução de pontos existentes serão preservados.
 panel.queue.mode_transition.pending	Pausa Twitch pendente; resgates durante a troca serão cancelados.
 panel.queue.mode_transition.unknown	A Twitch ainda não confirmou a pausa. Reconecte e tente novamente; o modo local só começa após a confirmação.
-panel.queue.mode_transition.failed	A Twitch não confirmou a pausa. Revise a conexão e tente novamente; a fila continua vinculada à reward até a confirmação.
+panel.queue.mode_transition.failed	A Twitch não confirmou a pausa. Revise a conexão e tente novamente; a fila continua vinculada à recompensa até a confirmação.
 panel.queue.mode_transition.done	Fila convertida para modo local. Resgates antigos continuam preservados.
-panel.queue.mode.converted	Convertida de uma reward Twitch · a reward histórica continua pausada
+panel.queue.mode.converted	Convertida de uma recompensa da Twitch · a recompensa histórica continua pausada
 panel.error.queue_mode_transition_pending	A fila está mudando de modo. Aguarde a confirmação da pausa na Twitch.
 panel.error.queue_mode_transition_unavailable	A fila não pode mudar de modo neste estado. Atualize o painel e confira as operações.
 panel.error.entry_version_stale	A pessoa mudou de estado desde que a fila foi carregada. Atualize o painel e tente novamente.
@@ -731,13 +775,13 @@ panel.queue.status.deletion_complete	A exclusão da fila foi concluída.
 panel.accessibility.skip_to_content	Pular para o conteúdo principal
 panel.form.section_identity	Identificação da fila
 panel.form.section_entry	Como o público entra
-panel.form.section_reward	Reward de Pontos do Canal
+panel.form.section_reward	Recompensa de Pontos do Canal
 panel.form.section_handling	Privacidade e atendimento
 panel.form.command_hint	Este nome será usado no comando do chat após !. Ele é sugerido a partir do nome da fila.
 panel.form.aliases_hint	Nomes alternativos opcionais para o comando, separados por vírgulas.
-panel.form.mode_channel_points_hint	O público resgata uma reward da Twitch para entrar. O bot cria e gerencia essa reward.
+panel.form.mode_channel_points_hint	O público resgata uma recompensa da Twitch para entrar. O bot cria e gerencia essa recompensa.
 panel.form.mode_manual_hint	A fila permanece local. O streamer adiciona pessoas pela página de filas.
-panel.form.twitch_setup_required	A Twitch não está conectada. A fila manual funciona localmente; conecte a Twitch para criar uma reward de Pontos do Canal.
+panel.form.twitch_setup_required	A Twitch não está conectada. A fila manual funciona localmente; conecte a Twitch para criar uma recompensa de Pontos do Canal.
 panel.form.twitch_setup_link	Configurar conexão com a Twitch
 panel.form.cancel	Cancelar
 panel.overview.next_empty_title	Crie sua primeira fila
@@ -795,8 +839,9 @@ panel.widget.style.shadow_x	Deslocamento X da sombra (px)
 panel.widget.style.shadow_y	Deslocamento Y da sombra (px)
 panel.widget.style.width	Largura (px ou auto)
 panel.widget.style.height	Altura (px ou auto)
-panel.widget.height_hint	Altura mínima para este tamanho de fonte: {min} px (texto mais 20 px para a linha de status). No OBS, deixe a altura da fonte Navegador em pelo menos {min} px, ou a linha de status será cortada.
+panel.widget.height_hint	Altura mínima para este tamanho de fonte: {min} px (texto mais 20 px para a linha de status). Com altura do widget menor que {min} px, a linha de status é cortada. Na fonte Navegador do OBS, use a altura recomendada abaixo.
 panel.widget.height_below_min	Esta altura é menor que {min} px. A linha de status pode ser cortada enquanto aparece.
+panel.widget.recommended_height	Altura recomendada da fonte Navegador: {height} px (altura do widget mais as margens superior e inferior). Uma fonte mais baixa pode cortar a parte de baixo do widget. Largura: pelo menos a largura do widget mais as margens laterais; com largura auto, deixe espaço para o maior texto.
 panel.widget.style.margin_top	Margem superior (px)
 panel.widget.style.margin_right	Margem direita (px)
 panel.widget.style.margin_bottom	Margem inferior (px)
@@ -885,7 +930,7 @@ panel.notice_settings.legend	Avisos no chat
 panel.notice_settings.joined	Avisar a posição de quem entra e o motivo de um resgate recusado
 panel.notice_settings.joined_help	Desative para que essas mensagens não apareçam no chat. Um resgate recusado continua tendo os pontos devolvidos; a pessoa só não é avisada no chat.
 panel.notice_settings.service	Avisar mudanças no atendimento: terminou, ausente, adiada ou de volta
-panel.notice_settings.service_help	O aviso sobre o próximo chega em breve.
+panel.notice_settings.service_help	O aviso de início do atendimento é sempre enviado. O aviso sobre o próximo chega em breve.
 panel.notice_settings.state	Avisar quando a fila for fechada, reaberta ou limpa
 panel.notice_settings.reordered	Avisar quem mudou de lugar quando você reordenar a fila
 panel.notice_settings.points	Contar à pessoa o que aconteceu com os pontos dela (em breve)

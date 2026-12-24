@@ -1,4 +1,5 @@
 /** @vitest-environment jsdom */
+/* global MutationObserver */
 import React from 'react';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
@@ -132,6 +133,25 @@ describe('own refund list section (AC 10, UX 2.6)', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Remove Second from the list' }));
     await waitFor(() => expect(screen.getByText('No one on the list yet.')).toBeTruthy());
     expect(document.activeElement).toBe(screen.getByRole('heading', { name: 'Own refund list' }));
+  });
+
+  it('RAI-150: focus has already moved in the commit that takes the row out of the list', async () => {
+    setup({
+      'GET /api/refund-list': { items: [item('a', 'First')], count: 1, max: 500 },
+      'POST /api/refund-list/a/remove': { count: 0, max: 500 },
+    });
+    const button = await screen.findByRole('button', { name: 'Remove First from the list' });
+    // A MutationObserver callback is a microtask: it runs after the commit and before any deferred (passive) effect.
+    let focusedAtRemoval;
+    const observer = new MutationObserver(() => {
+      if (!focusedAtRemoval && !screen.queryByText('First')) focusedAtRemoval = document.activeElement;
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+    button.focus();
+    fireEvent.click(button);
+    await waitFor(() => expect(focusedAtRemoval).toBeDefined());
+    observer.disconnect();
+    expect(focusedAtRemoval).toBe(screen.getByRole('heading', { name: 'Own refund list' }));
   });
 
   it('Clear all asks first with the count, Back keeps the list, confirming empties it and announces it', async () => {

@@ -39,7 +39,7 @@ Pontos importantes:
 
 ## 3. Testes e gates
 
-O `@dev` testa durante a implementação (test-first: Red, Green, Refactor). O `@qa` roda a bateria completa de forma independente **uma vez, ao fim da story ou do pacote**; não há commit de fatia antes desse gate. O CI do GitHub só confirma o que o `@qa` já rodou.
+O `@dev` testa durante a implementação (test-first: Red, Green, Refactor). O CI do GitHub Actions no pull request é a validação e o merge exige todos os checks verdes; pull request com código, testes ou workflows também exige a revisão do `@qa` antes do merge, sem repetir o CI (proprietário, 2026-12-24). Pull request só de documentação precisa apenas do CI verde.
 
 ```sh
 npm run lint && npm run typecheck && npm test
@@ -55,17 +55,17 @@ Garantias de PostgreSQL exigem testes de integração em um PostgreSQL isolado c
 
 ### Scripts de navegador (`*-browser-only`)
 
-Catorze scripts executam o painel ou o overlay no Chrome local (o CI os roda por `npm run test:e2e:browser-only:ci`, veja [CI-CD](CI-CD.md)) contra o preview Next em execução, com toda resposta da API interceptada por fixtures. Eles nunca escrevem no PostgreSQL, na Twitch, no Docker nem no OBS, e **não** são evidência de OBS/CEF nativo, axe nem tecnologia assistiva. Inicie `npm run dev` e rode um deles, por exemplo:
+26 scripts executam o painel ou o overlay no Chrome local (o CI os roda no workflow não bloqueante `browser-only`, por `npm run test:e2e:browser-only:ci`, veja [CI-CD](CI-CD.md)), com toda resposta da API interceptada por fixtures. Eles nunca escrevem no PostgreSQL, na Twitch, no Docker nem no OBS, e **não** são evidência de OBS/CEF nativo, axe nem tecnologia assistiva. Para rodar um à mão, inicie `npm run dev` e depois, por exemplo:
 
 ```sh
 APP_ORIGIN=https://localhost:3000 npm run test:e2e:overlay:browser-only
 ```
 
-Scripts (todos chamados `test:e2e:<nome>:browser-only`, exceto `overlay:parity-browser-only`): `overlay`, `overlay:parity`, `queue-lifecycle`, `queue-outcome`, `queue-call-resend`, `queue-settings`, `queue-reward-settings`, `manual-entry`, `manual-entry-outcomes`, `queue-reward-resolution`, `queue-creation`, `queue-creation-accepted`, `widget-link`, `panel-layout`. `CHROME_CHANNEL` escolhe o navegador. O `npm run test:e2e:overlay` separado é o cenário completo conectado ao OBS e pode criar ou remover fontes do OBS e dados descartáveis do Compose.
+Scripts (todos chamados `test:e2e:<nome>:browser-only`, exceto `overlay:parity-browser-only`; a lista de origem é `tests/e2e/browser-only-manifest.json`): `commands-policy`, `connection`, `operations-outcomes`, `overlay`, `overlay:parity`, `overview-degraded`, `panel-layout`, `queue-absent-restore`, `queue-archive-local`, `queue-call-resend`, `queue-clear`, `queue-creation-accepted`, `queue-creation`, `queue-fulfillment-feedback`, `queue-lifecycle`, `manual-entry-outcomes`, `manual-entry`, `queue-outcome`, `queue-postpone`, `queue-reward-resolution`, `queue-reward-settings`, `queue-settings`, `route-parity`, `settings-locale`, `settings-refund-list`, `widget-link`. `CHROME_CHANNEL` escolhe o navegador. O `npm run test:e2e:overlay`, à parte, é o cenário completo conectado ao OBS e pode criar ou remover fontes do OBS e dados Compose descartáveis.
 
 ### OBS nativo (Linux, Flatpak ou não)
 
-As verificações de OBS/CEF nativo e da Twitch ao vivo são feitas pelo `@qa` no canal de teste do proprietário, seguindo o [roteiro de OBS nativo](stories/OPS-25/obs-native-runbook.md) (backup da coleção de cenas primeiro; caminho Flatpak `~/.var/app/com.obsproject.Studio/config/obs-studio/basic/scenes/`; sem iniciar transmissão e sem resgate real sem o OK explícito do proprietário). Links de widget nunca são escritos em documentos, logs ou commits.
+As verificações de OBS/CEF nativo e da Twitch ao vivo são manuais (o CI não as executa), feitas com o proprietário no canal de teste do proprietário, seguindo o [roteiro de OBS nativo](stories/OPS-25/obs-native-runbook.md) (backup da coleção de cenas primeiro; caminho Flatpak `~/.var/app/com.obsproject.Studio/config/obs-studio/basic/scenes/`; sem iniciar transmissão e sem resgate real sem o OK explícito do proprietário). Links de widget nunca são escritos em documentos, logs ou commits.
 
 ## 4. O que fazer ao mudar X
 
@@ -96,7 +96,7 @@ O Dev Container (`.devcontainer/devcontainer.json`, `post-create.sh`) instala No
 
 ## 7. CI e entrega
 
-O `compose.yaml` é a configuração de runtime somente com pull usada pelo instalador. O [CI](../../.github/workflows/ci.yml) roda em pull requests e chama os gates de qualidade compartilhados; a publicação da imagem da main e os releases com tag são workflows separados (veja o [guia de CI/CD](CI-CD.md)). Quem usa o produto instala uma imagem pré-compilada com o instalador da plataforma; mantenedores constroem localmente com `npm run build`. Commits, push e PRs pertencem ao `@devops`, depois do veredito do `@qa`.
+O `compose.yaml` é a configuração de runtime somente com pull usada pelo instalador. O [CI](../../.github/workflows/ci.yml) roda em pull requests e chama os gates de qualidade compartilhados; a publicação da imagem da main e os releases com tag são workflows separados (veja o [guia de CI/CD](CI-CD.md)). Quem usa o produto instala uma imagem pré-compilada com o instalador da plataforma; mantenedores constroem localmente com `npm run build`. Commits, push e PRs pertencem ao `@devops`; o CI no pull request é a validação.
 
 ## 8. Níveis de log de diagnóstico da API
 

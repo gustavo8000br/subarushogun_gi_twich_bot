@@ -2,7 +2,10 @@
 
 [English](../../../stories/DOC-3/story.md)
 
-**Status:** Planejada; issue [#48](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/48). O trabalho só começa depois que FND-9 e DOC-2 forem concluídas.  
+**Status:** Em andamento (RAI-111; relatório: [documentation-consistency](../../audits/documentation-consistency.md)); issue [#48](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/48). A sequência original (depois de FND-9 e DOC-2) foi superada pela atualização abaixo.
+
+**Atualização (2026-12-23, RAI-111):** o proprietário pediu para auditar e atualizar agora toda a documentação contra a `main` atual; este pedido mais amplo prevalece sobre a dependência de FND-9/DOC-2 acima. Uma primeira passada documental rodou nesta branch; os critérios de aceite da story (relatório bilíngue de auditoria, revisão de UX) não ficam encerrados por ela.
+
 **Capacidade:** Qualidade da documentação do produto e de contribuição
 
 ## História

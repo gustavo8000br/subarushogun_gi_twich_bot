@@ -123,6 +123,8 @@ export function mountOverlayWidget({
     active = false;
     lastValue = null;
     value.textContent = '';
+    // RAI-70: no value is left, so drop a fixed height that would pin the status below a short Browser Source.
+    if (widget.style) widget.style.height = 'auto';
     status.textContent = localized('overlay.status.unavailable', 'Fonte indisponível');
     widget.classList.remove('is-stale');
   }

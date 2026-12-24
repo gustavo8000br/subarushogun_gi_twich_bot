@@ -226,3 +226,29 @@ O AC-W-6 fica fechado para o caminho do rótulo no mínimo de 9,0, com condiçõ
 | N-3 | Fonte "Nome da fila" com URL legada: trocar o link e listar fontes `/overlay.html` legadas como substituição obrigatória no runbook da OPS-25 (A.4) | P1 (ação do dono) |
 | N-4 | Execução de build de produção no OBS nativo: sem emblema de dev, mesmos tempos do AC-W | P2 |
 | N-5 | Dica ao dono no runbook: não transmitir com `dev:start` (emblema, latência de dev) | P3 |
+
+## Adendo 2026-12-23, tamanho recomendado da Browser Source (RAI-70 / FT-61)
+
+Autoria: o worker `@dev` (Dex) escreveu o plano; uma revisão independente do `@ux-design-expert` (Uma) o revisou no mesmo dia, corrigiu os textos abaixo e deu a nota. **Tipo de revisão: apenas leitura estática** (`overlay-renderer.mjs`, `overlay.css`, o formulário do widget, os três catálogos, o runbook e a seção A.2 acima). Sem evidência de navegador, OBS, pixels ou leitor de tela, e sem medição nova. A nota vale somente para essa leitura.
+
+**Definição.** Altura recomendada = `max(mínimo, altura fixa) + margem superior + margem inferior`, com `mínimo = ceil(tamanho da fonte x 1,4) + 20` (inalterado). Fonte 32 com margens 8: 81 px com altura `auto`, 116 px com a altura padrão 100 de um widget novo. Motivo: as margens são aplicadas fora da caixa do widget (a A.2 já contava `marginTop + marginBottom`). Sem número de largura recomendada: não há medição da largura do texto, então o texto só dá a regra.
+
+**Formulário:** uma segunda dica sempre visível sob Altura, depois da dica do mínimo, também ligada por `aria-describedby`. **Runbook:** parágrafo depois de "Altura", en e pt-BR.
+
+| Idioma | `panel.widget.recommended_height` |
+|---|---|
+| en | Recommended Browser Source height: {height} px (widget height plus top and bottom margins). A shorter source can cut off the bottom of the widget. Width: at least the widget width plus the side margins; with width auto, leave room for the longest text. |
+| es | Altura recomendada de la fuente Navegador: {height} px (altura del widget más los márgenes superior e inferior). Una fuente más baja puede cortar la parte inferior del widget. Anchura: al menos la anchura del widget más los márgenes laterales; con anchura auto, deja espacio para el texto más largo. |
+| pt-BR | Altura recomendada da fonte Navegador: {height} px (altura do widget mais as margens superior e inferior). Uma fonte mais baixa pode cortar a parte de baixo do widget. Largura: pelo menos a largura do widget mais as margens laterais; com largura auto, deixe espaço para o maior texto. |
+
+**Achados da revisão, corrigidos:** (1) `height_hint` mandava usar pelo menos `{min}` px na fonte do OBS, e a dica seguinte pedia um valor maior (65 contra 116 em um widget novo); o mínimo agora fala só da altura do widget e aponta para a altura recomendada (substitui o texto de `ux-plan-c4-c5.md`); (2) o mesmo conflito no parágrafo "Altura" do runbook; (3) oração redundante sobre margens removida da dica recomendada, que é lida junto com a outra pelo `aria-describedby`.
+
+| Idioma | `panel.widget.height_hint` |
+|---|---|
+| en | Minimum height for this font size: {min} px (text plus 20 px for the status line). A widget height below {min} px cuts off the status line. For the OBS Browser Source, use the recommended height below. |
+| es | Altura mínima para este tamaño de letra: {min} px (texto más 20 px para la línea de estado). Con una altura del widget menor que {min} px, la línea de estado se corta. Para la fuente Navegador de OBS, usa la altura recomendada de abajo. |
+| pt-BR | Altura mínima para este tamanho de fonte: {min} px (texto mais 20 px para a linha de status). Com altura do widget menor que {min} px, a linha de status é cortada. Na fonte Navegador do OBS, use a altura recomendada abaixo. |
+
+**Acessibilidade (leitura estática):** as duas dicas são texto visível ligado ao campo Altura por `aria-describedby`, na ordem visual; o aviso abaixo do mínimo usa `role="status"`; a altura recomendada muda sem anúncio (é descrição, não alerta). **Paridade:** mesmas frases e mesmos marcadores em en, es e pt-BR.
+
+**Nota da revisão independente (apenas leitura estática): 9,0/10** para os textos corrigidos (antes das correções: 8,5). Em aberto, sem bloquear: uma altura fixa maior que a fonte Navegador ainda pode empurrar o status de atraso/indisponibilidade para fora da vista (só o estado revogado/não autorizado solta a altura fixa; o teste no Chrome headless em 320x60 é do `@dev`, não desta leitura); texto quebrado em várias linhas não é contado; o es precisa de revisão por falante nativo.

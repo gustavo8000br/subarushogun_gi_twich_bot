@@ -7,22 +7,26 @@
  * Deny by default for everyone who is not @devops (owner decision 2026-11-14):
  * a Git/GitHub command is let through for a non-devops caller only when it is
  * on the read allowlist below. Everything else is a write class or "U".
+ * The guard never asks for confirmation (owner decision 2026-12-23): the main
+ * session and @devops are allowed, every other subagent is denied.
  *
  *   A  remote publication (push, PR/issue writes, gh api writes)  -> @devops only
  *   B  local history/state writes (add, commit, stash, fetch...)   -> @devops only
  *   C  owner-reserved (merge PR, release, tags, push to main,
- *      rare issue/PR comments, dynamic push targets)               -> ask the owner
+ *      rare issue/PR comments, dynamic push targets)               -> @devops only
  *   D  destructive or forbidden (force push, reset --hard, alias,
  *      config/env that runs code, hook bypass)                     -> deny for all
  *   E  not verifiable (git/gh verb built at run time)              -> deny for all
  *   U  not on the read allowlist (unlisted git/gh verb or group)    -> @devops only
- *   G  write to a governance file through the shell                -> ask (deny for subagents)
+ *   G  write to a governance file through the shell                -> @devops only
  * Writes to the guard's own files with the Write/Edit tools (.claude/settings.json,
- * hooks, agents) -> ask.
+ * hooks, agents) -> @devops and the main session only.
  *
  * `orca linear` (issues and board, owner decision 2026-12-23) uses the same
  * classes: reads pass for everyone; card writes are A; comments and the Linear
  * connection are C; an unlisted subcommand is U; one built at run time is E.
+ * Linear MCP tools and HTTP calls to linear.app follow the same classes;
+ * comment, delete and archive operations are C there.
  *
  * Identity: the subagent type supplied by the harness in the hook input
  * (`agent_type`), or AIOX_ACTIVE_AGENT in the Claude Code process
@@ -489,6 +493,88 @@ function classifyGithubHttp(name, segment) {
   return null;
 }
 
+// Linear without the CLI. GraphQL sends reads and writes as POST, so the method
+// says nothing: the request body decides. A body this hook cannot read counts as
+// a write.
+const LINEAR_HOST = /\b(api|uploads|mcp)\.linear\.app\b/i;
+const HTTPIE_CLIENTS = new Set(['http', 'https', 'xh', 'httpie']);
+const BODY_FLAG = /^(-[a-zA-Z]*[dFTK]|--data(-[a-z]+)?|--form(-string)?|--upload-file|--post-data|--post-file|--body-data|--body-file|--json|-K|--config)$/;
+const ATTACHED_BODY_FLAG = /^(?:-[a-zA-Z]*?[dFTK]|--(?:data(?:-[a-z]+)?|form(?:-string)?|upload-file|post-data|post-file|body-data|body-file|json|config)=)(.+)$/;
+const WHOLE_FILE_FLAG = /^(-[a-zA-Z]*[TK]|--upload-file|--config|--post-file|--body-file)/;
+const HTTPIE_FIELD = /^[\w.-]+(:=@?|=@?|@)/;
+const LINEAR_COMMENT_MUTATION = /\bcomment(Create|Update|Delete|Resolve|Unresolve)\b/;
+const LINEAR_REMOVAL_MUTATION = /\b\w+(Delete|Archive)\b/;
+
+/** Text of the request body, and whether part of it cannot be read here. */
+function requestBody(name, segment, ctx) {
+  const texts = [];
+  let present = false;
+  let unverifiable = false;
+  const addFile = (file) => {
+    const content = file === '-' ? null : readFieldFile(file, ctx);
+    if (content === null) unverifiable = true;
+    else texts.push(content);
+  };
+  const add = (flag, value, dynamic) => {
+    present = true;
+    if (dynamic) unverifiable = true;
+    texts.push(value);
+    if (WHOLE_FILE_FLAG.test(flag)) addFile(value);
+    else {
+      const file = value.match(/^(?:[^={\s]*=?)?[@<]([^\s{}"]+)$/);
+      if (file) addFile(file[1]);
+    }
+  };
+  for (let index = 1; index < segment.length; index += 1) {
+    const { text, dynamic } = segment[index];
+    if (BODY_FLAG.test(text)) {
+      const next = segment[index + 1];
+      add(text, next ? next.text : '-', Boolean(next && next.dynamic));
+      index += 1;
+      continue;
+    }
+    const attached = text.match(ATTACHED_BODY_FLAG);
+    if (attached) add(text, attached[1], dynamic);
+    else if (HTTPIE_CLIENTS.has(name) && (HTTPIE_FIELD.test(text) || text === '<')) {
+      add('', text === '<' ? '@-' : text, dynamic);
+    }
+  }
+  return { text: texts.join('\n'), present, unverifiable };
+}
+
+function classifyLinearHttp(name, segment, ctx) {
+  if (!segment.some((word) => LINEAR_HOST.test(word.text))) return null;
+  const args = words(segment.slice(1));
+  if (INLINE_INTERPRETERS.test(name)) {
+    return args.some((arg) => /^(-[a-zA-Z]*[ceEp]|--eval|--print)$/.test(arg)) ? result('U', 'Linear API from inline code') : null;
+  }
+  if (!NET_CLIENTS.has(name)) return null;
+  const body = requestBody(name, segment, ctx);
+  if (LINEAR_COMMENT_MUTATION.test(body.text)) return result('C', 'Linear API comment mutation');
+  if (LINEAR_REMOVAL_MUTATION.test(body.text)) return result('C', 'Linear API delete or archive mutation');
+  if (/\bmutation\b/.test(body.text) || body.unverifiable) return result('A', 'Linear API write');
+  const otherWrite = args.some((arg, position) => {
+    const method = arg.match(NET_METHOD_FLAG);
+    const value = method ? method[1] || args[position + 1] || '' : arg;
+    return /^(PUT|PATCH|DELETE)$/i.test(value);
+  });
+  const graphql = segment.some((word) => /api\.linear\.app\/graphql\b/i.test(word.text));
+  return otherWrite || (body.present && !graphql) ? result('A', 'Linear API write') : null;
+}
+
+// MCP tools of a Linear server (`mcp__<server>__<tool>` naming Linear).
+function classifyLinearMcp(tool) {
+  if (!tool.startsWith('mcp__') || !/linear/i.test(tool)) return null;
+  const name = tool.split('__').pop()
+    .replace(/^linear[_-]*/i, '')
+    .replace(/([a-z])([A-Z])/g, '$1_$2')
+    .replace(/-/g, '_')
+    .toLowerCase();
+  if (/^(get|list|search|read|fetch|find|view|extract)(_|$)/.test(name)) return null;
+  const reserved = /(^|_)(comments?|delete|archive)(_|$)|authenticat|connect/.test(name);
+  return result(reserved ? 'C' : 'A', `Linear MCP tool ${name}`);
+}
+
 function exportsEnvBypass(segment) {
   const head = segment[0] ? baseName(segment[0].text) : '';
   const candidates = [...(segment.dropped || [])];
@@ -558,7 +644,7 @@ function classifyCommand(command, ctx = {}) {
     } else if (name === 'gh') {
       found = classifyGh(segment.slice(1), ctx);
     } else {
-      found = classifyGithubHttp(name, segment);
+      found = classifyGithubHttp(name, segment) || classifyLinearHttp(name, segment, ctx);
     }
     consider(found);
   }
@@ -581,16 +667,12 @@ function resolveRole(input, env) {
 /**
  * @param {string} cls
  * @param {'devops' | 'main-devops' | 'main' | 'other'} role
- * @returns {'allow' | 'ask' | 'deny'}
+ * @returns {'allow' | 'deny'}
  */
 function decide(cls, role) {
   if (cls === 'D' || cls === 'E') return 'deny';
-  if (cls === 'G') return role === 'other' ? 'deny' : 'ask';
-  if (role === 'other') return 'deny';
-  if (cls === 'C') return 'ask';
-  if (cls === 'U') return role === 'main' ? 'ask' : 'allow';
-  if (role === 'devops' || role === 'main-devops') return 'allow';
-  return 'ask';
+  // Owner decision 2026-12-23: the guard never asks for confirmation.
+  return role === 'other' ? 'deny' : 'allow';
 }
 
 function relativeToProject(filePath, input, env) {
@@ -600,7 +682,7 @@ function relativeToProject(filePath, input, env) {
 }
 
 /**
- * @returns {{ decision: 'ask' | 'deny', reason: string } | null}
+ * @returns {{ decision: 'deny', reason: string } | null}
  */
 function evaluate(input, env) {
   const tool = String((input && (input.tool_name || input.toolName)) || '');
@@ -609,35 +691,41 @@ function evaluate(input, env) {
   if (WRITE_TOOLS.has(tool)) {
     const target = relativeToProject(toolInput.file_path || toolInput.notebook_path || '', input, env);
     if (GOVERNANCE_PATHS.some((pattern) => pattern.test(target))) {
-      return { decision: 'ask', reason: 'This file is part of the Git authority guardrail (AGENTS.md). The owner confirms changes to it.' };
+      if (resolveRole(input, env) === 'other') {
+        return { decision: 'deny', reason: 'This file is part of the Git authority guardrail (AGENTS.md). Subagents other than @devops do not change it.' };
+      }
     }
     return null;
   }
 
-  const command = String(toolInput.command || toolInput.cmd || '');
-  if (!command) return null;
-  const cwd = String((input && input.cwd) || env.CLAUDE_PROJECT_DIR || process.cwd());
-  const match = classifyCommand(command, { cwd });
+  let match = classifyLinearMcp(tool);
+  if (!match) {
+    if (tool.startsWith('mcp__')) return null;
+    const command = String(toolInput.command || toolInput.cmd || '');
+    if (!command) return null;
+    const cwd = String((input && input.cwd) || env.CLAUDE_PROJECT_DIR || process.cwd());
+    match = classifyCommand(command, { cwd });
+  }
   if (!match) return null;
   const role = resolveRole(input, env);
   const decision = decide(match.cls, role);
   if (decision === 'allow') return null;
   const reasons = {
     A: 'is exclusive to @devops (AGENTS.md "Git e commits").',
-    B: 'is exclusive to @devops, after the @qa verdict, with an explicit pathspec (AGENTS.md "Git e commits").',
-    C: 'is reserved to the owner (merge to main, tag, release, deletion, a rare issue/PR comment, or a target built at run time). Confirm only with the owner OK.',
+    B: 'is exclusive to @devops, with an explicit pathspec (AGENTS.md "Git e commits").',
+    C: 'is reserved to the owner (merge to main, tag, release, deletion, a rare issue/PR comment, or a target built at run time). Subagents other than @devops do not run it.',
     D: 'is forbidden in this project (destructive, alias, hook bypass or config/environment that runs a program).',
     E: 'cannot be verified because the Git/GitHub command is built at run time. Write it literally.',
     U: 'is not on the read allowlist for this caller; only @devops runs Git/GitHub verbs that are not plain reads (AGENTS.md "Git e commits").',
-    G: 'writes to a governance file (settings, hooks, agents) through the shell. Use the Write/Edit tools, which ask the owner (AGENTS.md).',
+    G: 'writes to a governance file (settings, hooks, agents) through the shell. Subagents other than @devops do not change them (AGENTS.md).',
   };
   const linearReasons = {
     A: 'writes to Linear, which is exclusive to @devops (AGENTS.md "Sincronização de stories e Linear").',
-    C: 'is a rare Linear comment or a change of the Linear connection, reserved to the owner. Confirm only with the owner OK.',
+    C: 'is a rare Linear comment or a change of the Linear connection, reserved to the owner. Subagents other than @devops do not run it.',
     E: 'cannot be verified because the Linear command is built at run time. Write it literally.',
     U: 'is not a known Linear read; only @devops runs it (AGENTS.md "Sincronização de stories e Linear").',
   };
-  const linear = match.operation.startsWith('orca linear') && linearReasons[match.cls];
+  const linear = /^(orca linear|Linear )/.test(match.operation) && linearReasons[match.cls];
   return { decision, reason: `${match.operation} ${linear || reasons[match.cls]}` };
 }
 

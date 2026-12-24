@@ -13,11 +13,57 @@ jobs:
     name: CI quality gates
     uses: ./.github/workflows/quality-gates.yml
 
+  build-image:
+    name: Build and publish Linux ${{ matrix.arch }} image
+    needs: [quality-gates]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 35
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    steps:
+      - name: Check out trusted main commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - name: Materialize source identity for published images
+        run: |
+          node apps/infra/scripts/materialize-version.mjs --root "$GITHUB_WORKSPACE" --output "$RUNNER_TEMP/VERSION"
+          PRODUCT_VERSION="$(cat "$RUNNER_TEMP/VERSION")"
+          printf 'PRODUCT_VERSION=%s\n' "$PRODUCT_VERSION" >> "$GITHUB_ENV"
+      - name: Log in to GitHub Container Registry
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: printf '%s' "$GHCR_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+      - name: Build and publish ${{ matrix.arch }} image
+        env:
+          ARCH: ${{ matrix.arch }}
+        run: |
+          docker buildx build --platform "linux/$ARCH" \
+            --build-arg "PRODUCT_VERSION=$PRODUCT_VERSION" \
+            --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" \
+            --tag "ghcr.io/$GITHUB_REPOSITORY:$GITHUB_SHA-linux-$ARCH" \
+            --tag "ghcr.io/$GITHUB_REPOSITORY:$PRODUCT_VERSION-linux-$ARCH" \
+            --cache-from "type=gha,scope=container-linux-$ARCH" \
+            --cache-to "type=gha,scope=container-linux-$ARCH,mode=max" \
+            --push .
+
   publish-image:
     name: Publish Linux multi-platform images to GHCR
-    needs: [quality-gates]
+    needs: [quality-gates, build-image]
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 10
     permissions:
       contents: read
       packages: write
@@ -32,12 +78,10 @@ jobs:
       image_ref: ${{ steps.manifest.outputs.image_ref }}
     steps:
       - name: Check out trusted main commit
-        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           ref: ${{ github.sha }}
-      - name: Set up QEMU
-        uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
       - name: Materialize source identity for published images
@@ -55,26 +99,6 @@ jobs:
         env:
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: printf '%s' "$GHCR_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
-      - name: Build and publish AMD64 image
-        run: |
-          docker buildx build --platform linux/amd64 \
-            --build-arg "PRODUCT_VERSION=$PRODUCT_VERSION" \
-            --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" \
-            --tag "ghcr.io/$GITHUB_REPOSITORY:$GITHUB_SHA-linux-amd64" \
-            --tag "ghcr.io/$GITHUB_REPOSITORY:$PRODUCT_VERSION-linux-amd64" \
-            --cache-from type=gha,scope=container-linux-amd64 \
-            --cache-to type=gha,scope=container-linux-amd64,mode=max \
-            --push .
-      - name: Build and publish ARM64 image
-        run: |
-          docker buildx build --platform linux/arm64 \
-            --build-arg "PRODUCT_VERSION=$PRODUCT_VERSION" \
-            --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" \
-            --tag "ghcr.io/$GITHUB_REPOSITORY:$GITHUB_SHA-linux-arm64" \
-            --tag "ghcr.io/$GITHUB_REPOSITORY:$PRODUCT_VERSION-linux-arm64" \
-            --cache-from type=gha,scope=container-linux-arm64 \
-            --cache-to type=gha,scope=container-linux-arm64,mode=max \
-            --push .
       - name: Publish and verify versioned multi-platform manifest
         id: manifest
         run: |
@@ -127,12 +151,12 @@ jobs:
       contents: read
     steps:
       - name: Check out the published source commit
-        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           ref: ${{ needs.publish-image.outputs.source_sha }}
       - name: Set up Node.js
-        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24.24.0'
           cache: npm
@@ -150,7 +174,7 @@ jobs:
           QUEUEBOT_EXPECTED_PRODUCT_VERSION: ${{ needs.publish-image.outputs.version }}
         run: node tests/platform/installer-native.mjs
       - name: Upload beta installer for owner QA
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: beta-windows-installer-${{ needs.publish-image.outputs.source_sha }}
           path: ${{ runner.temp }}/queuebot-beta-installer/subarushogun_twich_bot_setup.bat

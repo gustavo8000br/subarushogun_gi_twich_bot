@@ -58,8 +58,8 @@ para que PRs não exibam publicação de imagem como check ignorado e somente co
 - [x] Corrigir a semântica de tags/digests GHCR na documentação bilíngue e atualizar referências CI/CD.
 - [x] Isolar o diretório do OpenGrep para impedir que binários preexistentes pulem a verificação de assinatura; fixar instaladores de release ao digest OCI validado.
 - [x] Atualizar versão para `0.13.0` mantendo `alpha`; atualizar changelogs, roadmap, índices das stories e documentação CI/CD nos dois idiomas.
-- [ ] Executar revisão independente do `$aiox-qa` e registrar evidências/gate.
-- [ ] Confirmar checks e comportamento do ruleset no GitHub; não mesclar com checks ausentes ou falhos.
+- [ ] Executar revisão independente do `$aiox-qa` e registrar evidências/gate. *(Volta a valer: a revisão do `@qa` foi restaurada em 2026-12-24.)*
+- [x] Confirmar checks e comportamento do ruleset no GitHub; não mesclar com checks ausentes ou falhos. *(Conferido em 2026-12-24 pela API do GitHub: a `main` exige `CI quality gates / Required quality gate`.)*
 
 ## Notas técnicas
 

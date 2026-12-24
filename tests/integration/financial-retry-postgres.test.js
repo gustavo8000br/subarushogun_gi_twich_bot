@@ -2,24 +2,19 @@
 // manual retry/resolution on an ISOLATED PostgreSQL with the real migrations (never SQLite, never Prisma mocks).
 // Races use two real connections and a barrier, never a sleep. Time and jitter are injected.
 import { randomUUID } from 'node:crypto';
-import { spawnSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '@prisma/client';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import {
-  ISOLATED_POSTGRES_AFTER_ALL_TIMEOUT_MS, ISOLATED_POSTGRES_CLEANUP_CALL_TIMEOUT_MS, cleanupIsolatedPostgres,
-} from '../helpers/isolated-postgres-cleanup.mjs';
-import {
-  ISOLATED_POSTGRES_BEFORE_ALL_TIMEOUT_MS, ISOLATED_POSTGRES_IMAGE, ISOLATED_POSTGRES_LABEL, ensurePostgresImage, runDockerCommand,
-} from '../helpers/isolated-postgres-image.mjs';
+import { ISOLATED_POSTGRES_AFTER_ALL_TIMEOUT_MS } from '../helpers/isolated-postgres-cleanup.mjs';
+import { ISOLATED_POSTGRES_BEFORE_ALL_TIMEOUT_MS } from '../helpers/isolated-postgres-image.mjs';
 import { twurpleHttpError } from '../helpers/twurple-real-instances.mjs';
+import { createTestDatabase } from '../helpers/shared-postgres.mjs';
 import { createQueueRepository } from '../../apps/api/src/persistence/queue-repository.mjs';
 import { createFinancialOutboxWorker } from '../../apps/api/src/outbox/financial-worker.mjs';
 import { nominalRetryDelayMs } from '../../apps/api/src/outbox/financial-retry-policy.mjs';
 
-const root = fileURLToPath(new URL('../../', import.meta.url));
-const containerName = `queuebot-fin-retry-${process.pid}-${randomUUID().slice(0, 8)}`;
+/** @type {Awaited<ReturnType<typeof createTestDatabase>> | undefined} */
+let testDatabase;
 const RACE_ROUNDS = 50;
 const FORBIDDEN_DETAIL_KEY = /user|login|name|token|header|input|body|uid/i;
 const AUDIT_ALLOWLIST = Object.freeze({
@@ -37,12 +32,6 @@ let repository;
 let otherRepository;
 let now = new Date('2030-01-01T12:00:00.000Z');
 const clock = () => now;
-
-function docker(args) {
-  const result = spawnSync('docker', args, { cwd: root, encoding: 'utf8', timeout: 30_000 });
-  if (result.status !== 0) throw new Error(result.stderr || result.stdout || `docker ${args[0]} failed`);
-  return result.stdout.trim();
-}
 
 /** Resolves every caller at once when `parties` callers arrived (no sleep). */
 function barrier(parties) {
@@ -97,24 +86,8 @@ async function forceAuditFailure(event, run) {
 
 describe('OPS-22 FT-25 financial retry on isolated PostgreSQL', () => {
   beforeAll(async () => {
-    ensurePostgresImage();
-    docker(['run', '--detach', '--rm', '--pull', 'never', '--label', ISOLATED_POSTGRES_LABEL, '--name', containerName,
-      '--env', 'POSTGRES_USER=queuebot', '--env', 'POSTGRES_PASSWORD=isolated-test-password', '--env', 'POSTGRES_DB=queuebot',
-      '--publish', '127.0.0.1::5432', '--tmpfs', '/var/lib/postgresql:rw,noexec,nosuid,size=512m',
-      ISOLATED_POSTGRES_IMAGE]);
-    const published = docker(['port', containerName, '5432/tcp']).split(':').at(-1);
-    connectionString = `postgresql://queuebot:isolated-test-password@127.0.0.1:${published}/queuebot?schema=public`;
-    let ready = false;
-    for (let attempt = 0; attempt < 60; attempt += 1) {
-      const probe = spawnSync('docker', ['exec', containerName, 'pg_isready', '-U', 'queuebot', '-d', 'queuebot'], { cwd: root, encoding: 'utf8', timeout: 3000 });
-      if (probe.status === 0) { ready = true; break; }
-      await new Promise((resolve) => setTimeout(resolve, 1000));
-    }
-    expect(ready, 'isolated PostgreSQL did not become healthy').toBe(true);
-    const migration = spawnSync(process.execPath, ['node_modules/prisma/build/index.js', 'migrate', 'deploy'], {
-      cwd: root, encoding: 'utf8', timeout: 60_000, env: { ...process.env, DATABASE_URL: connectionString },
-    });
-    expect(migration.status, migration.stderr || migration.stdout).toBe(0);
+    testDatabase = await createTestDatabase({ label: 'fin-retry' });
+    connectionString = testDatabase.connectionString;
     prisma = new PrismaClient({ adapter: new PrismaPg({ connectionString }) });
     otherPrisma = new PrismaClient({ adapter: new PrismaPg({ connectionString }) });
     repository = createQueueRepository(prisma, { clock });
@@ -124,10 +97,7 @@ describe('OPS-22 FT-25 financial retry on isolated PostgreSQL', () => {
   afterAll(async () => {
     await otherPrisma?.$disconnect();
     await prisma?.$disconnect();
-    await cleanupIsolatedPostgres({
-      containerName,
-      runDocker: (args) => runDockerCommand(args, { timeout: ISOLATED_POSTGRES_CLEANUP_CALL_TIMEOUT_MS }),
-    });
+    testDatabase?.drop();
   }, ISOLATED_POSTGRES_AFTER_ALL_TIMEOUT_MS);
 
   beforeEach(async () => {

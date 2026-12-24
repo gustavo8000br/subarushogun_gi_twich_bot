@@ -11,17 +11,17 @@ import { fileURLToPath } from 'node:url';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '@prisma/client';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import {
-  ISOLATED_POSTGRES_AFTER_ALL_TIMEOUT_MS, ISOLATED_POSTGRES_CLEANUP_CALL_TIMEOUT_MS, cleanupIsolatedPostgres,
-} from '../helpers/isolated-postgres-cleanup.mjs';
-import {
-  ISOLATED_POSTGRES_BEFORE_ALL_TIMEOUT_MS, ISOLATED_POSTGRES_IMAGE, ISOLATED_POSTGRES_LABEL, ensurePostgresImage, runDockerCommand,
-} from '../helpers/isolated-postgres-image.mjs';
+import { ISOLATED_POSTGRES_AFTER_ALL_TIMEOUT_MS } from '../helpers/isolated-postgres-cleanup.mjs';
+import { ISOLATED_POSTGRES_BEFORE_ALL_TIMEOUT_MS } from '../helpers/isolated-postgres-image.mjs';
+import { createTestDatabase } from '../helpers/shared-postgres.mjs';
 import { createLiveSessionRepository, LIVE_SESSION_LOCK_CLASS } from '../../apps/api/src/persistence/live-session-repository.mjs';
 import { createLiveSessionService } from '../../apps/api/src/twitch/live-session-service.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
-const containerName = `queuebot-ops31-p6b-${process.pid}-${randomUUID().slice(0, 8)}`;
+/** @type {Awaited<ReturnType<typeof createTestDatabase>> | undefined} */
+let testDatabase;
+let containerName;
+let databaseName;
 const M4 = '20261119090000_live_session';
 let connectionString;
 let prisma;
@@ -29,14 +29,8 @@ let repo;
 let clockNow = new Date('2030-01-01T12:00:00.000Z');
 const logs = [];
 const at = (hhmmss) => new Date(`2030-01-01T${hhmmss}.000Z`);
-
-function docker(args) {
-  const result = spawnSync('docker', args, { cwd: root, encoding: 'utf8', timeout: 30_000 });
-  if (result.status !== 0) throw new Error(result.stderr || result.stdout || `docker ${args[0]} failed`);
-  return result.stdout.trim();
-}
 const psql = (sql) => {
-  const result = spawnSync('docker', ['exec', '-i', containerName, 'psql', '-U', 'queuebot', '-d', 'queuebot', '-v', 'ON_ERROR_STOP=1', '-At', '-1', '-f', '-'], { cwd: root, encoding: 'utf8', timeout: 60_000, input: sql });
+  const result = spawnSync('docker', ['exec', '-i', containerName, 'psql', '-U', 'queuebot', '-d', databaseName, '-v', 'ON_ERROR_STOP=1', '-At', '-1', '-f', '-'], { cwd: root, encoding: 'utf8', timeout: 60_000, input: sql });
   if (result.status !== 0) throw new Error(result.stderr || result.stdout);
   return result.stdout;
 };
@@ -68,7 +62,7 @@ async function seedOtherTables() {
   await prisma.setting.upsert({ where: { key: 'seed_setting' }, create: { key: 'seed_setting', value: { a: 1 } }, update: { value: { a: 1 } } });
 }
 
-const LOCK_CLASS_SQL = `locktype = 'advisory' AND classid = ${LIVE_SESSION_LOCK_CLASS} AND objsubid = 2`;
+const LOCK_CLASS_SQL = `locktype = 'advisory' AND classid = ${LIVE_SESSION_LOCK_CLASS} AND objsubid = 2 AND database = (SELECT oid FROM pg_database WHERE datname = current_database())`;
 const waiters = () => Number(psql(`SELECT count(*) FROM pg_locks WHERE ${LOCK_CLASS_SQL} AND NOT granted`).trim());
 async function waitForWaiters(count) {
   for (let attempt = 0; attempt < 100; attempt += 1) {
@@ -94,32 +88,16 @@ async function holdChannelLock(broadcasterId) {
 
 describe('OPS-31 P6b live session on isolated PostgreSQL', () => {
   beforeAll(async () => {
-    ensurePostgresImage();
-    docker(['run', '--detach', '--rm', '--pull', 'never', '--label', ISOLATED_POSTGRES_LABEL, '--name', containerName,
-      '--env', 'POSTGRES_USER=queuebot', '--env', 'POSTGRES_PASSWORD=isolated-test-password', '--env', 'POSTGRES_DB=queuebot',
-      '--publish', '127.0.0.1::5432', '--tmpfs', '/var/lib/postgresql:rw,noexec,nosuid,size=512m',
-      ISOLATED_POSTGRES_IMAGE]);
-    const published = docker(['port', containerName, '5432/tcp']).split(':').at(-1);
-    connectionString = `postgresql://queuebot:isolated-test-password@127.0.0.1:${published}/queuebot?schema=public`;
-    let ready = false;
-    for (let attempt = 0; attempt < 60; attempt += 1) {
-      const probe = spawnSync('docker', ['exec', containerName, 'pg_isready', '-U', 'queuebot', '-d', 'queuebot'], { cwd: root, encoding: 'utf8', timeout: 3000 });
-      if (probe.status === 0) { ready = true; break; }
-      await new Promise((resolve) => setTimeout(resolve, 1000));
-    }
-    expect(ready, 'isolated PostgreSQL did not become healthy').toBe(true);
-    const migration = prismaCli(['migrate', 'deploy']);
-    expect(migration.status, migration.stderr || migration.stdout).toBe(0);
+    testDatabase = await createTestDatabase({ label: 'ops31-p6b' });
+    ({ containerName, database: databaseName } = testDatabase);
+    connectionString = testDatabase.connectionString;
     prisma = new PrismaClient({ adapter: new PrismaPg({ connectionString }) });
     repo = createLiveSessionRepository(prisma, { clock: () => clockNow, logEvent: (event) => logs.push(event) });
   }, ISOLATED_POSTGRES_BEFORE_ALL_TIMEOUT_MS);
 
   afterAll(async () => {
     await prisma?.$disconnect();
-    await cleanupIsolatedPostgres({
-      containerName,
-      runDocker: (args) => runDockerCommand(args, { timeout: ISOLATED_POSTGRES_CLEANUP_CALL_TIMEOUT_MS }),
-    });
+    testDatabase?.drop();
   }, ISOLATED_POSTGRES_AFTER_ALL_TIMEOUT_MS);
 
   it('PG40-09 / PG40-05 M4 over a database whose other tables hold rows: nothing else is touched, the catalog has no FK, trigger, rule or view, and every CHECK refuses its invalid row', async () => {

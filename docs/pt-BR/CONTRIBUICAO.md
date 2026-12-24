@@ -40,7 +40,7 @@ Trabalhe em branch derivada de `main`, abra pull request e faça merge pelo flux
 
 ## Tratamento seguro
 
-Nunca envie `.env`, volumes Docker, dumps de banco, credenciais/tokens Twitch, códigos OAuth, senhas de banco ou payloads brutos de chat/resgate. Consulte o [guia de instalação e dados locais](INSTALACAO.md) e o [manual do usuário](MANUAL_DE_USUARIO-pt_BR.md).
+Nunca envie `.env`, volumes Docker, dumps de banco, credenciais/tokens Twitch, códigos OAuth, senhas de banco ou payloads brutos de chat/resgate. Consulte o [guia de instalação e dados locais](INSTALACAO.md) e o [manual do usuário](../MANUAL_DE_USUARIO-pt_BR.md).
 
 ## Catálogos de tradução do produto
 

@@ -2,7 +2,7 @@
 
 [Leia em português brasileiro](MANUAL_DE_USUARIO-pt_BR.md) · [Installation guide](INSTALLATION.md)
 
-This guide describes the product as it exists in the current project version. The product locale can be changed in **Settings**; available catalogs cover Brazilian Portuguese, English, and Spanish, plus complete community locales discovered at runtime. The selected locale controls product-owned panel, chat, OBS, and lifecycle copy.
+This guide describes the product as it exists in the current project version. The product locale can be changed with the **language picker in the panel's top bar**; available catalogs cover Brazilian Portuguese, English, and Spanish, plus complete community locales discovered at runtime. The selected locale controls product-owned panel, chat, OBS, and lifecycle copy.
 
 ## What the bot does
 
@@ -22,7 +22,7 @@ The streamer is identified by the Twitch account connected to this installation.
 
 ## Before first use
 
-Follow the [installation guide](INSTALLATION.md) for exact host requirements, current GHCR package access, platform-specific startup, and certificate trust. The source repository is public, but the image package has separate permissions and currently requires an authorized account plus `read:packages`; Node.js and PostgreSQL do not need to be installed on the host. Once the panel opens at `https://localhost:3000`, continue with **Connecting Twitch** below.
+Follow the [installation guide](INSTALLATION.md) for exact host requirements, current GHCR package access, platform-specific startup, and certificate trust. The source repository and the image package are public, so no registry login is normally needed; Node.js and PostgreSQL do not need to be installed on the host. Once the panel opens at `https://localhost:3000`, continue with **Connecting Twitch** below.
 
 ## Connecting Twitch
 
@@ -46,7 +46,7 @@ You can set the queue name and aliases, reward title and description, point cost
 
 - **Open:** asks Twitch to accept new redemptions. The panel shows the operation as pending until Twitch confirms it.
 - **Close:** pauses new reward redemptions. Existing viewers can still be called and served; manual additions remain possible.
-- **Archive:** hides the queue from `!filas` and pauses its reward. Existing entries stay available to the streamer in the panel and can still be served. Unarchiving leaves it closed.
+- **Archive:** hides the queue from `!queue queues` and pauses its reward. Existing entries stay available to the streamer in the panel and can still be served. Unarchiving leaves it closed.
 - **Delete:** requires confirmation. The app pauses the reward, requests cancellation for every pending redemption, waits for confirmations, and only then removes the Twitch reward. If an operation is uncertain or fails, deletion stays pending for recovery. Queue history is retained.
 
 Twitch currently permits up to 50 custom rewards for a channel; the panel warns as the channel approaches that limit. Archived rewards still count until removed from Twitch.
@@ -75,13 +75,15 @@ This format check does not prove that the game account exists or identify its se
 
 Use `!<queue> proximo [1-10]` to call one viewer or a group. If fewer people are waiting, the bot calls the available people and reports the actual count. A call message is sent to chat using the configured safe placeholders: `{user}`, `{queue}`, `{position}`, `{uid}`, and `{account}`.
 
+The default call message of a new queue is “{user}, it’s your turn! Use “!<queue> present” to confirm your presence.”, written in the panel language with the queue's own command. A queue whose call message is empty or still the old default (`{user}, sua vez!`) sends this localized message instead; the stored text is not changed, and the panel shows what chat receives. Any other text you saved is sent as written. The called person can use `!<queue> present` to confirm presence, which stops the absence timer.
+
 The absence timer starts only after Twitch confirms the first call message was sent. If delivery fails, the panel shows that the call needs attention; no absence decision is made until a call is confirmed. A retry does not silently extend an existing deadline.
 
-Use `!<queue> atender [user]` to start service. Starting service stops the absence timer. Use `!<queue> concluir [user]` when the work is finished. If a call times out before service starts, the entry becomes **No-show**; whether its points are requested back depends on the queue setting. On the panel, **postpone** on a called person's row sends them back to the waiting list (second place of their own lane) without any points action; the panel shows the new position, and **call** brings them back to the called list. People marked absent are listed in the **Absent** group, the last group of the queue (collapsed, with a counter; the 20 most recent are shown); **restore** on a row returns the person to the waiting list (second place of their own lane) and the panel shows the new position. A restore is refused, with the reason shown, when the refund or completion of their points is already recorded or when the person already has another active entry in the queue. The recent history still lists absences, read-only.
+Use `!<queue> atender [user]` to start service. Starting service stops the absence timer. Every start, from the panel or from chat, is announced once in chat (“@viewer, your service in <queue title> has started.”). A successful `atender` command gets no other reply; the bot still answers when the command cannot be carried out. Use `!<queue> concluir [user]` when the work is finished. If a call times out before service starts, the entry becomes **No-show**; whether its points are requested back depends on the queue setting. On the panel, **postpone** on a called person's row sends them back to the waiting list (second place of their own lane) without any points action; the panel shows the new position, and **call** brings them back to the called list. People marked absent are listed in the **Absent** group, the last group of the queue (collapsed, with a counter; the 20 most recent are shown); **restore** on a row returns the person to the waiting list (second place of their own lane) and the panel shows the new position. A restore is refused, with the reason shown, when the refund or completion of their points is already recorded or when the person already has another active entry in the queue. The recent history still lists absences, read-only.
 
 ## Chat notices
 
-The bot can tell viewers what happens in a queue, in the channel language: their position when they join, a refused redemption (queue closed, already in the queue, queue unavailable, invalid UID) with the note that the return of the points was requested, the end of their service, when they are marked absent, when their turn is skipped (with their new position), when an absence is undone (with their new position), and when the queue is closed, reopened or cleared. When you reorder the queue, one message lists the people whose place changed (the first five by name, then "and N more"). A postponed (skipped) or restored person comes back second in their own line: a standard entry never passes the priority line, and with priority people waiting it lands behind the first standard person. Open **Configure** on a queue to turn each group on or off: joining, service (end of service, absence, skip and restore), queue state, reordering and points. A new queue starts with joining, service and queue state on, and reordering and points off (points stay off until a later release turns them on for new queues); queues created before this feature keep every notice off until you turn them on.
+The bot can tell viewers what happens in a queue, in the channel language: their position when they join, a refused redemption (queue closed, already in the queue, queue unavailable, invalid UID) with the note that the return of the points was requested, the start and the end of their service, when they are marked absent, when their turn is skipped (with their new position), when an absence is undone (with their new position), and when the queue is closed, reopened or cleared. When you reorder the queue, one message lists the people whose place changed (the first five by name, then "and N more"). A postponed (skipped) or restored person comes back second in their own line: a standard entry never passes the priority line, and with priority people waiting it lands behind the first standard person. The service-start announcement is always sent and has no switch; it is skipped if the service already ended before it could be delivered. Open **Configure** on a queue to turn each of the other groups on or off: joining, service (end of service, absence, skip and restore), queue state, reordering and points. A new queue starts with joining, service and queue state on, and reordering and points off (points stay off until a later release turns them on for new queues); queues created before this feature keep every switchable notice off until you turn it on.
 
 Notices never delay the queue or any points operation. One shared limit keeps every message the bot sends (calls, command answers and notices) under the Twitch ceiling: the "your turn" call always goes first, and a notice that cannot be delivered after a few tries or a short wait is dropped, not repeated forever. Several people joining at once are announced in one summary message. Several reorders within a few seconds are also announced in one message.
 
@@ -104,7 +106,7 @@ Starting service alone does not consume points; completion does. An externally c
 
 ## Available chat commands
 
-The product command text is currently Portuguese. Replace `<queue>` with the queue's configured lowercase name or alias.
+Commands are written below with the Portuguese words; the English and Spanish words in [Command words by language](#command-words-by-language) work too. Replace `<queue>` with the queue's configured lowercase name or alias.
 
 ### Viewers
 
@@ -113,9 +115,10 @@ The product command text is currently Portuguese. Replace `<queue>` with the que
 | `!<queue>` or `!<queue> lista` | Roles allowed for that command | Shows up to five waiting people, how many remain, and called/in-service people. |
 | `!<queue> comandos` | Everyone | Shows commands allowed for the sender's role in that queue. |
 | `!<queue> posicao` | Roles allowed for that command | Shows the sender's own position or state. |
+| `!<queue> present` | Everyone | Confirms the sender's presence after being called. |
 | `!<queue> sair` | Roles allowed for that command | Leaves the sender's own active place. |
-| `!filas` | Roles allowed for that command | Lists visible queues, including closed queues; excludes archived/deleted queues. |
-| `!conta` | Roles allowed for that command | Shows the current account label. |
+| `!queue queues` | Roles allowed for that command | Lists visible queues, including closed queues; excludes archived/deleted queues. |
+| `!queue account` | Roles allowed for that command | Shows the current account label. |
 | `!queue comandos` | Everyone | Lists global and queue commands allowed for the sender's role. |
 
 ### Streamer and moderators
@@ -133,15 +136,45 @@ These queue-management actions are reserved to the streamer and moderators and c
 | `!<queue> abrir` / `!<queue> fechar` | Opens or pauses new reward redemptions. |
 | `!<queue> limpar` | Previews how many active people and reward cancellations would be affected. |
 | `!<queue> limpar confirmar` | Confirms that preview for the same operator and queue, within 15 seconds, if the entries have not changed. |
-| `!conta <name>` | Sets the current account label. |
-| `!conta reset` | Restores the default account label. |
+| `!queue account <name>` | Sets the current account label. |
+| `!queue account reset` | Restores the default account label. |
 | `!queue ping` | Replies `Pong 🏓`, the running version, and the most recently measured Twitch response time. Streamer/moderator only. |
 
-The streamer always has access. Product copy follows the locale selected in **Settings**. Streamer-authored queue/reward text is preserved verbatim. For supported commands, the streamer chooses an explicit list of allowed roles in **Chat commands**. Selected roles work independently; there is no automatic role inheritance. VIP access also depends on the separate VIP-management setting. Viewer commands have a five-second per-person cooldown; management commands do not. Replies are kept within Twitch's 500-character message limit. The parser accepts upper/lowercase and repeated spaces, and accepts `posicao`/`posição` and `proximo`/`próximo`.
+The streamer always has access. Product copy follows the locale selected in the top-bar language picker. Streamer-authored queue/reward text is preserved verbatim. For supported commands, the streamer chooses an explicit list of allowed roles in **Chat commands**. Selected roles work independently; there is no automatic role inheritance. VIP access also depends on the separate VIP-management setting. Viewer commands have a five-second per-person cooldown; management commands do not. Replies are kept within Twitch's 500-character message limit. The parser accepts upper/lowercase and repeated spaces, and accepts `posicao`/`posição` and `proximo`/`próximo`.
+
+## Command words by language
+
+Chat accepts the words of all three languages, even mixed (`!queue filas`, `!<queue> leave`), whatever the panel language is. Nothing is configurable and no viewer language is detected. Capitals do not matter; after the first word, accents do not either. Queue names and aliases do not change. The bot always replies in the panel language, and chat help shows only that language's words. Roles and cooldown are the same for every word. The **Chat commands** page shows the same table.
+
+| Action | Português (Brasil) | English | Español |
+| --- | --- | --- | --- |
+| General command | `fila` | `queue` | `cola` |
+| See commands | `comandos` | `commands` | `comandos` |
+| Check the bot | `ping` | `ping` | `ping` |
+| See queues | `filas` | `queues` | `colas` |
+| Current account | `conta` | `account` | `cuenta` |
+| Restore default account | `reset` | `reset` | `restablecer` |
+| See the queue | `lista` | `list` | `lista` |
+| See queue commands | `comandos` | `commands` | `comandos` |
+| See my position | `posicao` | `position` | `posicion` |
+| Leave | `sair` | `leave` | `salir` |
+| Confirm presence | `presente` | `present` | `presente` |
+| Add a person | `add` | `add` | `agregar` |
+| Remove a person | `remover` | `remove` | `quitar` |
+| Call next | `proximo` | `next` | `siguiente` |
+| Start service | `atender` | `serve` | `atender` |
+| Complete | `concluir` | `complete` | `completar` |
+| Move | `mover` | `move` | `mover` |
+| Open | `abrir` | `open` | `abrir` |
+| Close | `fechar` | `close` | `cerrar` |
+| Clear | `limpar` | `clear` | `limpiar` |
+| Confirm | `confirmar` | `confirm` | `confirmar` |
+
+With a community catalog as the panel language, its own words also work while it is the panel language; a word that collides with another command is ignored.
 
 ## Current account
 
-`!conta` shows the label, initially **Streamer**. The streamer or a moderator can set it with `!conta <name>` or restore the initial label with `!conta reset`. The name is a live display label, not a game login or credential.
+`!queue account` shows the label, initially **Streamer**. The streamer or a moderator can set it with `!queue account <name>` or restore the initial label with `!queue account reset`. The name is a live display label, not a game login or credential.
 
 With the queue's automatic account switch on call enabled, calling exactly one person switches the label to that viewer's display name. Calling a group never switches it. When the entry that owns the automatic switch ends, the label returns to the default. Finishing a different entry does not change it. A manual label lasts until reset or the next eligible one-person automatic switch, subject to the current owner entry.
 
@@ -164,7 +197,7 @@ The local panel is at `https://localhost:3000` by default. It includes:
 - **Settings** for account labels and the own refund list.
 - **Channel connection** during setup or when reconnecting is needed; otherwise, it shows the connected account and recovery actions.
 
-The OBS page creates local Browser Source widgets for one selected value or fixed text. The source **Next person waiting in a queue** shows "Next: {name}" with the display name of the first waiting person of the chosen queue (the priority lane first, then the queue order); it follows calls, skips, restores and reorders, and shows nothing (or your fallback text) when nobody is waiting. Only the display name is sent to the widget, never an account id or login. Each widget link is shown only once when created or regenerated. Keep it private; revoke or replace it if exposed. The verified OBS setup is Ubuntu 24.04 with OBS Studio 32.2.2 and CEF 127. Windows and macOS OBS certificate behavior has not been verified.
+The OBS page creates local Browser Source widgets for one selected value or fixed text. The source **Next person waiting in a queue** shows "Next: {name}" with the display name of the first waiting person of the chosen queue (the priority lane first, then the queue order); it follows calls, skips, restores and reorders, and shows nothing (or your fallback text) when nobody is waiting. Only the display name is sent to the widget, never an account id or login. When you set up the widget, the form shows the **recommended Browser Source height** (widget height plus top and bottom margins); a shorter source can cut off the bottom of the widget. Each widget link is shown only once when created or regenerated. Keep it private; revoke or replace it if exposed. The verified OBS setup is Ubuntu 24.04 with OBS Studio 32.2.2 and CEF 127. Windows and macOS OBS certificate behavior has not been verified.
 
 ## Stopping or restarting the bot
 
@@ -172,7 +205,7 @@ Stop the product from Docker Desktop or the Docker Engine controls on your compu
 
 For service status, use Docker Desktop or Docker Engine tools to inspect the product containers. To troubleshoot, inspect the bot logs in the installer-managed Compose project. Stopping or restarting containers preserves product volumes; never remove volumes when merely stopping or updating.
 
-For installation, update, or removal, use the same unified installer file for your operating system: `subarushogun_twich_bot_setup.bat` on Windows, `subarushogun_twich_bot_setup.command` on macOS, or `subarushogun_twich_bot_setup.sh` on Linux. Download the file from the [GitHub Releases page](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/releases) when the first public product release is available; its notes will summarize the matching version in the changelog for its release stage. Beta timing is not scheduled: FND-1's native Windows retest, FND-9's full acceptance, DOC-2, DOC-3, further owner-prioritized changes, and their release gates remain in the pre-release plan. Only the owner can explicitly approve beta readiness. On Linux, use the downloaded file directly as shown in the [installer guide](INSTALLERS.md). Choose **Update** or **Uninstall** from its menu, or use the documented `--silent` command-line actions for non-interactive deployment. A normal update preserves queues, history, Twitch authorization, secrets, language, and port. Before uninstalling, the installer asks whether to keep or erase the product's data. Keep-data uninstall removes the product's containers, networks, unused images, and embedded Compose file while retaining volumes/settings/CA; erase-data uninstall removes only those product resources after confirmation. Shared images remain when another container uses them. Docker, virtualization, and other shared host dependencies remain installed and must be removed manually through their vendors if desired. Do not remove Docker volumes when stopping or updating the product.
+For installation, update, or removal, use the same unified installer file for your operating system: `subarushogun_twich_bot_setup.bat` on Windows, `subarushogun_twich_bot_setup.command` on macOS, or `subarushogun_twich_bot_setup.sh` on Linux. Download the file from the [GitHub Releases page](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/releases) (the current builds are marked pre-release); its notes summarize the matching version in the changelog for its release stage. On Linux, use the downloaded file directly as shown in the [installer guide](INSTALLERS.md). Choose **Update** or **Uninstall** from its menu, or use the documented `--silent` command-line actions for non-interactive deployment. A normal update preserves queues, history, Twitch authorization, secrets, language, and port. Before uninstalling, the installer asks whether to keep or erase the product's data. Keep-data uninstall removes the product's containers, networks, unused images, and embedded Compose file while retaining volumes/settings/CA; erase-data uninstall removes only those product resources after confirmation. Shared images remain when another container uses them. Docker, virtualization, and other shared host dependencies remain installed and must be removed manually through their vendors if desired. Do not remove Docker volumes when stopping or updating the product.
 
 ## Common problems
 
@@ -208,10 +241,10 @@ There is no viewer self-enrollment command, game-account verification, payment c
 
 - The project includes automated tests and local integration evidence. A complete eligible-channel live session that creates/opens a reward, receives a viewer redemption, and confirms real cancellation/fulfillment has not been verified.
 - An authorized read-only Twitch health check was recorded, but it does not verify reward writes, chat delivery, or real points changes.
-- Invalid-UID redemptions are recorded for cancellation without creating a queue entry. The current chat handler was not found to send the specific explanatory message described in the original product requirements.
+- Invalid-UID redemptions are recorded for cancellation without creating a queue entry. The explanatory chat notice is sent when the queue's **joining** notices are on (see **Chat notices**); live delivery on Twitch has not been verified.
 - A prior Windows run reported an input-redirection warning from the now-removed startup helper. The replacement single-file installer is tested on native Windows CI; an operator run on a Windows computer is still needed to confirm the full Docker Desktop flow.
 - macOS setup and OBS certificate trust have not been tested by this project.
-- The product locale selects the global chat root: `!fila` (pt-BR), `!queue` (English), or `!cola` (Spanish). Queue slugs and aliases remain the streamer-defined identifiers.
+- The global chat roots `!fila`, `!queue`, and `!cola` work in every panel language. Queue slugs and aliases remain the streamer-defined identifiers.
 - Installer tests use an isolated fake Docker executable. They do not claim that a real data-preserving update or uninstall was performed on an operator's computer.
 
 ## How this guide was verified

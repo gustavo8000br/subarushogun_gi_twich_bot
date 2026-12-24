@@ -1,0 +1,38 @@
+storyId: OPS-14
+verdict: CONCERNS
+reviewer: Quinn (@qa)
+reviewed_revision: worktree:uncommitted-on-c1e30f2
+date: 2026-12-24
+independence: independent review; no implementation edits
+acceptance_criteria:
+  AC1: met
+  AC2: met
+  AC3: met (one outbox row in the transition; in_progress cannot be re-entered; stale rows cancelled)
+  AC4: met (chat.notice flow; only sent === true is confirmed)
+  AC5: partial (catalogs equivalent; user guides not updated)
+  AC6: met
+evidence:
+  - static review of the diff against the story, the @architect assessment and the UX plan
+  - "npx vitest run ops14-call-message-and-service-start next-call-message-guidance: 2 files / 30 tests passed"
+  - "not run: lint, typecheck, full suite, PostgreSQL integration (CI), browser, live Twitch"
+issues:
+  - severity: medium
+    category: docs
+    description: "docs/USER_GUIDE-en_US.md and docs/MANUAL_DE_USUARIO-pt_BR.md, 'Chat notices', say older queues keep every notice off; the start announcement is now always sent. The announcement, the silent `atender` success and the default call message are not documented."
+    recommendation: "@dev updates both guides in the same PR."
+  - severity: low
+    category: requirements
+    description: "Story status is still Ready and the Change Log has no Ready -> InProgress -> InReview transitions."
+    recommendation: "@dev sets InReview and logs both before @devops opens the PR."
+  - severity: low
+    category: tests
+    description: "No test covers the getPanelCatalogs wiring in server.mjs/runtime.mjs; losing it silently stores and sends the legacy phrase."
+    recommendation: "Add a runtime wiring test, or accept as a follow-up card."
+  - severity: low
+    category: code
+    description: "composeDefaultCallMessage swallows locale/catalog errors without any diagnostic."
+    recommendation: "Log a safe reason code (follow-up card)."
+residual_risks:
+  - at-least-once delivery may repeat the announcement (accepted by @architect)
+  - under chat backlog the announcement expires after 3 attempts or 5 minutes, log only (accepted)
+condition: GitHub Actions CI green on the PR

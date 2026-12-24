@@ -39,7 +39,7 @@ Details worth knowing:
 
 ## 3. Test and gates
 
-The `@dev` tests while implementing (test-first: Red, Green, Refactor). The `@qa` runs the full battery independently **once, at the end of the story or bundle**; there is no slice commit before that gate. GitHub CI only confirms what `@qa` already ran.
+The `@dev` tests while implementing (test-first: Red, Green, Refactor). GitHub Actions CI on the pull request is the validation and merge needs every check green; a pull request with code, tests or workflows also needs a `@qa` review before merge, which does not rerun CI (owner, 2026-12-24). Documentation-only pull requests need green CI only.
 
 ```sh
 npm run lint && npm run typecheck && npm test
@@ -55,17 +55,17 @@ PostgreSQL guarantees need integration tests on an isolated PostgreSQL with real
 
 ### Browser scripts (`*-browser-only`)
 
-Fourteen scripts run the panel or overlay in local Chrome (CI runs them via `npm run test:e2e:browser-only:ci`, see [CI-CD](CI-CD.md)) against the running Next preview, with every API response intercepted by fixtures. They never write to PostgreSQL, Twitch, Docker or OBS, and they are **not** native OBS/CEF, axe or assistive-technology evidence. Start `npm run dev`, then run one, for example:
+26 scripts run the panel or overlay in local Chrome (CI runs them in the non-blocking `browser-only` workflow via `npm run test:e2e:browser-only:ci`, see [CI-CD](CI-CD.md)) with every API response intercepted by fixtures. They never write to PostgreSQL, Twitch, Docker or OBS, and they are **not** native OBS/CEF, axe or assistive-technology evidence. To run one by hand, start `npm run dev`, then for example:
 
 ```sh
 APP_ORIGIN=https://localhost:3000 npm run test:e2e:overlay:browser-only
 ```
 
-Scripts (all named `test:e2e:<name>:browser-only`, except `overlay:parity-browser-only`): `overlay`, `overlay:parity`, `queue-lifecycle`, `queue-outcome`, `queue-call-resend`, `queue-settings`, `queue-reward-settings`, `manual-entry`, `manual-entry-outcomes`, `queue-reward-resolution`, `queue-creation`, `queue-creation-accepted`, `widget-link`, `panel-layout`. `CHROME_CHANNEL` selects the browser. The separate `npm run test:e2e:overlay` is the full OBS-connected scenario and may create or remove OBS sources and disposable Compose data.
+Scripts (all named `test:e2e:<name>:browser-only`, except `overlay:parity-browser-only`; the source list is `tests/e2e/browser-only-manifest.json`): `commands-policy`, `connection`, `operations-outcomes`, `overlay`, `overlay:parity`, `overview-degraded`, `panel-layout`, `queue-absent-restore`, `queue-archive-local`, `queue-call-resend`, `queue-clear`, `queue-creation-accepted`, `queue-creation`, `queue-fulfillment-feedback`, `queue-lifecycle`, `manual-entry-outcomes`, `manual-entry`, `queue-outcome`, `queue-postpone`, `queue-reward-resolution`, `queue-reward-settings`, `queue-settings`, `route-parity`, `settings-locale`, `settings-refund-list`, `widget-link`. `CHROME_CHANNEL` selects the browser. The separate `npm run test:e2e:overlay` is the full OBS-connected scenario and may create or remove OBS sources and disposable Compose data.
 
 ### Native OBS (Linux, Flatpak or not)
 
-Native OBS/CEF and live Twitch checks are run by `@qa` on the owner's test channel, following [the native OBS runbook](stories/OPS-25/obs-native-runbook.md) (scene-collection backup first; Flatpak path `~/.var/app/com.obsproject.Studio/config/obs-studio/basic/scenes/`; no stream start and no real redemption without the owner's explicit OK). Widget links are never written in docs, logs or commits.
+Native OBS/CEF and live Twitch checks are manual (CI cannot run them), done with the owner on the owner's test channel, following [the native OBS runbook](stories/OPS-25/obs-native-runbook.md) (scene-collection backup first; Flatpak path `~/.var/app/com.obsproject.Studio/config/obs-studio/basic/scenes/`; no stream start and no real redemption without the owner's explicit OK). Widget links are never written in docs, logs or commits.
 
 ## 4. What to do when you change X
 
@@ -96,7 +96,7 @@ The Dev Container (`.devcontainer/devcontainer.json`, `post-create.sh`) installs
 
 ## 7. CI and delivery
 
-`compose.yaml` is pull-only runtime configuration used by the installer. [CI](../.github/workflows/ci.yml) runs on pull requests and calls the shared quality gates; main image publication and tagged releases are separate workflows (see the [CI/CD guide](CI-CD.md)). End users install a prebuilt image with the platform installer; maintainers build locally with `npm run build`. Commits, push and PRs belong to `@devops`, after the `@qa` verdict.
+`compose.yaml` is pull-only runtime configuration used by the installer. [CI](../.github/workflows/ci.yml) runs on pull requests and calls the shared quality gates; main image publication and tagged releases are separate workflows (see the [CI/CD guide](CI-CD.md)). End users install a prebuilt image with the platform installer; maintainers build locally with `npm run build`. Commits, push and PRs belong to `@devops`; CI on the pull request is the validation.
 
 ## 8. API diagnostic log levels
 

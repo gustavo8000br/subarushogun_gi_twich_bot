@@ -3,6 +3,9 @@
 [Português brasileiro](../../pt-BR/stories/OPS-19/story.md)
 
 **Status:** In Progress (InReview pending) — implemented and tested by `@dev`; `@qa` gate PASS 9.3 on 2026-11-14; NOT Done: there is no live Twitch observation of the fulfill at service start. **Issue:** [#78](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/78), created by `$aiox-devops`.
+
+> **Checked on 2026-12-23:** card RAI-18 is In Progress; the code reached `main` with the OPS-15 work. `@qa` review was restored on 2026-12-24; no live Twitch observation was recorded.
+
 **Related:** FND-3 durable financial outbox; FND-9 local queue/reward lifecycle; OPS-15 panel parity (no OPS-15 scope expansion).
 **Data coordination:** Reuse `Redemption.expectedStatus`, the existing one-intent-per-redemption outbox, worker leases/retries, and remote reconciliation. No schema migration or active-database operation.
 

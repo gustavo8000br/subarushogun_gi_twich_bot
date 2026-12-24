@@ -5,6 +5,9 @@
 **Issue:** [#19](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/19)  
 **Complexidade:** COMPLEX (23/25)  
 **Status:** Ready for Review (regressão crítica de exclusão corrigida; aceite do proprietário pendente)
+
+> **Conferido em 2026-12-23:** o card RAI-96 está em Backlog (próximo passo registrado lá: reavaliar o escopo depois da OPS-24). Não há registro do aceite do proprietário.
+
 **Executor:** @dev  
 **Revisão de arquitetura:** @architect  
 **Revisão de dados:** @data-engineer  
@@ -80,7 +83,7 @@
 - [x] 6. Implementar controles protegidos do painel após contratos do backend (AC: 13, 14)
   - [x] Adicionar seleção de modo e estados localizados de confirmação/status após testes da API.
   - [x] Renderizar texto com segurança; validar sessão, CSRF, chave de operação e versão; fornecer erros seguros. Revisão UX independente permanece para a auditoria planejada.
-- [ ] 7. Recuperação, QA, documentação e conclusão (AC: 15–17)
+- [x] 7. Recuperação, QA, documentação e conclusão (AC: 15–17) *(2026-12-24: todas as subtarefas abaixo estão marcadas; o aceite do proprietário continua à parte.)*
   - [x] Testar recuperação após reinício/falha parcial Twitch; preservar filas/rewards existentes.
   - [x] Verificar exclusão local de fila convertida, bloqueios de cancelamento durável, recuperação em retry/reinício e liberação de chaves com cobertura PostgreSQL isolada de estados financeiros unknown/conflict, resgates concorrentes/tardios e finalização após reinício do serviço.
   - [x] Executar revisão independente @qa e gates do projeto para esta regressão. @qa: PASS 10/10; suíte completa e gates locais obrigatórios passaram. Reportar testes Twitch ao vivo separadamente.
@@ -90,7 +93,7 @@
 - [x] 8. Contrato Helix de pausa e recuperação (AC: 18)
   - [x] Testar o PATCH de pausa suportado, filas arquivadas/fechadas, retry após resposta perdida e reconciliação quando a Twitch mantém `is_in_stock=true`.
   - [x] Remover gravação/snapshot de estoque não suportados; confirmar pausa pelo provider Twurple instalado e pelos campos oficiais da Helix.
-- [ ] 9. Cancelar com segurança uma exclusão pendente de reward gerenciada (AC: 11, 12, 13, 14, 19)
+- [x] 9. Cancelar com segurança uma exclusão pendente de reward gerenciada (AC: 11, 12, 13, 14, 19) *(2026-12-24: todas as subtarefas abaixo estão marcadas; o aceite do proprietário continua à parte.)*
   - [x] Adicionar casos PostgreSQL reais (Red) para locks da outbox, operação em andamento, preservação de conflito financeiro, sucesso/ausência/divergência da verificação remota, reinício durante verificação e novo pedido de exclusão reutilizando a intenção cancelada; cobrir falha transitória de verificação no limite do domínio.
   - [x] Implementar verificação de cancelamento em duas fases: reservar a operação da outbox sob lock da fila, consultar a reward exata da Twitch fora da transação e, após observar reward compatível e pausada, cancelar atomicamente apenas a exclusão da reward e restaurar a fila fechada/arquivada.
   - [x] Adicionar ação protegida no painel, confirmação/resultados localizados seguros, tratamento dos estados da operação e atualizações bilíngues da story/changelog.

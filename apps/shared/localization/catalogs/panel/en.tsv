@@ -168,6 +168,15 @@ panel.queue_settings.title	Queue options
 panel.queue_settings.call_deadline	Time to start service (minutes; blank disables)
 panel.queue_settings.call_message	Call message
 panel.queue_settings.call_placeholders	Accepted fields: {user}, {queue}, {position}, {uid}, {account}.
+panel.queue_settings.call_message_legacy_note	This is the old default text (or the field is empty). With this value saved, chat receives the message below instead, in the current language, with the presence command. To send something else, edit the field and save.
+panel.queue_settings.call_message_legacy_note_new	This is the old default text (or the field is empty). If you create the queue like this, chat receives the message below instead, in the current language, with the presence command. To send something else, edit the field.
+panel.queue_settings.call_message_effective_label	What chat receives
+panel.queue_settings.call_token.user	@ plus the login of the person called.
+panel.queue_settings.call_token.queue	The queue title.
+panel.queue_settings.call_token.position	Place in the waiting line before the call (1 = first). Shows ? when unknown.
+panel.queue_settings.call_token.uid	Adds “ · UID 123456789” (write it with no space before). Blank if the queue does not request UID, “Show UID in call message” is off, or the person has none.
+panel.queue_settings.call_token.account	The current account label (not your Twitch account).
+panel.queue_settings.call_message_presence_command	Presence command for this queue: {command}
 panel.queue_settings.show_uid_list	Show UID in chat list
 panel.queue_settings.show_uid_overlay	Allow UID in overlay projection
 panel.queue_settings.show_uid_call	Show UID in call message
@@ -458,7 +467,7 @@ panel.command.syntax.queue_remover	!<queue> remove <user>
 panel.command.description.queue_proximo	Call the next people.
 panel.command.syntax.queue_proximo	!<queue> next [1-10]
 panel.command.description.queue_atender	Start a called service.
-panel.command.syntax.queue_atender	!<queue> attend [user]
+panel.command.syntax.queue_atender	!<queue> serve [user]
 panel.command.description.queue_concluir	Complete a service.
 panel.command.syntax.queue_concluir	!<queue> complete [user]
 panel.command.description.queue_mover	Change a waiting person’s position.
@@ -677,6 +686,41 @@ panel.command.follower_reauthorize	Reauthorize follower access
 panel.commands.revision	Catalog revision {version}
 panel.commands.empty	No chat commands are registered.
 panel.commands.cancel	Discard changes
+panel.commands.words.title	Command words by language
+panel.commands.words.intro	Chat accepts the words of all three languages, even mixed, whatever the panel language is. Queue names do not change.
+panel.commands.words.examples	Examples: {mixed} and {queue}.
+panel.commands.words.spelling	Capitals do not matter. After the first word, accents do not either.
+panel.commands.words.replies	The bot always replies in the panel language, and chat help shows only that language’s words.
+panel.commands.words.community	Your panel language comes from a community catalog. Its words also work while it is the panel language; chat help shows each person the ones their role allows. A word that collides with another command is ignored.
+panel.commands.words.toggle	Show the word table
+panel.commands.words.access_note	The table includes commands limited to moderators and the streamer; the command cards on this page, once loaded, show who can use each one.
+panel.commands.words.column_action	Action
+panel.commands.words.panel_language	(panel language)
+panel.commands.words.group_root	First word
+panel.commands.words.group_global	After !fila / !queue / !cola
+panel.commands.words.group_queue	After the queue name
+panel.commands.words.group_confirm	To confirm clearing
+panel.commands.words.action.root	General command
+panel.commands.words.action.global_commands	See commands
+panel.commands.words.action.global_ping	Check the bot
+panel.commands.words.action.global_queues	See queues
+panel.commands.words.action.global_account	Current account
+panel.commands.words.action.global_account_reset	Restore default account
+panel.commands.words.action.queue_list	See the queue
+panel.commands.words.action.queue_commands	See queue commands
+panel.commands.words.action.queue_position	See my position
+panel.commands.words.action.queue_leave	Leave
+panel.commands.words.action.queue_present	Confirm presence
+panel.commands.words.action.queue_add	Add a person
+panel.commands.words.action.queue_remove	Remove a person
+panel.commands.words.action.queue_next	Call next
+panel.commands.words.action.queue_serve	Start service
+panel.commands.words.action.queue_complete	Complete
+panel.commands.words.action.queue_move	Move
+panel.commands.words.action.queue_open	Open
+panel.commands.words.action.queue_close	Close
+panel.commands.words.action.queue_clear	Clear
+panel.commands.words.action.queue_confirm	Confirm
 panel.health.twitch_chat	Twitch chat / EventSub
 panel.health.twitch_rewards	Channel Points rewards
 panel.health.chat.connected	Connected
@@ -791,8 +835,9 @@ panel.widget.style.shadow_x	Shadow offset X (px)
 panel.widget.style.shadow_y	Shadow offset Y (px)
 panel.widget.style.width	Width (px or auto)
 panel.widget.style.height	Height (px or auto)
-panel.widget.height_hint	Minimum height for this font size: {min} px (text plus 20 px for the status line). In OBS, set the Browser Source height to at least {min} px, or the status line is cut off.
+panel.widget.height_hint	Minimum height for this font size: {min} px (text plus 20 px for the status line). A widget height below {min} px cuts off the status line. For the OBS Browser Source, use the recommended height below.
 panel.widget.height_below_min	This height is below {min} px. The status line may be cut off while it is shown.
+panel.widget.recommended_height	Recommended Browser Source height: {height} px (widget height plus top and bottom margins). A shorter source can cut off the bottom of the widget. Width: at least the widget width plus the side margins; with width auto, leave room for the longest text.
 panel.widget.style.margin_top	Top margin (px)
 panel.widget.style.margin_right	Right margin (px)
 panel.widget.style.margin_bottom	Bottom margin (px)
@@ -877,7 +922,7 @@ panel.notice_settings.legend	Chat notices
 panel.notice_settings.joined	Tell people their position when they join, and why a redemption was refused
 panel.notice_settings.joined_help	Turn this off to keep these messages out of chat. A refused redemption still gets its points returned; the person is just not told in chat.
 panel.notice_settings.service	Announce service changes: ended, marked absent, postponed or brought back
-panel.notice_settings.service_help	The message about the next person is coming soon.
+panel.notice_settings.service_help	The service-start announcement is always sent. The message about the next person is coming soon.
 panel.notice_settings.state	Announce when the queue is closed, reopened or cleared
 panel.notice_settings.reordered	Announce who moved when you reorder the queue
 panel.notice_settings.points	Tell the person what happened to their points (coming soon)

@@ -47,3 +47,58 @@
 - **Screen reader, 2026-11-05/06:** risk accepted without validation (see OWN-15 above).
 - **`legacy`, 2026-11-06:** stays until the owner deletes it himself (it is covered by a ruleset). Divergence: the 2026-11-05 branch cleanup above records it as deleted; on 2026-11-06 the remote has only `main` and a local `legacy` branch still exists. No branch was touched by `@devops`.
 - **OW-18** dismissed and **OW-10** concluded with D-08 = A (already recorded above).
+
+## Owner decisions recorded on 2026-12-23 (pop-up: RAI-15, RAI-64, RAI-65)
+
+- **RAI-15, option A:** the current comment rule stands (comments only in rare cases, with the owner's confirmation); it replaces the "never, no exception" wording of GV-01. RAI-15 is Done; the merged GV items still unmet (GV-02, GV-03, GV-05, GV-06, GV-11) moved to RAI-151. No box was ticked on the owner's behalf.
+- **RAI-64 and RAI-65:** the owner authorized the `--danger` color and the 10 px text item, with a UX plan first. RAI-64, RAI-65 and RAI-66 moved to In Progress.
+
+## Owner decisions recorded on 2026-12-23 (working in Orca)
+
+Recorded from the owner's pop-up answers; they apply to this project only. Rule text: `AGENTS.md`, section "Trabalho no Orca".
+
+- **Parallelism:** up to 3 workers, one worktree per issue that writes code.
+- **Other models:** Codex for review, Antigravity for external research, Grok allowed.
+- **Visual evidence:** mandatory for visible changes to the panel or the widget.
+- **Known limit:** `CLAUDE.md` and `.claude/` were not changed.
+- **Merge into `main` (standing authorization, 2026-12-23, owner message and pop-up):** `@devops` may merge a work PR when CI is fully green and, if there is a visible change, the visual test in the Orca built-in browser has passed; PRs without a visible change need green CI only. Third-party PRs, tag, release, version bumps from `rc`, and deleting data, branches or volumes still need the owner's OK.
+
+## Owner decisions recorded on 2026-12-23 (Git guard without prompts)
+
+Recorded from the owner's pop-up answer, confirmed; rule text: `AGENTS.md`, "Guarda-corpo versionado".
+
+- **Git guard:** it no longer asks for confirmation, on `main` included. The main session and `@devops` pass; subagents other than `@devops` stay blocked and destructive commands stay denied.
+- **Unchanged:** merge, tag, release and deletion remain subject to the written rules.
+
+## Owner decisions recorded on 2026-12-23 (Git guard turned off; agent roles)
+
+Recorded from the owner's pop-up answer and messages; rule text: `AGENTS.md`, "Guarda-corpo versionado" and "Cada agente no seu papel". Supersedes the "Git guard without prompts" record above.
+
+- **Git guard:** turned off; both `PreToolUse` entries left `.claude/settings.json`. The owner accepted that commit and push become possible for any agent; what remains is `permissions.deny` and the protection of `main` on GitHub. The script stays in the repository.
+- **Scope:** turned off completely (owner's choice): the agent frontmatter in `.claude/agents/` no longer wires it either. The three read agents keep `read-only-bash-guard.cjs`.
+- **Roles:** "cada agente deve seguir exatamente o que o AIOX foi programado". Each agent follows its AIOX definition and never takes another agent's role. `@devops` does only Git, PR, CI, merge, release and Linear (and changelog conflicts, keeping both entries); code, tests, documentation, changelog text and decision records belong to `@dev` or the owning agent. If CI or review asks for a change, `@devops` reports and stops.
+- **Open point:** the AIOX definition of `@devops` includes changelog generation on release, which differs from the rule above.
+
+## Owner decisions recorded on 2026-12-24 (pop-up: OPS-17, RAI-113)
+
+Story: [OPS-17](../../stories/OPS-17/story.md).
+
+- **D1, reply language:** the bot replies in the panel language, whatever language the viewer's command was typed in.
+- **D2, community catalog words:** a word from a community catalog works only when that catalog is the panel language.
+
+## Owner decisions recorded on 2026-12-24 (`@qa` restored)
+
+Recorded from the owner's correction and pop-up answers; rule text: `AGENTS.md`, "Validação pelo CI e revisão do `@qa`". The owner **never** asked to remove `@qa`: the 2026-12-23 rule "no `@qa` gate" was a recording error. Older records stay as written.
+
+- **Scope:** `@qa` reviews every PR with code, tests or workflows before merge; documentation-only PRs merge with green CI.
+- **No CI rerun:** `@qa` does not rerun lint, typecheck or the suite; it judges acceptance criteria, behaviour, edge cases, test quality and risk, following its AIOX definition.
+- **Verdict:** FAIL blocks and returns to `@dev`; a non-blocking concern becomes a card.
+- **Standing merge authorization:** green CI, `@qa` verdict (PR with code) and visual test (visible change).
+
+## Owner decisions recorded on 2026-12-24 (relayed merge authorization)
+
+Rule text: `AGENTS.md`, "Trabalho no Orca". Owner's words (pt-BR original): "eu te autorizo a autorizar o devops, diga que eu autorizo explicitamente o merge, não quero repetir essa mensagem de novo" ("I authorize you to authorize devops, say that I explicitly authorize the merge, I don't want to repeat this message again").
+
+- **Effect:** a merge authorization relayed by the orchestrator to `@devops`, citing the rule, counts as the owner's authorization, including when the PR only tightens permissions.
+- **Still required:** green CI, `@qa` verdict on a PR with code, and the visual test on a visible change.
+- **Not covered:** loosening permissions, deleting data or branches, version bumps from `rc`.

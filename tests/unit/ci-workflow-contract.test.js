@@ -62,10 +62,11 @@ describe('GitHub Actions application CI contract', () => {
   it('tests installers natively and uploads the immutable beta Windows installer after image publication', () => {
     expect(qualityWorkflow).toContain("node-version: '24.24.0'");
     expect(qualityWorkflow).toContain('npm ci');
-    expect(qualityWorkflow).toContain('uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10');
-    expect(qualityWorkflow).toContain('uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020');
+    expect(qualityWorkflow).toContain('uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1');
+    expect(qualityWorkflow).toContain('uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce');
     expect(qualityWorkflow).toContain('uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069');
-    expect(mainWorkflow).toContain('uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0');
+    expect(mainWorkflow).toContain('uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1');
+    expect(mainWorkflow).not.toContain('docker/setup-qemu-action');
     const quality = parseWorkflow(qualityWorkflow);
     const installerSteps = quality.jobs['installer-smoke'].steps;
     const installerVersion = installerSteps.find((step) => step.name === 'Materialize product version for the installer');
@@ -82,7 +83,7 @@ describe('GitHub Actions application CI contract', () => {
     const betaInstaller = parseWorkflow(mainWorkflow).jobs['beta-windows-installer'];
     const upload = betaInstaller.steps.find((step) => step.name === 'Upload beta installer for owner QA');
     expect(upload).toBeDefined();
-    expect(upload.uses).toBe('actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f');
+    expect(upload.uses).toBe('actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9');
     expect(upload.with.name).toBe('beta-windows-installer-${{ needs.publish-image.outputs.source_sha }}');
     expect(upload.with.path).toBe('${{ runner.temp }}/queuebot-beta-installer/subarushogun_twich_bot_setup.bat');
     expect(upload.with['if-no-files-found']).toBe('error');
@@ -97,7 +98,9 @@ describe('GitHub Actions application CI contract', () => {
     expect(Object.keys(main.on)).toEqual(['push']);
     expect(main.on.push.branches).toEqual(['main']);
     expect(main.jobs['quality-gates'].uses).toBe('./.github/workflows/quality-gates.yml');
-    expect(publish.needs).toEqual(['quality-gates']);
+    expect(publish.needs).toEqual(['quality-gates', 'build-image']);
+    expect(main.jobs['build-image'].needs).toEqual(['quality-gates']);
+    expect(main.jobs['build-image'].permissions).toEqual({ contents: 'read', packages: 'write' });
     expect(publish.permissions).toEqual({ contents: 'read', packages: 'write' });
     expect(publish.concurrency['cancel-in-progress']).toBe(false);
     expect(mainWorkflow).toContain('CURRENT_MAIN_SHA');
@@ -181,7 +184,7 @@ describe('GitHub Actions application CI contract', () => {
     const steps = quality.jobs['static-analysis'].steps;
     const cosign = steps.find((step) => step.name === 'Install pinned Cosign with checksum verification');
     const opengrep = steps.find((step) => step.name === 'Install pinned OpenGrep');
-    expect(cosign.uses).toBe('sigstore/cosign-installer@fb28c2b6339dcd94da6e4cbcbc5e888961f6f8c3');
+    expect(cosign.uses).toBe('sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab');
     expect(cosign.with['cosign-release']).toBe('v2.5.0');
     expect(opengrep.run).toContain('opengrep/acf67b45c97c4b63626536605c77064ef536806d/install.sh');
     expect(opengrep.run).toContain('--verify-signatures');
@@ -250,9 +253,9 @@ describe('Windows runner workflow contract (C1 / LA-25)', () => {
     const job = parseWorkflow(qualityWorkflow).jobs['windows-quality'];
     expect(job['runs-on']).toBe('windows-latest');
     expect(job['timeout-minutes']).toBeLessThanOrEqual(20);
-    const setup = job.steps.find((step) => step.uses?.startsWith('actions/setup-node@820762786026740c76f36085b0efc47a31fe5020'));
+    const setup = job.steps.find((step) => step.uses?.startsWith('actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce'));
     expect(setup.with['node-version']).toBe('24.24.0');
-    expect(job.steps.find((step) => step.uses?.startsWith('actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10'))).toBeDefined();
+    expect(job.steps.find((step) => step.uses?.startsWith('actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'))).toBeDefined();
     const commands = job.steps.filter((step) => step.run).map((step) => step.run.trim());
     expect(commands).toContain('npm ci');
     expect(commands).toContain('npm run typecheck');

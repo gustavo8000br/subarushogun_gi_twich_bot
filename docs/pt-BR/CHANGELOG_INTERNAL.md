@@ -2,13 +2,145 @@
 
 [English](../../CHANGELOG_INTERNAL.md)
 
+## Comandos de chat multilíngues (OPS-17, RAI-113, RAI-153) — 2026-12-24
+
+- **2026-12-24 — produto:** O chat aceita as palavras de pt-BR, en e es em qualquer idioma do painel, a partir de uma lista fechada única usada pelo parser, pela ajuda no chat e por uma nova tabela na página Comandos; as respostas seguem no idioma do painel. Palavras de catálogo da comunidade valem só enquanto ele for o idioma do painel (as que colidem são ignoradas), e os subcomandos de fila dele passam a funcionar. Corrigidas a sintaxe exibida da restauração de conta em `es` (`restablecer`) e a de `serve` em `en`. Com a união, `reset` e `restablecer` não podem mais ser gravados como nome de conta. Sem mudança de schema ou API. Twitch real não verificada. [RAI-113] [RAI-153]
+
+## Regras deny de Git destrutivo em qualquer posição — 2026-12-24
+
+- **2026-12-24 — governança (proprietário):** o `permissions.deny` agora também barra força, mirror e `--no-verify` depois de outros argumentos (`git push origin x --force` passava), além de push com `+ref` e mais formas de `reset --hard`/`clean -f`; nenhuma regra foi removida. Não coberto: `git -C`/`-c` antes do subcomando, flags entre aspas ou abreviadas, alias e scripts ([limites](../../.claude/hooks/README.md)).
+
+## Endurecimento da captura de falhas browser-only (RAI-154) — 2026-12-24
+
+- **2026-12-24 — CI:** Um screenshot de falha só é publicado quando o conteúdo renderizado da página (inclusive texto partido e shadow DOM) está limpo, em vez de ser redigido na página; a captura tem tempo limite, um script travado é encerrado após 5 minutos e a captura ganhou testes de comportamento. [RAI-154]
+
+## Veredito da sonda do `ping` com amostras falhas (RAI-156) — 2026-12-24
+
+- **2026-12-24 — correção:** A sonda do `!fila ping` deixou de contar amostras falhas como cobertura da janela: sem medição dos dois lados da janela, informa `inconclusive` em vez de `mismatch`. [RAI-156]
+
+## Mensagem de chamada localizada e anúncio de início do atendimento (OPS-14, RAI-112) — 2026-12-24
+
+- **2026-12-24 — produto:** Filas criadas sem mensagem de chamada passam a gravar o padrão localizado com o comando de presença da fila; texto vazio ou o padrão antigo (`{user}, sua vez!`) é traduzido no envio, sem gravar no banco. Iniciar um atendimento (painel/API ou chat) enfileira um único `chat.notice` `service_started` durável na transação da transição, sem chave por fila e cancelado se a entrada já saiu do atendimento; `atender` não responde mais no sucesso. Os dois formulários de fila explicam os cinco campos. Sem mudança de schema. Entrega real na Twitch não verificada. [RAI-112]
+
+## Ator na auditoria da chamada em lote (RAI-144) — 2026-12-24
+
+- **2026-12-24 — correção:** A auditoria `entry.transitioned` gravada por `callNext` agora guarda o `actorId` do operador (painel e chat), com teste de integração em PostgreSQL. [RAI-144]
+
+## Revisão do `@qa` restaurada — 2026-12-24
+
+- **2026-12-24 — governança (proprietário):** A regra "sem gate do `@qa`" de 2026-12-23 foi um erro de registro. O `@qa` revisa todo PR com código, testes ou workflows antes do merge, sem repetir o CI; FAIL bloqueia; ressalvas não bloqueantes viram cards; a autorização permanente de merge passa a exigir também o veredito. PR só de documentação precisa apenas do CI verde.
+
+## Artefatos das falhas browser-only (RAI-51) — 2026-12-24
+
+- **2026-12-24 — CI:** Um job browser-only com falha agora publica logs e screenshots redigidos (retenção de 3 dias), sem links de capacidade nem segredos (OPS-30, AC 4).
+
+## Provas por mutação da OPS-22 refeitas (RAI-61) — 2026-12-24
+
+- **2026-12-24 — testes:** Refeitas as mutações M2, M3, M5, M7, M8, M11, M15, M16 e M19 do plano da OPS-22 (14 variantes); acrescentado o único teste que faltava (merge do payload no retry de recompensa). Sem mudança no produto. [RAI-61]
+
+## Manutenção da suíte de testes (RAI-103) — 2026-12-24
+
+- **2026-12-24 — testes:** `queue-repository-chat.test.js` (Prisma com mock) movido de `tests/integration` para `tests/unit`; `fnd7-documentation-contract` deixou de fixar a frase sobre a aceitação pendente em Mac físico, então esse status pode ser atualizado, e continua verificando os comandos de confiança do certificado. Sem mudança no produto.
+
+## Auditoria documental, terceira rodada (RAI-111) — 2026-12-24
+
+- **2026-12-24 — docs:** Conciliadas as caixas de stories com evidência, corrigidos status antigos (OPS-15, OPS-18, DOC-3), registrada a entrega de OPS-20/21/27, corrigidos links internos e criado o [relatório de auditoria](audits/documentation-consistency.md) bilíngue. A auditoria continua parcial.
+
+## Sonda ao vivo do `ping` (RAI-131, TS-24) — 2026-12-24
+
+- **2026-12-24 — testes:** Adicionada uma sonda somente leitura que amostra o `twitch_api_ping_ms` do `/health` e o compara com o número respondido ao `!fila ping` dentro da janela de 30 s ([uso](process/ping-probe.md)); a execução ao vivo continua pendente. [RAI-131]
+
+## Guarda-corpo de Git desligado — 2026-12-24
+
+- **2026-12-24 — governança (proprietário):** O guarda-corpo de Git está desligado por completo: nem as configurações do projeto nem os agentes o ligam, e os agentes de leitura mantêm o guarda somente leitura; a divisão de papéis segue como regra escrita e cada agente fica no seu papel AIOX.
+
+## Guarda-corpo de Git sem confirmações — 2026-12-24
+
+- **2026-12-24 — governança (proprietário):** O guarda-corpo de Git não pede mais confirmação; comandos destrutivos e subagentes que não são o @devops seguem bloqueados.
+
+## Política de estabilidade dos scripts browser-only (RAI-51) — 2026-12-24
+
+- **2026-12-24 — testes:** Os scripts browser-only ganharam política de estabilidade: `--repeat N` registra todas as execuções e qualquer falha reprova (sem retry); corrigida uma falha intermitente na verificação route-parity.
+
+## Núcleo da verificação de vazamento (RAI-46) — 2026-12-23
+
+- **2026-12-23 — funcionalidade:** Adicionado o núcleo puro da verificação de vazamento (links de sessão, trailer de commit e textos com formato de credencial), com lista de exceções justificada; nenhum hook ou CI o executa ainda.
+
+## Termo recompensa no painel em pt-BR (RAI-67) — 2026-12-23
+
+- **2026-12-23 — correção:** Painel em pt-BR: os textos que ainda diziam "reward" agora dizem "recompensa" (card da fila, edição da recompensa, nova fila e confirmação de nova tentativa de pausa). [RAI-67]
+
+## Modelos Claude mais recentes e reverificação trimestral — 2026-12-23
+
+- **2026-12-23 — governança (proprietário):** o Sonnet 5.6 é o padrão e o Opus 5.6 fica para trabalho muito complexo; o Fable segue proibido em qualquer versão; os modelos mais novos são reverificados no máximo a cada 3 meses (próxima: 2027-03-23). As janelas documentadas de 1M entram no `core-config.yaml`.
+
+## Build nativo da imagem ARM64 (RAI-150) — 2026-12-23
+
+- **2026-12-23 — ci:** o `main-cd.yml` compila cada arquitetura em um runner nativo próprio, sem QEMU, depois que a publicação da main estourou o limite de 35 min. A causa QEMU não está provada; só um merge valida a publicação.
+
+## Foco na lista de reembolso e CI instável (RAI-150) — 2026-12-23
+
+- **2026-12-23 — correção:** Corrigido: ao remover uma pessoa da lista própria de reembolso, o foco do teclado vai imediatamente para a próxima linha ou o título. CI: testes de navegador se recuperam de mudanças de rede no runner.
+
+## Acessibilidade do seletor de idioma do painel — 2026-12-23
+
+- **2026-12-23 — correção (RAI-64, RAI-65, RAI-66):** `--danger` passou a existir, então o aviso de erro de idioma recebe a cor de erro do painel; rótulo, lista e avisos do seletor declaram um único tamanho de 12px; durante o salvamento do idioma a lista usa `aria-disabled` no lugar de `disabled`, mantém o foco do teclado e ignora uma segunda escolha. Plano: `docs/pt-BR/stories/OPS-15/ux-plan-language-picker.md`.
+
+## Tamanho recomendado da fonte Navegador (RAI-70) — 2026-12-23
+
+- **2026-12-23 — funcionalidade e correção (FT-61):** o formulário do widget e o runbook do OBS informam a altura recomendada da fonte Navegador (chave nova `panel.widget.recommended_height`; `height_hint` corrigido); um widget revogado com altura fixa deixa de esconder o status numa fonte baixa. Não validado: OBS/CEF, pixels, leitor de tela, espanhol nativo. Em aberto: o status de atraso ainda pode sumir quando a altura fixa passa a da fonte. Não lançado: entra no changelog público do estágio na próxima versão.
+
+## Um PostgreSQL descartável por execução de testes — 2026-12-23
+
+- **2026-12-23 — testes (RAI-110, TS-07):** o Vitest sobe um único PostgreSQL descartável por execução e dá a cada arquivo de teste o próprio banco, clonado de um modelo construído com as migrations reais; arquivos que reiniciam o servidor mantêm container próprio. Os containers caem de 22 para 3 e a suíte fica cerca de 10% mais rápida na máquina medida. Sem mudança no produto. Registro: [docs/pt-BR/process/ts-07-shared-postgres.md](process/ts-07-shared-postgres.md).
+
+## Testes de status histórico da FND-7 removidos — 2026-12-23
+
+- **2026-12-23 — manutenção de testes (proprietário):** removidos 3 testes de `fnd7-documentation-contract` que fixavam texto de status de stories encerradas (nota de QA e notas de aceitação da FND-7, status da FND-6 no roadmap). Os 3 testes da documentação atual para a pessoa usuária ficam sem alteração. Sem mudança no produto.
+
+## deepmerge-ts corrigido no Prisma Config — 2026-12-23
+
+- **2026-12-23 — segurança:** o override npm com escopo passa o `deepmerge-ts` sob `@prisma/config` de 8.0.2 para 8.0.3 (advisory de estouro de pilha, não reportado pelo `npm audit`); o Prisma continua em 6.19.3. Sem mudança de código ou de dados.
+
+## effect corrigido no Prisma Config — 2026-12-23
+
+- **2026-12-23 — segurança:** um override npm restrito leva o `effect` de `@prisma/config` de 3.21.0 para 3.22.6 (GHSA-7589-6fvf-x4pw); CLI, client e adapter PostgreSQL do Prisma continuam em 6.19.3. O `npm audit` cai de 3 altas para 0. Sem mudança de código nem de dados; remover o override quando o Prisma trouxer um `effect` corrigido.
+
+## PostgreSQL 18.7 — 2026-12-23
+
+- **2026-12-23 — segurança:** o pin da imagem do PostgreSQL passa de `18.6-bookworm` para `18.7-bookworm` (várias CVEs e correções de corrupção de índice). Não é preciso dump/restore; as notas da versão dizem quais índices podem precisar de `REINDEX`: https://www.postgresql.org/docs/release/18.7/
+
+## Guarda do Linear: API HTTP e MCP — 2026-12-23
+
+- **2026-12-23 — governança (proprietário):** o `git-authority-guard.cjs` passa a cobrir também as ferramentas MCP do Linear e as chamadas HTTP a `linear.app`, com as mesmas classes de autoria; o `.claude/settings.json` liga o hook nos nomes de ferramenta MCP do Linear. Os limites estão em `.claude/hooks/README.md`. Sem mudança no produto.
+
+## Dependências do framework corrigidas — 2026-12-23
+
+- **2026-12-23 — segurança (customização do projeto no `.aiox-core`):** `tar` 8.1.12, `glob` 15.0.10, `semver` 7.8.6, `highlight.js` 11.13.0 e correções no lockfile; o `npm audit` vai de 6 para 0. `tar` 8 e `glob` 15 exigem um Node mais novo que o declarado em `engines` pelo framework (o projeto fixa 24.24.0). Um update do framework pode sobrescrever esses manifests: confira e reaplique.
+
+## Validação passa para o CI — 2026-12-23
+
+- **2026-12-23 — decisão do proprietário:** o `@qa` não valida mais código; o CI do GitHub Actions no pull request é a validação. Removidas as regras de gate, veredito, nota mínima 9,0, fila de gates e "commit só depois do QA" de `AGENTS.md`, `CLAUDE.md`, agentes, skills e regras do projeto, da mensagem do guarda-corpo de Git e dos documentos ativos (en e pt-BR). Commit, push e PR continuam do `@devops`; o merge continua exigindo o proprietário. Arquivos do framework (`.aiox-core/**` e espelhos gerados para IDEs) e registros históricos não mudaram.
+
+## Dependências do health dashboard corrigidas — 2026-12-23
+
+- **2026-12-23 — segurança (customização do projeto no `.aiox-core`):** `react-router-dom` de 6.30.3 para 7.18.8, além de patches e correções no lockfile do health dashboard; o `npm audit` vai de 15 para 0. Um update do framework pode sobrescrever esses manifests: confira e reaplique.
+
 ## Referências nos changelogs e guarda do Linear — 2026-12-23
 
 - **2026-12-23 — governança (proprietário):** changelogs públicos não citam issue nem PR (regra e teste de contrato; o único ID interno de defeito na entrada `v0.3.0-beta` foi reescrito). O `git-authority-guard.cjs` passa a cobrir as escritas por `orca linear` com as classes de autoria do Git. Sem mudança no produto.
 
+## Piso do mcp no mcp-builder — 2026-12-23
+
+- **2026-12-23 — segurança:** os requisitos do `mcp-builder` passam de `mcp>=1.1.0` para `mcp>=1.28.1,<2`; o piso antigo aceitava versões com advisories conhecidos e a linha 2.x quebra os imports do script.
+
 ## Bump de segurança do Node.js 24.24.0 — 2026-12-23
 
 - **2026-12-23 — Pin do Node 24.22.3 -> 24.24.0 (versão de segurança, mesma linha 24):** o Node 24.24.0 (2026-12-09) é uma versão de segurança com 16 CVEs (4 altos: tempo de vida do FileHandle em http2, autorização na renegociação TLS, identidade IPv6 entre colchetes em TLS e leitura de chave pública PEM; 11 médios; 1 baixo); inclui também as mudanças do 24.23.0 e traz o npm 11.21.3. O pin mudou em todos os lugares verificados por `tests/unit/node-pin-consistency.test.js`, além do script e do kit de validação no Windows e da documentação (en e pt-BR). Quem desenvolve localmente precisa rodar `nvm install 24.24.0` (o `npm run dev` recusa outro Node). Sem mudança de dados nem migração; o rollback é um revert simples. Evidência de Windows/macOS vem só do CI.
+
+## GitHub Actions atualizadas — 2026-12-23
+
+- **2026-12-23 — CI:** `actions/checkout` 7.0.1, `actions/setup-node` 7.2.0, `actions/upload-artifact` 7.0.2 e `sigstore/cosign-installer` 4.1.4, todas fixadas por commit; o CLI do Cosign continua em v2.5.0. Os passos de CD e release só rodam depois do merge.
 
 ## Acompanhamento passa para o Linear — 2026-12-23
 
@@ -17,6 +149,11 @@
 ## Bump de segurança do Node.js 24.22.3 — 2026-11-19
 
 - **2026-11-19 — Pin do Node 24.20.0 -> 24.22.3 (patch de segurança, mesma linha 24):** Node 24.22.1 e 24.22.3 são versões de segurança (16 CVEs, 7 altos; uma, CVE-2026-123864, pode se aplicar pelo servidor `node:https` do frontend Next.js, só em 127.0.0.1). O pin mudou em `engines.node` do `package.json`/`package-lock.json`, `.nvmrc`, nos dois estágios do `Dockerfile` (`node:24.22.3-alpine3.24`), no Dev Container, no `dev-preflight`, nos workflows de CI/CD e no modelo do instalador de teste do proprietário, no script e no kit de validação do Windows e nos docs (en e pt-BR). Quem desenvolve localmente precisa rodar `nvm install 24.22.3` (o `npm run dev` recusa outro Node). O novo `tests/unit/node-pin-consistency.test.js` lê `engines.node` e confere todos os outros lugares, então o próximo bump é uma substituição mecânica só. Sem mudança de dados nem migration; a reversão é reverter o PR. A evidência de Windows/macOS vem apenas do CI.
+
+## Fatias da OPS-31, ferramenta de cota e fluxo de pesquisa (registrado em 2026-12-23) — 2026-11-05 a 2026-11-19
+
+- **Produto, ainda não lançado:** correções de dinheiro da OPS-31 (P0), portão financeiro único (P1), avisos de chat e limitador único (P2), adiar/restaurar com `expectedVersion` (P3), fonte de widget "próxima pessoa em espera" (P4), modelo de acerto, grupos de devolução, lista própria e armazenamento da política por fila (P5/P5b), consulta de pertencimento a grupo (P6), endurecimento do cookie de sessão e da consulta de grupo (X1), textos de acerto e acessibilidade (X2), acompanhamento da sessão de live (P6b), botão adiar e grupo Ausentes com restaurar (K72) e validação da mensagem e do prazo de chamada na criação de fila (FT-02). PRs 129 a 158.
+- **Ferramentas e governança:** governança multimodelo e endurecimento de release, ferramenta portátil de cota do Claude Code, fluxo de pesquisa datado com workflow semanal de validade, bump para Node 24.22.3, correções de audit de dependências e caminhos portáveis nos testes unitários no Windows.
 
 ## Correção da release: identidade da tag — 2026-11-05
 

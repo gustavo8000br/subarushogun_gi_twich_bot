@@ -9,7 +9,7 @@ afterEach(cleanup);
 beforeAll(installDialogStub);
 
 const t = (key, options) => {
-  const min = options?.values?.min;
+  const min = options?.values?.min ?? options?.values?.height;
   return min === undefined ? key : `${key}|${min}`;
 };
 
@@ -29,10 +29,31 @@ const warning = () => screen.queryByText(/^panel\.widget\.height_below_min/);
 describe('widget form height hint (AC-12.2)', () => {
   it('links the Height field to a hint that follows the font size', async () => {
     const { height, font } = await openEditor();
-    const hint = document.getElementById(height.getAttribute('aria-describedby'));
+    const hint = document.getElementById(height.getAttribute('aria-describedby').split(' ')[0]);
     expect(hint.textContent).toBe('panel.widget.height_hint|65');
     fireEvent.change(font, { target: { name: 'fontSize', value: '24' } });
     expect(hint.textContent).toBe('panel.widget.height_hint|54');
+  });
+
+  it('also states the recommended height: the widget height plus the top and bottom margins', async () => {
+    const { height, font } = await openEditor();
+    const [, id] = height.getAttribute('aria-describedby').split(' ');
+    const recommended = document.getElementById(id);
+    const margin = (name, value) => fireEvent.change(document.querySelector(`input[name="${name}"]`), { target: { name, value } });
+    expect(recommended.textContent).toBe('panel.widget.recommended_height|116'); // new widgets start at height 100
+    fireEvent.change(height, { target: { name: 'height', value: 'auto' } });
+    expect(recommended.textContent).toBe('panel.widget.recommended_height|81');
+    fireEvent.change(font, { target: { name: 'fontSize', value: '24' } });
+    expect(recommended.textContent).toBe('panel.widget.recommended_height|70');
+    fireEvent.change(height, { target: { name: 'height', value: '100' } });
+    expect(recommended.textContent).toBe('panel.widget.recommended_height|116');
+    margin('marginTop', '0');
+    margin('marginBottom', '20');
+    expect(recommended.textContent).toBe('panel.widget.recommended_height|120');
+    fireEvent.change(height, { target: { name: 'height', value: '10' } });
+    expect(recommended.textContent).toBe('panel.widget.recommended_height|74');
+    margin('marginBottom', '');
+    expect(recommended.textContent).toBe('panel.widget.recommended_height|54');
   });
 
   it('warns only for a numeric height below the minimum, and never blocks saving', async () => {
