@@ -1,5 +1,7 @@
 # Improvement and hardening survey — 2026-11-04
 
+> **Historical record (marked 2026-12-23).** Snapshot of its date; file paths, branches, issue numbers and gates it cites may no longer apply. For current state see the Linear cards and [current-state](../current-state.md).
+
 [Português brasileiro](../pt-BR/process/improvement-ideas-2026-11-04.md)
 
 Source: owner request on 2026-11-04 ("bring 10 things that can receive an improvement or hardening, scored 0 to 10, I want it to reach 9.5"). The "today" scores are **Orion's estimates** based on concrete findings (`@qa` gates, CI, opinions); they are not measurements. This file is the INPUT of the `@sm`, who turns it into stories and actions; the `@devops` registers cards and issues (with the `## Decisões do dono` and `## Gates` sections of `docs/process/issue-body-template.md`).

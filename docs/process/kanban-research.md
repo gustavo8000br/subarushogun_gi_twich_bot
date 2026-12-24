@@ -1,5 +1,7 @@
 # Kanban for implementation tracking — research note
 
+> **Historical record (marked 2026-12-23).** Snapshot of its date; file paths, branches, issue numbers and gates it cites may no longer apply. For current state see the Linear cards and [current-state](../current-state.md).
+
 [Português brasileiro](../pt-BR/process/kanban-research.md)
 
 - Author: `@analyst` (Atlas). Date: 2026-10-24. Requested by the owner through `@aiox-master`.

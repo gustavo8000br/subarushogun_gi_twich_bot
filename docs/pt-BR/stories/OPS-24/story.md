@@ -3,6 +3,9 @@
 [English](../../../stories/OPS-24/story.md)
 
 **Status:** Ready (Pronta; GO do `@po` em 2026-10-27, ver [po-validation.md](po-validation.md)). Implementação somente após GO do `@po`, os gates de planejamento abaixo, issue criada pelo `@devops` e as regras de sequência em "Dependências". **Issue:** #91 (criada pelo `@devops`; sem comentários em issues).
+
+> **Conferido em 2026-12-23:** o card RAI-116 está Todo; o backend continua em `.mjs` e o lint continua no ESLint.
+
 **Origem:** decisões do proprietário de 2026-10-27 (abaixo); nota de pesquisa do `@analyst` [typescript-migration-research.md](../OPS-15/typescript-migration-research.md) (fatias TS-0..TS-5, riscos, Q7 com os locais da regra, Q8 Biome); estudo do `@architect` [backend-migration-study.md](../../process/backend-migration-study.md) (plano de endurecimento H-01..H-09, "não reescrever em outra linguagem").
 **Relacionadas:** OPS-15 (o cutover não pode congelar); OPS-22 (recuperação financeira — vem primeiro, é dona do bug que motivou a tipagem); OPS-23 (SSE — espera apenas a TS-0 e a TS-2, ver "Dependências"); OPS-21 (contrato da API do painel — divide `http/*` e `queue-repository`); FT-01 e FT-28 (conjunto de escrita do frontend tocado pelo commit de formatação do Biome).
 **Item registrado (proprietário, 2026-10-30):** o item **TS-16** do inventário faz parte desta story: tipar o JSX do painel Next (`apps/frontend/**/*.jsx`) e devolvê-lo ao `typecheck:web` (59 erros em 14 arquivos, listados em [frontend-jsx-typecheck-backlog.md](frontend-jsx-typecheck-backlog.md)). O frontend é tipado por JSDoc e continua `.jsx`, então a exclusão "frontend em TypeScript" abaixo não muda. Depende da FT-30 (ferramentas) e da FT-42 (a onda 4 reaponta o job `web`); o `@architect` ordena. Nenhum CA é acrescentado aqui; o arquivo de backlog é a lista inicial. Ver [backlog-inventory](../../process/backlog-inventory.md).

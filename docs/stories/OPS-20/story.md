@@ -3,6 +3,9 @@
 [Português brasileiro](../../pt-BR/stories/OPS-20/story.md)
 
 **Status:** Draft refined — planning in progress; implementation still waits for the OPS-15 migration to finish and for @dev implementation with UX ≥ 9.0 before any panel/copy change. **Issue:** [#76](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/76), created by `$aiox-devops`.
+
+> **Checked on 2026-12-23:** card RAI-106 is in Backlog. OPS-31 slices merged an own refund list and Twitch group lookup; how they cover this story's criteria was not reconciled.
+
 **Source:** Owner interview with a streamer who will use the bot, 2026-10-21. Asked “Do you give the points back when a redemption ends?”, the streamer answered that points are returned **only to subscribers**, because subscribers already support the channel.
 **Related:** FND-3 durable financial outbox; FND-9 queue/reward lifecycle; OPS-15 queue settings parity (`refundIfRemovedWhileCalled`, `refundOnNoShow`, `refundIfViewerLeavesCalled`). Research: [research.md](research.md).
 **Coordination required:** `$aiox-data-engineer` (migration, snapshot and rollback plan), `$aiox-ux-design-expert` (score ≥ 9.0/10 before any panel/copy change), `$aiox-architect` (domain boundary), independent `$aiox-qa`.

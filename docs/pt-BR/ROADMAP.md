@@ -2,9 +2,9 @@
 
 [Read in English](../ROADMAP.md) · [Voltar ao README](../../README.pt-BR.md)
 
-> **Atual (2026-11-05):** a versão `0.3.0-beta` entrega o cutover do painel Next.js, a recuperação financeira e o `ping` real; a tabela abaixo é o retrato de 2026-10-21. Para o quadro atualizado e o escopo da 0.4.0-beta veja o [roteiro do projeto](project-completion-roadmap.md) e o [índice de stories](stories.md).
+> **Atual (2026-12-23):** a `v0.3.0-0d0b595-beta` foi publicada como pre-release em 2026-11-06 (cutover do painel Next.js, recuperação financeira, `ping` real). Mesclados na `main` depois disso e ainda não lançados: avisos de chat da OPS-31, adiar/restaurar e o grupo Ausentes, o widget "próxima pessoa em espera", o armazenamento da lista própria de devolução e o acompanhamento da sessão de live; correções do seletor de idioma do painel; altura recomendada da fonte Navegador. O estado dos cards fica no Linear (time `RAI`, [linear-tracking](process/linear-tracking.md)); a tabela abaixo é o retrato de 2026-10-21. Veja o [roteiro do projeto](project-completion-roadmap.md) e o [índice de stories](stories.md).
 
-Estado conferido com os arquivos das stories em 2026-10-21. O estágio do produto é `beta` (`.release-stage`); nenhuma release pública foi publicada ainda. Issues abertas indicam planejamento/aceite pendente, não promessa de prazo de lançamento. A ordem de dependências do trabalho restante fica no [roteiro de conclusão do projeto](project-completion-roadmap.md); esta tabela apenas resume o estado registrado de cada story.
+Estado conferido com os arquivos das stories em 2026-10-21. O estágio do produto é `beta` (`.release-stage`); naquela data não havia release pública. Itens abertos indicam planejamento/aceite pendente, não promessa de prazo de lançamento. A ordem de dependências do trabalho restante fica no [roteiro de conclusão do projeto](project-completion-roadmap.md); esta tabela apenas resume o estado registrado de cada story.
 
 | Story | Estado |
 | --- | --- |

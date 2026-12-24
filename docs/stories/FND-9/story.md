@@ -5,6 +5,9 @@
 **Issue:** [#19](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/19)  
 **Complexity:** COMPLEX (23/25)  
 **Status:** Ready for Review (critical deletion regression fixed; owner acceptance pending)
+
+> **Checked on 2026-12-23:** card RAI-96 is in Backlog (next step recorded there: reassess the scope after OPS-24). Owner acceptance has no record.
+
 **Executor:** @dev  
 **Architecture review:** @architect  
 **Database review:** @data-engineer  

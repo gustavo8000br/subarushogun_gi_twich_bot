@@ -6,6 +6,14 @@
 
 - **2026-12-23 — correção:** Painel em pt-BR: os textos que ainda diziam "reward" agora dizem "recompensa" (card da fila, edição da recompensa, nova fila e confirmação de nova tentativa de pausa). [RAI-67]
 
+## Modelos Claude mais recentes e reverificação trimestral — 2026-12-23
+
+- **2026-12-23 — governança (proprietário):** o Sonnet 5.6 é o padrão e o Opus 5.6 fica para trabalho muito complexo; o Fable segue proibido em qualquer versão; os modelos mais novos são reverificados no máximo a cada 3 meses (próxima: 2027-03-23). As janelas documentadas de 1M entram no `core-config.yaml`.
+
+## Build nativo da imagem ARM64 (RAI-150) — 2026-12-23
+
+- **2026-12-23 — ci:** o `main-cd.yml` compila cada arquitetura em um runner nativo próprio, sem QEMU, depois que a publicação da main estourou o limite de 35 min. A causa QEMU não está provada; só um merge valida a publicação.
+
 ## Foco na lista de reembolso e CI instável (RAI-150) — 2026-12-23
 
 - **2026-12-23 — correção:** Corrigido: ao remover uma pessoa da lista própria de reembolso, o foco do teclado vai imediatamente para a próxima linha ou o título. CI: testes de navegador se recuperam de mudanças de rede no runner.
@@ -77,6 +85,11 @@
 ## Bump de segurança do Node.js 24.22.3 — 2026-11-19
 
 - **2026-11-19 — Pin do Node 24.20.0 -> 24.22.3 (patch de segurança, mesma linha 24):** Node 24.22.1 e 24.22.3 são versões de segurança (16 CVEs, 7 altos; uma, CVE-2026-123864, pode se aplicar pelo servidor `node:https` do frontend Next.js, só em 127.0.0.1). O pin mudou em `engines.node` do `package.json`/`package-lock.json`, `.nvmrc`, nos dois estágios do `Dockerfile` (`node:24.22.3-alpine3.24`), no Dev Container, no `dev-preflight`, nos workflows de CI/CD e no modelo do instalador de teste do proprietário, no script e no kit de validação do Windows e nos docs (en e pt-BR). Quem desenvolve localmente precisa rodar `nvm install 24.22.3` (o `npm run dev` recusa outro Node). O novo `tests/unit/node-pin-consistency.test.js` lê `engines.node` e confere todos os outros lugares, então o próximo bump é uma substituição mecânica só. Sem mudança de dados nem migration; a reversão é reverter o PR. A evidência de Windows/macOS vem apenas do CI.
+
+## Fatias da OPS-31, ferramenta de cota e fluxo de pesquisa (registrado em 2026-12-23) — 2026-11-05 a 2026-11-19
+
+- **Produto, ainda não lançado:** correções de dinheiro da OPS-31 (P0), portão financeiro único (P1), avisos de chat e limitador único (P2), adiar/restaurar com `expectedVersion` (P3), fonte de widget "próxima pessoa em espera" (P4), modelo de acerto, grupos de devolução, lista própria e armazenamento da política por fila (P5/P5b), consulta de pertencimento a grupo (P6), endurecimento do cookie de sessão e da consulta de grupo (X1), textos de acerto e acessibilidade (X2), acompanhamento da sessão de live (P6b), botão adiar e grupo Ausentes com restaurar (K72) e validação da mensagem e do prazo de chamada na criação de fila (FT-02). PRs 129 a 158.
+- **Ferramentas e governança:** governança multimodelo e endurecimento de release, ferramenta portátil de cota do Claude Code, fluxo de pesquisa datado com workflow semanal de validade, bump para Node 24.22.3, correções de audit de dependências e caminhos portáveis nos testes unitários no Windows.
 
 ## Correção da release: identidade da tag — 2026-11-05
 

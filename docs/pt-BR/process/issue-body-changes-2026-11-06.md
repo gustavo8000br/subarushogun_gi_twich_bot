@@ -1,5 +1,7 @@
 # Mudanças de corpo de issue depois do teste ao vivo de 2026-11-06 (reconciliação da OPS-15)
 
+> **Registro histórico (marcado em 2026-12-23).** Texto preparado para issues do GitHub, que o Linear substituiu em 2026-12-23; não aplique. Para o estado atual, veja os cards do Linear e o [current-state](../current-state.md).
+
 [English](../../process/issue-body-changes-2026-11-06.md)
 
 **Data:** 2026-11-06. **Autor:** `@sm` (River). **Para:** o `@devops`, que aplica o texto abaixo no corpo principal da issue (nunca como comentário; nunca marcar nem desmarcar uma caixa do dono; reler o corpo logo antes de gravar). Nada foi aplicado pelo `@sm`. Os blocos estão em português porque vão para os corpos das issues; o espelho em inglês está no [arquivo em inglês](../../process/issue-body-changes-2026-11-06.md), como diz o [modelo de corpo de issue](issue-body-template.md). Fontes: `docs/stories/OPS-15/qa-gate-2026-11-06.md` (seção 9), `docs/stories/OPS-15/po-validation-bugs-pre-bump.md`, o relatório g1106d do `@qa` (local, não versionado) e as [decisões registradas](../../human_decisions/done/recorded-project-decisions.md).

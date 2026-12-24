@@ -2,7 +2,7 @@
 
 [Leia em português brasileiro](MANUAL_DE_USUARIO-pt_BR.md) · [Installation guide](INSTALLATION.md)
 
-This guide describes the product as it exists in the current project version. The product locale can be changed in **Settings**; available catalogs cover Brazilian Portuguese, English, and Spanish, plus complete community locales discovered at runtime. The selected locale controls product-owned panel, chat, OBS, and lifecycle copy.
+This guide describes the product as it exists in the current project version. The product locale can be changed with the **language picker in the panel's top bar**; available catalogs cover Brazilian Portuguese, English, and Spanish, plus complete community locales discovered at runtime. The selected locale controls product-owned panel, chat, OBS, and lifecycle copy.
 
 ## What the bot does
 
@@ -22,7 +22,7 @@ The streamer is identified by the Twitch account connected to this installation.
 
 ## Before first use
 
-Follow the [installation guide](INSTALLATION.md) for exact host requirements, current GHCR package access, platform-specific startup, and certificate trust. The source repository is public, but the image package has separate permissions and currently requires an authorized account plus `read:packages`; Node.js and PostgreSQL do not need to be installed on the host. Once the panel opens at `https://localhost:3000`, continue with **Connecting Twitch** below.
+Follow the [installation guide](INSTALLATION.md) for exact host requirements, current GHCR package access, platform-specific startup, and certificate trust. The source repository and the image package are public, so no registry login is normally needed; Node.js and PostgreSQL do not need to be installed on the host. Once the panel opens at `https://localhost:3000`, continue with **Connecting Twitch** below.
 
 ## Connecting Twitch
 
@@ -137,7 +137,7 @@ These queue-management actions are reserved to the streamer and moderators and c
 | `!conta reset` | Restores the default account label. |
 | `!queue ping` | Replies `Pong 🏓`, the running version, and the most recently measured Twitch response time. Streamer/moderator only. |
 
-The streamer always has access. Product copy follows the locale selected in **Settings**. Streamer-authored queue/reward text is preserved verbatim. For supported commands, the streamer chooses an explicit list of allowed roles in **Chat commands**. Selected roles work independently; there is no automatic role inheritance. VIP access also depends on the separate VIP-management setting. Viewer commands have a five-second per-person cooldown; management commands do not. Replies are kept within Twitch's 500-character message limit. The parser accepts upper/lowercase and repeated spaces, and accepts `posicao`/`posição` and `proximo`/`próximo`.
+The streamer always has access. Product copy follows the locale selected in the top-bar language picker. Streamer-authored queue/reward text is preserved verbatim. For supported commands, the streamer chooses an explicit list of allowed roles in **Chat commands**. Selected roles work independently; there is no automatic role inheritance. VIP access also depends on the separate VIP-management setting. Viewer commands have a five-second per-person cooldown; management commands do not. Replies are kept within Twitch's 500-character message limit. The parser accepts upper/lowercase and repeated spaces, and accepts `posicao`/`posição` and `proximo`/`próximo`.
 
 ## Current account
 
@@ -164,7 +164,7 @@ The local panel is at `https://localhost:3000` by default. It includes:
 - **Settings** for account labels and the own refund list.
 - **Channel connection** during setup or when reconnecting is needed; otherwise, it shows the connected account and recovery actions.
 
-The OBS page creates local Browser Source widgets for one selected value or fixed text. The source **Next person waiting in a queue** shows "Next: {name}" with the display name of the first waiting person of the chosen queue (the priority lane first, then the queue order); it follows calls, skips, restores and reorders, and shows nothing (or your fallback text) when nobody is waiting. Only the display name is sent to the widget, never an account id or login. Each widget link is shown only once when created or regenerated. Keep it private; revoke or replace it if exposed. The verified OBS setup is Ubuntu 24.04 with OBS Studio 32.2.2 and CEF 127. Windows and macOS OBS certificate behavior has not been verified.
+The OBS page creates local Browser Source widgets for one selected value or fixed text. The source **Next person waiting in a queue** shows "Next: {name}" with the display name of the first waiting person of the chosen queue (the priority lane first, then the queue order); it follows calls, skips, restores and reorders, and shows nothing (or your fallback text) when nobody is waiting. Only the display name is sent to the widget, never an account id or login. When you set up the widget, the form shows the **recommended Browser Source height** (widget height plus top and bottom margins); a shorter source can cut off the bottom of the widget. Each widget link is shown only once when created or regenerated. Keep it private; revoke or replace it if exposed. The verified OBS setup is Ubuntu 24.04 with OBS Studio 32.2.2 and CEF 127. Windows and macOS OBS certificate behavior has not been verified.
 
 ## Stopping or restarting the bot
 
@@ -172,7 +172,7 @@ Stop the product from Docker Desktop or the Docker Engine controls on your compu
 
 For service status, use Docker Desktop or Docker Engine tools to inspect the product containers. To troubleshoot, inspect the bot logs in the installer-managed Compose project. Stopping or restarting containers preserves product volumes; never remove volumes when merely stopping or updating.
 
-For installation, update, or removal, use the same unified installer file for your operating system: `subarushogun_twich_bot_setup.bat` on Windows, `subarushogun_twich_bot_setup.command` on macOS, or `subarushogun_twich_bot_setup.sh` on Linux. Download the file from the [GitHub Releases page](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/releases) when the first public product release is available; its notes will summarize the matching version in the changelog for its release stage. Beta timing is not scheduled: FND-1's native Windows retest, FND-9's full acceptance, DOC-2, DOC-3, further owner-prioritized changes, and their release gates remain in the pre-release plan. Only the owner can explicitly approve beta readiness. On Linux, use the downloaded file directly as shown in the [installer guide](INSTALLERS.md). Choose **Update** or **Uninstall** from its menu, or use the documented `--silent` command-line actions for non-interactive deployment. A normal update preserves queues, history, Twitch authorization, secrets, language, and port. Before uninstalling, the installer asks whether to keep or erase the product's data. Keep-data uninstall removes the product's containers, networks, unused images, and embedded Compose file while retaining volumes/settings/CA; erase-data uninstall removes only those product resources after confirmation. Shared images remain when another container uses them. Docker, virtualization, and other shared host dependencies remain installed and must be removed manually through their vendors if desired. Do not remove Docker volumes when stopping or updating the product.
+For installation, update, or removal, use the same unified installer file for your operating system: `subarushogun_twich_bot_setup.bat` on Windows, `subarushogun_twich_bot_setup.command` on macOS, or `subarushogun_twich_bot_setup.sh` on Linux. Download the file from the [GitHub Releases page](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/releases) (the current builds are marked pre-release); its notes summarize the matching version in the changelog for its release stage. On Linux, use the downloaded file directly as shown in the [installer guide](INSTALLERS.md). Choose **Update** or **Uninstall** from its menu, or use the documented `--silent` command-line actions for non-interactive deployment. A normal update preserves queues, history, Twitch authorization, secrets, language, and port. Before uninstalling, the installer asks whether to keep or erase the product's data. Keep-data uninstall removes the product's containers, networks, unused images, and embedded Compose file while retaining volumes/settings/CA; erase-data uninstall removes only those product resources after confirmation. Shared images remain when another container uses them. Docker, virtualization, and other shared host dependencies remain installed and must be removed manually through their vendors if desired. Do not remove Docker volumes when stopping or updating the product.
 
 ## Common problems
 
@@ -208,7 +208,7 @@ There is no viewer self-enrollment command, game-account verification, payment c
 
 - The project includes automated tests and local integration evidence. A complete eligible-channel live session that creates/opens a reward, receives a viewer redemption, and confirms real cancellation/fulfillment has not been verified.
 - An authorized read-only Twitch health check was recorded, but it does not verify reward writes, chat delivery, or real points changes.
-- Invalid-UID redemptions are recorded for cancellation without creating a queue entry. The current chat handler was not found to send the specific explanatory message described in the original product requirements.
+- Invalid-UID redemptions are recorded for cancellation without creating a queue entry. The explanatory chat notice is sent when the queue's **joining** notices are on (see **Chat notices**); live delivery on Twitch has not been verified.
 - A prior Windows run reported an input-redirection warning from the now-removed startup helper. The replacement single-file installer is tested on native Windows CI; an operator run on a Windows computer is still needed to confirm the full Docker Desktop flow.
 - macOS setup and OBS certificate trust have not been tested by this project.
 - The product locale selects the global chat root: `!fila` (pt-BR), `!queue` (English), or `!cola` (Spanish). Queue slugs and aliases remain the streamer-defined identifiers.
