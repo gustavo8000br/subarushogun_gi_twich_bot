@@ -11,8 +11,8 @@ You are working with Synkra AIOX, an AI-Orchestrated System for Full Stack Devel
 >
 > **Divergência de configuração:** `boundary.frameworkProtection` está `false` em
 > `.aiox-core/core-config.yaml` neste projeto, então as deny rules das camadas L1/L2 descritas na seção
-> "Framework vs Project Boundary" **não estão ativas**; a proteção real vem dos hooks de
-> `.claude/hooks/` (ver o README ali), de `permissions.deny` em `.claude/settings.json` e do CI no PR.
+> "Framework vs Project Boundary" **não estão ativas**; o guarda-corpo de Git está desligado por
+> completo desde 2026-12-23 (ver `.claude/hooks/README.md`); a proteção vem de `permissions.deny`, da `main` protegida e do CI no PR.
 
 <!-- AIOX-MANAGED-START: core-framework -->
 ## Core Framework Understanding

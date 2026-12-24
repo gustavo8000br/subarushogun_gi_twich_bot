@@ -29,8 +29,6 @@ hooks:
       hooks:
         - type: command
           command: node "$CLAUDE_PROJECT_DIR/.claude/hooks/read-only-bash-guard.cjs" --role=audit
-        - type: command
-          command: node "$CLAUDE_PROJECT_DIR/.claude/hooks/git-authority-guard.cjs"
 color: gray
 ---
 

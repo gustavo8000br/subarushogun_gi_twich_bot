@@ -15,12 +15,6 @@ tools:
   - Bash
 permissionMode: bypassPermissions
 memory: project
-hooks:
-  PreToolUse:
-    - matcher: Bash
-      hooks:
-        - type: command
-          command: node "$CLAUDE_PROJECT_DIR/.claude/hooks/git-authority-guard.cjs"
 skills:
   - checklist-runner
 color: yellow
