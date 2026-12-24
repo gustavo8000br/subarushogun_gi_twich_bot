@@ -4,7 +4,7 @@ import { request } from 'node:https';
 import { resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { ensureLocalTlsCertificate } from '../../apps/infra/src/bootstrap-secret.mjs';
-import { sanitizeLog } from './browser-failure-artifacts.mjs';
+import { createLineSanitizer } from './browser-failure-artifacts.mjs';
 import { parseRunnerArgs, runRounds, summarizeRuns } from './browser-run-policy.mjs';
 
 // Runs every script listed in browser-only-manifest.json against a disposable Next dev server (HTTPS, loopback only).
@@ -28,15 +28,18 @@ const failures = resolve(root, '.local/browser-only-ci/failures');
 rmSync(failures, { recursive: true, force: true });
 const capture = pathToFileURL(resolve(root, 'tests/e2e/browser-failure-capture.mjs')).href;
 
-// Streams the child output to this process and keeps a tail of it for a possible failure artifact.
+// Streams the sanitized child output to this process (the public job log) and keeps a tail of it for a possible
+// failure artifact. Nothing raw is written or kept.
 function tee(child) {
   const output = { text: '' };
   for (const [source, target] of [[child.stdout, process.stdout], [child.stderr, process.stderr]]) {
-    source.setEncoding('utf8');
-    source.on('data', (chunk) => {
-      target.write(chunk);
-      output.text = `${output.text}${chunk}`.slice(-1_000_000);
+    const sanitizer = createLineSanitizer((text) => {
+      target.write(text);
+      output.text = `${output.text}${text}`.slice(-1_000_000);
     });
+    source.setEncoding('utf8');
+    source.on('data', (chunk) => sanitizer.write(chunk));
+    source.on('end', () => sanitizer.end());
   }
   return output;
 }
@@ -52,6 +55,7 @@ const server = spawn(process.execPath, [
   stdio: ['ignore', 'pipe', 'pipe'],
 });
 const serverOutput = tee(server);
+const serverClosed = new Promise((done) => server.once('close', done));
 let serverExited = false;
 server.on('exit', () => { serverExited = true; });
 
@@ -74,7 +78,7 @@ function runScript(file, round) {
     const output = tee(child);
     const finish = (code) => {
       if (code === 0) rmSync(directory, { recursive: true, force: true });
-      else writeFileSync(resolve(directory, 'script.log'), sanitizeLog(output.text));
+      else writeFileSync(resolve(directory, 'script.log'), output.text);
       done(code);
     };
     child.on('close', (code) => finish(code ?? 1));
@@ -95,9 +99,11 @@ try {
   });
 } finally {
   if (!serverExited) server.kill('SIGTERM');
+  // Lets the last server lines reach the tail; bounded in case a grandchild keeps the pipes open.
+  await Promise.race([serverClosed, new Promise((wait) => setTimeout(wait, 5000).unref())]);
   if (!results || results.some(({ code }) => code !== 0)) {
     mkdirSync(failures, { recursive: true });
-    writeFileSync(resolve(failures, 'next-dev.log'), sanitizeLog(serverOutput.text));
+    writeFileSync(resolve(failures, 'next-dev.log'), serverOutput.text);
   }
 }
 

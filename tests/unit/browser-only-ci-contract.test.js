@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { describe, expect, it, vi } from 'vitest';
-import { redact, sanitizeLog } from '../e2e/browser-failure-artifacts.mjs';
+import { createLineSanitizer, redact, sanitizeLog } from '../e2e/browser-failure-artifacts.mjs';
 import { parseRunnerArgs, runRounds, summarizeRuns } from '../e2e/browser-run-policy.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
@@ -149,9 +149,38 @@ describe('browser-only failure artifacts', () => {
     expect(sanitizeLog(`ok\n\u001b[31mclaude-session: x\u001b[0m\nend`)).toBe('ok\n[line removed by leak check]\nend');
   });
 
+  // The job log is as public as the artifact: nothing raw may be streamed, even when a chunk ends mid-secret.
+  it('never streams a secret or link that was split between two chunks, and keeps the failure text', () => {
+    const line = 'Error: goto https://localhost:3000/overlay?ref=a#e2e-secret-0001 Authorization: Bearer shortvalue1';
+    const input = `ok\n${line}\nat run (script.mjs:3)`;
+    for (let cut = 0; cut <= input.length; cut += 1) {
+      let written = '';
+      const stream = createLineSanitizer((text) => { written += text; });
+      stream.write(input.slice(0, cut));
+      stream.write(input.slice(cut));
+      stream.end();
+      expect(written, `cut at ${cut}`).toBe(sanitizeLog(input));
+    }
+    expect(sanitizeLog(input)).toContain('Error: goto https://localhost:3000/overlay[redacted]');
+    expect(sanitizeLog(input)).toContain('at run (script.mjs:3)');
+  });
+
+  it('holds an unfinished line and replaces an oversized one instead of emitting a piece of it', () => {
+    let written = '';
+    const stream = createLineSanitizer((text) => { written += text; }, 16);
+    stream.write('?token=abc');
+    expect(written).toBe('');
+    stream.write('x'.repeat(20));
+    stream.write('tail-of-secret\nnext\n');
+    stream.write('y'.repeat(20));
+    stream.end();
+    expect(written).toBe('[line removed: too long]\nnext\n[line removed: too long]\n');
+  });
+
   it('wires the runner to sanitize logs and to capture screenshots through the preload', () => {
     const runner = readFileSync(`${root}/tests/e2e/run-browser-scripts.mjs`, 'utf8');
-    expect(runner).toContain('sanitizeLog(');
+    expect(runner).toContain('createLineSanitizer(');
+    expect(runner).not.toContain('target.write(chunk)');
     expect(runner).toContain('browser-failure-capture.mjs');
     expect(runner).toContain('.local/browser-only-ci/failures');
     expect(runner).not.toContain("stdio: 'inherit'");

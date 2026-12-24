@@ -27,3 +27,30 @@ export function sanitizeLog(text) {
   const flagged = new Set(scanText({ text: clean, location: { kind: 'file', name: 'artifact.log' } }).findings.map(({ line }) => line));
   return clean.split(/\r\n|\r|\n/).map((line, index) => (flagged.has(index + 1) ? '[line removed by leak check]' : line)).join('\n');
 }
+
+// Streaming form of sanitizeLog for the job log, which is public too. Only whole lines are emitted, so a secret split
+// between two chunks is rejoined before it is redacted; a line over the limit is dropped, never cut.
+export function createLineSanitizer(write, limit = MAX_INPUT_BYTES / 4) {
+  let pending = '';
+  let dropping = false;
+  const emit = (line) => write(`${line.length > limit ? '[line removed: too long]' : sanitizeLog(line)}\n`);
+  return {
+    write(chunk) {
+      const lines = `${pending}${chunk}`.split('\n');
+      pending = lines.pop();
+      for (const line of lines) {
+        if (dropping) dropping = false;
+        else emit(line);
+      }
+      if (!dropping && pending.length > limit) {
+        emit(pending);
+        dropping = true;
+      }
+      if (dropping) pending = '';
+    },
+    end() {
+      if (pending) write(sanitizeLog(pending));
+      pending = '';
+    },
+  };
+}
