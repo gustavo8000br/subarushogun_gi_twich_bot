@@ -6,6 +6,14 @@
 
 - **2026-12-24 — documentation:** ACs 42-50 (three refund options per queue) recorded as Draft in the OPS-31 story; owner decisions P-1..P-7 written with four options each in `docs/stories/OPS-31/owner-decisions-manual-refund.md` (en/pt-BR). No product code changed.
 
+## Default call message: logger safety and wiring test (OPS-14, RAI-163) — 2026-12-24
+
+- **2026-12-24 — fix:** A throwing logger no longer blocks the default call sentence. The `server.mjs` catalog wiring is now tested by running the module with stubbed edges instead of matching its source. No visible change. [RAI-163]
+
+## Delivery plan and Linear board actions — 2026-12-24
+
+- **2026-12-24 — documentation:** Added the delivery plan and the Linear board actions (en/pt-BR), both indexed in the process README. The roadmap now shows OPS-20 as superseded by OPS-31. No product change.
+
 ## Flaky Compose runtime test (RAI-161) — 2026-12-24
 
 - **2026-12-24 — tests:** Cause measured: the overlay catalog cache lives 5 s and the test gave the overlay 5 s after the locale change, so its only slack was the time between filling the cache and changing the locale (about 190-340 ms locally; reproduced 64 ms over). The test now requires every read started one TTL after the change to show the new catalog, without an end-time race. The Chromium failure that followed was inherited state (`de` left as product locale); the catalog test now restores the locale and removes its `de.tsv` files even when it fails. Reproduced on 2026-12-24 with the original test and a forced failure right after the locale change: the Chromium test saw `lang=de`, heading "New queue" and only the "Create queue" button, and timed out after 20 s waiting for "Criar fila"; with the fix and the same forced failure it passed. A failing teardown does not hide the primary failure: Vitest reports both, the assertion first (checked with a throwaway probe). Documentation checked: README, `docs/` (guides, process notes, including the flaky-test note), `.env.example` comments, en/pt-BR: only this changelog pair needed an update; the 5 s TTL source of truth stays `getOverlayCatalogs` in `apps/api/src/server.mjs`, mirrored by a commented test constant. No product code, API or visible change. [RAI-161]

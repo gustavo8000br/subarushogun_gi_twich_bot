@@ -1,0 +1,44 @@
+schema: 1
+story: RAI-163
+gate: PASS
+score: 9.0/10
+status_reason: >-
+  Os dois critérios da RAI-163 estão cobertos: server.mjs é importado com as bordas
+  externas simuladas e os callbacks de catálogo das rotas/runtime são exercitados; um
+  logger que lança erro não impede a frase padrão nos casos de falha de locale, catálogo
+  e chave ausente.
+reviewer: Quinn
+reviewed_revision: >-
+  working-tree-diff: apps/api/src/domain/default-call-message.mjs,
+  tests/unit/rai158-call-message-catalog-wiring.test.js,
+  tests/unit/rai163-server-catalog-wiring.test.js,
+  docs/stories/OPS-14/story.md, docs/pt-BR/stories/OPS-14/story.md,
+  CHANGELOG_INTERNAL.md, docs/pt-BR/CHANGELOG_INTERNAL.md
+updated: '2026-12-24'
+acceptance_criteria:
+  - id: RAI-163-AC1
+    result: PASS
+    evidence: >-
+      A antiga regex sobre o código-fonte foi removida. O novo teste importa server.mjs
+      com as bordas externas simuladas, captura as opções das rotas e do runtime e chama
+      cada callback de catálogo para verificar o catálogo do painel retornado pelo servidor.
+  - id: RAI-163-AC2
+    result: PASS
+    evidence: >-
+      Casos focados cobrem falha na leitura do locale, falha do catálogo e chave ausente
+      enquanto logEvent lança erro; em todos, a frase padrão legada ainda é retornada.
+quality_gates:
+  - command: lint, typecheck, and test suite
+    result: NOT_RUN
+    details: >-
+      Não repetidos durante a revisão de QA conforme a instrução do projeto; consultar
+      o CI no PR.
+top_issues:
+  - severity: low
+    description: >-
+      O teste da ligação no servidor verifica que logEvent é uma função, não que a mesma
+      instância do logger estruturado foi propagada. Fortalecer essa asserção se a ligação
+      do logger precisar de uma garantia de regressão explícita; essa é a lacuna restante
+      para 10/10.
+waiver:
+  active: false
