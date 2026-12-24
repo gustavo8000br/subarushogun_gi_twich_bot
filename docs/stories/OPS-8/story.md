@@ -59,8 +59,8 @@ Planning artifacts are tracked in the English and pt-BR `spec/` folders. Impleme
 - [x] Update bilingual integration/story docs and user/internal changelogs.
 - [x] `npm run lint`, `npm run typecheck`, `npm test`, `npm run review:static`, version validation, Compose checks, and `git diff --check` pass.
 - [x] Independent QA story review and gate recorded.
-- [ ] PR merged and linked issue body/status updated by @devops; no issue comments unless a decision/blocker requires one.
-- [ ] Keep `.release-stage` unchanged; beta promotion waits for OPS-8, FND-9, and DOC-2 completion.
+- [x] PR merged and linked issue body/status updated by @devops; no issue comments unless a decision/blocker requires one. *(Verified 2026-12-24: PR #43 merged; issue #41 closed.)*
+- [ ] Keep `.release-stage` unchanged; beta promotion waits for OPS-8, FND-9, and DOC-2 completion. *(Obsolete on 2026-12-24: the stage is already `beta`; kept unchecked as a record.)*
 
 ## Change Log
 

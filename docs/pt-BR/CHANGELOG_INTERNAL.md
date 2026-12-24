@@ -2,6 +2,10 @@
 
 [English](../../CHANGELOG_INTERNAL.md)
 
+## Auditoria documental, terceira rodada (RAI-111) — 2026-12-24
+
+- **2026-12-24 — docs:** Conciliadas as caixas de stories com evidência, corrigidos status antigos (OPS-15, OPS-18, DOC-3), registrada a entrega de OPS-20/21/27, corrigidos links internos e criado o [relatório de auditoria](audits/documentation-consistency.md) bilíngue. A auditoria continua parcial.
+
 ## Sonda ao vivo do `ping` (RAI-131, TS-24) — 2026-12-24
 
 - **2026-12-24 — testes:** Adicionada uma sonda somente leitura que amostra o `twitch_api_ping_ms` do `/health` e o compara com o número respondido ao `!fila ping` dentro da janela de 30 s ([uso](process/ping-probe.md)); a execução ao vivo continua pendente. [RAI-131]
