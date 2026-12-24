@@ -2,6 +2,10 @@
 
 [Português brasileiro](docs/pt-BR/CHANGELOG_INTERNAL.md)
 
+## Test suite maintenance (RAI-103) — 2026-12-24
+
+- **2026-12-24 — tests:** Moved `queue-repository-chat.test.js` (mocked Prisma) from `tests/integration` to `tests/unit`; `fnd7-documentation-contract` no longer pins the pending physical Mac acceptance sentence, so that status can be updated, and it still checks the certificate trust commands. No product change.
+
 ## Documentation audit, third round (RAI-111) — 2026-12-24
 
 - **2026-12-24 — docs:** Reconciled story checkboxes that have evidence, corrected stale statuses (OPS-15, OPS-18, DOC-3), recorded OPS-20/21/27 delivery, fixed internal links and added the bilingual [audit report](docs/audits/documentation-consistency.md). The audit remains partial.

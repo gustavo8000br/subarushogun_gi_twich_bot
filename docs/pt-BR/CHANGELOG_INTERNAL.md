@@ -2,6 +2,10 @@
 
 [English](../../CHANGELOG_INTERNAL.md)
 
+## Manutenção da suíte de testes (RAI-103) — 2026-12-24
+
+- **2026-12-24 — testes:** `queue-repository-chat.test.js` (Prisma com mock) movido de `tests/integration` para `tests/unit`; `fnd7-documentation-contract` deixou de fixar a frase sobre a aceitação pendente em Mac físico, então esse status pode ser atualizado, e continua verificando os comandos de confiança do certificado. Sem mudança no produto.
+
 ## Auditoria documental, terceira rodada (RAI-111) — 2026-12-24
 
 - **2026-12-24 — docs:** Conciliadas as caixas de stories com evidência, corrigidos status antigos (OPS-15, OPS-18, DOC-3), registrada a entrega de OPS-20/21/27, corrigidos links internos e criado o [relatório de auditoria](audits/documentation-consistency.md) bilíngue. A auditoria continua parcial.

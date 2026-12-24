@@ -22,17 +22,15 @@ describe('FND-7 operator documentation', () => {
     expect(portugueseInstall).toContain('https');
   });
 
-  it('uses absolute certificate paths in platform trust instructions and marks untested hosts', () => {
+  it('uses absolute certificate paths in platform trust instructions', () => {
     expect(englishInstall).toContain('sudo install -dm644 "$home/.local/share/subarushogun-gi-twitch-bot/.local/localhost-ca.crt"');
     expect(englishInstall).toContain("import-certificate -filepath (join-path $env:localappdata 'subarushogun\\subarushogun-gi-twitch-bot\\.local\\localhost-ca.crt') -certstorelocation cert:\\currentuser\\root");
     expect(englishInstall).toContain('security add-trusted-cert -r trustroot');
     expect(englishInstall).toContain('install -dm644');
-    expect(englishInstall).toContain('a physical mac operator run is still separate acceptance');
     expect(portugueseInstall).toContain('sudo install -dm644 "$home/.local/share/subarushogun-gi-twitch-bot/.local/localhost-ca.crt"');
     expect(portugueseInstall).toContain("import-certificate -filepath (join-path $env:localappdata 'subarushogun\\subarushogun-gi-twitch-bot\\.local\\localhost-ca.crt') -certstorelocation cert:\\currentuser\\root");
     expect(portugueseInstall).toContain('security add-trusted-cert -r trustroot');
     expect(portugueseInstall).toContain('install -dm644');
-    expect(portugueseInstall).toContain('a aceitação em um mac físico é uma etapa separada');
   });
 
   it('keeps the macOS first-run step sequence aligned between both READMEs', () => {
