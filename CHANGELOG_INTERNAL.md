@@ -2,6 +2,10 @@
 
 [Português brasileiro](docs/pt-BR/CHANGELOG_INTERNAL.md)
 
+## Batch call audit actor (RAI-144) — 2026-12-24
+
+- **2026-12-24 — fix:** The `entry.transitioned` audit written by `callNext` now stores the operator `actorId` (panel and chat), with a PostgreSQL integration test. [RAI-144]
+
 ## `@qa` review restored — 2026-12-24
 
 - **2026-12-24 — governance (owner):** The 2026-12-23 rule "no `@qa` gate" was a recording error. `@qa` reviews every PR with code, tests or workflows before merge without rerunning CI; FAIL blocks; non-blocking concerns become cards; the standing merge authorization now also requires the verdict. Documentation-only PRs need green CI only.

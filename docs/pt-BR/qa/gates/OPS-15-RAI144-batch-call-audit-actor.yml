@@ -1,0 +1,19 @@
+schema: 1
+story: OPS-15
+gate: PASS
+scope: 'Somente RAI-144: actorId na auditoria entry.transitioned gravada por callNext'
+reviewer: Quinn
+reviewed_revision: 'working tree de gustavo8000br/d2-rai-144 sobre a9ae304 (não commitado)'
+updated: '2026-12-24'
+status_reason: 'callNext agora grava o actorId que já recebia da rota do painel e do comando de chat; fica igual à auditoria de callSpecificEntry. Sem mudança de schema, API ou transação.'
+criteria:
+  batch_audit_actor_id: 'atendido'
+  channel_points_call_timeout_validation: 'já existia no código (queue-routes.mjs:476) com testes (queue-routes.test.js:523-541); não faz parte deste diff'
+test_review: 'O novo teste de integração em PostgreSQL chama duas entradas pelo serviço de domínio e confere os ids das entradas e o actorId; pela leitura, falharia sem a correção (actorId nulo).'
+top_issues: []
+observations:
+  - 'Preexistente, fora do escopo: callNext grava origin "panel" nas chamadas feitas pelo chat (queue-repository.mjs:1557-1559).'
+  - 'Linhas de auditoria anteriores a esta mudança continuam com actorId nulo; sem backfill.'
+limitations:
+  - 'Revisão somente estática: o QA não executou teste, lint, typecheck nem runtime; o CI do PR ainda está pendente.'
+  - 'O caminho do chat (chat-handler.mjs:204) foi conferido pela leitura, sem teste dedicado.'
