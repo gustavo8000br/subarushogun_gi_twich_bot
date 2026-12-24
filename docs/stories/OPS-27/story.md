@@ -114,7 +114,7 @@ Current score (Orion's estimate): **5.0**. Target: **9.5**. The `@qa` attests th
 
 - [x] `@po` validation (10 points) and GO (9.0/10, 2026-11-05, [po-validation.md](po-validation.md)).
 - [x] `@devops` created the GitHub issue [#104](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/104) (seen on the real board on 2026-11-05).
-- [ ] `@architect`: pattern list with sources, hook mechanism, CI trigger, body-as-data design, allowlist format, size limit, tool ownership against OPS-28.
+- [ ] `@architect`: pattern list with sources, hook mechanism, CI trigger, body-as-data design, allowlist format, size limit, tool ownership against OPS-28. **Partial (2026-12-23):** FT-45 pure core only, see "Architect opinion — FT-45"; hook mechanism, CI trigger and body-as-data design remain open.
 - [ ] `@qa` test plan (planted leaks, hand mutations, evidence classes).
 - [ ] Research LACUNA (recorded by `@po` 2026-11-05): [research-index.md](../../research-index.md) has no note on credential or token formats nor on Git hook mechanisms. `@architect` closes it by citing public provider documentation and the Git documentation for each family and for the hooks; `@analyst` only if `@architect` cannot cite a public source for a family. Golden rule: no new research otherwise.
 - [x] UX gate: not applicable (developer-facing only); `@po` confirmed at validation (2026-11-05): no user-facing text, no screen; the output lines are developer messages governed by AC 11.
@@ -147,6 +147,78 @@ Re-checked after the QA gate of 2026-11-05 (PASS 9.1; OPS-22 package committed a
 7. Issue exists (#104) and the start dependency is satisfied: PASS.
 - Result: **ready for the `@po`**. Changes of this review: AC 11, Owner dependencies, Red/Green table, issue link, satisfied dependency. Nothing was invented beyond the survey; the token-format list stays with `@architect`.
 
+## Architect opinion — FT-45
+
+2026-12-23, `@architect` (Aria). Scope: **pure core only**. Hook, CI, CLI and activation are not decided here.
+
+**Paths.** Module `apps/infra/src/leak-check.mjs` (no imports, file system or Git, so it runs without `node_modules`); seed data `apps/infra/src/leak-check-allowlist.json`; test `tests/unit/leak-check.test.js`; the later CLI in `apps/infra/scripts/leak-check.mjs`. There is no root `scripts/` folder; current lint, typecheck and Vitest globs cover these paths.
+
+**Signature.**
+
+```js
+scanText({ text, location: { kind, name }, allowlist = [] }) // kind: 'file' | 'commit-message' | 'pr-body' | 'issue-body'
+// -> { findings: [{ ruleId, location: { kind, name }, line }], accepted: [{ ruleId, location, line, reason }] }
+validateAllowlist(json) // -> entries, or throws
+```
+
+Line is 1-based; one result per rule and line. No result carries the match, its length or context. Errors are a `LeakCheckError` with `code` `INVALID_INPUT`, `INPUT_TOO_LARGE` or `INVALID_ALLOWLIST`; messages never quote input.
+
+**Rules** (tested line by line).
+
+```js
+'session-url'       /(?:(?<![a-z0-9-])|(?<=%(?:25)?2f))claude\.ai(?::\d{1,5})?(?:\\?\/|%(?:25)?2f)(?:code|chat|share)(?:\\?\/|%(?:25)?2f)(?=[a-z0-9_-]{0,80}\d)[a-z0-9_-]{16,}/i
+'session-host'      /(?:(?<![a-z0-9-])|(?<=%(?:25)?2f))claude(?:\.|%(?:25)?2e)ai(?::\d{1,5})?(?:\\?\/|%(?:25)?2f)/i
+'session-trailer'   /claude-session[ \t]*(?::|%(?:25)?3a)/i
+'private-key'       /-----BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY(?: BLOCK)?-----/
+'github-token'      /(?<![A-Za-z0-9_])(?:gh[pour]_[A-Za-z0-9]{36,}|ghs_[A-Za-z0-9._-]{36,}|github_pat_[A-Za-z0-9_]{22,})/
+'anthropic-key'     /(?<![A-Za-z0-9_-])sk-ant-[a-z]{2,10}\d{2}-[A-Za-z0-9_-]{20,}/
+'openai-key'        /(?<![A-Za-z0-9_-])sk-(?:proj|svcacct|admin)-[A-Za-z0-9_-]{20,}/
+'linear-key'        /(?<![A-Za-z0-9_])lin_(?:api|oauth)_[A-Za-z0-9]{20,}/
+'aws-access-key-id' /(?<![A-Za-z0-9])(?:AKIA|ASIA)(?![A-Z0-9]{9}EXAMPLE)[A-Z0-9]{16}(?![A-Za-z0-9])/
+'slack-token'       /(?<![A-Za-z0-9])(?:xox[bp]|xoxe\.xapp|xapp|xwfp)-(?=[A-Za-z0-9-]{0,40}\d)[A-Za-z0-9-]{20,}/
+'npm-token'         /(?<![A-Za-z0-9_])npm_[A-Za-z0-9]{36}(?![A-Za-z0-9])/
+'connection-string' /\b(?:postgres(?:ql)?|mysql|mariadb|mongodb(?:\+srv)?|rediss?|amqps?|https?|wss?):\/\/[^\s/?#:@"'`<>]{0,256}:(?<v>[^\s/?#@"'`<>]{1,512})@(?!(?:localhost|127(?:\.\d{1,3}){3}|\[::1\])(?![A-Za-z0-9.-]))/i
+'assigned-secret'   /(?:client[_-]?secret|access[_-]?token|refresh[_-]?token|api[_-]?key|secret[_-]?key)["']?[ \t]{0,8}[:=][ \t]{0,8}(?:(["'`])(?<v>(?=[^"'`\s]{0,200}\d)(?=[^"'`\s]{0,200}[A-Za-z])[A-Za-z0-9_~+\/.=-]{16,512})\1|(?<u>(?=[A-Za-z0-9_~+\/=-]{0,200}\d)(?=[A-Za-z0-9_~+\/=-]{0,200}[A-Za-z])[A-Za-z0-9_~+\/=-]{16,512})(?![A-Za-z0-9_~+\/=.(\[-]))/i
+// placeholder test on group v or u; a match means no finding
+/^(?:\$.*|\{.*\}|\[.*\]|%[A-Za-z_]+%|\*+|x+|\.{3,}|password|pass|postgres|secret|changeme|example|test|senha|token)$/i
+```
+
+**Sources.** The source gives only the prefix or syntax; minimum lengths are project thresholds.
+
+- `session-url`, `session-host`, `session-trailer`: owner rule in `AGENTS.md` (2026-10-29).
+- `private-key`: https://www.rfc-editor.org/rfc/rfc7468 ; PGP https://www.rfc-editor.org/rfc/rfc4880#section-6.2 ; OpenSSH https://github.com/openssh/openssh-portable/blob/master/PROTOCOL.key
+- `github-token`: https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/about-authentication-to-github
+- `anthropic-key`: https://platform.claude.com/docs/en/manage-claude/admin-api-keys (`api01`, `admin01`)
+- `openai-key` (PARTIAL): `admin` https://developers.openai.com/api/reference/resources/organization/subresources/admin_api_keys/methods/list ; `proj` https://community.openai.com/t/how-to-create-an-api-secret-key-with-prefix-sk-only-always-creates-sk-proj-keys/1263531 ; `svcacct` https://openrouter.ai/docs/guides/features/guardrails/secret-formats
+- `linear-key`: https://linear.app/changelog/2021-08-19-github-secret-scanning
+- `aws-access-key-id`: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html#identifiers-prefixes
+- `slack-token`: https://docs.slack.dev/authentication/tokens
+- `npm-token`: https://blog.github.com/security/announcing-npms-new-access-token-format/
+- `connection-string`: https://www.rfc-editor.org/rfc/rfc3986#section-3.2.1 ; https://www.postgresql.org/docs/current/libpq-connect.html#LIBPQ-CONNSTRING-URIS
+- `assigned-secret`: https://www.rfc-editor.org/rfc/rfc6749 (`client_secret`, `access_token`, `refresh_token`)
+
+**Variants.** Host, trailer and assignment names ignore case; key and token prefixes do not. The host matches with or without scheme (`http` covered), with subdomain, port, JSON-escaped slash and single or double percent-encoding. A bare host with no slash is **not** a finding (negative fixture). `AGENTS.md` names no other host. Loopback connection strings are exempt (trade-off: a real local password passes; it avoids allowlisting many test files and hiding a remote string there). Variable references, bracketed placeholders, asterisks and trivial words are exempt.
+
+**Not covered (to document).** Base64, values split across lines, percent-encoded tokens, legacy `sk-` keys, Twitch secrets outside an assignment (no documented prefix, https://dev.twitch.tv/docs/authentication/), unquoted values containing a dot, UTF-16 files.
+
+**Allowlist.** JSON `{ "version": 1, "entries": [{ "paths": [...], "rules": [...], "reason": "..." }] }`. Exact repository-relative paths (no glob, absolute path or `..`); non-empty `rules` with known ids; non-empty `reason`; anything else throws. Applies only to `kind: 'file'`: messages and bodies are never allowlisted. `session-url` can **never** be allowlisted, so a real session link fails even inside an allowlisted document.
+
+**Seeds** (tracked tree at `f6909d4`; paths only):
+
+- `session-host`: `AGENTS.md`; the Claude agent definitions `aiox-audit.md` and `aiox-devops.md` and the skill `aiox-commit/SKILL.md` (under the Claude directory); en and pt-BR twins of `docs/process/improvement-ideas-2026-11-04.md`, `docs/process/research-learning-flow.md`, `docs/research/2026-11-06-git-history-rewrite/README.md`, `docs/stories/OPS-15/qa-gate-{2026-10-30,2026-10-30b,2026-10-30c,2026-10-30d,2026-11-04,2026-11-05,2026-11-06b-release-fix,2026-11-06c-release-tag}.md` and `docs/stories/OPS-22/qa-test-plan.md` (expand each path in the JSON).
+- `session-trailer`: `AGENTS.md`, `tests/unit/research-index-contract.test.js`, and en and pt-BR twins of `docs/process/improvement-ideas-2026-11-04.md`, `docs/process/research-learning-flow.md`, `docs/session-handoff.md`.
+- `private-key`: `tests/unit/research-index-contract.test.js`.
+- `connection-string` (`@dev` confirms each is a fixture or placeholder first): `.aiox-core/docs/standards/AIOX-LIVRO-DE-OURO-V2.2-SUMMARY.md`, `Dockerfile`, en and pt-BR `docs/research/2026-11-10-language-conventions-infra/README.md`, `tests/unit/database-url.test.js`, `tests/unit/pool-error-handler.test.js`.
+- No finding for `session-url`, `assigned-secret` or any provider token.
+
+**Limit and failure.** 2 MiB (UTF-8 bytes) per input; the largest tracked file is about 0.35 MB. Over the limit fails; nothing is truncated or skipped. Reserved exit codes for the CLI: `0` clean, `3` findings, `4` internal error (catch everything). `1` and `2` stay with Node and the shell; hook and CI block on any non-zero code.
+
+**Boundary with OPS-28.** This module is the only owner of literal secret and session patterns, on every text surface. OpenGrep owns code constructs (for example `no-credential-logging`, a data flow) and gets no literal-token rules. The Git authority guard and `research-index-contract.test.js` stay unchanged in this slice.
+
+**Tests for `@dev`.** Red first: one positive and one look-alike per rule, each variant, placeholders, allowlist (scope, missing reason, `session-url` refused), size limit, output without the match. Forbidden strings are assembled at run time.
+
+**Gate.** The `@architect` planning gate is **partial**: FT-45 pure core only.
+
 ## File List
 
 - `docs/stories/OPS-27/story.md` (new)
@@ -155,7 +227,11 @@ Re-checked after the QA gate of 2026-11-05 (PASS 9.1; OPS-22 package committed a
 - `docs/process/improvement-actions-2026-11-04.md`, `docs/process/improvement-issue-bodies-2026-11-04.md` and pt-BR twins (new)
 - `docs/process/backlog-inventory.md` and `docs/process/kanban-board-design.md` and pt-BR twins (items ST-20, FT-45, FT-46)
 
-Implementation files will be listed here by `@dev` after the gates.
+Implementation (FT-45 pure core, `@dev`, 2026-12-23):
+
+- `apps/infra/src/leak-check.mjs` (new)
+- `apps/infra/src/leak-check-allowlist.json` (new)
+- `tests/unit/leak-check.test.js` (new)
 
 ## Change Log
 
@@ -163,3 +239,5 @@ Implementation files will be listed here by `@dev` after the gates.
 - 2026-11-05 — `@sm` (River): reviewed before the `@po` (section above): added AC 11 (clear, fail-closed failure), the section Owner dependencies and the Red/Green table; recorded issue #104 and the satisfied start dependency. Status stays Draft.
 - 2026-11-05 — `@po` (Pax): `*validate-story-draft` 10 points = 9.0/10, **GO**. Status Draft → Ready (issue #104). No AC changed. Four required corrections for `@sm` (false-negative risk, ruler exit criteria 1 to 11, range definition of the baseline, research LACUNA note) and conditions for `@architect`; none blocks the start of the design. Details: [po-validation.md](po-validation.md).
 - 2026-11-05 — `@sm` (River): applied the four `@po` corrections: Risk 7 (false negatives), ruler exit criteria 1 to 11 (in improvement-actions), AC 6 range pinned to `origin/main..HEAD`, research LACUNA recorded in the planning gates. Only the AC 6 range was reworded. Status stays Ready.
+- 2026-12-23 — `@architect` (Aria): opinion for the FT-45 pure core (section "Architect opinion — FT-45"). Planning gate partial. No AC changed; status stays Ready.
+- 2026-12-23 — `@dev` (Dex): FT-45 pure core delivered test-first. Red: module missing; then one failing variant showed that the host rules missed a percent-encoded prefix, so their lookbehind now accepts it (regexes above updated). One-off baseline of the tree: 0 unaccepted findings, 54 accepted by the allowlist, no `session-url`; the branch had no commits. Hook, CLI, CI, activation, user documentation and the hand mutations (AC 7) are not part of this delivery.

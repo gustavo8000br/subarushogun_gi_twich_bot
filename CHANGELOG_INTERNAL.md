@@ -2,6 +2,10 @@
 
 [Português brasileiro](docs/pt-BR/CHANGELOG_INTERNAL.md)
 
+## Leak check pure core (RAI-46) — 2026-12-23
+
+- **2026-12-23 — feature:** Added the pure core of the leak check (session links, commit trailer and credential-shaped strings) with a reasoned allowlist; no hook or CI runs it yet.
+
 ## Reward term in the pt-BR panel (RAI-67) — 2026-12-23
 
 - **2026-12-23 — fix:** pt-BR panel: the remaining texts that said "reward" now say "recompensa" (queue card, edit reward dialog, new queue form and pause retry confirmation). [RAI-67]

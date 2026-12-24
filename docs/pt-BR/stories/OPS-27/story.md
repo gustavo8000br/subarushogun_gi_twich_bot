@@ -114,7 +114,7 @@ Nota atual (estimativa do Orion): **5,0**. Meta: **9,5**. O `@qa` atesta a nota 
 
 - [x] Validação do `@po` (10 pontos) e GO (9,0/10, 2026-11-05, [po-validation.md](po-validation.md)).
 - [x] O `@devops` criou a issue no GitHub [#104](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/104) (vista no quadro real em 2026-11-05).
-- [ ] `@architect`: lista de padrões com fontes, mecanismo do hook, gatilho do CI, desenho do corpo como dado, formato da lista de exceções, limite de tamanho, divisão de responsabilidade com a OPS-28.
+- [ ] `@architect`: lista de padrões com fontes, mecanismo do hook, gatilho do CI, desenho do corpo como dado, formato da lista de exceções, limite de tamanho, divisão de responsabilidade com a OPS-28. **Parcial (2026-12-23):** só o núcleo puro da FT-45, ver "Parecer do @architect — FT-45"; mecanismo do hook, gatilho do CI e corpo como dado seguem abertos.
 - [ ] Plano de testes do `@qa` (vazamentos plantados, mutações à mão, classes de evidência).
 - [ ] LACUNA de pesquisa (registrada pelo `@po` em 2026-11-05): [research-index.md](../../research-index.md) não tem nota sobre formatos de credencial e de token nem sobre mecanismos de hook do Git. O `@architect` fecha a lacuna citando a documentação pública dos provedores para cada família e a documentação do Git para os hooks; o `@analyst` só entra se o `@architect` não conseguir citar fonte pública para uma família. Regra de ouro: sem pesquisa nova fora disso.
 - [x] Gate de UX: não se aplica (voltado a quem desenvolve); o `@po` confirmou na validação (2026-11-05): não há texto para a pessoa usuária nem tela; as linhas de saída são mensagens de desenvolvimento regidas pelo CA 11.
@@ -147,6 +147,78 @@ Reverificada depois do gate de QA de 2026-11-05 (PASS 9,1; pacote da OPS-22 comi
 7. A issue existe (#104) e a dependência de início está atendida: PASS.
 - Resultado: **pronta para o `@po`**. Mudanças desta revisão: CA 11, Dependências do proprietário, tabela Red/Green, link da issue, dependência atendida. Nada foi inventado além do levantamento; a lista de formatos de token continua com o `@architect`.
 
+## Parecer do @architect — FT-45
+
+2026-12-23, `@architect` (Aria). Escopo: **somente o núcleo puro**. Hook, CI, CLI e ativação não são decididos aqui.
+
+**Caminhos.** Módulo `apps/infra/src/leak-check.mjs` (sem imports, sistema de arquivos ou Git, para rodar sem `node_modules`); dados-semente `apps/infra/src/leak-check-allowlist.json`; teste `tests/unit/leak-check.test.js`; a CLI, depois, em `apps/infra/scripts/leak-check.mjs`. Não há pasta `scripts/` na raiz; os globs atuais de lint, typecheck e Vitest cobrem esses caminhos.
+
+**Assinatura.**
+
+```js
+scanText({ text, location: { kind, name }, allowlist = [] }) // kind: 'file' | 'commit-message' | 'pr-body' | 'issue-body'
+// -> { findings: [{ ruleId, location: { kind, name }, line }], accepted: [{ ruleId, location, line, reason }] }
+validateAllowlist(json) // -> entradas, ou lança erro
+```
+
+Linha a partir de 1; um resultado por regra e linha. Nenhum resultado carrega o valor, o tamanho nem o contexto. Erros são um `LeakCheckError` com `code` `INVALID_INPUT`, `INPUT_TOO_LARGE` ou `INVALID_ALLOWLIST`; a mensagem nunca cita a entrada.
+
+**Regras** (testadas linha a linha).
+
+```js
+'session-url'       /(?:(?<![a-z0-9-])|(?<=%(?:25)?2f))claude\.ai(?::\d{1,5})?(?:\\?\/|%(?:25)?2f)(?:code|chat|share)(?:\\?\/|%(?:25)?2f)(?=[a-z0-9_-]{0,80}\d)[a-z0-9_-]{16,}/i
+'session-host'      /(?:(?<![a-z0-9-])|(?<=%(?:25)?2f))claude(?:\.|%(?:25)?2e)ai(?::\d{1,5})?(?:\\?\/|%(?:25)?2f)/i
+'session-trailer'   /claude-session[ \t]*(?::|%(?:25)?3a)/i
+'private-key'       /-----BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY(?: BLOCK)?-----/
+'github-token'      /(?<![A-Za-z0-9_])(?:gh[pour]_[A-Za-z0-9]{36,}|ghs_[A-Za-z0-9._-]{36,}|github_pat_[A-Za-z0-9_]{22,})/
+'anthropic-key'     /(?<![A-Za-z0-9_-])sk-ant-[a-z]{2,10}\d{2}-[A-Za-z0-9_-]{20,}/
+'openai-key'        /(?<![A-Za-z0-9_-])sk-(?:proj|svcacct|admin)-[A-Za-z0-9_-]{20,}/
+'linear-key'        /(?<![A-Za-z0-9_])lin_(?:api|oauth)_[A-Za-z0-9]{20,}/
+'aws-access-key-id' /(?<![A-Za-z0-9])(?:AKIA|ASIA)(?![A-Z0-9]{9}EXAMPLE)[A-Z0-9]{16}(?![A-Za-z0-9])/
+'slack-token'       /(?<![A-Za-z0-9])(?:xox[bp]|xoxe\.xapp|xapp|xwfp)-(?=[A-Za-z0-9-]{0,40}\d)[A-Za-z0-9-]{20,}/
+'npm-token'         /(?<![A-Za-z0-9_])npm_[A-Za-z0-9]{36}(?![A-Za-z0-9])/
+'connection-string' /\b(?:postgres(?:ql)?|mysql|mariadb|mongodb(?:\+srv)?|rediss?|amqps?|https?|wss?):\/\/[^\s/?#:@"'`<>]{0,256}:(?<v>[^\s/?#@"'`<>]{1,512})@(?!(?:localhost|127(?:\.\d{1,3}){3}|\[::1\])(?![A-Za-z0-9.-]))/i
+'assigned-secret'   /(?:client[_-]?secret|access[_-]?token|refresh[_-]?token|api[_-]?key|secret[_-]?key)["']?[ \t]{0,8}[:=][ \t]{0,8}(?:(["'`])(?<v>(?=[^"'`\s]{0,200}\d)(?=[^"'`\s]{0,200}[A-Za-z])[A-Za-z0-9_~+\/.=-]{16,512})\1|(?<u>(?=[A-Za-z0-9_~+\/=-]{0,200}\d)(?=[A-Za-z0-9_~+\/=-]{0,200}[A-Za-z])[A-Za-z0-9_~+\/=-]{16,512})(?![A-Za-z0-9_~+\/=.(\[-]))/i
+// teste de placeholder sobre o grupo v ou u; se casar, não há achado
+/^(?:\$.*|\{.*\}|\[.*\]|%[A-Za-z_]+%|\*+|x+|\.{3,}|password|pass|postgres|secret|changeme|example|test|senha|token)$/i
+```
+
+**Fontes.** Da fonte vem só o prefixo ou a sintaxe; os tamanhos mínimos são limites do projeto.
+
+- `session-url`, `session-host`, `session-trailer`: regra do proprietário em `AGENTS.md` (2026-10-29).
+- `private-key`: https://www.rfc-editor.org/rfc/rfc7468 ; PGP https://www.rfc-editor.org/rfc/rfc4880#section-6.2 ; OpenSSH https://github.com/openssh/openssh-portable/blob/master/PROTOCOL.key
+- `github-token`: https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/about-authentication-to-github
+- `anthropic-key`: https://platform.claude.com/docs/en/manage-claude/admin-api-keys (`api01`, `admin01`)
+- `openai-key` (PARCIAL): `admin` https://developers.openai.com/api/reference/resources/organization/subresources/admin_api_keys/methods/list ; `proj` https://community.openai.com/t/how-to-create-an-api-secret-key-with-prefix-sk-only-always-creates-sk-proj-keys/1263531 ; `svcacct` https://openrouter.ai/docs/guides/features/guardrails/secret-formats
+- `linear-key`: https://linear.app/changelog/2021-08-19-github-secret-scanning
+- `aws-access-key-id`: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html#identifiers-prefixes
+- `slack-token`: https://docs.slack.dev/authentication/tokens
+- `npm-token`: https://blog.github.com/security/announcing-npms-new-access-token-format/
+- `connection-string`: https://www.rfc-editor.org/rfc/rfc3986#section-3.2.1 ; https://www.postgresql.org/docs/current/libpq-connect.html#LIBPQ-CONNSTRING-URIS
+- `assigned-secret`: https://www.rfc-editor.org/rfc/rfc6749 (`client_secret`, `access_token`, `refresh_token`)
+
+**Variantes.** Host, trailer e nomes de atribuição ignoram caixa; prefixos de chave e token, não. O host casa com ou sem esquema (`http` coberto), com subdomínio, porta, barra escapada em JSON e percent-encoding simples ou duplo. Host puro sem barra **não** é achado (fixture negativa). O `AGENTS.md` não nomeia outro host. Connection strings de loopback ficam isentas (custo: uma senha local real passa; evita liberar muitos arquivos de teste e esconder neles uma string remota). Referências a variáveis, placeholders entre delimitadores, asteriscos e palavras triviais ficam isentos.
+
+**Fora da cobertura (documentar).** Base64, valores quebrados em linhas, tokens com percent-encoding, chaves `sk-` antigas, segredos da Twitch fora de uma atribuição (sem prefixo documentado, https://dev.twitch.tv/docs/authentication/), valores sem aspas com ponto, arquivos UTF-16.
+
+**Lista de exceções.** JSON `{ "version": 1, "entries": [{ "paths": [...], "rules": [...], "reason": "..." }] }`. Caminhos exatos relativos ao repositório (sem glob, caminho absoluto ou `..`); `rules` não vazio com ids conhecidos; `reason` não vazio; o resto lança erro. Vale só para `kind: 'file'`: mensagens e corpos nunca têm exceção. `session-url` **nunca** pode ser liberada, então um link real de sessão falha mesmo em documento liberado.
+
+**Sementes** (árvore versionada em `f6909d4`; só caminhos):
+
+- `session-host`: `AGENTS.md`; as definições de agente do Claude `aiox-audit.md` e `aiox-devops.md` e a skill `aiox-commit/SKILL.md` (no diretório do Claude); versões en e pt-BR de `docs/process/improvement-ideas-2026-11-04.md`, `docs/process/research-learning-flow.md`, `docs/research/2026-11-06-git-history-rewrite/README.md`, `docs/stories/OPS-15/qa-gate-{2026-10-30,2026-10-30b,2026-10-30c,2026-10-30d,2026-11-04,2026-11-05,2026-11-06b-release-fix,2026-11-06c-release-tag}.md` e `docs/stories/OPS-22/qa-test-plan.md` (expandir cada caminho no JSON).
+- `session-trailer`: `AGENTS.md`, `tests/unit/research-index-contract.test.js` e versões en e pt-BR de `docs/process/improvement-ideas-2026-11-04.md`, `docs/process/research-learning-flow.md`, `docs/session-handoff.md`.
+- `private-key`: `tests/unit/research-index-contract.test.js`.
+- `connection-string` (o `@dev` confirma antes que cada um é fixture ou placeholder): `.aiox-core/docs/standards/AIOX-LIVRO-DE-OURO-V2.2-SUMMARY.md`, `Dockerfile`, `docs/research/2026-11-10-language-conventions-infra/README.md` (en e pt-BR), `tests/unit/database-url.test.js`, `tests/unit/pool-error-handler.test.js`.
+- Nenhum achado para `session-url`, `assigned-secret` nem token de provedor.
+
+**Limite e falha.** 2 MiB (bytes UTF-8) por entrada; o maior arquivo versionado tem cerca de 0,35 MB. Acima do limite falha; nada é truncado nem pulado. Códigos de saída reservados para a CLI: `0` limpo, `3` achados, `4` erro interno (capturar tudo). `1` e `2` ficam para o Node e o shell; hook e CI bloqueiam qualquer código diferente de zero.
+
+**Fronteira com a OPS-28.** Este módulo é o único dono dos padrões literais de segredo e de sessão, em todas as superfícies de texto. O OpenGrep fica com construções de código (por exemplo `no-credential-logging`, um fluxo de dados) e não ganha regra de token literal. A guarda de autoridade Git e o `research-index-contract.test.js` não mudam nesta fatia.
+
+**Testes para o `@dev`.** Red primeiro: um positivo e um parecido por regra, cada variante, placeholders, lista de exceções (escopo, falta de motivo, recusa de `session-url`), limite de tamanho, saída sem o valor. Strings proibidas são montadas em tempo de execução.
+
+**Gate.** O gate de planejamento do `@architect` está **parcial**: só o núcleo puro da FT-45.
+
 ## File List
 
 - `docs/stories/OPS-27/story.md` (novo)
@@ -155,7 +227,11 @@ Reverificada depois do gate de QA de 2026-11-05 (PASS 9,1; pacote da OPS-22 comi
 - `docs/process/improvement-actions-2026-11-04.md`, `docs/process/improvement-issue-bodies-2026-11-04.md` e as versões pt-BR (novos)
 - `docs/process/backlog-inventory.md` e `docs/process/kanban-board-design.md` e as versões pt-BR (itens ST-20, FT-45, FT-46)
 
-Os arquivos de implementação serão listados aqui pelo `@dev` depois dos gates.
+Implementação (núcleo puro da FT-45, `@dev`, 2026-12-23):
+
+- `apps/infra/src/leak-check.mjs` (novo)
+- `apps/infra/src/leak-check-allowlist.json` (novo)
+- `tests/unit/leak-check.test.js` (novo)
 
 ## Change Log
 
@@ -163,3 +239,5 @@ Os arquivos de implementação serão listados aqui pelo `@dev` depois dos gates
 - 2026-11-05 — `@sm` (River): revisada antes do `@po` (seção acima): acrescentados o CA 11 (falha clara que fecha por padrão), a seção Dependências do proprietário e a tabela Red/Green; registrados a issue #104 e a dependência de início atendida. O status continua Draft.
 - 2026-11-05 — `@po` (Pax): `*validate-story-draft` 10 pontos = 9,0/10, **GO**. Status Draft → Ready (issue #104). Nenhum CA alterado. Quatro correções exigidas do `@sm` (risco de falso negativo, critérios de saída da régua 1 a 11, definição do intervalo da linha de base, nota de LACUNA de pesquisa) e condições para o `@architect`; nenhuma bloqueia o início do desenho. Detalhes: [po-validation.md](po-validation.md).
 - 2026-11-05 — `@sm` (River): aplicadas as quatro correções do `@po`: Risco 7 (falsos negativos), critérios de saída da régua 1 a 11 (em improvement-actions), intervalo do CA 6 fixado em `origin/main..HEAD`, LACUNA de pesquisa registrada nos gates de planejamento. Só a faixa do CA 6 foi reescrita. O status continua Ready.
+- 2026-12-23 — `@architect` (Aria): parecer do núcleo puro da FT-45 (seção "Parecer do @architect — FT-45"). Gate de planejamento parcial. Nenhum CA alterado; status continua Ready.
+- 2026-12-23 — `@dev` (Dex): núcleo puro da FT-45 entregue test-first. Red: módulo ausente; depois uma variante falhando mostrou que as regras de host perdiam o prefixo percent-encoded, e o lookbehind agora o aceita (regexes acima atualizados). Varredura-base avulsa da árvore: 0 achados não aceitos, 54 aceitos pela allowlist, nenhum `session-url`; a branch não tinha commits. Hook, CLI, CI, ativação, documentação de uso e as mutações manuais (AC 7) não fazem parte desta entrega.

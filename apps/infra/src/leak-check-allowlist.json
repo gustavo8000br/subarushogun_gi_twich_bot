@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "paths": [
+        "AGENTS.md",
+        ".claude/agents/aiox-audit.md",
+        ".claude/agents/aiox-devops.md",
+        ".claude/skills/aiox-commit/SKILL.md"
+      ],
+      "rules": [
+        "session-host"
+      ],
+      "reason": "Text of the owner rule that bans the session link, and agent instructions that quote it."
+    },
+    {
+      "paths": [
+        "docs/process/improvement-ideas-2026-11-04.md",
+        "docs/pt-BR/process/improvement-ideas-2026-11-04.md",
+        "docs/process/research-learning-flow.md",
+        "docs/pt-BR/process/research-learning-flow.md",
+        "docs/research/2026-11-06-git-history-rewrite/README.md",
+        "docs/pt-BR/research/2026-11-06-git-history-rewrite/README.md",
+        "docs/stories/OPS-15/qa-gate-2026-10-30.md",
+        "docs/pt-BR/stories/OPS-15/qa-gate-2026-10-30.md",
+        "docs/stories/OPS-15/qa-gate-2026-10-30b.md",
+        "docs/pt-BR/stories/OPS-15/qa-gate-2026-10-30b.md",
+        "docs/stories/OPS-15/qa-gate-2026-10-30c.md",
+        "docs/pt-BR/stories/OPS-15/qa-gate-2026-10-30c.md",
+        "docs/stories/OPS-15/qa-gate-2026-10-30d.md",
+        "docs/pt-BR/stories/OPS-15/qa-gate-2026-10-30d.md",
+        "docs/stories/OPS-15/qa-gate-2026-11-04.md",
+        "docs/pt-BR/stories/OPS-15/qa-gate-2026-11-04.md",
+        "docs/stories/OPS-15/qa-gate-2026-11-05.md",
+        "docs/pt-BR/stories/OPS-15/qa-gate-2026-11-05.md",
+        "docs/stories/OPS-15/qa-gate-2026-11-06b-release-fix.md",
+        "docs/pt-BR/stories/OPS-15/qa-gate-2026-11-06b-release-fix.md",
+        "docs/stories/OPS-15/qa-gate-2026-11-06c-release-tag.md",
+        "docs/pt-BR/stories/OPS-15/qa-gate-2026-11-06c-release-tag.md",
+        "docs/stories/OPS-22/qa-test-plan.md",
+        "docs/pt-BR/stories/OPS-22/qa-test-plan.md"
+      ],
+      "rules": [
+        "session-host"
+      ],
+      "reason": "Historical records that name the session host while documenting the rule and its audit."
+    },
+    {
+      "paths": [
+        "AGENTS.md",
+        "tests/unit/research-index-contract.test.js",
+        "docs/process/improvement-ideas-2026-11-04.md",
+        "docs/pt-BR/process/improvement-ideas-2026-11-04.md",
+        "docs/process/research-learning-flow.md",
+        "docs/pt-BR/process/research-learning-flow.md",
+        "docs/session-handoff.md",
+        "docs/pt-BR/session-handoff.md"
+      ],
+      "rules": [
+        "session-trailer"
+      ],
+      "reason": "Text and contract test that name the banned commit trailer; no session value."
+    },
+    {
+      "paths": [
+        "tests/unit/research-index-contract.test.js"
+      ],
+      "rules": [
+        "private-key"
+      ],
+      "reason": "Contract test that carries the key header as a detection pattern; no key material."
+    },
+    {
+      "paths": [
+        ".aiox-core/docs/standards/AIOX-LIVRO-DE-OURO-V2.2-SUMMARY.md",
+        "Dockerfile",
+        "docs/research/2026-11-10-language-conventions-infra/README.md",
+        "docs/pt-BR/research/2026-11-10-language-conventions-infra/README.md",
+        "tests/unit/database-url.test.js",
+        "tests/unit/pool-error-handler.test.js"
+      ],
+      "rules": [
+        "connection-string"
+      ],
+      "reason": "Documentation examples, build-time placeholder and test fixtures against the internal host; no real credential."
+    }
+  ]
+}

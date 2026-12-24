@@ -2,6 +2,10 @@
 
 [English](../../CHANGELOG_INTERNAL.md)
 
+## Núcleo da verificação de vazamento (RAI-46) — 2026-12-23
+
+- **2026-12-23 — funcionalidade:** Adicionado o núcleo puro da verificação de vazamento (links de sessão, trailer de commit e textos com formato de credencial), com lista de exceções justificada; nenhum hook ou CI o executa ainda.
+
 ## Termo recompensa no painel em pt-BR (RAI-67) — 2026-12-23
 
 - **2026-12-23 — correção:** Painel em pt-BR: os textos que ainda diziam "reward" agora dizem "recompensa" (card da fila, edição da recompensa, nova fila e confirmação de nova tentativa de pausa). [RAI-67]
