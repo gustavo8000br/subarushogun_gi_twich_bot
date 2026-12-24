@@ -8,7 +8,7 @@ argument-hint: "{story-path} [yolo|interactive]"
 agent: po
 ---
 
-> **Project override (owner, 2026-12-23):** read "review/gate verdict" and "QA sets Done" below as "all CI checks green on the PR" and "`@po` sets Done"; no `@qa` verdict is required.
+> **Project override (owner, 2026-12-24):** closing needs all CI checks green on the PR and, for code, tests or workflows, a `@qa` verdict other than FAIL; read "QA sets Done" below as "`@po` sets Done".
 
 # close-story
 

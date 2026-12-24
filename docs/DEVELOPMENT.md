@@ -39,7 +39,7 @@ Details worth knowing:
 
 ## 3. Test and gates
 
-The `@dev` tests while implementing (test-first: Red, Green, Refactor). There is no `@qa` gate (owner, 2026-12-23): GitHub Actions CI on the pull request is the validation, and merge needs every check green.
+The `@dev` tests while implementing (test-first: Red, Green, Refactor). GitHub Actions CI on the pull request is the validation and merge needs every check green; a pull request with code, tests or workflows also needs a `@qa` review before merge, which does not rerun CI (owner, 2026-12-24). Documentation-only pull requests need green CI only.
 
 ```sh
 npm run lint && npm run typecheck && npm test

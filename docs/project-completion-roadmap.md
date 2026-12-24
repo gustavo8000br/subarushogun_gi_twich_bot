@@ -58,5 +58,5 @@ Dependency order inside the scope: OPS-24 first slices, then OPS-23; the rest is
 ## 6. Guardrails
 
 - No PR merge, tag, release, rc/stable bump or live financial operation without the authorization the repository rules require.
-- Product-facing changes go through `@ux-design-expert` (minimum 9.0/10); database changes through `@data-engineer`; GitHub Actions CI validates each pull request (no `@qa` gate, owner 2026-12-23).
+- Product-facing changes go through `@ux-design-expert` (minimum 9.0/10); database changes through `@data-engineer`; GitHub Actions CI validates each pull request and `@qa` reviews those with code, tests or workflows (owner, 2026-12-24).
 - Record work in the owning story in both languages.

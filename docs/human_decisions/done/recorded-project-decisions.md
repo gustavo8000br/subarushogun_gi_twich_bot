@@ -78,3 +78,12 @@ Recorded from the owner's pop-up answer and messages; rule text: `AGENTS.md`, "G
 - **Scope:** turned off completely (owner's choice): the agent frontmatter in `.claude/agents/` no longer wires it either. The three read agents keep `read-only-bash-guard.cjs`.
 - **Roles:** "cada agente deve seguir exatamente o que o AIOX foi programado". Each agent follows its AIOX definition and never takes another agent's role. `@devops` does only Git, PR, CI, merge, release and Linear (and changelog conflicts, keeping both entries); code, tests, documentation, changelog text and decision records belong to `@dev` or the owning agent. If CI or review asks for a change, `@devops` reports and stops.
 - **Open point:** the AIOX definition of `@devops` includes changelog generation on release, which differs from the rule above.
+
+## Owner decisions recorded on 2026-12-24 (`@qa` restored)
+
+Recorded from the owner's correction and pop-up answers; rule text: `AGENTS.md`, "Validação pelo CI e revisão do `@qa`". The owner **never** asked to remove `@qa`: the 2026-12-23 rule "no `@qa` gate" was a recording error. Older records stay as written.
+
+- **Scope:** `@qa` reviews every PR with code, tests or workflows before merge; documentation-only PRs merge with green CI.
+- **No CI rerun:** `@qa` does not rerun lint, typecheck or the suite; it judges acceptance criteria, behaviour, edge cases, test quality and risk, following its AIOX definition.
+- **Verdict:** FAIL blocks and returns to `@dev`; a non-blocking concern becomes a card.
+- **Standing merge authorization:** green CI, `@qa` verdict (PR with code) and visual test (visible change).

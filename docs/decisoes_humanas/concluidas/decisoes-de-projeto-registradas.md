@@ -78,3 +78,12 @@ Registradas a partir da resposta no pop-up e das mensagens do dono; texto da reg
 - **Alcance:** desligado por completo (escolha do dono): o frontmatter dos agentes em `.claude/agents/` também não o liga. Os três agentes de leitura mantêm o `read-only-bash-guard.cjs`.
 - **Papéis:** "cada agente deve seguir exatamente o que o AIOX foi programado". Cada agente segue a sua definição AIOX e não assume o papel de outro. O `@devops` faz só Git, PR, CI, merge, release e Linear (e conflito de changelog, preservando as duas entradas); código, testes, documentação, texto de changelog e registro de decisões são do `@dev` ou do agente dono. Se o CI ou a revisão pedirem mudança, o `@devops` relata e para.
 - **Ponto em aberto:** a definição AIOX do `@devops` inclui gerar changelog no release, o que diverge da regra acima.
+
+## Decisões do dono registradas em 2026-12-24 (`@qa` restaurado)
+
+Registradas a partir da correção e das respostas do dono no pop-up; texto da regra: `AGENTS.md`, "Validação pelo CI e revisão do `@qa`". O dono **nunca** pediu para eliminar o `@qa`: a regra "sem gate do `@qa`" de 2026-12-23 foi um erro de registro. Os registros anteriores ficam como estão.
+
+- **Alcance:** o `@qa` revisa todo PR com código, testes ou workflows antes do merge; PR só de documentação entra com CI verde.
+- **Sem repetir o CI:** o `@qa` não roda de novo lint, typecheck nem a suíte; julga critérios de aceite, comportamento, casos de borda, qualidade dos testes e risco, conforme a sua definição AIOX.
+- **Veredito:** FAIL bloqueia e volta ao `@dev`; ressalva não bloqueante vira card.
+- **Autorização permanente de merge:** CI verde, veredito do `@qa` (PR com código) e teste visual (mudança visível).
