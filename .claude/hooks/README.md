@@ -51,6 +51,31 @@ de comando composto e após atribuições de variável (`X=1 git push …`).
 ` --no-verify` é negada; use `git commit -F <arquivo>`. Teste:
 `tests/unit/claude-governance-contract.test.js`.
 
+### Leitura de segredos pelo terminal (2026-12-24, RAI-165)
+
+Além das regras `Read(...)`, há regras `Bash(...)` para `cat`, `less`, `more`,
+`head`, `tail`, `xxd`, `strings`, `base64`, `grep`, `rg`, `sed`, `awk`, `cp`,
+`git show` e `git diff` sobre `.env`, `.env.local`, `.env.product.local`,
+`runtime-secrets/`, `*.pem` e `*.key`. `.env.example` e `.env.product.example`
+continuam liberados, assim como `cp .env.example .env` (em `cp` só a origem é
+barrada).
+
+**Não coberto** (a regra casa o texto do comando e
+[não é fronteira de segurança](https://code.claude.com/docs/en/permissions#what-a-bash-rule-doesnt-match)):
+
+- outros comandos (`python`, `node`, `jq`, `cut`, `sort`, `diff`, `source`, `.`,
+  `tar`, `zip`, `mv`, `scp`, `docker`, `env`, `printenv`, `git cat-file`, `git grep`, `git log -p`);
+- outra forma de chamar (`/bin/cat`, `sh -c`, script, alias, `git -C dir show`,
+  `git --no-pager diff`);
+- caminho entre aspas, com glob (`cat .en*`), em variável ou por link;
+- busca recursiva sem citar o arquivo (`grep -r x .`) ou `cd runtime-secrets && cat db`;
+- outros nomes (`.env.production`, `backups/`, `data/`); em `grep`/`rg`/`sed`/`awk`,
+  `*.pem` e `*.key` só como último argumento.
+
+Para proteção no sistema operacional seria preciso o sandbox do Claude Code.
+**Falsos positivos conhecidos:** `grep runtime-secrets/ docs`, `cat > .env`
+e `sed -i … .env` são negados; para escrever, use a ferramenta de edição.
+
 Nenhum agente em `.claude/agents/` o liga no frontmatter. Os três agentes de
 leitura mantêm o `read-only-bash-guard.cjs`. Para religar, devolva a
 `.claude/settings.json` as duas entradas `PreToolUse` com o comando

@@ -168,6 +168,35 @@ describe('.claude destructive Git deny rules', () => {
   });
 });
 
+describe('.claude secret-reading deny rules', () => {
+  const { deny } = JSON.parse(read('.claude/settings.json')).permissions;
+  const matchers = deny.filter((rule) => rule.startsWith('Bash(')).map(denyMatcher);
+  const denied = (command) => matchers.some((matcher) => matcher.test(command));
+
+  // Only the command text is matched here: no file is opened.
+  it.each([
+    'cat .env', 'cat ./.env', 'cat apps/api/.env', 'cat .env.local', 'cat .env.product.local', 'cat .env .env.example',
+    'less .env', 'more .env', 'head -n 5 .env', 'tail -f .env.local', 'xxd certs/a.pem', 'strings x.key', 'base64 .env',
+    'cat runtime-secrets/db', 'cat ./runtime-secrets/db', 'cat certs/server.pem', 'cat a.key b',
+    'grep TOKEN .env', 'grep -n X apps/.env.local', 'rg X .env.product.local', 'grep -r x runtime-secrets',
+    'grep x ./runtime-secrets/db', 'grep BEGIN certs/server.pem', 'sed -n 1p .env', 'awk 1 .env', 'awk 1 ./x.key',
+    'cp .env backup.txt', 'cp -n .env.local x', 'cp apps/.env x', 'cp server.pem x', 'cp -r runtime-secrets/ x',
+    'git show HEAD:.env', 'git show HEAD:apps/.env.local', 'git show main -- .env', 'git diff --no-index /dev/null .env',
+  ])('denies %s', (command) => {
+    expect(denied(command)).toBe(true);
+  });
+
+  it.each([
+    'cat .env.example', 'cat .env.product.example', 'head -n 3 ./.env.example', 'grep TOKEN .env.example',
+    'grep -rn process.env apps', 'grep -n x .gitignore .env.example', 'grep item.key apps/a.js', 'rg process.env.PORT',
+    'sed -n 1p apps/infra/src/bootstrap-secret.mjs', 'awk 1 .env.product.example', 'cp .env.example .env',
+    'cp -n .env.product.example .env.product.local', 'git show HEAD:.env.example', 'git diff main -- .env.example',
+    'cat tests/unit/bootstrap-secret.test.js', 'cat docs/keys.md',
+  ])('allows %s', (command) => {
+    expect(denied(command)).toBe(false);
+  });
+});
+
 describe('project rules contract (multi-model operation)', () => {
   it('states lanes, read agents, the single model rule and the guard in AGENTS.md', () => {
     const agents = read('AGENTS.md');

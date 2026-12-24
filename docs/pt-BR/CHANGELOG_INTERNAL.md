@@ -2,6 +2,10 @@
 
 [English](../../CHANGELOG_INTERNAL.md)
 
+## Leitura de segredos pelo terminal bloqueada (RAI-165) — 2026-12-24
+
+- **2026-12-24 — governança (proprietário, opção A):** o `permissions.deny` agora também barra leituras comuns pelo Bash (`cat`, `less`, `more`, `head`, `tail`, `xxd`, `strings`, `base64`, `grep`, `rg`, `sed`, `awk`, origem do `cp`, `git show`, `git diff`) de `.env`, `.env.local`, `.env.product.local`, `runtime-secrets/`, `*.pem` e `*.key`; os arquivos `.env` de exemplo continuam liberados. Não é fronteira de segurança: outros programas (`python`, `node`, `jq`, `source`, `git cat-file`...), outras formas de chamar (`/bin/cat`, `sh -c`, `git -C`), caminho entre aspas, com glob ou por link, busca recursiva e outros nomes de arquivo não são cobertos; detalhes em `.claude/hooks/README.md`. Sem mudança no produto. [RAI-165]
+
 ## Plano de entrega e ações no quadro do Linear — 2026-12-24
 
 - **2026-12-24 — documentação:** Incluídos o plano de entrega e as ações no quadro do Linear (en/pt-BR), indexados no README de processo. O roadmap agora mostra a OPS-20 como substituída pela OPS-31. Sem mudança no produto.

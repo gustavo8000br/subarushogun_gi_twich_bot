@@ -2,6 +2,10 @@
 
 [Português brasileiro](docs/pt-BR/CHANGELOG_INTERNAL.md)
 
+## Secret reads from the terminal blocked (RAI-165) — 2026-12-24
+
+- **2026-12-24 — governance (owner, option A):** `permissions.deny` now also rejects common Bash reads (`cat`, `less`, `more`, `head`, `tail`, `xxd`, `strings`, `base64`, `grep`, `rg`, `sed`, `awk`, `cp` source, `git show`, `git diff`) of `.env`, `.env.local`, `.env.product.local`, `runtime-secrets/`, `*.pem` and `*.key`; the `.env` example files stay readable. Not a security boundary: other programs (`python`, `node`, `jq`, `source`, `git cat-file`...), other invocation forms (`/bin/cat`, `sh -c`, `git -C`), quoted, globbed or linked paths, recursive searches and other file names are not covered; details in `.claude/hooks/README.md`. No product change. [RAI-165]
+
 ## Delivery plan and Linear board actions — 2026-12-24
 
 - **2026-12-24 — documentation:** Added the delivery plan and the Linear board actions (en/pt-BR), both indexed in the process README. The roadmap now shows OPS-20 as superseded by OPS-31. No product change.
