@@ -2,6 +2,10 @@
 
 [Português brasileiro](docs/pt-BR/CHANGELOG_INTERNAL.md)
 
+## Latest Claude models and quarterly recheck — 2026-12-23
+
+- **2026-12-23 — governance (owner):** Sonnet 5.6 is the default and Opus 5.6 is reserved for very complex work; Fable stays banned in any version; the newest models are rechecked at most every 3 months (next: 2027-03-23). The documented 1M context windows are set in `core-config.yaml`.
+
 ## Native ARM64 image build (RAI-150) — 2026-12-23
 
 - **2026-12-23 — ci:** `main-cd.yml` builds each architecture on its own native runner, without QEMU, after the main publication hit the 35 min timeout. QEMU as the cause is not proven; only a merge validates the publication.
