@@ -3,6 +3,9 @@
 [Português (pt-BR)](../../pt-BR/stories/OPS-34/story.md)
 
 **Status:** Draft (drafted by `@sm` on 2026-11-13). **Post-beta:** by owner decision of 2026-11-13 this story is **not** part of `v1.0.0-beta`; it is done **after** the beta, together with the TypeScript migration (OPS-24). Not validated yet: `@po` validates when it is scheduled. **Issue:** [#121](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/121).
+
+> **Checked on 2026-12-23:** card RAI-147 is in Backlog; `tsconfig.json` still includes only `apps/`.
+
 **Source:** owner decision of 2026-11-13 (P-03 becomes a story after the beta, with the TypeScript migration); report of the CI hardening slice of 2026-11-13 in [OPS-15](../OPS-15/story.md) (search "P-03": "P-03 deferred (411 type errors)"); [open acceptance criteria ledger](../../process/open-acceptance-criteria-2026-11-10.md).
 **Related:** OPS-24 (#91, backend to TypeScript and Biome; this story starts only when its slice TS-0 has landed and shares its `tsconfig` layout), OPS-30 (browser E2E scripts in CI, which live in `tests/e2e/`), P-02 (tests already linted by ESLint, done 2026-11-13).
 **Registered items:** inventory **ST-26** (this story) and slices **FT-86..FT-89**. The number OPS-33 is reserved by the 2026-11-11 handoff (engineering and performance story) and was not reused. See [backlog-inventory](../../process/backlog-inventory.md).

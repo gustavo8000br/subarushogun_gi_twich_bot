@@ -1,5 +1,7 @@
 # Issue bodies for the improvement survey — 2026-11-04
 
+> **Historical record (marked 2026-12-23).** Text prepared for GitHub issues, which Linear replaced on 2026-12-23; do not apply it. For current state see the Linear cards and [current-state](../current-state.md).
+
 [Português brasileiro](../pt-BR/process/improvement-issue-bodies-2026-11-04.md)
 
 **Date:** 2026-11-04. **Author:** `@sm` (River). **Scope:** documentation only; the `@devops` creates the issues and edits the existing bodies (main body only, never comments). Layout: [issue body template](issue-body-template.md). Relative links must be turned into GitHub links when pasted. Registration steps: action AÇ-00 of [improvement-actions-2026-11-04.md](improvement-actions-2026-11-04.md).

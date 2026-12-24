@@ -1,5 +1,7 @@
 # Corpo da issue da OPS-31 (fila natural e devolução de pontos do canal por grupo)
 
+> **Registro histórico (marcado em 2026-12-23).** Texto preparado para issues do GitHub, que o Linear substituiu em 2026-12-23; não aplique. Para o estado atual, veja os cards do Linear e o [current-state](../current-state.md).
+
 [English](../../process/issue-body-changes-2026-11-06b.md)
 
 **Data:** 2026-11-06. **Autor:** `@sm` (River). **Para:** o `@devops`, que cria a issue **OPS-31** com o corpo abaixo (nunca como comentário; os blocos estão em português porque vão para o corpo da issue, com o espelho em inglês sem caixas, como pede o [modelo de corpo de issue](issue-body-template.md)). O `@sm` não criou nada. As fatias FT-71..FT-78 viram sub-issues just-in-time. **Nenhuma caixa do dono é marcada aqui.** As decisões que o dono já deu aparecem como "registradas" no texto (não como caixas); não há decisão aberta (a seção é a linha única `Nenhuma decisão pendente.`).

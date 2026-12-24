@@ -3,6 +3,9 @@
 [Português brasileiro](../../pt-BR/stories/DOC-2/story.md) · [Issue #40](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/40)
 
 **Status:** Planned. Owner-requested visual preflight is recorded in `visual-preflight.md`; role-page refinement is in progress. Product screenshots and the README GIF have not been captured or delivered.
+
+> **Checked on 2026-12-23:** card RAI-114 is in Backlog; the repository has no product screenshots.
+
 **Capability:** Product onboarding and documentation media
 
 ## Story

@@ -1,5 +1,7 @@
 # Resume point — quota stop (2026-11-14, quota ~77% and rising)
 
+> **Historical record (marked 2026-12-23).** Snapshot of its date; file paths, branches, issue numbers and gates it cites may no longer apply. For current state see the Linear cards and [current-state](../current-state.md).
+
 [Português brasileiro](../pt-BR/handoffs/resume-agents-2026-11-14.md)
 
 Owner order: keep going in this order and stop only after it: (1) multi-model design (done) → (2) owner pop-ups and approval (done, D-M1..D-M14) → (3) `@dev` / `@qa` / `@devops` apply the approved package and the wave 0 fixes on a NEW branch. Quota reached ~77%, so the session was prepared to stop. Rule: above ~80% the handoff is updated before any agent runs; on interruption record the exact stop point here.

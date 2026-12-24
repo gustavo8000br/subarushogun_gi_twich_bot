@@ -10,12 +10,12 @@ English | [Português brasileiro](README.pt-BR.md)
 
 A local-first **Twitch chat bot with a streamer control panel** for Genshin Impact queues. Run it on your own computer; the app keeps its PostgreSQL data and operational secrets in local Docker volumes.
 
-> **Beta (no public release yet):** core queue, chat, Twitch integration, panel, localization, and OBS widget stories are implemented. Live reward/point writes have not been verified with an eligible Twitch channel. See the [current roadmap](docs/ROADMAP.md).
+> **Beta pre-release:** `v0.3.0-0d0b595-beta` was published on 2026-11-06. Core queue, chat, Twitch integration, panel, localization, and OBS widget features are implemented. Live reward/point writes are not fully verified. See the [current roadmap](docs/ROADMAP.md).
 
 ## Quick start
 
 1. Install/start Docker Engine or Docker Desktop with Compose v2; the installer offers the vendor's official setup instructions if needed.
-2. Download and run the platform installer from [GitHub Releases](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/releases) when a public release is available. No public release has been published yet; release timing is not scheduled and publication requires the owner. The end-user app uses a prebuilt image; no Node.js, npm, source checkout, or local build is required. See [installer availability](docs/INSTALLERS.md).
+2. Download and run the platform installer from [GitHub Releases](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/releases) (current builds are marked pre-release). The end-user app uses a prebuilt image; no Node.js, npm, source checkout, or local build is required. See [installer availability](docs/INSTALLERS.md).
 3. Choose **Install / Start**, then trust the local certificate and open the panel URL shown by the installer as described in [Installation](docs/INSTALLATION.md).
 4. Connect your Twitch app in **Channel connection**. The [user guide](docs/USER_GUIDE-en_US.md) covers queues, chat commands, OBS widgets, recovery, updates, and uninstall.
 
@@ -46,7 +46,7 @@ Each guide links to its Brazilian Portuguese version. Product UI, help, and chat
 
 ## Project status
 
-FND-1 through FND-8 and OPS-1 through OPS-11 are done; FND-9 and OPS-13 await owner acceptance, and the Next.js panel migration (OPS-15) is in progress. Current status for every story is in the [roadmap](docs/ROADMAP.md). OPS-5 provides one generated installer artifact per desktop OS; native CI checks and user-machine acceptance are tracked separately in the [roadmap](docs/ROADMAP.md). The old FND-1 Windows startup helpers were replaced by this installer; Windows operator acceptance is tracked for the current artifact.
+The Next.js panel cutover shipped in `0.3.0-beta`; work merged after that pre-release is not in the published installer yet. Story status is tracked in Linear and summarized in the [story index](docs/stories.md) and [roadmap](docs/ROADMAP.md). OPS-5 provides one installer artifact per desktop OS; native CI checks and user-machine acceptance are tracked separately, and Windows/macOS operator acceptance is still pending.
 
 ## Contributing
 

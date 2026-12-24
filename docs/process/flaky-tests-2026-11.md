@@ -1,5 +1,7 @@
 # Flaky tests under load (record, 2026-11-19)
 
+> **Historical record (marked 2026-12-23).** Snapshot of its date; file paths, branches, issue numbers and gates it cites may no longer apply. The PR #190 work (RAI-150) on flaky CI came after this record. For current state see the Linear cards and [current-state](../current-state.md).
+
 Status: **open record, no fix yet.** Owner of the decision to open a story/issue: `@sm`/`@devops` (the board and issues are not edited here). Pt-BR copy: [`docs/pt-BR/process/flaky-tests-2026-11.md`](../pt-BR/process/flaky-tests-2026-11.md).
 
 | Test | Symptom | Where observed | Frequency observed |

@@ -31,6 +31,10 @@ Se o `@analyst` já pesquisou um tema e concluiu que não é preciso pesquisar m
 - **REVISAR SE** (REFRESH IF): vale até um gatilho explícito disparar.
 - **LACUNA** (GAP): itens UNVERIFIED ainda bloqueiam uma decisão.
 
+## Conferido em 2026-12-23
+
+- Depois de `Revisar depois de` (antes de reaproveitar, pesquisar só o delta desde `Verificado em`): linhas 20, 21, 23, 25, 27, 28, 29 e 31. Nenhuma pesquisa nova foi feita e nenhuma linha ou data foi alterada.
+
 ## Situação em 2026-11-18
 
 - Nenhuma linha tem mais de 3 meses (nota mais antiga: 2026-10-02).

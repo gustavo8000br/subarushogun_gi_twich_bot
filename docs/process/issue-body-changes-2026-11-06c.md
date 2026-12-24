@@ -1,5 +1,7 @@
 # Issue body for OPS-32 (queue cycle calendar, per-game presets and the "Old queues" tab)
 
+> **Historical record (marked 2026-12-23).** Text prepared for GitHub issues, which Linear replaced on 2026-12-23; do not apply it. For current state see the Linear cards and [current-state](../current-state.md).
+
 [Português (pt-BR)](../pt-BR/process/issue-body-changes-2026-11-06c.md)
 
 **Date:** 2026-11-06. **Author:** `@sm` (River). **For:** `@devops`, who creates the issue **OPS-32** with the body below, **only after the `@po` GO** (never as a comment; the blocks are in Portuguese because they go to the issue body, with the English mirror without checkboxes, as the [issue body template](issue-body-template.md) asks). Nothing was created by `@sm`. The slices FT-79..FT-85 become sub-issues just-in-time. **No owner box is ticked here.** Decisions the owner already gave are listed as "registered" in the text (not as boxes); one decision is pending (OD-32-1), with the recommended option first.

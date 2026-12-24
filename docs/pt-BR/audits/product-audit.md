@@ -1,5 +1,7 @@
 # Auditoria do repositório do produto — 2026-10-06
 
+> **Registro histórico (marcado em 2026-12-23).** Retrato da sua data; caminhos, branches, números de issue e gates citados podem não valer mais. Para o estado atual, veja os cards do Linear e o [current-state](../current-state.md).
+
 [English](../../audits/product-audit.md)
 
 ## Escopo e método

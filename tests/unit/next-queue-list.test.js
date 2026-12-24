@@ -40,7 +40,7 @@ const messages = {
   'panel.queue.action.archive_local_review': 'Continuar para a confirmação final da exclusão',
   'panel.queue.action.resolve_reward': 'Vincular recompensa',
   'panel.queue.action.edit_reward': 'Editar recompensa',
-  'panel.reward_settings.eyebrow': 'CUSTOM REWARD DA FILA',
+  'panel.reward_settings.eyebrow': 'RECOMPENSA PERSONALIZADA DA FILA',
   'panel.reward_settings.title': 'Editar recompensa',
   'panel.reward_settings.reward_name': 'Nome da recompensa',
   'panel.reward_settings.cost': 'Custo em pontos',

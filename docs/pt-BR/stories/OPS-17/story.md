@@ -3,6 +3,9 @@
 [English](../../../stories/OPS-17/story.md)
 
 **Status:** Rascunho — política de idioma do viewer decidida pelo proprietário em 2026-10-30 (política B, veja "Política decidida"); o restante do refinamento continua necessário antes da validação do `@po`; separado da OPS-15 e da OPS-16.
+
+> **Conferido em 2026-12-23:** o card RAI-113 está em Backlog.
+
 **Tipo:** Comportamento de comandos no chat da Twitch; mudanças de persistência/schema exigem coordenação com `$aiox-data-engineer`.
 **Relacionado:** [Issue #73 no GitHub](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/73).
 

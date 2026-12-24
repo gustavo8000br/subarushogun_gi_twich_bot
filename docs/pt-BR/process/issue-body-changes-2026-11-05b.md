@@ -1,5 +1,7 @@
 # Alterações de corpo de issue, segunda rodada de 2026-11-05 (OPS-26, OPS-25, #80 e #104)
 
+> **Registro histórico (marcado em 2026-12-23).** Texto preparado para issues do GitHub, que o Linear substituiu em 2026-12-23; não aplique. Para o estado atual, veja os cards do Linear e o [current-state](../current-state.md).
+
 [English](../../process/issue-body-changes-2026-11-05b.md)
 
 **Data:** 2026-11-05. **Autor:** `@sm` (River). **Para:** o `@devops`, que cria as duas issues e edita os dois corpos principais abaixo (nunca por comentário; nunca desmarcar caixa do dono; reler o corpo logo antes de escrever). O `@sm` não aplicou nada. Os blocos estão em português porque vão para os corpos das issues; o espelho em inglês está dentro de cada bloco, como diz o [modelo de corpo de issue](issue-body-template.md). Segue [issue-body-changes-2026-11-05](issue-body-changes-2026-11-05.md).
