@@ -117,6 +117,7 @@ registerQueueRoutes(app, {
   resolveUser: async (login) => runtime?.integration?.twitch?.getUserByLogin(login) ?? null,
   reportDiagnostic,
   logEvent,
+  getPanelCatalogs: () => getCatalogModule('panel'),
 });
 const publicBaseUrl = process.env.PUBLIC_BASE_URL ?? `https://localhost:${port}`;
 registerOverlayRoutes(app, {
@@ -134,6 +135,7 @@ registerLocalizationRoutes(app, {
 
 runtime = await createApplicationRuntime({ app, pool, prisma, repository, credentialRepository, reportDiagnostic, logEvent, onError: () => undefined,
   getChatCatalogs: () => getCatalogModule('chat'),
+  getPanelCatalogs: () => getCatalogModule('panel'),
   onChatMessage: (event) => {
     chatHandler ??= buildChatHandler(event.broadcasterId);
     return chatHandler(event);

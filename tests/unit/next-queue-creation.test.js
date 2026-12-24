@@ -16,7 +16,7 @@ describe('Next queue creation', () => {
       uidMode: 'visible', callTimeoutMin: '12',
     })).toEqual({
       title: 'Free Queue', slug: 'free-queue', aliases: ['free', 'gratis'], queueMode: 'manual_only',
-      callTimeoutMin: 12, uidMode: 'visible', callMessage: '{user}, sua vez!',
+      callTimeoutMin: 12, uidMode: 'visible',
     });
   });
 
@@ -27,7 +27,7 @@ describe('Next queue creation', () => {
       globalCooldownSeconds: '', rewardPrompt: 'Resgate para entrar', uidMode: 'hidden', callTimeoutMin: '10',
     })).toEqual({
       title: 'Arena', slug: 'arena', aliases: ['pvp', 'batalha'], queueMode: 'channel_points', cost: 250,
-      maxRedemptionsPerUserPerStream: 3, rewardPrompt: 'Resgate para entrar', uidMode: 'hidden', callTimeoutMin: 10, callMessage: '{user}, sua vez!',
+      maxRedemptionsPerUserPerStream: 3, rewardPrompt: 'Resgate para entrar', uidMode: 'hidden', callTimeoutMin: 10,
     });
   });
 
@@ -62,7 +62,7 @@ describe('Next queue creation', () => {
     await expect(createQueueWithRefresh({ request, formValues: { title: 'Arena', slug: 'arena', queueMode: 'manual_only' } }))
       .resolves.toEqual({ queue: created, queues: [created], refreshFailed: false, recovered: false });
     expect(request).toHaveBeenNthCalledWith(1, '/api/queues', { method: 'POST', body: JSON.stringify({
-      title: 'Arena', slug: 'arena', aliases: [], queueMode: 'manual_only', callTimeoutMin: 10, uidMode: 'hidden', callMessage: '{user}, sua vez!',
+      title: 'Arena', slug: 'arena', aliases: [], queueMode: 'manual_only', callTimeoutMin: 10, uidMode: 'hidden',
     }) });
     expect(request).toHaveBeenNthCalledWith(2, '/api/queues');
   });

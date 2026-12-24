@@ -26,7 +26,7 @@ function cleanNames(value) {
 function positive(value) { return Number.isInteger(value) && value >= 0 ? value : 0; }
 
 /**
- * Write one notice if the queue switch for its kind is on. Returns `{status}`; never throws for "off".
+ * Write one notice if the queue switch for its kind is on (kinds without a switch are always written). Returns `{status}`; never throws for "off".
  * @param {any} tx Prisma transaction client (the queue advisory lock is already held by the caller)
  * @param {{kind: string, queue: Record<string, any>, now: Date, entryId?: string|null, entryVersion?: number, redemptionId?: string|null,
  *   user?: string|null, position?: number, count?: number, names?: string[]}} input
@@ -34,7 +34,7 @@ function positive(value) { return Number.isInteger(value) && value >= 0 ? value 
 export async function enqueueChatNotice(tx, { kind, queue, now, entryId = null, entryVersion = 0, redemptionId = null, user = null, position = 0, count = 0, names = [] }) {
   if (!isChatNoticeKind(kind)) return { status: 'unknown_kind' };
   const definition = CHAT_NOTICE_KINDS[kind];
-  if (!queue || queue[definition.switch] !== true) return { status: 'switched_off' };
+  if (!queue || (definition.switch && queue[definition.switch] !== true)) return { status: 'switched_off' };
   const limits = CHAT_NOTICE_LIMITS[definition.priority];
   const windowStart = Math.floor(now.getTime() / CHAT_NOTICE_MERGE_WINDOW_MS) * CHAT_NOTICE_MERGE_WINDOW_MS;
   let idempotencyKey;
@@ -75,6 +75,8 @@ export async function enqueueChatNotice(tx, { kind, queue, now, entryId = null, 
     payload: {
       kind, queueId: queue.id, priority: definition.priority, maxAttempts: limits.maxAttempts,
       expiresAt: new Date(now.getTime() + limits.ttlMs).toISOString(),
+      // Read at send time: an announcement of a service that already ended is stale.
+      ...(kind === 'service_started' ? { entryId } : {}),
       ...(user ? { user: String(user) } : {}), ...(position ? { position: positive(position) } : {}), ...(count ? { count: positive(count) } : {}),
       ...(kind === 'reordered' ? { names: cleanNames(names).slice(0, CHAT_NOTICE_MAX_STORED_NAMES) } : {}),
     },
@@ -139,7 +141,10 @@ export function createChatNoticeStore({ prisma, transact, clock }) {
             }
           }
           const queue = task.queueId ? await tx.queue.findUnique({ where: { id: task.queueId } }) : null;
-          return { done: true, task: { id: task.id, ids, attempts: task.attempts, leaseToken: task.leaseToken, payload, queue, summaryCount: count } };
+          const entryStatus = payload.kind === 'service_started' && payload.entryId
+            ? (await tx.entry.findUnique({ where: { id: payload.entryId }, select: { status: true } }))?.status ?? null
+            : null;
+          return { done: true, task: { entryStatus, id: task.id, ids, attempts: task.attempts, leaseToken: task.leaseToken, payload, queue, summaryCount: count } };
         });
         if (claimed.done) return claimed.task;
       }

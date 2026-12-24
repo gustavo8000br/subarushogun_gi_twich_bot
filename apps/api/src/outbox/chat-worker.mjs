@@ -1,3 +1,6 @@
+import { composeDefaultCallMessage } from '../domain/default-call-message.mjs';
+import { isLegacyQueueCallMessage } from '../../../shared/panel/queue-call-message.mjs';
+
 const maxRetryMs = 60 * 60 * 1000;
 
 function retryDelay(error, attempts, random) {
@@ -6,8 +9,8 @@ function retryDelay(error, attempts, random) {
   return Math.min(maxRetryMs, Math.round(base * (0.5 + random())));
 }
 
-/** @param {{repository: any, twitch?: any, getTwitch?: () => any, clock?: () => Date, random?: () => number}} dependencies */
-export function createChatOutboxWorker({ repository, twitch, getTwitch, clock = () => new Date(), random = Math.random }) {
+/** @param {{repository: any, twitch?: any, getTwitch?: () => any, clock?: () => Date, random?: () => number, getPanelCatalogs?: () => Promise<Record<string, Record<string, string>>>}} dependencies */
+export function createChatOutboxWorker({ repository, twitch, getTwitch, clock = () => new Date(), random = Math.random, getPanelCatalogs = async () => ({}) }) {
   return {
     async processOne() {
       const adapter = getTwitch?.() ?? twitch;
@@ -23,7 +26,11 @@ export function createChatOutboxWorker({ repository, twitch, getTwitch, clock = 
       const showUid = queue.uidMode === 'visible' && queue.showUidOnCall;
       const uid = showUid && entry.uid ? ` · UID ${entry.uid}` : '';
       const account = await repository.getCurrentAccount?.() ?? { label: 'Streamer' };
-      const message = String(queue.callMessage || '{user}, sua vez!')
+      // OPS-14 (O-2 C): the empty or old default text is translated at send time; nothing is written.
+      const template = isLegacyQueueCallMessage(queue.callMessage)
+        ? await composeDefaultCallMessage({ repository, getPanelCatalogs, slug: queue.slug })
+        : queue.callMessage;
+      const message = String(template)
         .replaceAll('{user}', `@${entry.userLogin}`)
         .replaceAll('{queue}', queue.title)
         .replaceAll('{position}', Number.isInteger(task.previousPosition) && task.previousPosition >= 1 ? String(task.previousPosition) : '?')

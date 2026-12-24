@@ -1,0 +1,38 @@
+schema: 1
+story: RAI-156
+gate: CONCERNS
+score: 9.0/10
+status_reason: >-
+  The ping probe now requires valid measurements at both window boundaries before it
+  reports mismatch, and focused tests cover failures at either or both boundaries.
+  The RAI-156 Linear card has no matching repository story, so QA Results and the
+  verdict-owned story lifecycle transition could not be recorded.
+reviewer: Quinn
+reviewed_revision: >-
+  working-tree-diff: apps/infra/src/ping-probe.mjs, tests/unit/ping-probe.test.js,
+  docs/process/ping-probe.md, docs/pt-BR/process/ping-probe.md,
+  CHANGELOG_INTERNAL.md, docs/pt-BR/CHANGELOG_INTERNAL.md
+updated: '2026-12-24'
+acceptance_criteria:
+  - id: RAI-156-AC1
+    result: PASS
+    evidence: >-
+      evaluatePingProbe returns inconclusive/window_not_covered when failed samples
+      are the only entries at either or both window boundaries; the new unit test
+      covers all three cases. The existing measured-boundary mismatch case remains.
+quality_gates:
+  - command: npm run review:static
+    result: PASS
+    details: OpenGrep scanned 183 JavaScript files with 3 rules and found 0 findings.
+  - command: lint, typecheck, and test suite
+    result: NOT_RUN
+    details: >-
+      Not repeated during QA review; these are CI checks per project policy. Their
+      outcome must be taken from the PR CI run.
+top_issues:
+  - severity: low
+    description: >-
+      No English or pt-BR repository story exists for RAI-156. Consequently this
+      review could not append QA Results or apply the story status transition.
+waiver:
+  active: false

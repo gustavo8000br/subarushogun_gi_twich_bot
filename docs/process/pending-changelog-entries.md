@@ -6,6 +6,7 @@
 
 ## 🟩 Added
 
+- Public chat announcement when a service starts, and an explanation of each call-message placeholder in the queue forms.
 - Chat notices for what happens in a queue, with per-queue switches.
 - **Postpone** a called person and **restore** someone from the new **Absent** group.
 - OBS widget source with the next person waiting.
@@ -14,6 +15,7 @@
 
 ## 🟦 Changed
 
+- The default call message is localized and states the presence command; `atender` no longer replies on success, the announcement replaces it.
 - The `db` and `bot` containers now use `restart: unless-stopped`. Existing installations only receive it after `docker compose up -d`, which recreates `db` and `bot`.
 
 ## 🟪 Fixed

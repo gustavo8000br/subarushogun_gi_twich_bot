@@ -28,6 +28,7 @@ const MODULE_PLACEHOLDERS = Object.freeze({
     'chat.notice.refused.invalid_uid': Object.freeze(['user', 'queue']),
     'chat.notice.queue_closed': Object.freeze(['queue']),
     'chat.notice.queue_reopened': Object.freeze(['queue']),
+    'chat.notice.service_started': Object.freeze(['user', 'queue']),
     'chat.notice.service_ended': Object.freeze(['user', 'queue']),
     'chat.notice.cleared': Object.freeze(['queue', 'count']),
     // OPS-31 P3 (AC 6, 7): absent, skipped, restored and reordered notices.
@@ -83,6 +84,7 @@ const MODULE_PLACEHOLDERS = Object.freeze({
     'panel.refund_list.clear_confirm': Object.freeze(['count']),
     'panel.refund_list.error.limit': Object.freeze(['max']),
     'panel.queue_settings.call_message_default': Object.freeze(['user', 'command']),
+    'panel.queue_settings.call_message_presence_command': Object.freeze(['command']),
     'panel.operation.attempts': Object.freeze(['count']),
     'panel.operation.blocks_deletion': Object.freeze(['title']),
     'panel.operation.conflict.detail': Object.freeze(['intent', 'remote']),

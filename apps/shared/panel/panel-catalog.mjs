@@ -38,6 +38,7 @@ export const PANEL_PLACEHOLDERS = Object.freeze({
   'panel.command.audience.proposed': ['roles'], 'panel.command.audience.everyone_includes': ['roles'], 'panel.commands.revision': ['version'],
   'panel.entry.call.remaining': ['time'],
   'panel.queue_settings.call_message_default': ['user', 'command'],
+  'panel.queue_settings.call_message_presence_command': ['command'],
   'panel.queue_settings.call_placeholders': ['user', 'queue', 'position', 'uid', 'account'],
   'panel.widget.notice.reference': ['id'],
   'panel.widget.notice.refresh_failed': ['action'],
