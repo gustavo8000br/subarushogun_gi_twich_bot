@@ -2,6 +2,10 @@
 
 [English](../../CHANGELOG_INTERNAL.md)
 
+## Sonda ao vivo do `ping` (RAI-131, TS-24) — 2026-12-24
+
+- **2026-12-24 — testes:** Adicionada uma sonda somente leitura que amostra o `twitch_api_ping_ms` do `/health` e o compara com o número respondido ao `!fila ping` dentro da janela de 30 s ([uso](process/ping-probe.md)); a execução ao vivo continua pendente. [RAI-131]
+
 ## Guarda-corpo de Git desligado — 2026-12-24
 
 - **2026-12-24 — governança (proprietário):** O guarda-corpo de Git está desligado por completo: nem as configurações do projeto nem os agentes o ligam, e os agentes de leitura mantêm o guarda somente leitura; a divisão de papéis segue como regra escrita e cada agente fica no seu papel AIOX.
