@@ -57,6 +57,16 @@ describe('TS-24 ping probe: verdict (AC-D8-9)', () => {
     }
   });
 
+  it('does not let failed samples cover the window (RAI-156)', () => {
+    for (const samples of [
+      [sample(70, null), sample(100, 215), sample(130, 215)],
+      [sample(70, 215), sample(100, 215), sample(130, null)],
+      [sample(70, null), sample(100, 215), sample(130, null)],
+    ]) {
+      expect(evaluatePingProbe({ samples, reply: reply(100, 222) })).toMatchObject({ verdict: 'inconclusive', reason: 'window_not_covered' });
+    }
+  });
+
   it('is inconclusive without a reply or without a measured sample in the window', () => {
     expect(evaluatePingProbe({ samples: [sample(0, 215)], reply: null })).toMatchObject({ verdict: 'inconclusive', reason: 'no_reply' });
     expect(evaluatePingProbe({ samples: [sample(100, null)], reply: reply(100, 222) })).toMatchObject({ verdict: 'inconclusive', reason: 'no_sample' });

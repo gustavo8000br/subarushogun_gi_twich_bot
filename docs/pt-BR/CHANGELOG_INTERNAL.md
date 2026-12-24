@@ -2,6 +2,10 @@
 
 [English](../../CHANGELOG_INTERNAL.md)
 
+## Veredito da sonda do `ping` com amostras falhas (RAI-156) — 2026-12-24
+
+- **2026-12-24 — correção:** A sonda do `!fila ping` deixou de contar amostras falhas como cobertura da janela: sem medição dos dois lados da janela, informa `inconclusive` em vez de `mismatch`. [RAI-156]
+
 ## Revisão do `@qa` restaurada — 2026-12-24
 
 - **2026-12-24 — governança (proprietário):** A regra "sem gate do `@qa`" de 2026-12-23 foi um erro de registro. O `@qa` revisa todo PR com código, testes ou workflows antes do merge, sem repetir o CI; FAIL bloqueia; ressalvas não bloqueantes viram cards; a autorização permanente de merge passa a exigir também o veredito. PR só de documentação precisa apenas do CI verde.

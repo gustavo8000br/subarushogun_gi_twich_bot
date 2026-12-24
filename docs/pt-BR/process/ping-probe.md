@@ -29,7 +29,7 @@ A saída é uma linha JSON por amostra (`at`, `httpStatus`, `twitchApi`, `pingMs
 | `verdict` | Código de saída | Significado |
 | --- | --- | --- |
 | `match` | 0 | Uma amostra a até 30 s do número digitado tem o mesmo valor |
-| `mismatch` | 1 | As amostras cobrem 30 s antes e depois, e nenhuma tem o valor |
+| `mismatch` | 1 | As amostras com medição cobrem 30 s antes e depois (as falhas não contam), e nenhuma tem o valor |
 | `inconclusive` | 2 | `no_reply`, `no_sample` ou `window_not_covered`: rode de novo |
 
 ## Limites

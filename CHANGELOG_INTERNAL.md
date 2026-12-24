@@ -2,6 +2,10 @@
 
 [Português brasileiro](docs/pt-BR/CHANGELOG_INTERNAL.md)
 
+## `ping` probe verdict with failed samples (RAI-156) — 2026-12-24
+
+- **2026-12-24 — fix:** The `!fila ping` probe no longer counts failed samples as window coverage: without a measurement on both sides of the window it reports `inconclusive` instead of `mismatch`. [RAI-156]
+
 ## `@qa` review restored — 2026-12-24
 
 - **2026-12-24 — governance (owner):** The 2026-12-23 rule "no `@qa` gate" was a recording error. `@qa` reviews every PR with code, tests or workflows before merge without rerunning CI; FAIL blocks; non-blocking concerns become cards; the standing merge authorization now also requires the verdict. Documentation-only PRs need green CI only.
