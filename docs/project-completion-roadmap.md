@@ -20,7 +20,7 @@
 | Closing gates of the Next cutover | [OPS-15](stories/OPS-15/story.md) | Final story closure and board bookkeeping after the merge; follow-ups are listed below. |
 | Owner acceptance of local queues | [FND-9](stories/FND-9/story.md) (#19) | The owner tests native Windows and the explicitly authorized live Twitch lifecycle; record results without inferring remote success from mocks. |
 | OBS account widget after reload | [OPS-13](stories/OPS-13/story.md) / [OPS-25](stories/OPS-25/story.md) | Native OBS/CEF evidence on the Next overlay; run the [native OBS runbook](stories/OPS-25/obs-native-runbook.md). Chromium automation is not a substitute. |
-| Localized call instructions | OPS-14 (#65) | No story file yet; implementation follows the accepted OBS widget behavior. Separate chat behavior. |
+| Localized call instructions | OPS-14 (#65) | [Story](stories/OPS-14/story.md) Ready; implementation follows the accepted OBS widget behavior. Separate chat behavior. |
 | Documentation | [DOC-2](stories/DOC-2/story.md), [DOC-3](stories/DOC-3/story.md) | Screenshots and GIF from stable UI; then the full documentation audit. |
 | Installer UX | [OPS-12](stories/OPS-12/story.md) (#60) | Deferred until `.release-stage` is `rc`. |
 
@@ -45,7 +45,7 @@ Dependency order inside the scope: OPS-24 first slices, then OPS-23; the rest is
 - **OW-18:** before streaming with the production scene, replace the "Nome da fila" source with the new widget link (links are never written in docs).
 - **Tag and release:** `v0.3.0-0d0b595-beta` was published as a pre-release on 2026-11-06; each new tag/release remains reserved to the owner.
 - Native Windows/macOS acceptance sessions (the owner will provide them later).
-- FND-9 acceptance and OPS-14 story decision (see section 2).
+- FND-9 acceptance and the OPS-14 owner decisions (story Ready) (see section 2).
 - ~~Disable the GitHub Project workflow "Close issues when status changes".~~ Not needed since 2026-12-23: the board is Linear ([linear-tracking](process/linear-tracking.md)).
 
 ## 5. Risks
@@ -58,5 +58,5 @@ Dependency order inside the scope: OPS-24 first slices, then OPS-23; the rest is
 ## 6. Guardrails
 
 - No PR merge, tag, release, rc/stable bump or live financial operation without the authorization the repository rules require.
-- Product-facing changes go through `@ux-design-expert` (minimum 9.0/10); database changes through `@data-engineer`; GitHub Actions CI validates each pull request (no `@qa` gate, owner 2026-12-23).
+- Product-facing changes go through `@ux-design-expert` (minimum 9.0/10); database changes through `@data-engineer`; GitHub Actions CI validates each pull request and `@qa` reviews those with code, tests or workflows (owner, 2026-12-24).
 - Record work in the owning story in both languages.

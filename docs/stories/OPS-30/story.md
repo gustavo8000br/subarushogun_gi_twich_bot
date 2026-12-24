@@ -125,6 +125,8 @@ Class: local runs (Chrome 158, Next dev over HTTPS, fixtures). CI runs on 5 dist
 
 Implementation files will be listed here by `@dev` after the gates.
 
+- AC 4 (2026-12-24, `@dev`): `.github/workflows/browser-only.yml`, `tests/e2e/run-browser-scripts.mjs`, `tests/e2e/browser-failure-artifacts.mjs` (new), `tests/e2e/browser-failure-capture.mjs` (new), `tests/unit/browser-only-ci-contract.test.js`, `docs/CI-CD.md` and pt-BR twin, `CHANGELOG_INTERNAL.md` and twin. Evidence: contract and local run; CI upload pending.
+
 ## Change Log
 
 - 2026-11-04 — `@sm` (River): story drafted from idea #1 of the improvement survey and from inventory TS-17. Status Draft. Slices FT-51 and FT-52 registered.

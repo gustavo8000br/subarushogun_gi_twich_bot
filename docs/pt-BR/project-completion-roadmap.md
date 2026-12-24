@@ -20,7 +20,7 @@
 | Gates de fechamento do cutover Next | [OPS-15](stories/OPS-15/story.md) | Fechamento da story e do quadro após o merge; os acompanhamentos estão listados abaixo. |
 | Aceitação do proprietário das filas locais | [FND-9](stories/FND-9/story.md) (#19) | O proprietário testa o Windows nativo e o ciclo ao vivo na Twitch explicitamente autorizado; registrar resultados sem inferir sucesso remoto a partir de mocks. |
 | Widget de conta do OBS após recarregar | [OPS-13](stories/OPS-13/story.md) / [OPS-25](stories/OPS-25/story.md) | Evidência no OBS/CEF nativo com o overlay Next; execute o [roteiro de OBS nativo](stories/OPS-25/obs-native-runbook.md). Automação Chromium não substitui. |
-| Instruções de chamada localizadas | OPS-14 (#65) | Ainda sem arquivo de story; a implementação segue o comportamento aceito do widget do OBS. Comportamento de chat separado. |
+| Instruções de chamada localizadas | OPS-14 (#65) | [Story](stories/OPS-14/story.md) Ready; a implementação segue o comportamento aceito do widget do OBS. Comportamento de chat separado. |
 | Documentação | [DOC-2](stories/DOC-2/story.md), [DOC-3](stories/DOC-3/story.md) | Capturas e GIF com a UI estável; depois a auditoria completa da documentação. |
 | UX do instalador | [OPS-12](stories/OPS-12/story.md) (#60) | Adiada até o `.release-stage` ser `rc`. |
 
@@ -45,7 +45,7 @@ Ordem de dependência no escopo: primeiro as fatias iniciais da OPS-24, depois a
 - **OW-18:** antes de transmitir com a cena de produção, trocar a fonte "Nome da fila" pelo novo link do widget (links nunca são escritos na documentação).
 - **Tag e release:** a `v0.3.0-0d0b595-beta` foi publicada como pre-release em 2026-11-06; cada nova tag/release continua reservada ao proprietário.
 - Sessões de aceitação nativa no Windows/macOS (o proprietário as fornecerá depois).
-- Aceitação da FND-9 e decisão sobre a story da OPS-14 (veja a seção 2).
+- Aceitação da FND-9 e decisões do proprietário sobre a OPS-14 (story Ready) (veja a seção 2).
 - ~~Desativar o workflow do GitHub Project "Close issues when status changes".~~ Desnecessário desde 2026-12-23: o quadro é o Linear ([linear-tracking](process/linear-tracking.md)).
 
 ## 5. Riscos
@@ -58,5 +58,5 @@ Ordem de dependência no escopo: primeiro as fatias iniciais da OPS-24, depois a
 ## 6. Regras de proteção
 
 - Sem merge de PR, tag, release, bump para rc/stable nem operação financeira ao vivo sem a autorização que as regras do repositório exigem.
-- Mudanças voltadas à pessoa usuária passam pelo `@ux-design-expert` (mínimo 9,0/10); mudanças de banco pelo `@data-engineer`; o CI do GitHub Actions valida cada pull request (sem gate do `@qa`, proprietário 2026-12-23).
+- Mudanças voltadas à pessoa usuária passam pelo `@ux-design-expert` (mínimo 9,0/10); mudanças de banco pelo `@data-engineer`; o CI do GitHub Actions valida cada pull request e o `@qa` revisa os que têm código, testes ou workflows (proprietário, 2026-12-24).
 - Registre o trabalho na story responsável nos dois idiomas.

@@ -13,7 +13,7 @@ user-invocable: true
 
 ## Steps
 
-1. Have the list of files `@dev` handed over as ready (no `@qa` verdict; GitHub Actions CI validates the PR).
+1. Have the list of files `@dev` handed over as ready (no verdict is needed to commit; GitHub Actions CI and the `@qa` review happen on the PR).
 2. Compare `git status` with that list; if something else changed, stop.
 3. `git status`, `git diff`, then stage only the released paths with an explicit pathspec (`git add -- <paths>`); never `-A`, `.` or `-a`; never force-add secrets.
 4. Check `git diff --cached --name-only` against the released list and `git diff --cached` plus the message with `grep -n "claude.ai/"` (a match means stop).

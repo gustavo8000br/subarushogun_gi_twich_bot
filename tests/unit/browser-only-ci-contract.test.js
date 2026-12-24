@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { describe, expect, it, vi } from 'vitest';
+import { createLineSanitizer, redact, sanitizeLog } from '../e2e/browser-failure-artifacts.mjs';
 import { parseRunnerArgs, runRounds, summarizeRuns } from '../e2e/browser-run-policy.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
@@ -88,7 +89,8 @@ describe('browser-only stability policy', () => {
       expect(job.strategy).toBeUndefined();
       for (const step of job.steps) {
         expect(step['continue-on-error']).toBeUndefined();
-        expect(step.if).toBeUndefined();
+        // Only the failure upload is conditional; no step that runs scripts may be.
+        if (!step.uses?.startsWith('actions/upload-artifact@')) expect(step.if).toBeUndefined();
         expect(step.uses ?? '').not.toMatch(/retry|rerun/i);
         expect(step.run ?? '').not.toMatch(/\|\||\bretry\b|\brerun\b|--repeat|\bfor\b|\buntil\b|\bwhile\b/);
       }
@@ -105,5 +107,82 @@ describe('browser-only stability policy', () => {
       expect(doc, path).toContain('--repeat 10');
       expect(doc, path).toMatch(/\b5\b.*commits/);
     }
+  });
+});
+
+// OPS-30 AC 4: failures publish logs and screenshots without secrets or capability links.
+describe('browser-only failure artifacts', () => {
+  const steps = workflow.jobs['browser-only'].steps;
+  const upload = steps.find((step) => step.uses?.startsWith('actions/upload-artifact@'));
+
+  it('uploads only the sanitized failure directory, only on failure, pinned, with short retention', () => {
+    expect(upload.uses).toBe('actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9');
+    expect(upload.if).toBe('failure()');
+    expect(upload.with).toEqual({
+      name: 'browser-only-failures-${{ github.run_attempt }}',
+      path: '.local/browser-only-ci/failures/',
+      'include-hidden-files': true,
+      'if-no-files-found': 'warn',
+      'retention-days': 3,
+    });
+    expect(steps.indexOf(upload)).toBe(steps.length - 1);
+    expect(Object.values(workflow.jobs).every((job) => job.permissions === undefined)).toBe(true);
+  });
+
+  it('removes capability links, headers and token-shaped values and keeps the diagnostic text', () => {
+    // Built at run time so this file holds no token-shaped literal.
+    const token = ['gh', 'p_', 'a1'.repeat(20)].join('');
+    const opaque = 'Zx9'.repeat(14);
+    const cases = [
+      ['copied https://localhost:3000/overlay?ref=a#e2e-secret-0001 now', 'e2e-secret'],
+      ['goto /overlay#abc123def failed', 'abc123def'],
+      ['Authorization: Bearer shortvalue1', 'shortvalue1'],
+      ['{"x-csrf-token":"csrf-value-1"}', 'csrf-value-1'],
+      ['cookie=session=abc', 'abc'],
+      ['callback ?code=leak-code-123&state=s9', 'leak-code-123'],
+      [`value ${opaque}`, opaque],
+      [`key ${token}`, token],
+    ];
+    for (const [line, secret] of cases) expect(redact(line), line).not.toContain(secret);
+    const plain = '=== queue-manual-entry-outcomes-browser-only.mjs (run 1/1) === expected https://localhost:3000/queues/';
+    expect(redact(plain)).toBe(plain);
+    expect(sanitizeLog(`ok\n\u001b[31mclaude-session: x\u001b[0m\nend`)).toBe('ok\n[line removed by leak check]\nend');
+  });
+
+  // The job log is as public as the artifact: nothing raw may be streamed, even when a chunk ends mid-secret.
+  it('never streams a secret or link that was split between two chunks, and keeps the failure text', () => {
+    const line = 'Error: goto https://localhost:3000/overlay?ref=a#e2e-secret-0001 Authorization: Bearer shortvalue1';
+    const input = `ok\n${line}\nat run (script.mjs:3)`;
+    for (let cut = 0; cut <= input.length; cut += 1) {
+      let written = '';
+      const stream = createLineSanitizer((text) => { written += text; });
+      stream.write(input.slice(0, cut));
+      stream.write(input.slice(cut));
+      stream.end();
+      expect(written, `cut at ${cut}`).toBe(sanitizeLog(input));
+    }
+    expect(sanitizeLog(input)).toContain('Error: goto https://localhost:3000/overlay[redacted]');
+    expect(sanitizeLog(input)).toContain('at run (script.mjs:3)');
+  });
+
+  it('holds an unfinished line and replaces an oversized one instead of emitting a piece of it', () => {
+    let written = '';
+    const stream = createLineSanitizer((text) => { written += text; }, 16);
+    stream.write('?token=abc');
+    expect(written).toBe('');
+    stream.write('x'.repeat(20));
+    stream.write('tail-of-secret\nnext\n');
+    stream.write('y'.repeat(20));
+    stream.end();
+    expect(written).toBe('[line removed: too long]\nnext\n[line removed: too long]\n');
+  });
+
+  it('wires the runner to sanitize logs and to capture screenshots through the preload', () => {
+    const runner = readFileSync(`${root}/tests/e2e/run-browser-scripts.mjs`, 'utf8');
+    expect(runner).toContain('createLineSanitizer(');
+    expect(runner).not.toContain('target.write(chunk)');
+    expect(runner).toContain('browser-failure-capture.mjs');
+    expect(runner).toContain('.local/browser-only-ci/failures');
+    expect(runner).not.toContain("stdio: 'inherit'");
   });
 });

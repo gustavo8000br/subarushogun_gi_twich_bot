@@ -39,7 +39,7 @@ Pontos importantes:
 
 ## 3. Testes e gates
 
-O `@dev` testa durante a implementação (test-first: Red, Green, Refactor). Não há gate do `@qa` (proprietário, 2026-12-23): o CI do GitHub Actions no pull request é a validação, e o merge exige todos os checks verdes.
+O `@dev` testa durante a implementação (test-first: Red, Green, Refactor). O CI do GitHub Actions no pull request é a validação e o merge exige todos os checks verdes; pull request com código, testes ou workflows também exige a revisão do `@qa` antes do merge, sem repetir o CI (proprietário, 2026-12-24). Pull request só de documentação precisa apenas do CI verde.
 
 ```sh
 npm run lint && npm run typecheck && npm test

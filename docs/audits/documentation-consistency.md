@@ -21,11 +21,11 @@
 ## Deferred
 
 - Open boxes that need the owner, live Twitch, native OBS, Windows/macOS hosts or a screen reader.
-- `@qa` boxes: the gate no longer applies (2026-12-23); they stay unchecked as records.
+- `@qa` boxes: `@qa` review was restored on 2026-12-24; they stay unchecked as records.
 - Package checklists of OPS-31 and most OPS-15 migration tasks: not verified one by one.
 - OPS-23 to OPS-32 planning boxes: no evidence found or searched that would close them.
 - Whether OPS-31 replaces OPS-20, and whether the OPS-15 legacy-test audit is waived: owner or `@po` decision.
-- DOC-3 acceptance items not done: full path-by-path inventory (AC 1) and the UX review (AC 4); AC 8 (`@qa`) does not apply since 2026-12-23.
+- DOC-3 acceptance items not done: full path-by-path inventory (AC 1) and the UX review (AC 4); AC 8 (`@qa`).
 - Screenshots and images: the repository has no product screenshots (DOC-2).
 
 ## Validation
