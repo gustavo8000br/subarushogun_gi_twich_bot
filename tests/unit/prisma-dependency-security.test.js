@@ -17,8 +17,13 @@ describe('Prisma dependency security contract', () => {
   });
 
   it('pins Prisma config to a patched deepmerge-ts release in manifest and lockfile', () => {
-    expect(packageJson.overrides?.['@prisma/config']?.['deepmerge-ts']).toBe('8.0.2');
+    expect(packageJson.overrides?.['@prisma/config']?.['deepmerge-ts']).toBe('8.0.3');
     expect(packageLock.packages['node_modules/deepmerge-ts']?.version)
-      .toBe('8.0.2');
+      .toBe('8.0.3');
+  });
+
+  it('pins Prisma config to a patched effect release in manifest and lockfile', () => {
+    expect(packageJson.overrides?.['@prisma/config']?.effect).toBe('3.22.6');
+    expect(packageLock.packages['node_modules/effect']?.version).toBe('3.22.6');
   });
 });

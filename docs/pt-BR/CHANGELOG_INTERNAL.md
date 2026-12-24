@@ -2,17 +2,69 @@
 
 [English](../../CHANGELOG_INTERNAL.md)
 
+## Foco na lista de reembolso e CI instável (RAI-150) — 2026-12-23
+
+- **2026-12-23 — correção:** Corrigido: ao remover uma pessoa da lista própria de reembolso, o foco do teclado vai imediatamente para a próxima linha ou o título. CI: testes de navegador se recuperam de mudanças de rede no runner.
+
+## Acessibilidade do seletor de idioma do painel — 2026-12-23
+
+- **2026-12-23 — correção (RAI-64, RAI-65, RAI-66):** `--danger` passou a existir, então o aviso de erro de idioma recebe a cor de erro do painel; rótulo, lista e avisos do seletor declaram um único tamanho de 12px; durante o salvamento do idioma a lista usa `aria-disabled` no lugar de `disabled`, mantém o foco do teclado e ignora uma segunda escolha. Plano: `docs/pt-BR/stories/OPS-15/ux-plan-language-picker.md`.
+
+## Tamanho recomendado da fonte Navegador (RAI-70) — 2026-12-23
+
+- **2026-12-23 — funcionalidade e correção (FT-61):** o formulário do widget e o runbook do OBS informam a altura recomendada da fonte Navegador (chave nova `panel.widget.recommended_height`; `height_hint` corrigido); um widget revogado com altura fixa deixa de esconder o status numa fonte baixa. Não validado: OBS/CEF, pixels, leitor de tela, espanhol nativo. Em aberto: o status de atraso ainda pode sumir quando a altura fixa passa a da fonte. Não lançado: entra no changelog público do estágio na próxima versão.
+
+## Um PostgreSQL descartável por execução de testes — 2026-12-23
+
+- **2026-12-23 — testes (RAI-110, TS-07):** o Vitest sobe um único PostgreSQL descartável por execução e dá a cada arquivo de teste o próprio banco, clonado de um modelo construído com as migrations reais; arquivos que reiniciam o servidor mantêm container próprio. Os containers caem de 22 para 3 e a suíte fica cerca de 10% mais rápida na máquina medida. Sem mudança no produto. Registro: [docs/pt-BR/process/ts-07-shared-postgres.md](process/ts-07-shared-postgres.md).
+
+## Testes de status histórico da FND-7 removidos — 2026-12-23
+
+- **2026-12-23 — manutenção de testes (proprietário):** removidos 3 testes de `fnd7-documentation-contract` que fixavam texto de status de stories encerradas (nota de QA e notas de aceitação da FND-7, status da FND-6 no roadmap). Os 3 testes da documentação atual para a pessoa usuária ficam sem alteração. Sem mudança no produto.
+
+## deepmerge-ts corrigido no Prisma Config — 2026-12-23
+
+- **2026-12-23 — segurança:** o override npm com escopo passa o `deepmerge-ts` sob `@prisma/config` de 8.0.2 para 8.0.3 (advisory de estouro de pilha, não reportado pelo `npm audit`); o Prisma continua em 6.19.3. Sem mudança de código ou de dados.
+
+## effect corrigido no Prisma Config — 2026-12-23
+
+- **2026-12-23 — segurança:** um override npm restrito leva o `effect` de `@prisma/config` de 3.21.0 para 3.22.6 (GHSA-7589-6fvf-x4pw); CLI, client e adapter PostgreSQL do Prisma continuam em 6.19.3. O `npm audit` cai de 3 altas para 0. Sem mudança de código nem de dados; remover o override quando o Prisma trouxer um `effect` corrigido.
+
+## PostgreSQL 18.7 — 2026-12-23
+
+- **2026-12-23 — segurança:** o pin da imagem do PostgreSQL passa de `18.6-bookworm` para `18.7-bookworm` (várias CVEs e correções de corrupção de índice). Não é preciso dump/restore; as notas da versão dizem quais índices podem precisar de `REINDEX`: https://www.postgresql.org/docs/release/18.7/
+
+## Guarda do Linear: API HTTP e MCP — 2026-12-23
+
+- **2026-12-23 — governança (proprietário):** o `git-authority-guard.cjs` passa a cobrir também as ferramentas MCP do Linear e as chamadas HTTP a `linear.app`, com as mesmas classes de autoria; o `.claude/settings.json` liga o hook nos nomes de ferramenta MCP do Linear. Os limites estão em `.claude/hooks/README.md`. Sem mudança no produto.
+
+## Dependências do framework corrigidas — 2026-12-23
+
+- **2026-12-23 — segurança (customização do projeto no `.aiox-core`):** `tar` 8.1.12, `glob` 15.0.10, `semver` 7.8.6, `highlight.js` 11.13.0 e correções no lockfile; o `npm audit` vai de 6 para 0. `tar` 8 e `glob` 15 exigem um Node mais novo que o declarado em `engines` pelo framework (o projeto fixa 24.24.0). Um update do framework pode sobrescrever esses manifests: confira e reaplique.
+
 ## Validação passa para o CI — 2026-12-23
 
 - **2026-12-23 — decisão do proprietário:** o `@qa` não valida mais código; o CI do GitHub Actions no pull request é a validação. Removidas as regras de gate, veredito, nota mínima 9,0, fila de gates e "commit só depois do QA" de `AGENTS.md`, `CLAUDE.md`, agentes, skills e regras do projeto, da mensagem do guarda-corpo de Git e dos documentos ativos (en e pt-BR). Commit, push e PR continuam do `@devops`; o merge continua exigindo o proprietário. Arquivos do framework (`.aiox-core/**` e espelhos gerados para IDEs) e registros históricos não mudaram.
+
+## Dependências do health dashboard corrigidas — 2026-12-23
+
+- **2026-12-23 — segurança (customização do projeto no `.aiox-core`):** `react-router-dom` de 6.30.3 para 7.18.8, além de patches e correções no lockfile do health dashboard; o `npm audit` vai de 15 para 0. Um update do framework pode sobrescrever esses manifests: confira e reaplique.
 
 ## Referências nos changelogs e guarda do Linear — 2026-12-23
 
 - **2026-12-23 — governança (proprietário):** changelogs públicos não citam issue nem PR (regra e teste de contrato; o único ID interno de defeito na entrada `v0.3.0-beta` foi reescrito). O `git-authority-guard.cjs` passa a cobrir as escritas por `orca linear` com as classes de autoria do Git. Sem mudança no produto.
 
+## Piso do mcp no mcp-builder — 2026-12-23
+
+- **2026-12-23 — segurança:** os requisitos do `mcp-builder` passam de `mcp>=1.1.0` para `mcp>=1.28.1,<2`; o piso antigo aceitava versões com advisories conhecidos e a linha 2.x quebra os imports do script.
+
 ## Bump de segurança do Node.js 24.24.0 — 2026-12-23
 
 - **2026-12-23 — Pin do Node 24.22.3 -> 24.24.0 (versão de segurança, mesma linha 24):** o Node 24.24.0 (2026-12-09) é uma versão de segurança com 16 CVEs (4 altos: tempo de vida do FileHandle em http2, autorização na renegociação TLS, identidade IPv6 entre colchetes em TLS e leitura de chave pública PEM; 11 médios; 1 baixo); inclui também as mudanças do 24.23.0 e traz o npm 11.21.3. O pin mudou em todos os lugares verificados por `tests/unit/node-pin-consistency.test.js`, além do script e do kit de validação no Windows e da documentação (en e pt-BR). Quem desenvolve localmente precisa rodar `nvm install 24.24.0` (o `npm run dev` recusa outro Node). Sem mudança de dados nem migração; o rollback é um revert simples. Evidência de Windows/macOS vem só do CI.
+
+## GitHub Actions atualizadas — 2026-12-23
+
+- **2026-12-23 — CI:** `actions/checkout` 7.0.1, `actions/setup-node` 7.2.0, `actions/upload-artifact` 7.0.2 e `sigstore/cosign-installer` 4.1.4, todas fixadas por commit; o CLI do Cosign continua em v2.5.0. Os passos de CD e release só rodam depois do merge.
 
 ## Acompanhamento passa para o Linear — 2026-12-23
 

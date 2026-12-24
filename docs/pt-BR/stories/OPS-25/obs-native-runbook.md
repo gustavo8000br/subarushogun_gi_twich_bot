@@ -41,7 +41,9 @@ Painel > "Widgets do OBS". Para o widget de conta use "Gerar link" (ou "Regenera
 
 Tire uma captura por estado (carregando, autorizado, desatualizado/indisponível, não autorizado) sobre cena transparente e escura, mais uma cena clara, e confira que a linha pequena de status fica DENTRO da caixa da fonte (risco 1 do UX: corte quando a altura da fonte é igual à altura do rótulo).
 
-**Altura.** A linha de status do widget (por exemplo, "Atualização atrasada") é desenhada dentro da caixa do widget. Deixe a altura do widget, e a altura da fonte Navegador (Browser Source) do OBS, em pelo menos `ceil(tamanho da fonte x 1,4) + 20` px. Exemplo: fonte 32 precisa de 65 px. Com altura menor, o OBS corta a linha de status. O formulário do widget mostra esse mínimo para o tamanho de fonte escolhido.
+**Altura.** A linha de status do widget (por exemplo, "Atualização atrasada") é desenhada dentro da caixa do widget. Deixe a altura do widget em pelo menos `ceil(tamanho da fonte x 1,4) + 20` px. Exemplo: fonte 32 precisa de 65 px. Com altura menor, o OBS corta a linha de status. O formulário do widget mostra esse mínimo para o tamanho de fonte escolhido. Para a altura da fonte Navegador do OBS, use o tamanho recomendado abaixo.
+
+**Tamanho recomendado.** As margens (8 px cada, por padrão) ficam fora da caixa do widget, então exatamente no mínimo a parte de baixo do widget pode ser cortada. Deixe a altura da fonte Navegador (Browser Source) do OBS igual à altura do widget (o mínimo acima, ou a altura fixa, se maior) mais as margens superior e inferior. Exemplo: fonte 32 com as margens padrão: 65 + 8 + 8 = 81 px com altura `auto`; um widget novo começa com altura 100, o que pede 116 px. Largura: pelo menos a largura do widget mais as margens laterais; com largura `auto`, deixe espaço para o maior texto. O formulário do widget mostra a altura recomendada.
 
 | AC | Faça | Registre |
 |---|---|---|

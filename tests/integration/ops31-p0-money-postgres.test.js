@@ -3,24 +3,19 @@
 // W3-5 + the TS-20 probe (lock order of `retryOutboxManually`), and DB-11 (`lock_timeout`/`statement_timeout` per transaction).
 // Races use real connections and a server-side condition (a waiter visible in `pg_locks`), never a fixed sleep.
 import { randomUUID } from 'node:crypto';
-import { spawnSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '@prisma/client';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import {
-  ISOLATED_POSTGRES_AFTER_ALL_TIMEOUT_MS, ISOLATED_POSTGRES_CLEANUP_CALL_TIMEOUT_MS, cleanupIsolatedPostgres,
-} from '../helpers/isolated-postgres-cleanup.mjs';
-import {
-  ISOLATED_POSTGRES_BEFORE_ALL_TIMEOUT_MS, ISOLATED_POSTGRES_IMAGE, ISOLATED_POSTGRES_LABEL, ensurePostgresImage, runDockerCommand,
-} from '../helpers/isolated-postgres-image.mjs';
+import { ISOLATED_POSTGRES_AFTER_ALL_TIMEOUT_MS } from '../helpers/isolated-postgres-cleanup.mjs';
+import { ISOLATED_POSTGRES_BEFORE_ALL_TIMEOUT_MS } from '../helpers/isolated-postgres-image.mjs';
+import { createTestDatabase } from '../helpers/shared-postgres.mjs';
 import { createQueueRepository } from '../../apps/api/src/persistence/queue-repository.mjs';
 import { databaseSqlState } from '../../apps/api/src/persistence/database-errors.mjs';
 import { createQueueDomainService } from '../../apps/api/src/domain/queue-service.mjs';
 import { createRewardOutboxWorker } from '../../apps/api/src/outbox/reward-worker.mjs';
 
-const root = fileURLToPath(new URL('../../', import.meta.url));
-const containerName = `queuebot-ops31-p0-${process.pid}-${randomUUID().slice(0, 8)}`;
+/** @type {Awaited<ReturnType<typeof createTestDatabase>> | undefined} */
+let testDatabase;
 const FAST_LIMITS = Object.freeze({ lockTimeoutMs: 300, statementTimeoutMs: 1_000, transactionTimeoutMs: 5_000 });
 // Only `lock_timeout` is short here: if it were missing, the waiter would hang until the holder lets go (the test would time out).
 const LOCK_ONLY_LIMITS = Object.freeze({ lockTimeoutMs: 300, statementTimeoutMs: 20_000, transactionTimeoutMs: 25_000 });
@@ -35,12 +30,6 @@ let lockOnlyRepository;
 let now = new Date('2030-01-01T12:00:00.000Z');
 const clock = () => now;
 
-function docker(args) {
-  const result = spawnSync('docker', args, { cwd: root, encoding: 'utf8', timeout: 30_000 });
-  if (result.status !== 0) throw new Error(result.stderr || result.stdout || `docker ${args[0]} failed`);
-  return result.stdout.trim();
-}
-
 /** Polls a server-side condition (never a fixed sleep) until it holds. */
 async function until(check, label, { timeoutMs = 10_000 } = {}) {
   const deadline = Date.now() + timeoutMs;
@@ -52,7 +41,7 @@ async function until(check, label, { timeoutMs = 10_000 } = {}) {
 }
 
 async function advisoryWaiters() {
-  const rows = await prisma.$queryRaw`SELECT count(*)::int AS waiting FROM pg_locks WHERE locktype = 'advisory' AND NOT granted`;
+  const rows = await prisma.$queryRaw`SELECT count(*)::int AS waiting FROM pg_locks WHERE locktype = 'advisory' AND database = (SELECT oid FROM pg_database WHERE datname = current_database()) AND NOT granted`;
   return rows[0].waiting;
 }
 
@@ -102,24 +91,8 @@ async function financialTaskFor(redemptionId) {
 
 describe('OPS-31 P0 money baseline on isolated PostgreSQL', () => {
   beforeAll(async () => {
-    ensurePostgresImage();
-    docker(['run', '--detach', '--rm', '--pull', 'never', '--label', ISOLATED_POSTGRES_LABEL, '--name', containerName,
-      '--env', 'POSTGRES_USER=queuebot', '--env', 'POSTGRES_PASSWORD=isolated-test-password', '--env', 'POSTGRES_DB=queuebot',
-      '--publish', '127.0.0.1::5432', '--tmpfs', '/var/lib/postgresql:rw,noexec,nosuid,size=512m',
-      ISOLATED_POSTGRES_IMAGE]);
-    const published = docker(['port', containerName, '5432/tcp']).split(':').at(-1);
-    connectionString = `postgresql://queuebot:isolated-test-password@127.0.0.1:${published}/queuebot?schema=public`;
-    let ready = false;
-    for (let attempt = 0; attempt < 60; attempt += 1) {
-      const probe = spawnSync('docker', ['exec', containerName, 'pg_isready', '-U', 'queuebot', '-d', 'queuebot'], { cwd: root, encoding: 'utf8', timeout: 3000 });
-      if (probe.status === 0) { ready = true; break; }
-      await new Promise((resolve) => setTimeout(resolve, 1000));
-    }
-    expect(ready, 'isolated PostgreSQL did not become healthy').toBe(true);
-    const migration = spawnSync(process.execPath, ['node_modules/prisma/build/index.js', 'migrate', 'deploy'], {
-      cwd: root, encoding: 'utf8', timeout: 60_000, env: { ...process.env, DATABASE_URL: connectionString },
-    });
-    expect(migration.status, migration.stderr || migration.stdout).toBe(0);
+    testDatabase = await createTestDatabase({ label: 'ops31-p0' });
+    connectionString = testDatabase.connectionString;
     prisma = new PrismaClient({ adapter: new PrismaPg({ connectionString }) });
     holderPrisma = new PrismaClient({ adapter: new PrismaPg({ connectionString }) });
     fastPrisma = new PrismaClient({ adapter: new PrismaPg({ connectionString }) });
@@ -132,10 +105,7 @@ describe('OPS-31 P0 money baseline on isolated PostgreSQL', () => {
     await fastPrisma?.$disconnect();
     await holderPrisma?.$disconnect();
     await prisma?.$disconnect();
-    await cleanupIsolatedPostgres({
-      containerName,
-      runDocker: (args) => runDockerCommand(args, { timeout: ISOLATED_POSTGRES_CLEANUP_CALL_TIMEOUT_MS }),
-    });
+    testDatabase?.drop();
   }, ISOLATED_POSTGRES_AFTER_ALL_TIMEOUT_MS);
 
   beforeEach(async () => {
@@ -308,6 +278,109 @@ describe('OPS-31 P0 money baseline on isolated PostgreSQL', () => {
       expect(bResult.status, bResult.reason?.message).toBe('fulfilled');
       expect(aResult.status, aResult.reason?.message).toBe('fulfilled');
       expect(aResult.value).toMatchObject({ count: 1 });
+    }, 40_000);
+
+    // RAI-62: the same race against the REAL `requestQueueDeletion`, in both orders. A gate transaction pauses the first side
+    // on a lock it takes AFTER the queue lock, so the second side arrives while the first one is mid-transaction.
+    // Long `lock_timeout` so the pause never turns into DATABASE_TIMEOUT; a real cycle would still abort with 40P01 after 1s.
+    const PATIENT_LIMITS = Object.freeze({ lockTimeoutMs: 15_000, statementTimeoutMs: 20_000, transactionTimeoutMs: 25_000 });
+
+    /** A managed queue whose waiting entry has a `failed` cancel task: the retry and the deletion meet on that redemption. */
+    async function seedDeletableQueueWithFailedTask() {
+      const queue = await seedQueue({ managed: true });
+      const seeded = await seedEntry(queue, { status: 'waiting', task: { status: 'failed', attempts: 6, lastError: 'x' }, expectedStatus: 'CANCELED', syncStatus: 'pending' });
+      return { queue, ...seeded };
+    }
+
+    function startRealDeletion(queueId) {
+      const patient = createQueueRepository(prisma, { clock, transactionLimits: PATIENT_LIMITS });
+      return createQueueDomainService({ repository: patient, getTwitch: () => null }).deleteQueue({ queueId, actorId: 'operator-2' });
+    }
+
+    function startRetry(outboxId) {
+      return createQueueRepository(prisma, { clock, transactionLimits: PATIENT_LIMITS }).retryOutboxManually(outboxId, { actorId: 'operator-1' });
+    }
+
+    /** Takes `lock` in its own transaction and keeps it until `release()`; `probe` runs a statement inside that transaction. */
+    async function openGate(lock) {
+      let release;
+      let ready;
+      let fail;
+      const opened = new Promise((resolve, reject) => { ready = resolve; fail = reject; });
+      const released = new Promise((resolve) => { release = resolve; });
+      const done = holderPrisma.$transaction(async (tx) => {
+        await lock(tx);
+        const [{ pid }] = await tx.$queryRaw`SELECT pg_backend_pid()::int AS pid`;
+        ready({ pid, tx });
+        await released;
+      }, { timeout: 30_000 });
+      done.catch(fail);
+      const { pid, tx } = await opened;
+      return { pid, probe: (run) => run(tx), release: async () => { release(); await done; } };
+    }
+
+    /** The backend blocked (only) behind `blockerPid`, with the kind of lock it waits for. */
+    async function waiterBehind(blockerPid, label) {
+      let found;
+      await until(async () => {
+        const rows = await prisma.$queryRaw`SELECT pid::int AS pid, locktype FROM pg_locks WHERE NOT granted AND ${blockerPid}::int = ANY(pg_blocking_pids(pid))`;
+        [found] = rows;
+        return rows.length === 1;
+      }, label);
+      return found;
+    }
+
+    async function expectBothCommitted({ queue, outbox }, deletion, retry) {
+      const [deletionResult, retryResult] = await Promise.allSettled([deletion, retry]);
+      expect(deletionResult.status, deletionResult.reason?.message).toBe('fulfilled');
+      expect(retryResult.status, retryResult.reason?.message).toBe('fulfilled');
+      expect(deletionResult.value).toMatchObject({ status: 'pending', activeRemoved: 1 });
+      expect(retryResult.value).toMatchObject({ count: 1 });
+      expect(await prisma.queue.findUnique({ where: { id: queue.id } })).toMatchObject({ lifecycleStatus: 'deleting' });
+      expect(await prisma.outbox.findUnique({ where: { id: outbox.id } })).toMatchObject({ status: 'pending' });
+    }
+
+    it('PG-P0-13 RAI-62 real requestQueueDeletion first: the retry waits on the queue lock holding nothing, both commit', async () => {
+      const seeded = await seedDeletableQueueWithFailedTask();
+      // The deletion takes the queue lock and then the account lock: the gate holds the latter.
+      const gate = await openGate((tx) => tx.$queryRaw`SELECT 1::int AS locked FROM (SELECT pg_advisory_xact_lock(1868787013, 1)) AS account_lock`);
+      let deletion;
+      let retry;
+      try {
+        deletion = startRealDeletion(seeded.queue.id);
+        deletion.catch(() => {});
+        const deletionWaiter = await waiterBehind(gate.pid, 'the deletion waits for the account lock');
+        retry = startRetry(seeded.outbox.id);
+        retry.catch(() => {});
+        expect(await waiterBehind(deletionWaiter.pid, 'the retry waits for the deletion')).toMatchObject({ locktype: 'advisory' });
+        // Fails with 55P03 if the retry already held the outbox row while waiting for the queue lock.
+        expect(await gate.probe((tx) => tx.$queryRaw`SELECT id FROM outbox WHERE id = ${seeded.outbox.id}::uuid FOR UPDATE NOWAIT`)).toHaveLength(1);
+      } finally {
+        await gate.release();
+      }
+      await expectBothCommitted(seeded, deletion, retry);
+    }, 40_000);
+
+    it('PG-P0-14 RAI-62 retry first: the real requestQueueDeletion waits on the queue lock holding nothing, both commit', async () => {
+      const seeded = await seedDeletableQueueWithFailedTask();
+      // The retry takes the queue lock and then the outbox row: the gate holds the latter.
+      const gate = await openGate((tx) => tx.$queryRaw`SELECT id FROM outbox WHERE id = ${seeded.outbox.id}::uuid FOR UPDATE`);
+      let deletion;
+      let retry;
+      try {
+        retry = startRetry(seeded.outbox.id);
+        retry.catch(() => {});
+        const retryWaiter = await waiterBehind(gate.pid, 'the retry waits for the outbox row');
+        deletion = startRealDeletion(seeded.queue.id);
+        deletion.catch(() => {});
+        expect(await waiterBehind(retryWaiter.pid, 'the deletion waits for the retry')).toMatchObject({ locktype: 'advisory' });
+        // The waiting deletion holds neither of the rows it will write.
+        expect(await gate.probe((tx) => tx.$queryRaw`SELECT id FROM queues WHERE id = ${seeded.queue.id}::uuid FOR UPDATE NOWAIT`)).toHaveLength(1);
+        expect(await gate.probe((tx) => tx.$queryRaw`SELECT redemption_id FROM redemptions WHERE redemption_id = ${seeded.redemptionId} FOR UPDATE NOWAIT`)).toHaveLength(1);
+      } finally {
+        await gate.release();
+      }
+      await expectBothCommitted(seeded, deletion, retry);
     }, 40_000);
   });
 

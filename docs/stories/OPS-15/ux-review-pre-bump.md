@@ -226,3 +226,29 @@ AC-W-6 is closed for the label path at the minimum 9.0, with conditions: items N
 | N-3 | "Nome da fila" source with the legacy URL: replace the link, and list legacy `/overlay.html` sources as mandatory replacement in the OPS-25 runbook (A.4) | P1 (owner action) |
 | N-4 | Native OBS run of a production build: no dev badge, same AC-W timings | P2 |
 | N-5 | Owner tip in the runbook: never stream with `dev:start` (badge, dev latency) | P3 |
+
+## Addendum 2026-12-23, recommended Browser Source size (RAI-70 / FT-61)
+
+Author: the `@dev` worker (Dex) wrote the plan; an independent `@ux-design-expert` (Uma) review checked it the same day, corrected the texts below and scored it. **Review type: static reading only** (`overlay-renderer.mjs`, `overlay.css`, the widget form, the three catalogs, the runbook and section A.2 above). No browser, OBS, pixel or screen-reader evidence, and no new measurement. The score applies only to that reading.
+
+**Definition.** Recommended height = `max(minimum, fixed height) + top margin + bottom margin`, where `minimum = ceil(font size x 1.4) + 20` (unchanged). Font 32 with margins 8: 81 px with height `auto`, 116 px with the new-widget default height 100. Reason: the margins are applied outside the widget box (A.2 already counted `marginTop + marginBottom`). No recommended width number: there is no measurement of text width, so the text gives the rule only.
+
+**Form:** a second always-visible hint under Height, after the minimum hint, also linked by `aria-describedby`. **Runbook:** paragraph after "Height", en and pt-BR.
+
+| Locale | `panel.widget.recommended_height` |
+|---|---|
+| en | Recommended Browser Source height: {height} px (widget height plus top and bottom margins). A shorter source can cut off the bottom of the widget. Width: at least the widget width plus the side margins; with width auto, leave room for the longest text. |
+| es | Altura recomendada de la fuente Navegador: {height} px (altura del widget más los márgenes superior e inferior). Una fuente más baja puede cortar la parte inferior del widget. Anchura: al menos la anchura del widget más los márgenes laterales; con anchura auto, deja espacio para el texto más largo. |
+| pt-BR | Altura recomendada da fonte Navegador: {height} px (altura do widget mais as margens superior e inferior). Uma fonte mais baixa pode cortar a parte de baixo do widget. Largura: pelo menos a largura do widget mais as margens laterais; com largura auto, deixe espaço para o maior texto. |
+
+**Review findings, fixed:** (1) `height_hint` told the user to set the OBS source to at least `{min}` px while the next hint asked for a larger value (65 against 116 for a new widget); the minimum now speaks only about the widget height and points to the recommended height (supersedes the text in `ux-plan-c4-c5.md`); (2) the same conflict in the runbook "Height" paragraph; (3) a redundant clause about margins removed from the recommended hint, which is read together with the other one through `aria-describedby`.
+
+| Locale | `panel.widget.height_hint` |
+|---|---|
+| en | Minimum height for this font size: {min} px (text plus 20 px for the status line). A widget height below {min} px cuts off the status line. For the OBS Browser Source, use the recommended height below. |
+| es | Altura mínima para este tamaño de letra: {min} px (texto más 20 px para la línea de estado). Con una altura del widget menor que {min} px, la línea de estado se corta. Para la fuente Navegador de OBS, usa la altura recomendada de abajo. |
+| pt-BR | Altura mínima para este tamanho de fonte: {min} px (texto mais 20 px para a linha de status). Com altura do widget menor que {min} px, a linha de status é cortada. Na fonte Navegador do OBS, use a altura recomendada abaixo. |
+
+**Accessibility (static reading):** both hints are visible text linked to the Height field by `aria-describedby`, in visual order; the below-minimum warning uses `role="status"`; the recommended height changes without announcement (it is a description, not an alert). **Parity:** same sentences and placeholders in en, es and pt-BR.
+
+**Independent review score (static reading only): 9.0/10** for the corrected texts (before the fixes: 8.5). Open, not blocking: a fixed height larger than the Browser Source can still push the stale/unavailable status out of view (only the revoked/unauthorized state drops the fixed height; the 320x60 headless Chrome test is from `@dev`, not from this reading); wrapped text is not counted; es needs a native-speaker pass.

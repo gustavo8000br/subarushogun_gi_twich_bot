@@ -47,6 +47,13 @@ pergunta ao dono.
 
 **`orca linear`** (issues e quadro, desde 2026-12-23) usa as mesmas classes: leituras (`issue`, `search`, `list`, `list-issues`, `view`, `team`, `project list`, `--help`) passam para todos; escritas em card (`save-issue`, `create`, `status`, `assignee`, `priority`, `estimate`, `due-date`, `label`, `relation`, `attach`) são A; `comment` e `connect` são C; subcomando desconhecido é U; montado em tempo de execução é E.
 
+**Linear sem a CLI** (desde 2026-12-23), com as mesmas classes:
+
+- Ferramentas MCP cujo nome cita Linear (`mcp__*linear*`): `get`, `list`, `search`, `read`, `fetch`, `find`, `view` e `extract` são leitura; comentário, `delete`, `archive` e autenticação são C; o resto é A.
+- HTTP (`curl`, `wget`, `httpie`, `xh`) para `api`, `uploads` ou `mcp.linear.app`: `mutation` é A (C se comenta, exclui ou arquiva); corpo que o hook não lê (stdin, arquivo ausente, `-K`, variável) é A; consulta GraphQL passa. Código inline de interpretador que cita a API é U.
+
+**O que ele não pega:** scripts em arquivo e processos filhos (`node x.mjs`, `npm run`, SDK do Linear); código passado por heredoc a um interpretador; URL montada em variável ou escondida em arquivo de configuração; `mutation` ofuscada (por exemplo escape `\u006d` no JSON); arquivo de corpo reescrito ou com caminho mudado no mesmo comando (`cd`, redirecionamento); outros clientes (PowerShell, `openssl`, `nc`); automação de navegador na interface do Linear; ferramentas MCP cujo nome não cita Linear (por exemplo um executor genérico de gateway); e harnesses que não rodam hooks do Claude Code.
+
 ## `read-only-bash-guard.cjs`
 
 Falha fechada: o que não está na allowlist é negado. Além dos comandos de

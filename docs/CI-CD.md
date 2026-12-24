@@ -75,7 +75,7 @@ Consulted 2026-10-07:
 - [Status checks](https://docs.github.com/en/pull-requests/reference/status-checks) — skipped job status behavior.
 - [Secure use of GitHub Actions](https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions) — pinned actions and permissions guidance.
 - [OpenGrep installation](https://github.com/opengrep/opengrep/blob/acf67b45c97c4b63626536605c77064ef536806d/INSTALL.md) and [signed release binaries](https://github.com/opengrep/opengrep/releases/tag/v1.30.0) — pinned version and Cosign signature verification.
-- [Cosign installer v3.9.0](https://github.com/sigstore/cosign-installer/tree/v3.9.0) — checksum-verifying installation of the pinned Cosign CLI.
+- [Cosign installer v4.1.4](https://github.com/sigstore/cosign-installer/tree/v4.1.4) — checksum-verifying installation of the pinned Cosign CLI.
 - [actionlint releases](https://github.com/rhysd/actionlint/releases) and [usage](https://github.com/rhysd/actionlint/blob/main/docs/usage.md) — pinned workflow linter and supported invocation.
 
 See also [development setup](DEVELOPMENT.md), [versioning and releases](VERSIONING.md), and the [project roadmap](ROADMAP.md).
