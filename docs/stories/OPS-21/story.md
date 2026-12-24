@@ -170,3 +170,11 @@ Current score (Orion's estimate): **5.5**. Target: **9.5**. This section adds no
 - `docs/pt-BR/stories.md` (index entry)
 
 Implementation files will be listed here by `@dev` after the gates.
+
+## PO re-check, slices 1 and 2 (2026-12-24, RAI-34)
+
+**GO** for slices 1 (AC 1-7) and 2 (AC 8-11); status stays Ready. The S-14 defect is still in the code (`apps/api/src/http/local-session.mjs` lines 56 and 59; `apps/api/src/http/queue-routes.mjs` line 226). Two PRs: (1) address with `?` and session/idempotency codes; (2) codes of the other routes. The vanilla panel no longer exists, so mentions of it in AC 32 and 35 do not apply to these slices.
+
+- **Missing before `@dev`:** `@qa` test plan (both slices).
+- **Missing before merging slice 2:** `@ux-design-expert` review of the new catalog copy (AC 9); until then new codes may map to `panel.error.generic`.
+- No new `@architect` or `@data-engineer` opinion is needed; no owner decision is pending for these slices.

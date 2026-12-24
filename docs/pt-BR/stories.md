@@ -63,9 +63,9 @@ Desde 2026-12-23 as stories são acompanhadas no Linear ([linear-tracking](proce
 | ID | Título | Issue | Status | Story |
 |---|---|---|---|---|
 | OPS-25 | Validar o widget de conta no overlay Next (OBS nativo) | [#109](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/109) | Rascunho | [OPS-25](stories/OPS-25/story.md) |
-| OPS-26 | Comandos de sistema no chat: `ping` com latência real, depois `status` | [#108](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/108) | Rascunho; a fatia do `ping` real está na `main` (PR #101), falta o `status` | [OPS-26](stories/OPS-26/story.md) |
+| OPS-26 | Comandos de sistema no chat: `ping` com latência real, depois `status` | [#108](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/108) | Pronta para o `status`; a fatia do `ping` real está na `main` (PR #101) | [OPS-26](stories/OPS-26/story.md) |
 | OPS-20 | Escolher quem é elegível a reembolso de pontos | [#76](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/76) | Substituída pela OPS-31 (não implementada, D-31-9) | [OPS-20](stories/OPS-20/story.md) |
-| OPS-28 | Ampliar as regras de varredura estática do OpenGrep | [#107](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/107) | Rascunho | [OPS-28](stories/OPS-28/story.md) |
+| OPS-28 | Ampliar as regras de varredura estática do OpenGrep | [#107](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/107) | Pronta; não iniciada | [OPS-28](stories/OPS-28/story.md) |
 | OPS-29 | Instalação limpa no CI em Linux, macOS e Windows | [#106](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/106) | Rascunho | [OPS-29](stories/OPS-29/story.md) |
 | OPS-30 | Job de CI para os scripts E2E de navegador | [#105](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/105) | Rascunho; o `browser-only.yml` já roda os scripts (não bloqueante) | [OPS-30](stories/OPS-30/story.md) |
 | OPS-31 | Fila natural e devolução de pontos do canal por grupo (proposta do dono) | [#115](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/115) | Pronta; fatias mescladas (PRs #133–#158), não concluída (Linear RAI-77 em Todo) | [OPS-31](stories/OPS-31/story.md) |

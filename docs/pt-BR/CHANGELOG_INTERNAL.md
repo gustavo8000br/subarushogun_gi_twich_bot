@@ -2,6 +2,10 @@
 
 [English](../../CHANGELOG_INTERNAL.md)
 
+## Validação do `@po`: `status` no chat, códigos de erro e regras do OpenGrep (C3) — 2026-12-24
+
+- **2026-12-24 — documentação:** GO do `@po` registrado para a fatia B da OPS-26 (`!fila status`), fatias 1-2 da OPS-21 (reconferência) e OPS-28, com o que cada uma ainda precisa de outros papéis; índice de stories atualizado. Documentação conferida: as três stories, o índice e os dois changelogs (en/pt-BR) atualizados; README, manual, guias e `.env.example`: nada a atualizar, sem mudança no produto. [RAI-126, RAI-34, RAI-56, RAI-57]
+
 ## Frase padrão da chamada: logger protegido e teste da ligação (OPS-14, RAI-163) — 2026-12-24
 
 - **2026-12-24 — correção:** Uma falha do logger não impede mais a frase padrão da chamada. A ligação do catálogo em `server.mjs` agora é testada executando o módulo com as bordas simuladas, em vez de comparar o código-fonte. Sem mudança visível. [RAI-163]
