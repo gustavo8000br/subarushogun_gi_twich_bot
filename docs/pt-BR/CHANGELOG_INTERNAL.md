@@ -2,6 +2,10 @@
 
 [English](../../CHANGELOG_INTERNAL.md)
 
+## Provas por mutação da OPS-22 refeitas (RAI-61) — 2026-12-24
+
+- **2026-12-24 — testes:** Refeitas as mutações M2, M3, M5, M7, M8, M11, M15, M16 e M19 do plano da OPS-22 (14 variantes); acrescentado o único teste que faltava (merge do payload no retry de recompensa). Sem mudança no produto. [RAI-61]
+
 ## Guarda-corpo de Git desligado — 2026-12-24
 
 - **2026-12-24 — governança (proprietário):** O guarda-corpo de Git está desligado por completo: nem as configurações do projeto nem os agentes o ligam, e os agentes de leitura mantêm o guarda somente leitura; a divisão de papéis segue como regra escrita e cada agente fica no seu papel AIOX.
