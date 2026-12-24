@@ -4,7 +4,6 @@
     {
       "paths": [
         "AGENTS.md",
-        ".claude/agents/aiox-audit.md",
         ".claude/agents/aiox-devops.md",
         ".claude/skills/aiox-commit/SKILL.md"
       ],
