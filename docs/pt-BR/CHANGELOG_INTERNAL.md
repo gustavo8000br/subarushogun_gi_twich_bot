@@ -2,6 +2,10 @@
 
 [English](../../CHANGELOG_INTERNAL.md)
 
+## Provas por mutação da OPS-22 refeitas (RAI-61) — 2026-12-24
+
+- **2026-12-24 — testes:** Refeitas as mutações M2, M3, M5, M7, M8, M11, M15, M16 e M19 do plano da OPS-22 (14 variantes); acrescentado o único teste que faltava (merge do payload no retry de recompensa). Sem mudança no produto. [RAI-61]
+
 ## Manutenção da suíte de testes (RAI-103) — 2026-12-24
 
 - **2026-12-24 — testes:** `queue-repository-chat.test.js` (Prisma com mock) movido de `tests/integration` para `tests/unit`; `fnd7-documentation-contract` deixou de fixar a frase sobre a aceitação pendente em Mac físico, então esse status pode ser atualizado, e continua verificando os comandos de confiança do certificado. Sem mudança no produto.

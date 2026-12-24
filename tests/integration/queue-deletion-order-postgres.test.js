@@ -470,6 +470,20 @@ describe('OPS-22 FT-26 queue deletion order on isolated PostgreSQL', () => {
     expect(await prisma.queue.findUnique({ where: { id: queue.id } })).toMatchObject({ lifecycleStatus: 'deleting', remoteSyncStatus: 'delete_pending' });
   });
 
+  it('RAI-61 (M15): a retried deletion pause merges its payload, so the confirmation still enqueues the delete', async () => {
+    const created = await repository.createQueue({ slug: `m15-${randomUUID().slice(0, 8)}`, title: 'Retry merge', cost: 3 });
+    const queue = await prisma.queue.update({ where: { id: created.id }, data: { rewardId: `reward-${randomUUID()}`, rewardOrigin: 'bot_created', remoteSyncStatus: 'synced', isOpen: true } });
+    await createQueueDomainService({ repository, getTwitch: () => null }).deleteQueue({ queueId: queue.id, actorId: 'operator-1' });
+    const first = await repository.claimNextRewardOperation({ now });
+
+    await expect(repository.retryRewardOperation(first.id, { nextAttemptAt: now, errorCode: 'twitch_unavailable', payloadUpdates: { requestMayHaveReachedTwitch: false } }, first.leaseToken)).resolves.toBe(true);
+
+    const pause = await repository.claimNextRewardOperation({ now });
+    expect(pause.payload).toEqual({ ...first.payload, requestMayHaveReachedTwitch: false });
+    await expect(repository.confirmRewardOpen(pause.id, { isOpen: false }, pause.leaseToken)).resolves.toBe(true);
+    expect(await prisma.outbox.findFirst({ where: { entityId: queue.id, operationType: 'reward.delete' } })).toMatchObject({ status: 'pending' });
+  });
+
   it('F18 fail closed (PG36-09b subset): an unexpected live reward.delete row rolls back the pause confirmation', async () => {
     const created = await repository.createQueue({ slug: `f18b-${randomUUID().slice(0, 8)}`, title: 'Fail closed', cost: 3 });
     const queue = await prisma.queue.update({ where: { id: created.id }, data: { rewardId: `reward-${randomUUID()}`, rewardOrigin: 'bot_created', remoteSyncStatus: 'synced', isOpen: true } });

@@ -2,6 +2,10 @@
 
 [Português brasileiro](docs/pt-BR/CHANGELOG_INTERNAL.md)
 
+## OPS-22 mutation proofs rerun (RAI-61) — 2026-12-24
+
+- **2026-12-24 — tests:** Reran the OPS-22 plan mutations M2, M3, M5, M7, M8, M11, M15, M16 and M19 (14 variants); added the one missing test (payload merge on reward retry). No product change. [RAI-61]
+
 ## Test suite maintenance (RAI-103) — 2026-12-24
 
 - **2026-12-24 — tests:** Moved `queue-repository-chat.test.js` (mocked Prisma) from `tests/integration` to `tests/unit`; `fnd7-documentation-contract` no longer pins the pending physical Mac acceptance sentence, so that status can be updated, and it still checks the certificate trust commands. No product change.
