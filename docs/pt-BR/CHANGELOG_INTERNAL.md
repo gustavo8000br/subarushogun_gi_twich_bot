@@ -2,6 +2,10 @@
 
 [English](../../CHANGELOG_INTERNAL.md)
 
+## Regras deny de Git destrutivo em qualquer posição — 2026-12-24
+
+- **2026-12-24 — governança (proprietário):** o `permissions.deny` agora também barra força, mirror e `--no-verify` depois de outros argumentos (`git push origin x --force` passava), além de push com `+ref` e mais formas de `reset --hard`/`clean -f`; nenhuma regra foi removida. Não coberto: `git -C`/`-c` antes do subcomando, flags entre aspas ou abreviadas, alias e scripts ([limites](../../.claude/hooks/README.md)).
+
 ## Endurecimento da captura de falhas browser-only (RAI-154) — 2026-12-24
 
 - **2026-12-24 — CI:** Um screenshot de falha só é publicado quando o conteúdo renderizado da página (inclusive texto partido e shadow DOM) está limpo, em vez de ser redigido na página; a captura tem tempo limite, um script travado é encerrado após 5 minutos e a captura ganhou testes de comportamento. [RAI-154]
