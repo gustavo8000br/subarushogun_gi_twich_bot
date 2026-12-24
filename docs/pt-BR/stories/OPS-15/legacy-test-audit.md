@@ -54,3 +54,45 @@ Reconciliar o inventário (separar “contrato de UI com fixture” de “stack 
 - **Orientação pós-salvamento** (`getQueueSettingsFeedback` em `queue-settings.mjs`, provider, `queue-list.jsx`, `queue-settings-form.jsx`): depois de salvar uma fila fechada, a orientação segue a mesma regra que habilita o botão de ativar (`getQueueActionState().canToggleIntake`, não o predicado legado): `activate_next` e foco no botão habilitado; `activate_waiting` só enquanto a sincronização da recompensa está pendente; senão a mensagem genérica de salvo; falha ao atualizar tem precedência. `reward_pending`/`reward_diverged` aparecem como aviso estático no formulário de configurações (como no diálogo vanilla). Nunca ativa sozinho. Revisão UX com escopo **9,2/10** (somente estática; primeira passada 8,5, elevada após três decisões registradas). Desvio aprovado pelo proprietário (2026-10-21): `create_failed` não está no conjunto “aguardando”; mostra a mensagem genérica de salvo, e o aviso do formulário usa a nova chave `panel.queue.onboarding.reward_failed` (“a Twitch não conseguiu criar a recompensa”) em vez de prometer uma confirmação.test.js`, `next-queue-onboarding.test.jsx`.
 - **Contratos de classe 1 portados** (`tests/unit/next-panel-class1-parity.test.js`): nenhum `confirm()` nativo em `apps/frontend/features`, fechar/cancelar dos diálogos de recompensa são `type="button"`, sem texto de ocultar/arquivar nos catálogos.
 - **Ainda aberto da lista de classe 1:** anel de foco visível e empilhamento mobile das políticas de comando (precisa de validação no navegador).
+
+## Revisão final independente de arquitetura e repetição da auditoria (FT-09 / RAI-103) — 2026-12-24
+
+**Autoria:** `@architect` (Aria). **Árvore:** `origin/main` `55177cb`. **Parecer: APROVADO com ressalvas não bloqueantes, 9,0/10** (arquitetura; escopo: revisão estática, testes de contrato locais e CI). Substitui a revisão preliminar de arquitetura de 2026-10-21 (CONCERNS 7,5/10). O gate do `@qa` não existe mais (proprietário, 2026-12-23): não houve veredito de QA nem mapeamento AC por AC pelo `@qa`; a validação é o CI do GitHub Actions. As checagens de navegador OWN-16..18 ficam fora.
+
+**Evidência.** Run do Main CD `51501765681` em `55177cb`: quality gates (unitários, integração PostgreSQL e Compose, lint, typecheck, OpenGrep, localização, build da imagem, smokes do instalador) todos com sucesso. `browser-only.yml` passou no head do PR `604e95d`. Localmente, após `npm ci`: 15 arquivos / 97 testes aprovados (contratos de classe 1, guardas de remoção e de fronteira). Scripts de navegador, Docker e a suíte completa não foram rodados localmente.
+
+### Repetição da auditoria: todos os testes ligados ao vanilla
+
+`apps/web` não existe mais (garantido por `vanilla-panel-removal-contract` e `shared-panel-boundary`).
+
+| Contrato (2026-10-21) | Agora | Evidência |
+|---|---|---|
+| Contagem do prazo de chamada | Preservado | `call-deadline-presentation`, `next-call-deadline` |
+| Onboarding pós-criação | Preservado | `next-queue-onboarding` |
+| Diálogo que falha fechado, dupla confirmação, sem `confirm()` nativo | Preservado | `next-confirmation-contract`, `next-panel-class1-parity` |
+| Botões fechar/cancelar dos diálogos de recompensa | Preservado | `next-panel-class1-parity` (o espaço responsivo do diálogo não tem asserção dedicada) |
+| Anel de foco e empilhamento mobile das políticas de comando | Preservado (lacuna fechada) | `tests/e2e/panel-layout-browser-only.mjs` (CI) |
+| Não inventar ping, reconexão como tentando de novo | Preservado | `next-health-contract` |
+| Sem mensagem bruta da Twitch/backend na falha de credenciais | Preservado | `next-connection-safe-error` |
+| Fallback pt-BR para catálogo incompleto | Preservado | `next-locale-fallback-contract` |
+| Contratos de catálogo do painel | Preservado | `integration/panel-localization-contract` |
+| `/`, `/app.js`, arquivos estáticos, tradução via DOM, asserções temporárias do cutover, rótulos de prioridade | Obsoletos (classe 3/D), removidos | `api-static-surface-contract` afirma a ausência |
+
+**Não resta lacuna de classe 1.**
+
+### Preocupações de arquitetura de 2026-10-21
+
+- Alta (imports do frontend em `apps/web`, caminho de catálogo por `process.cwd()`): resolvida. Nenhuma referência a `apps/web`; o código compartilhado está em `apps/shared`. `load-first-party-panel-fallback.mjs:5` ainda passa `process.cwd()` de propósito (`first-party-catalogs.mjs:6`: `import.meta.url` aponta para o bundle).
+- Média (dev e produção diferentes em `/`, segundo overlay vanilla): resolvida (ondas 1 e 3).
+- Baixa (restos de static export) e a rota de arquivamento: resolvidas.
+- QRA-13 `actorId` (`queue-routes.mjs:800,806` passam o valor) e QRA-02 `callTimeoutMin` (`queue-routes.mjs:476`, os dois modos de fila): resolvidos. Linhas em `queue-route-action-inventory.md` que dizem o contrário são históricas.
+- Rastreabilidade da FT-06 (único bloqueio da FT-09, `po-validation-ft-09.md`): as duas matrizes cobrem as rotas migradas. As rotas de settlement-policy, group-authorization e refund-list são funcionalidades posteriores ao cutover (OPS-31), fora do escopo de paridade.
+
+### Achados para o `@dev` (não bloqueantes, fora da paridade do painel legado)
+
+1. `tests/integration/queue-repository-chat.test.js` usa Prisma com mock dentro de `tests/integration`; mover para `tests/unit`.
+2. `tests/unit/fnd7-documentation-contract.test.js` ainda congela texto histórico de status (auditoria da suíte, classe D); reescrever ou remover esses casos.
+
+### Lacunas conhecidas e checagens não rodadas
+
+Polimento de páginas da FT-01 (RAI-36); card de runtime de catálogo de comunidade da FT-07 ainda aberto (RAI-143), embora a story registre uma execução em Compose isolado; sem execução de axe; leitor de tela aceito sem validação (proprietário); renderização es/pt-BR não conferida em navegador nesta revisão; OBS/CEF nativo no macOS e aceite de usuário final no Windows seguem em seus próprios critérios.
