@@ -135,6 +135,76 @@ Numbering: the five themes of design section 17 (live session, policy per queue,
 40. **Given** the live session (M4), **then** the product keeps one row per Twitch stream and channel (`stream_id`, start, end, source `event`/`reconciled`) and no viewer data, title or login: only `type = live` opens a session; a repeated, late or out-of-order notification changes nothing (deduplication by the pair channel + stream id; a late `online` of an older stream is ignored and logged); a new live that starts within the merge window after the previous one is the **same** session (window set by the streamer, **1 to 60 minutes, default 10**, boundary inclusive; a new live outside it opens a fresh session); at most one open row per channel; reconciliation (start, every reconnect, periodic) closes a session only after two negative checks, and an error or timeout is `unknown` and never closes; a revoked `stream.online/offline` subscription sets the fallback of AC 39 and does not touch chat or reward status. **Invariant (owner, 2026-11-15): the end or start of a live never changes queues, entries or redemptions.** *Evidence:* unit tests of the pure reducer (duplicates, out of order, boundary of the window equal and plus/minus 1 s, type `rerun`), static test that the live code does not import the queue repository, PostgreSQL concurrency and M4 up/down, a **mutation test** (row counts, checksum and write counters of `entries`, `redemptions`, `queues`, the financial outbox and `audit_logs` identical before and after `offline`, reconciliation close and a new `online`), and a real-channel run C by `@qa` with the owner streaming (separate class; real subscription cost and delay recorded as measured).
 41. **Given** the streamer's own `concluir` in chat, **then** it behaves exactly like the panel end of service (Q-1; for a direct conclusion it follows S2); **given** a moderator's `concluir` on a member under S3 `wait`, **then** the reply is the neutral `chat.queue.service_completed`, never `complete_pending` and never a points message; a choice is never accepted from chat. *Evidence:* unit tests of the chat handler by role (streamer vs moderator) and by S2/S3 value.
 
+## Owner requirement (2026-12-24): three return options per queue (ACs 42-50, Draft)
+
+Owner requirement, as relayed to `@po` by the orchestrator: each queue has three options for returning the points: **no return** (default), **automatic** (groups: subscribers, moderators, VIPs, own manual list) or **manual** ("some streamers do not return points"). "Who contributes money" means subscribers only: no Bits, no donations (no new group, scope or lookup). The manual option is **not** in design v2.8 nor in the merged code. ACs 1-41 keep their GO; ACs 42-50 are **Draft**: they need the owner decisions P-1..P-7, then `@architect`, `@data-engineer` and `@ux-design-expert`. Lines marked [proposal P-n] are the `@po` recommendation, not a decision.
+
+### What exists in `main` (read 2026-12-24)
+
+- `queues.settlement` accepts only `fulfill_on_start` (default) and `refund_on_end` (`CHECK`, migration `20261118090000_settlement_model`); the API refuses `refund_on_end` (`REFUND_ON_END_DELIVERED = false`) and the policy does nothing (`SETTLEMENT_ENFORCEMENT_ACTIVE = false`). No queue holds points today.
+- A "no return" queue still returns points of people **not served**: waiting entry removed or viewer leaves while waiting (always), the three switches for called entries and no-show, and refusals on import (closed, duplicate, invalid UID).
+
+### The three options
+
+| Option (panel) | Stored as | At service start | When the service ends |
+| --- | --- | --- | --- |
+| No return (default) | `fulfill_on_start` | Fulfill (today) | Nothing: it can no longer be refunded |
+| Automatic | `refund_on_end` + groups | Member: held; others: fulfill | Member: refund (ACs 17-20, S1..S5) |
+| Manual | new third value, name by `@architect` | **No fulfill** for anyone | The streamer decides; pending until then |
+
+### Behavior of the manual option
+
+| Event | Behavior |
+| --- | --- |
+| Start | No Twitch call; the redemption stays `UNFULFILLED` |
+| Conclude in the panel (with or without start) | The entry completes; the panel asks "Refund the points" / "Do not refund (final)" / "Decide later" [proposal P-1] |
+| Conclude by chat (streamer or moderator) | The entry completes, the redemption waits; a choice is never accepted from chat (AC 31) |
+| Panel remove/cancel, panel no-show | Same question; closing or dismissing the dialog without a choice writes nothing |
+| Timer no-show, `!queue sair`, moderator `remover` | Waits for the streamer |
+| Skip (postpone), reorder | No question, nothing changes |
+| Panel clear / queue delete | Batch choice "refund all" / "do not refund" / "decide one by one" (3.6); deletion stays in `deleting` while anything waits |
+| Chat `limpar` | Runs; everything waits |
+| Live ends or starts | Nothing changes (LIVE-1); pending decisions cross lives |
+| Refusal on import | Refunded as today (AC 28) |
+
+Accumulation: no timer and no product limit (O-7); badge on the queue card and navigation; list of at most 200 oldest (AC 38), the count shows all; "Decide for the N waiting" with nothing preselected (AC 36).
+
+Chat, from texts already drafted in [ux-plan](ux-plan.md) / [ux-plan-v2](ux-plan-v2.md), not yet in the catalogs: end of service "@ana, seu atendimento na fila X terminou. Obrigado!" (exists); waiting `chat.notice.points.waiting_decision` or `pending_decision`; after Twitch confirms `refunded` or `not_refunded` (AC 33) [proposal P-4].
+
+### Twitch facts relied on (no new limit assumed)
+
+From the [research note](../../research/2026-11-06-queue-group-refund/README.md): only `UNFULFILLED` can change, and only for rewards created by this app; a `FULFILLED` redemption can never be refunded; skip-request-queue must be off; deleting a reward with `UNFULFILLED` redemptions fulfills them without refund (section 3). No source states an expiry or cap for pending redemptions (section 3, UNVERIFIED; real test FT-78). Whether pending ones count against the reward's per-user/per-stream limits is also UNVERIFIED (section 11).
+
+### Acceptance criteria
+
+42. **Given** a queue, **then** the panel offers exactly three options with "No return" as default; new and existing queues start there and existing data and behavior do not change. *Evidence:* PostgreSQL with real migrations, component test.
+43. **Given** the manual option, **then** it needs a reward created by this product, skip-request-queue off and an affiliate or partner channel, and needs **no** group, scope or lookup; the API refuses it with a stable code until the refund-at-the-end slice (P7) is delivered (same rule as AC 30). Manual entries (no redemption) never ask. The control says on screen that points stay held until the streamer decides and that "do not refund" is final.
+44. **Given** a manual queue, **when** service starts, **then** no `redemption.fulfill` or `cancel` is issued.
+45. **Given** a manual queue, **when** an entry closes, **then** the table above applies; nothing is refunded or fulfilled without an explicit streamer choice in the panel [proposal P-2], persisted before the Twitch call, one final operation per redemption (AC 18). S2..S5 and the re-entry cap do not apply to a manual queue ([AUTO-DECISION] `@po`: they are automation; reversible). *Evidence:* unit truth table by trigger, PostgreSQL.
+46. **Given** pending decisions, **then** they are listed and counted as in ACs 36 and 38, survive restart, the end of a live and a change of option, block queue and reward deletion, and a redemption resolved on Twitch becomes `settled_external` (AC 37).
+47. **Given** a manual queue, **then** the viewer gets the chat messages of P-4, in pt-BR, en and es, under the queue's points notice switch, "refunded" only after Twitch confirms, never naming groups, limits or other people.
+48. **Given** an option change with people in the queue, **then** redemptions already fulfilled stay fulfilled; rows already held or pending stay so until the streamer decides and never move by themselves; waiting entries follow the new option at their first closing or start [proposal P-5]; an entry already in service keeps the rule in force when its service started. The save dialog shows the counts of each group. *Evidence:* PostgreSQL for the six directions between the three options.
+49. **Given** an existing queue, **then** the upgrade never changes its option and never creates a pending decision.
+50. **Given** an automatic queue, **then** ACs 9-21 and 31-39 stay as written; subscribers are the only group tied to money and no Bits or donation data is read.
+
+### Owner decisions pending (P-1..P-7)
+
+| Id | Question | `@po` recommendation |
+| --- | --- | --- |
+| P-1 | When does the streamer decide in a manual queue? | Dialog at conclusion, with "Decide later" |
+| P-2 | In a manual queue, do closings without service (waiting removed, viewer leaves, clear) also wait? | Yes, nothing automatic |
+| P-3 | Does "no return" keep today's refunds of people not served? | Yes; the label says "no return after service" |
+| P-4 | What does the viewer read in a manual queue? | Waiting notice and the outcome, refunded or not |
+| P-5 | On an option change, what rule do waiting entries follow? | The new one |
+| P-6 | Automatic queue, member concluded without start: refund or wait (S2 default)? | Refund |
+| P-7 | Does the OPS-32 day-7 refund apply to manual and no-return queues? | No; keep pending unless the streamer turns it on |
+
+### Open technical points (not decided here)
+
+`@architect` / `@data-engineer`: third value in `queues_settlement_check` and in `redemptions.settlement_mode`; `held_for_service` requires `group_decision = 'eligible'`, which a manual queue never has; the closed cause list (AC 37) has no code for "manual queue"; "rule in force at service start" needs a place to be stored; trigger table 3.4 needs a manual column. `@ux-design-expert`: three-option control, dialog with "Decide later", new plan scored at least 9.0. OPS-32 (Draft) group F refunds pending items at day 7 by default, which would contradict manual queues (P-7).
+
+**Documents checked for this section:** this story; decisions-for-owner; architect-design-v2 (3.2-3.8); ux-plan and ux-plan-v2 (pending section, chat keys); research 2026-11-06; OPS-32 story; USER_GUIDE-en_US (refund table); settlement domain modules, financial gate, both settlement migrations, chat catalog pt-BR. Updated: this story (en, pt-BR). USER_GUIDE/MANUAL: nothing to update yet (no behavior delivered).
+
 ## Owner decision on closings without service (2026-11-06)
 
 The refund moment is a single one, when the service ends. For a special-group entry that is canceled, skipped or marked as no-show, the owner decided on 2026-11-06 that **the streamer decides right then** whether the points return; there is no automatic refund in those cases. No question to the owner is pending. Design question for `@architect`: which terminal operation applies to "do not refund" (fulfill the redemption, or another outcome) and how the single final operation per redemption is guaranteed.
@@ -563,3 +633,4 @@ Implementation files will be listed here by `@dev` after the gates.
 - 2026-11-19 — `@dev` (Dex): Delivery A of the UX plan K72-01 implemented ("postpone" button on the called row: `operator_skip` transition with `expectedVersion`, position from the reloaded list, focus to "call", conflict and uncertain messages with "Refresh queue", `INVALID_ENTRY_TRANSITION` now a conflict text, history `aria-live` removed, 4 keys en/es/pt-BR), unit/jsdom and browser tests green, uncommitted; see the K72-01a checklist. Delivery B (Absent group + Restore) is pending.
 - 2026-11-19 — `@dev` (Dex): Delivery B of the UX plan K72-01 implemented (group "Absent" last in the live list with counter, 20 most recent and limit note; "restore" on the row with `expectedVersion`; additive operator-only `absent: {total, entries}` in `GET /api/queues` (one grouped count plus bounded pages, no migration, no new index); the HTTP client keeps the closed `reason` of `ENTRY_RESTORE_NOT_ALLOWED`; local status/alert regions; focus stays in the group; 10 keys in en, 11 in es/pt-BR), unit/jsdom, PostgreSQL integration and browser tests green, `qra-postgres-fixtures`/`compose-runtime` list-DTO comparisons also strip `absent`, uncommitted; awaiting the `@qa` gate.
 - 2026-11-19 — `@dev` (Dex): package P6b implemented (FT-90: M4 `stream_sessions` with `rollback.sql`, pure session reducer, repository with the two-integer channel lock, `stream.online`/`stream.offline` on the same listener, `getCurrentStream` and the two-negative reconciliation outside the eligibility checks, revocation early branch, `liveSession` in `GET /api/state`, the `capWindowStart` provider for P7), tests in the touched area green (101 unit, 16 PostgreSQL), 39 mutations killed, uncommitted; see the P6b checklist. [AUTO-DECISION] Twurple's offline event has no stream id: an `offline` without one asks the two-check reconciliation (finding for the `@analyst`); no merge-window route or screen in P6b; M4-down guard on an open row; `liveSession` absent when unavailable. No existing assertion changed.
+- 2026-12-24 — `@po` (Pax): owner requirement of three return options per queue recorded; ACs 42-50 added as **Draft** (manual option not designed nor implemented); owner decisions P-1..P-7 pending; ACs 1-41 unchanged.
