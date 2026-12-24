@@ -2,7 +2,7 @@
 
 [Português brasileiro](pt-BR/project-completion-roadmap.md) · [Back to README](../README.md)
 
-**Updated:** 2026-11-05, for `0.3.0-beta` (`.release-stage` = `beta`). This is a navigation page: stories and issues remain the source of acceptance criteria and status, and this page does not close stories, pass gates or authorize a release. The public, user-facing list is in the [project roadmap](ROADMAP.md); the full backlog is in the [backlog inventory](process/backlog-inventory.md); the previous (dense) version of this page is kept in the [archive](archive/project-completion-roadmap-2026-10-21.md).
+**Updated:** 2026-12-23, for `0.3.0-beta` (`.release-stage` = `beta`). This is a navigation page: stories and issues remain the source of acceptance criteria and status, and this page does not close stories, pass gates or authorize a release. The public, user-facing list is in the [project roadmap](ROADMAP.md); the full backlog is in the [backlog inventory](process/backlog-inventory.md); the previous (dense) version of this page is kept in the [archive](archive/project-completion-roadmap-2026-10-21.md).
 
 ## 1. Where we are (v0.3.0-beta)
 
@@ -10,6 +10,7 @@
 - **Financial recovery.** [OPS-22](stories/OPS-22/story.md): the `unknown` financial state can be resolved and queue deletion completes safely, with verified cancellation. Independent QA gate of 2026-11-06: 9.2/10, CONCERNS approved ([gate](stories/OPS-15/qa-gate-2026-11-06.md)).
 - **Real `ping`.** The `ping` chat command reports real Twitch latency (first slice of [OPS-26](stories/OPS-26/story.md)).
 - **Live test (2026-11-06 gate):** native OBS, queue and reward creation, redemption, fulfillment, deletion, stop, on the owner's exclusive test channel, with no failure.
+- **Merged after the pre-release (not yet published):** OPS-31 slices (money fixes, financial gate, chat notices, postpone/restore, Absent group, "next waiting" widget, settlement storage and own refund list, group lookup, live-session tracking), the panel language picker fixes and the recommended Browser Source height. OPS-31 is not complete.
 - **Still unproven:** native Windows and macOS runs, and live Twitch financial cancellation in production. Linux (Ubuntu) is the only platform validated by a person.
 
 ## 2. What is missing before calling OPS-15 and the Ready stories finished
@@ -33,7 +34,7 @@ The owner chose this scope on 2026-11-05 (source: [backlog inventory, section 2.
 | TypeScript backend, typed panel JSX, Biome | [OPS-24](stories/OPS-24/story.md) (#91), TS-16 |
 | System chat commands | `status` command ([OPS-26](stories/OPS-26/story.md), #108), TS-14 |
 | Robustness | read timeout in panel requests (FT-44); `retryOutboxManually` for legacy rows (FT-41-L1); OPS-22 follow-ups TS-19, TS-20 |
-| CI | job for the 14 `*-browser-only` scripts ([OPS-30](stories/OPS-30/story.md), #105); clean install ([OPS-29](stories/OPS-29/story.md), #106); static-scan rules ([OPS-28](stories/OPS-28/story.md), #107); `queue: max` in workflows (TS-21) |
+| CI | the `*-browser-only` scripts already run in the non-blocking `browser-only.yml` ([OPS-30](stories/OPS-30/story.md)); clean install ([OPS-29](stories/OPS-29/story.md)); static-scan rules ([OPS-28](stories/OPS-28/story.md)); `queue: max` in workflows (TS-21) |
 | Quality from the 2026-11-06 gate | TS-22 to TS-26, FT-64 |
 | Widget and panel findings (UX) | FT-61, FT-62 (owner OK), FT-63, FT-67; runbook and `dev:start` notes FT-65, FT-66 |
 
@@ -42,7 +43,7 @@ Dependency order inside the scope: OPS-24 first slices, then OPS-23; the rest is
 ## 4. Pending owner items
 
 - **OW-18:** before streaming with the production scene, replace the "Nome da fila" source with the new widget link (links are never written in docs).
-- **Tag and release of `v0.3.0-beta`:** merge is done (D-06 satisfied); the tag/release stays reserved to the owner (D-07).
+- **Tag and release:** `v0.3.0-0d0b595-beta` was published as a pre-release on 2026-11-06; each new tag/release remains reserved to the owner.
 - Native Windows/macOS acceptance sessions (the owner will provide them later).
 - FND-9 acceptance and OPS-14 story decision (see section 2).
 - ~~Disable the GitHub Project workflow "Close issues when status changes".~~ Not needed since 2026-12-23: the board is Linear ([linear-tracking](process/linear-tracking.md)).

@@ -34,7 +34,7 @@ Os valores para Windows também refletem requisitos do Docker Desktop. Consulte 
 
 ## Primeira inicialização
 
-A OPS-5 entrega **um único instalador unificado por sistema operacional**. Cada arquivo abre um menu com **Instalar / Iniciar**, **Atualizar** e **Desinstalar**; não há downloads separados para atualização ou desinstalação. Quando estiver disponível, baixe o arquivo do seu sistema na página pública de [GitHub Releases](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/releases). Cada release terá um instalador para Windows, macOS e Linux, além de notas para usuários em inglês e pt-BR extraídas das seções correspondentes dos dois changelogs públicos. Ainda não há release pública do produto e a data da beta não está definida. O reteste nativo Windows da FND-1, a aceitação completa da FND-9, DOC-2, DOC-3, outras mudanças priorizadas pelo proprietário e seus gates de release continuam no plano pré-release; somente o proprietário pode aprovar explicitamente a prontidão para beta. Artefatos CI são builds temporários de engenharia/QA, não o caminho de download para usuários. O instalador inclui sua configuração Compose, portanto o usuário final não precisa clonar o código-fonte. O pacote da imagem GHCR precisa permitir pulls anônimos antes da distribuição pública; valide com um pull sem autenticação. No Linux, execute o arquivo `.sh` baixado conforme os passos na seção [Ubuntu/Linux](#ubuntulinux).
+A OPS-5 entrega **um único instalador unificado por sistema operacional**. Cada arquivo abre um menu com **Instalar / Iniciar**, **Atualizar** e **Desinstalar**; não há downloads separados para atualização ou desinstalação. Baixe o arquivo do seu sistema na página pública de [GitHub Releases](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/releases). Cada release tem um instalador para Windows, macOS e Linux, além de notas para usuários em inglês e pt-BR extraídas das seções correspondentes dos dois changelogs públicos. A primeira pre-release, `v0.3.0-0d0b595-beta`, foi publicada em 2026-11-06; o aceite de operador nativo em Windows/macOS segue pendente. Artefatos CI são builds temporários de engenharia/QA, não o caminho de download para usuários. O instalador inclui sua configuração Compose, portanto o usuário final não precisa clonar o código-fonte. O pacote da imagem GHCR permite pulls anônimos (conferido em 2026-12-23), e o workflow de release confere um pull anônimo antes de publicar. No Linux, execute o arquivo `.sh` baixado conforme os passos na seção [Ubuntu/Linux](#ubuntulinux).
 
 Na primeira abertura, ele pergunta idioma do produto (pt-BR, inglês ou espanhol) e porta local (3000 por padrão), e mostra os endereços exatos do painel e callback Twitch. Depois, o idioma pode ser alterado no painel. Se a porta 3000 estiver ocupada, escolha outra; o instalador não troca a porta silenciosamente.
 
@@ -44,13 +44,13 @@ Se Docker/Compose estiver ausente, o instalador pergunta antes de abrir as instr
 
 1. Instale e inicie Docker Desktop no modo Linux containers. O backend WSL 2 depende de pré-requisitos do Windows; siga o [guia oficial atual](https://docs.docker.com/desktop/setup/install/windows-install/). Docker Desktop não oferece suporte ao Windows Server.
    No PowerShell, `wsl --version` mostra a versão instalada do WSL. Se o WSL estiver ausente ou precisar de atualização, siga as instruções atuais da Microsoft e reinicie quando o Windows solicitar.
-2. Se o GHCR ainda não permitir pulls anônimos, autentique no PowerShell com uma conta autorizada a ler o pacote:
+2. Somente se um pull anônimo do GHCR falhar, autentique no PowerShell com uma conta autorizada a ler o pacote:
 
    ```powershell
    docker login ghcr.io --username SEU_USUARIO_GITHUB
    ```
 
-   Informe no prompt de senha um token clássico do GitHub com `read:packages`. Não o salve em arquivo. Pule esta etapa quando o pacote se tornar público.
+   Informe no prompt de senha um token clássico do GitHub com `read:packages`. Não o salve em arquivo. Pule esta etapa sempre que um pull anônimo funcionar.
 3. Abra o arquivo de release `subarushogun_twich_bot_setup.bat` (clique duplo ou execute no Prompt de Comando/PowerShell). Escolha **Instalar / Iniciar**, idioma e porta. O arquivo é independente e funciona em caminhos com espaços.
 4. O instalador inicia Compose, aguarda a saúde e abre o painel. A CA pública local fica em `%LOCALAPPDATA%\SubaruShogun\subarushogun-gi-twitch-bot\.local\localhost-ca.crt`. Para confiar nela para o usuário atual:
 
