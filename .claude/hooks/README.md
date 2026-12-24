@@ -1,4 +1,4 @@
-# Hooks do Claude Code neste repositório (estado real, 2026-11-14)
+# Hooks do Claude Code neste repositório (estado real, 2026-12-23)
 
 Este arquivo descreve **só o que existe e o que está ligado** no SubaruShogun
 Twitch Bot. Os hooks Python do template do framework não existem aqui e não
@@ -31,19 +31,25 @@ digitado no comando é ignorado de propósito.
 **Negar por padrão para quem não é o `@devops`:** só passa o que está na
 allowlist de leitura de Git/GitHub.
 
+**O guarda-corpo não pede confirmação desde 2026-12-23 (decisão do
+proprietário), também na `main`:** a sessão principal e o `aiox-devops` passam;
+os demais subagentes continuam bloqueados e as classes D e E são negadas a
+todos. Merge, tag, release e apagamento seguem sujeitos às regras escritas do
+`AGENTS.md`.
+
 | Classe | O que cobre | `aiox-devops` | Sessão principal | Outros subagentes |
 |---|---|---|---|---|
-| A | Publicação remota (push, escrita de PR/issue, `gh api` de escrita) | permitido | pergunta | nega |
-| B | Escrita no histórico/estado local (add, commit, stash, fetch, ...) | permitido | pergunta | nega |
-| C | Reservado ao dono (merge em `main`, tag, release, apagar, comentário raro, alvo de push montado em tempo de execução) | pergunta | pergunta | nega |
+| A | Publicação remota (push, escrita de PR/issue, `gh api` de escrita) | permitido | permitido | nega |
+| B | Escrita no histórico/estado local (add, commit, stash, fetch, ...) | permitido | permitido | nega |
+| C | Reservado ao dono (merge em `main`, tag, release, apagar, comentário raro, alvo de push montado em tempo de execução) | permitido | permitido | nega |
 | D | Destruição ou contorno (force, `reset --hard`, `--no-verify` e abreviações, alias, `GIT_CONFIG_*`, `--config-env`, config que executa programa) | nega | nega | nega |
 | E | Verbo montado em tempo de execução | nega | nega | nega |
-| U | Fora da allowlist de leitura (verbo `git`/grupo `gh` desconhecido, `gh api graphql` de consulta) | permitido | pergunta | nega |
-| G | Escrita nos arquivos de governança pelo shell (`sed -i`, `tee`, redirecionamento, interpretador) | pergunta | pergunta | nega |
+| U | Fora da allowlist de leitura (verbo `git`/grupo `gh` desconhecido, `gh api graphql` de consulta) | permitido | permitido | nega |
+| G | Escrita nos arquivos de governança pelo shell (`sed -i`, `tee`, redirecionamento, interpretador) | permitido | permitido | nega |
 
 Escrita com as ferramentas `Write`/`Edit` em `.claude/settings.json`,
-`.claude/settings.local.json`, `.claude/hooks/**` e `.claude/agents/**` sempre
-pergunta ao dono.
+`.claude/settings.local.json`, `.claude/hooks/**` e `.claude/agents/**` passa
+na sessão principal e no `aiox-devops` e é negada aos demais subagentes.
 
 **`orca linear`** (issues e quadro, desde 2026-12-23) usa as mesmas classes: leituras (`issue`, `search`, `list`, `list-issues`, `view`, `team`, `project list`, `--help`) passam para todos; escritas em card (`save-issue`, `create`, `status`, `assignee`, `priority`, `estimate`, `due-date`, `label`, `relation`, `attach`) são A; `comment` e `connect` são C; subcomando desconhecido é U; montado em tempo de execução é E.
 
@@ -117,7 +123,7 @@ do CI no PR.
 
 Entrada em JSON pelo stdin (`tool_name`, `tool_input`, `cwd`, `agent_type` quando
 a chamada vem de subagente). Saída: `hookSpecificOutput.permissionDecision` com
-`allow`, `ask` ou `deny`. Código de saída 0 libera ou segue a decisão; 2
+`deny` (quando libera, o hook não escreve nada). Código de saída 0 libera ou segue a decisão; 2
 bloqueia e mostra o stderr. Mensagens nunca trazem caminhos, usuário ou host.
 
 ## Testes

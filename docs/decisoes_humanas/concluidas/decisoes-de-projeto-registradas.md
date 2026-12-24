@@ -62,3 +62,10 @@ Registradas a partir das respostas do dono no pop-up; valem só neste projeto. T
 - **Evidência visual:** obrigatória para mudanças visíveis no painel ou no widget.
 - **Limite conhecido:** `CLAUDE.md` e `.claude/` não foram alterados.
 - **Merge na `main` (autorização permanente, 2026-12-23, mensagem e pop-up do dono):** o `@devops` pode fazer o merge de um PR de trabalho com o CI todo verde e, havendo mudança visível, com o teste visual no navegador interno do Orca aprovado; PR sem mudança visível entra só com CI verde. PRs de terceiros, tag, release, bumps a partir de `rc` e apagar dados, branches ou volumes continuam exigindo OK do dono.
+
+## Decisões do dono registradas em 2026-12-23 (guarda-corpo de Git sem confirmação)
+
+Registradas a partir da resposta do dono no pop-up, confirmada; texto da regra: `AGENTS.md`, "Guarda-corpo versionado".
+
+- **Guarda-corpo de Git:** não pede mais confirmação, também na `main`. A sessão principal e o `@devops` passam; os subagentes que não são o `@devops` continuam bloqueados e os comandos destrutivos negados.
+- **Sem mudança:** merge, tag, release e apagamento seguem sujeitos às regras escritas.

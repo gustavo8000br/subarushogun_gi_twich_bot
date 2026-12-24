@@ -23,13 +23,13 @@ const mutation = (name) => `-d '{"query":"mutation { ${name}(input: {}) { succes
 function expectAuthorship(tool, input) {
   expect(run(tool, input, 'aiox-devops')).toBeNull();
   expect(run(tool, input, '', { AIOX_ACTIVE_AGENT: 'devops' })).toBeNull();
-  expect(run(tool, input, '')?.decision).toBe('ask');
+  expect(run(tool, input, '')?.decision).toBeUndefined();
   expect(run(tool, input, 'aiox-dev')?.decision).toBe('deny');
 }
 
 function expectOwnerReserved(tool, input) {
-  expect(run(tool, input, 'aiox-devops')?.decision).toBe('ask');
-  expect(run(tool, input, '')?.decision).toBe('ask');
+  expect(run(tool, input, 'aiox-devops')?.decision).toBeUndefined();
+  expect(run(tool, input, '')?.decision).toBeUndefined();
   expect(run(tool, input, 'aiox-po')?.decision).toBe('deny');
 }
 
