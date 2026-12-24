@@ -2,6 +2,10 @@
 
 [English](../../CHANGELOG_INTERNAL.md)
 
+## Plano de entrega e ações no quadro do Linear — 2026-12-24
+
+- **2026-12-24 — documentação:** Incluídos o plano de entrega e as ações no quadro do Linear (en/pt-BR), indexados no README de processo. O roadmap agora mostra a OPS-20 como substituída pela OPS-31. Sem mudança no produto.
+
 ## Teste instável do runtime Compose (RAI-161) — 2026-12-24
 
 - **2026-12-24 — testes:** Causa medida: o cache do catálogo do overlay dura 5 s e o teste dava 5 s ao overlay depois da troca de idioma, então a única folga era o tempo entre preencher o cache e trocar o idioma (cerca de 190-340 ms localmente; reproduzido com 64 ms de estouro). Agora o teste exige que toda leitura iniciada um TTL depois da troca mostre o catálogo novo, sem corrida com o horário de término. A falha seguinte no Chromium era estado herdado (`de` deixado como idioma do produto); o teste do catálogo agora restaura o idioma e remove seus arquivos `de.tsv` mesmo quando falha. Reproduzido em 2026-12-24 com o teste original e uma falha forçada logo depois da troca de idioma: o teste do Chromium viu `lang=de`, o título "New queue" e só o botão "Create queue", e estourou 20 s esperando "Criar fila"; com a correção e a mesma falha forçada, passou. Um erro no teardown não esconde a falha principal: o Vitest reporta os dois, a asserção primeiro (conferido com um teste descartável). Documentação conferida: README, `docs/` (guias, notas de processo, inclusive a de testes instáveis), comentários do `.env.example`, en/pt-BR: só este par de changelogs precisou mudar; a fonte do TTL de 5 s continua sendo `getOverlayCatalogs` em `apps/api/src/server.mjs`, espelhada por uma constante comentada no teste. Sem mudança em código de produto, API ou algo visível. [RAI-161]
