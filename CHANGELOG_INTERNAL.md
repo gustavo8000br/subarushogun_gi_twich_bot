@@ -2,6 +2,10 @@
 
 [Português brasileiro](docs/pt-BR/CHANGELOG_INTERNAL.md)
 
+## Native ARM64 image build (RAI-150) — 2026-12-23
+
+- **2026-12-23 — ci:** `main-cd.yml` builds each architecture on its own native runner, without QEMU, after the main publication hit the 35 min timeout. QEMU as the cause is not proven; only a merge validates the publication.
+
 ## Refund list focus and flaky CI (RAI-150) — 2026-12-23
 
 - **2026-12-23 — fix:** Fixed: after removing a person from the own refund list, keyboard focus moves immediately to the next row or heading. CI: browser tests recover from network changes on the runner.
