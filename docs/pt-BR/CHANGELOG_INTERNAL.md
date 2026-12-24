@@ -6,6 +6,18 @@
 
 - **2026-12-24 — testes:** Refeitas as mutações M2, M3, M5, M7, M8, M11, M15, M16 e M19 do plano da OPS-22 (14 variantes); acrescentado o único teste que faltava (merge do payload no retry de recompensa). Sem mudança no produto. [RAI-61]
 
+## Manutenção da suíte de testes (RAI-103) — 2026-12-24
+
+- **2026-12-24 — testes:** `queue-repository-chat.test.js` (Prisma com mock) movido de `tests/integration` para `tests/unit`; `fnd7-documentation-contract` deixou de fixar a frase sobre a aceitação pendente em Mac físico, então esse status pode ser atualizado, e continua verificando os comandos de confiança do certificado. Sem mudança no produto.
+
+## Auditoria documental, terceira rodada (RAI-111) — 2026-12-24
+
+- **2026-12-24 — docs:** Conciliadas as caixas de stories com evidência, corrigidos status antigos (OPS-15, OPS-18, DOC-3), registrada a entrega de OPS-20/21/27, corrigidos links internos e criado o [relatório de auditoria](audits/documentation-consistency.md) bilíngue. A auditoria continua parcial.
+
+## Sonda ao vivo do `ping` (RAI-131, TS-24) — 2026-12-24
+
+- **2026-12-24 — testes:** Adicionada uma sonda somente leitura que amostra o `twitch_api_ping_ms` do `/health` e o compara com o número respondido ao `!fila ping` dentro da janela de 30 s ([uso](process/ping-probe.md)); a execução ao vivo continua pendente. [RAI-131]
+
 ## Guarda-corpo de Git desligado — 2026-12-24
 
 - **2026-12-24 — governança (proprietário):** O guarda-corpo de Git está desligado por completo: nem as configurações do projeto nem os agentes o ligam, e os agentes de leitura mantêm o guarda somente leitura; a divisão de papéis segue como regra escrita e cada agente fica no seu papel AIOX.
