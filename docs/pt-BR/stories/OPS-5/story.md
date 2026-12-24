@@ -97,7 +97,7 @@ A instalação de dependências não pode ser garantida como silenciosa ou total
 ### Status de aceite
 
 - [x] Um artefato diretamente abrível é empacotado por sistema; nenhum arquivo de ciclo de vida antigo é necessário.
-- [ ] Runner nativo do artefato Windows verifica a correção de `IMAGE_TAG=__IMAGE_TAG__` antigo e confirma que o Compose inicia com a tag exata do instalador.
+- [x] Runner nativo do artefato Windows verifica a correção de `IMAGE_TAG=__IMAGE_TAG__` antigo e confirma que o Compose inicia com a tag exata do instalador. *(Conferido em 2026-12-24: `tests/platform/installer-native.mjs:121-131`; o job `Native windows installer smoke` passou na run 51501765681 do Main CD, commit `55177cb`.)*
 - [x] Instalar/iniciar, atualizar, desinstalar, idioma, porta, callback, caminhos com espaços, confirmação localizada destrutiva, preservação e orientação para Docker ausente têm testes de implementação.
 - [x] Testes de arquitetura do daemon Docker permitem `amd64`/`x86_64` e `arm64`/`aarch64`, rejeitam valores incompatíveis antes do Compose e verificam um prompt inicial de idioma legível. Testes controlados na fronteira do CLI comprovam que falhas de inicialização/migration e um painel não saudável após atualização preservam a configuração salva e não solicitam a remoção de volumes.
 - [x] Falha ao baixar a imagem em atualização limpa comprovadamente preserva configurações e dados do produto.
@@ -107,13 +107,13 @@ A instalação de dependências não pode ser garantida como silenciosa ou total
 - [x] O acesso ao repositório-fonte público e ao pacote de imagem GHCR está documentado separadamente em inglês e pt-BR; o acesso anônimo ao GHCR foi verificado e negado enquanto o pacote permanece privado.
 - [x] Workflow de release por tag valida a identidade runtime e gera notas das seções correspondentes dos changelogs inglês e pt-BR.
 - [x] Guias do usuário apontam para GitHub Releases; artefatos Actions são documentados como arquivos temporários de engenharia/QA.
-- [ ] Criar tag/release somente depois do gate aprovado pelo proprietário; FND-9 ainda não foi concluída e não existe release pública do produto.
+- [ ] Criar tag/release somente depois do gate aprovado pelo proprietário; FND-9 ainda não foi concluída e não existe release pública do produto. *(2026-12-24: o trecho sobre não haver release pública está desatualizado; a pre-release `v0.3.0-0d0b595-beta` foi publicada em 2026-11-06. O registro da aprovação não foi conferido.)*
 - **Instruções antigas de artefato extraído — Red / Green histórico, substituído:** o operador executou `sh ./subarushogun_twich_bot_setup.sh` na raiz do repositório e recebeu `cannot open ... No such file`; naquele momento, o arquivo empacotado existia somente no arquivo CI baixado. O contrato documental resultante foi corrigido com a explicação da pasta de extração. A distribuição atual prevista usa arquivos independentes anexados às GitHub Releases, então a pessoa abre o `.sh` baixado diretamente do local onde foi salvo; a instrução anterior sobre arquivo CI não é atual.
 - [x] Actions nativo Windows, macOS e Linux passou historicamente em [37637847991](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/actions/runs/37637847991).
 - [x] O instalador corretivo passou no Actions nativo Windows/macOS/Linux na execução [37651571138](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/actions/runs/37651571138).
 - [x] O QA AIOX histórico vale somente para a linha de base anterior à reabertura. O QA corretivo passou nos 17 critérios com 100/100; consulte a revisão final e o gate abaixo.
 - [x] Não se alega aceitação física em Windows/macOS; execução real do ciclo Docker no host e instalação de dependências permanecem como validação posterior do operador e não são pré-requisito do critério de CI em runners nativos.
-- [ ] Antes do teste Twitch planejado com streamer após a FND-9, tornar público o pacote GHCR e verificar um pull anônimo; o repositório-fonte é público, mas o pacote de imagem ainda estava privado em 2026-10-07.
+- [x] Antes do teste Twitch planejado com streamer após a FND-9, tornar público o pacote GHCR e verificar um pull anônimo; o repositório-fonte é público, mas o pacote de imagem ainda estava privado em 2026-10-07. *(Conferido em 2026-12-24: o pedido anônimo do manifest de `v0.3.0-0d0b595-beta` respondeu HTTP 200.)*
 
 ## Lista de arquivos
 

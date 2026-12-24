@@ -1,6 +1,6 @@
 # Validação da Story FND-2
 
-[English](../../../../stories/FND-2/validation.md)
+[English](../../../stories/FND-2/validation.md)
 
 **Validador:** @po<br>
 **Data:** 2026-10-03<br>

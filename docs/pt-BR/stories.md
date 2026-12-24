@@ -13,7 +13,7 @@ Desde 2026-12-23 as stories são acompanhadas no Linear ([linear-tracking](proce
 | ID | Título | Issue | Status | Story |
 |---|---|---|---|---|
 | OPS-15 | Painel Next.js e overlay do OBS (cutover mergeado no PR #101) | [#69](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/69) | Em andamento (gates de fechamento) | [OPS-15](stories/OPS-15/story.md) |
-| OPS-18 | Conta atual como overlay único de identidade do jogador | [#77](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/77) | Feita no Linear (RAI-17); o arquivo da story ainda diz Em andamento | [OPS-18](stories/OPS-18/story.md) |
+| OPS-18 | Conta atual como overlay único de identidade do jogador | [#77](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/77) | Feita (Linear RAI-17) | [OPS-18](stories/OPS-18/story.md) |
 | OPS-19 | Confirmar o resgate da Twitch quando o atendimento começa | [#78](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/78) | Em andamento | [OPS-19](stories/OPS-19/story.md) |
 | OPS-22 | Recuperar o estado financeiro `unknown` e excluir filas com segurança | [#80](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/80) | Em andamento no Linear (RAI-24); story em revisão | [OPS-22](stories/OPS-22/story.md) |
 | FND-9 | Modos de fila manual e por resgate | [#19](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/19) | Pronta para revisão; aceitação do proprietário pendente | [FND-9](stories/FND-9/story.md) |
