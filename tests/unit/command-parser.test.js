@@ -9,6 +9,7 @@ describe('FT-21 (D-1): clear confirmation label normalization in the parser', ()
     ['pt-BR', '!abismo limpar confirmar', 'confirmar'],
     ['en', '!abismo clear confirm', 'confirm'],
     ['en', '!abismo clear CONFIRM', 'CONFIRM'],
+    ['en', '!abismo clear confirmar', 'confirmar'],
     ['es', '!abismo limpiar CONFIRMAR', 'CONFIRMAR'],
   ])('[%s] accepts "%s" as a one-argument clear confirmation', (locale, text, arg) => {
     expect(parseChatCommand(text, { locale })).toEqual({ kind: 'command', scope: 'queue', queueKey: 'abismo', command: 'limpar', args: [arg] });
@@ -19,7 +20,6 @@ describe('FT-21 (D-1): clear confirmation label normalization in the parser', ()
     ['pt-BR', '!abismo limpar confirma'],
     ['pt-BR', '!abismo limpar confirmar agora'],
     ['en', '!abismo clear yes'],
-    ['en', '!abismo clear confirmar'],
   ])('[%s] rejects "%s" as INVALID_SYNTAX', (locale, text) => {
     expect(parseChatCommand(text, { locale })).toEqual({ kind: 'invalid', code: 'INVALID_SYNTAX' });
   });
@@ -86,8 +86,8 @@ describe('pure pt-BR chat command parser', () => {
     ['!queue comandos', 'pt-BR'],
     ['!fila commands', 'en'],
     ['!queue comandos', 'es'],
-  ])('rejects cross-locale global roots: %s under %s', (text, locale) => {
-    expect(parseChatCommand(text, { locale })).toEqual({ kind: 'invalid', code: 'INVALID_SYNTAX' });
+  ])('accepts the global root of another project language (OPS-17): %s under %s', (text, locale) => {
+    expect(parseChatCommand(text, { locale })).toMatchObject({ kind: 'command', scope: 'global', rootAction: 'commands' });
   });
 
   it('keeps login arguments distinct and does not resolve display names or permissions', () => {

@@ -467,7 +467,7 @@ panel.command.syntax.queue_remover	!<queue> remove <user>
 panel.command.description.queue_proximo	Call the next people.
 panel.command.syntax.queue_proximo	!<queue> next [1-10]
 panel.command.description.queue_atender	Start a called service.
-panel.command.syntax.queue_atender	!<queue> attend [user]
+panel.command.syntax.queue_atender	!<queue> serve [user]
 panel.command.description.queue_concluir	Complete a service.
 panel.command.syntax.queue_concluir	!<queue> complete [user]
 panel.command.description.queue_mover	Change a waiting person’s position.
@@ -686,6 +686,41 @@ panel.command.follower_reauthorize	Reauthorize follower access
 panel.commands.revision	Catalog revision {version}
 panel.commands.empty	No chat commands are registered.
 panel.commands.cancel	Discard changes
+panel.commands.words.title	Command words by language
+panel.commands.words.intro	Chat accepts the words of all three languages, even mixed, whatever the panel language is. Queue names do not change.
+panel.commands.words.examples	Examples: {mixed} and {queue}.
+panel.commands.words.spelling	Capitals do not matter. After the first word, accents do not either.
+panel.commands.words.replies	The bot always replies in the panel language, and chat help shows only that language’s words.
+panel.commands.words.community	Your panel language comes from a community catalog. Its words also work while it is the panel language; chat help shows each person the ones their role allows. A word that collides with another command is ignored.
+panel.commands.words.toggle	Show the word table
+panel.commands.words.access_note	The table includes commands limited to moderators and the streamer; the command cards on this page, once loaded, show who can use each one.
+panel.commands.words.column_action	Action
+panel.commands.words.panel_language	(panel language)
+panel.commands.words.group_root	First word
+panel.commands.words.group_global	After !fila / !queue / !cola
+panel.commands.words.group_queue	After the queue name
+panel.commands.words.group_confirm	To confirm clearing
+panel.commands.words.action.root	General command
+panel.commands.words.action.global_commands	See commands
+panel.commands.words.action.global_ping	Check the bot
+panel.commands.words.action.global_queues	See queues
+panel.commands.words.action.global_account	Current account
+panel.commands.words.action.global_account_reset	Restore default account
+panel.commands.words.action.queue_list	See the queue
+panel.commands.words.action.queue_commands	See queue commands
+panel.commands.words.action.queue_position	See my position
+panel.commands.words.action.queue_leave	Leave
+panel.commands.words.action.queue_present	Confirm presence
+panel.commands.words.action.queue_add	Add a person
+panel.commands.words.action.queue_remove	Remove a person
+panel.commands.words.action.queue_next	Call next
+panel.commands.words.action.queue_serve	Start service
+panel.commands.words.action.queue_complete	Complete
+panel.commands.words.action.queue_move	Move
+panel.commands.words.action.queue_open	Open
+panel.commands.words.action.queue_close	Close
+panel.commands.words.action.queue_clear	Clear
+panel.commands.words.action.queue_confirm	Confirm
 panel.health.twitch_chat	Twitch chat / EventSub
 panel.health.twitch_rewards	Channel Points rewards
 panel.health.chat.connected	Connected

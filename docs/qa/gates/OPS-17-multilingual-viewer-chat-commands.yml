@@ -1,0 +1,17 @@
+schema: 1
+story: OPS-17
+gate: CONCERNS
+status_reason: >-
+  Acceptance behavior, architecture boundaries, and named test coverage align with the story, including intentional parser contract changes. The UX plan's 4.5:1 contrast target remains unmeasured, so visual evidence does not verify that accessibility criterion.
+reviewer: Quinn
+reviewed_revision: >-
+  story-en-sha256:927793b97f711ef364d1820006aa03e1363f8f4d5ef180903b7f8c677dff4cf9;
+  story-pt-BR-sha256:2f3606391be741ed10c6a522fd5c539e76339030ecce2b7d6b320d669fd358d1;
+  implementation:uncommitted-worktree
+updated: '2026-12-24T19:23:56Z'
+top_issues:
+  - id: UX-001
+    severity: low
+    finding: The UX plan requires 4.5:1 contrast on the tinted panel-language column, but implementation evidence says contrast was not measured with a tool.
+    suggested_action: Measure foreground/background contrast for the marked column and record the result before treating the accessibility check as verified.
+waiver: { active: false }

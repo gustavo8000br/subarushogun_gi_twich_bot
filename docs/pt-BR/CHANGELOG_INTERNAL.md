@@ -2,6 +2,10 @@
 
 [English](../../CHANGELOG_INTERNAL.md)
 
+## Comandos de chat multilíngues (OPS-17, RAI-113, RAI-153) — 2026-12-24
+
+- **2026-12-24 — produto:** O chat aceita as palavras de pt-BR, en e es em qualquer idioma do painel, a partir de uma lista fechada única usada pelo parser, pela ajuda no chat e por uma nova tabela na página Comandos; as respostas seguem no idioma do painel. Palavras de catálogo da comunidade valem só enquanto ele for o idioma do painel (as que colidem são ignoradas), e os subcomandos de fila dele passam a funcionar. Corrigidas a sintaxe exibida da restauração de conta em `es` (`restablecer`) e a de `serve` em `en`. Com a união, `reset` e `restablecer` não podem mais ser gravados como nome de conta. Sem mudança de schema ou API. Twitch real não verificada. [RAI-113] [RAI-153]
+
 ## Regras deny de Git destrutivo em qualquer posição — 2026-12-24
 
 - **2026-12-24 — governança (proprietário):** o `permissions.deny` agora também barra força, mirror e `--no-verify` depois de outros argumentos (`git push origin x --force` passava), além de push com `+ref` e mais formas de `reset --hard`/`clean -f`; nenhuma regra foi removida. Não coberto: `git -C`/`-c` antes do subcomando, flags entre aspas ou abreviadas, alias e scripts ([limites](../../.claude/hooks/README.md)).

@@ -46,7 +46,7 @@ Use **Nova fila** no painel. Cada fila tem um nome exclusivo para comandos, um t
 
 - **Abrir:** pede à Twitch que aceite novos resgates. O painel mostra como pendente até a confirmação da Twitch.
 - **Fechar:** pausa novos resgates da recompensa. As pessoas que já estão na fila ainda podem ser chamadas e atendidas; inclusão manual continua permitida.
-- **Arquivar:** tira a fila de `!filas` e pausa a recompensa. As entradas existentes ficam disponíveis ao streamer no painel e ainda podem ser atendidas. Ao desarquivar, a fila continua fechada.
+- **Arquivar:** tira a fila de `!fila filas` e pausa a recompensa. As entradas existentes ficam disponíveis ao streamer no painel e ainda podem ser atendidas. Ao desarquivar, a fila continua fechada.
 - **Apagar:** exige confirmação. O aplicativo pausa a recompensa, pede o cancelamento de todos os resgates pendentes, espera as confirmações e só então remove a recompensa da Twitch. Se uma operação falhar ou ficar incerta, a exclusão continua pendente para recuperação. O histórico da fila é preservado.
 
 Atualmente, a Twitch permite até 50 recompensas próprias por canal; o painel avisa quando o total se aproxima desse limite. Recompensas arquivadas continuam contando até serem removidas da Twitch.
@@ -106,7 +106,7 @@ Iniciar o atendimento não consome pontos; concluir é que faz isso. Um cancelam
 
 ## Comandos disponíveis
 
-Os comandos do produto estão atualmente em português. Substitua `<fila>` pelo nome ou apelido configurado para a fila, em letras minúsculas.
+Os comandos abaixo usam as palavras em português; as em inglês e espanhol de [Palavras dos comandos por idioma](#palavras-dos-comandos-por-idioma) também funcionam. Substitua `<fila>` pelo nome ou apelido configurado para a fila, em letras minúsculas.
 
 ### Viewers
 
@@ -117,8 +117,8 @@ Os comandos do produto estão atualmente em português. Substitua `<fila>` pelo 
 | `!<fila> posicao` | Cargos permitidos para o comando | Mostra a própria posição ou estado. |
 | `!<fila> presente` | Todos | Confirma a presença de quem enviou depois de ser chamado. |
 | `!<fila> sair` | Cargos permitidos para o comando | Sai da própria entrada ativa. |
-| `!filas` | Cargos permitidos para o comando | Lista filas visíveis, inclusive fechadas; não inclui arquivadas/apagadas. |
-| `!conta` | Cargos permitidos para o comando | Mostra o rótulo da conta atual. |
+| `!fila filas` | Cargos permitidos para o comando | Lista filas visíveis, inclusive fechadas; não inclui arquivadas/apagadas. |
+| `!fila conta` | Cargos permitidos para o comando | Mostra o rótulo da conta atual. |
 | `!queue comandos` | Todos | Lista comandos gerais e por fila permitidos para o cargo de quem enviou. |
 
 ### Streamer e moderadores
@@ -136,15 +136,45 @@ Estas ações de gestão são exclusivas do streamer e dos moderadores; não pod
 | `!<fila> abrir` / `!<fila> fechar` | Abre ou pausa novos resgates da recompensa. |
 | `!<fila> limpar` | Mostra quantas pessoas ativas e quantos cancelamentos de resgate seriam afetados. |
 | `!<fila> limpar confirmar` | Confirma a prévia para o mesmo operador e fila, em até 15 segundos e se as entradas não mudaram. |
-| `!conta <nome>` | Define o rótulo da conta atual. |
-| `!conta reset` | Restaura o rótulo padrão. |
+| `!fila conta <nome>` | Define o rótulo da conta atual. |
+| `!fila conta reset` | Restaura o rótulo padrão. |
 | `!queue ping` | Responde `Pong 🏓`, versão em execução e tempo de resposta da Twitch medido mais recentemente. Exclusivo de streamer/moderador. |
 
 O streamer sempre tem acesso. Para os comandos compatíveis, o streamer escolhe uma lista explícita de cargos permitidos em **Comandos do chat**. Os cargos selecionados funcionam de forma independente, sem herança automática. Acesso VIP também depende da opção separada de gestão por VIP. Comandos de viewer têm espera de cinco segundos por pessoa; comandos de gestão não. As respostas respeitam o limite de 500 caracteres da Twitch. O parser aceita maiúsculas/minúsculas, espaços repetidos e as grafias `posicao`/`posição` e `proximo`/`próximo`.
 
+## Palavras dos comandos por idioma
+
+O chat aceita as palavras dos três idiomas, inclusive misturadas (`!queue filas`, `!<fila> leave`), seja qual for o idioma do painel. Nada é configurável e o idioma do viewer não é detectado. Maiúsculas não fazem diferença; depois da primeira palavra, acentos também não. Nomes e apelidos de fila não mudam. O bot sempre responde no idioma do painel, e a ajuda no chat mostra só as palavras desse idioma. Cargos e espera são os mesmos para qualquer palavra. A página **Comandos do chat** mostra a mesma tabela.
+
+| Ação | Português (Brasil) | English | Español |
+| --- | --- | --- | --- |
+| Comando geral | `fila` | `queue` | `cola` |
+| Ver comandos | `comandos` | `commands` | `comandos` |
+| Testar o bot | `ping` | `ping` | `ping` |
+| Ver filas | `filas` | `queues` | `colas` |
+| Conta atual | `conta` | `account` | `cuenta` |
+| Restaurar a conta padrão | `reset` | `reset` | `restablecer` |
+| Ver a fila | `lista` | `list` | `lista` |
+| Ver comandos da fila | `comandos` | `commands` | `comandos` |
+| Ver minha posição | `posicao` | `position` | `posicion` |
+| Sair | `sair` | `leave` | `salir` |
+| Confirmar presença | `presente` | `present` | `presente` |
+| Adicionar pessoa | `add` | `add` | `agregar` |
+| Remover pessoa | `remover` | `remove` | `quitar` |
+| Chamar próximos | `proximo` | `next` | `siguiente` |
+| Atender | `atender` | `serve` | `atender` |
+| Concluir | `concluir` | `complete` | `completar` |
+| Mover | `mover` | `move` | `mover` |
+| Abrir | `abrir` | `open` | `abrir` |
+| Fechar | `fechar` | `close` | `cerrar` |
+| Limpar | `limpar` | `clear` | `limpiar` |
+| Confirmar | `confirmar` | `confirm` | `confirmar` |
+
+Com um catálogo da comunidade como idioma do painel, as palavras dele também valem enquanto ele for o idioma do painel; uma palavra que colide com outro comando é ignorada.
+
 ## Conta atual
 
-`!conta` mostra o rótulo, inicialmente **Streamer**. Streamer ou moderador pode defini-lo com `!conta <nome>` ou restaurar o rótulo inicial com `!conta reset`. O nome é apenas um rótulo exibido durante a live, não é login nem credencial de jogo.
+`!fila conta` mostra o rótulo, inicialmente **Streamer**. Streamer ou moderador pode defini-lo com `!fila conta <nome>` ou restaurar o rótulo inicial com `!fila conta reset`. O nome é apenas um rótulo exibido durante a live, não é login nem credencial de jogo.
 
 Com a troca automática de conta ao chamar ativada numa fila, chamar exatamente uma pessoa troca o rótulo para o nome de exibição dela. Chamar um grupo não troca. Quando termina a entrada que é dona da troca automática, o rótulo volta ao padrão. Concluir outra entrada não interfere. Um rótulo definido manualmente permanece até redefinir ou até uma próxima chamada individual elegível, conforme a entrada proprietária atual.
 
@@ -214,7 +244,7 @@ Não existe comando para viewer se inscrever sozinho, verificação de conta de 
 - Resgates com UID inválido são registrados para cancelamento sem criar entrada na fila. O aviso explicativo no chat é enviado quando os avisos de **entrada** da fila estão ligados (veja **Avisos no chat**); a entrega ao vivo na Twitch não foi verificada.
 - Uma execução anterior no Windows registrou um aviso de redirecionamento de entrada no antigo auxiliar de inicialização, que foi removido. O novo instalador de arquivo único é testado no runner nativo Windows do CI; ainda é necessária uma execução do operador no Windows para confirmar o fluxo completo com Docker Desktop.
 - Este projeto ainda não testou a instalação no macOS nem a confiança do certificado OBS nessa plataforma.
-- A raiz global de chat segue o idioma: `!fila` (pt-BR), `!queue` (inglês) ou `!cola` (espanhol). Slugs e aliases das filas continuam sendo os identificadores escolhidos pelo streamer.
+- As raízes globais `!fila`, `!queue` e `!cola` valem em qualquer idioma do painel. Slugs e aliases das filas continuam sendo os identificadores escolhidos pelo streamer.
 - Os testes do instalador usam um executável Docker falso e isolado. Eles não afirmam que uma atualização ou desinstalação real preservando dados foi executada no computador do operador.
 
 ## Como esta explicação foi conferida

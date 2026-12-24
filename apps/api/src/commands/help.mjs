@@ -1,4 +1,5 @@
 import { CHAT_COMMANDS, resolveCommandAccess } from './catalog.mjs';
+import { chatCommandWord } from '../../../shared/panel/chat-command-words.mjs';
 
 function isAllowed(entry, roles, policies, allowVipManagement) {
   return resolveCommandAccess({
@@ -14,22 +15,19 @@ function bounded(text, suffix = '… Catálogo completo no painel.') {
   return `${text.slice(0, 500 - suffix.length - 1).trimEnd()} ${suffix}`;
 }
 
-const globalRootLabels = Object.freeze({
-  'pt-BR': { root: 'fila', commands: 'comandos', queues: 'filas', account: 'conta', reset: 'reset', name: '<nome>' },
-  en: { root: 'queue', commands: 'commands', queues: 'queues', account: 'account', reset: 'reset', name: '<name>' },
-  es: { root: 'cola', commands: 'comandos', queues: 'colas', account: 'cuenta', reset: 'restablecer', name: '<nombre>' },
-});
+const namePlaceholders = Object.freeze({ 'pt-BR': '<nome>', en: '<name>', es: '<nombre>' });
 
 function localizedGlobalSyntax(entry, locale, translate) {
-  const labels = globalRootLabels[locale] ?? globalRootLabels['pt-BR'];
-  const t = (key, fallback) => typeof translate === 'function' ? translate(key) : fallback;
-  const root = t('chat.command.root', labels.root);
-  if (entry.key === 'global:queue:comandos') return `!${root} ${t('chat.command.global.commands', labels.commands)}`;
-  if (entry.key === 'global:queue:ping') return `!${root} ${t('chat.command.global.ping', 'ping')}`;
-  if (entry.key === 'global:filas') return `!${root} ${t('chat.command.global.queues', labels.queues)}`;
-  if (entry.key === 'global:conta:read') return `!${root} ${t('chat.command.global.account', labels.account)}`;
-  if (entry.key === 'global:conta:set') return `!${root} ${t('chat.command.global.account', labels.account)} ${t('chat.syntax.name', labels.name)}`;
-  if (entry.key === 'global:conta:reset') return `!${root} ${t('chat.command.global.account', labels.account)} ${t('chat.command.global.account_reset', labels.reset)}`;
+  const t = (key) => typeof translate === 'function' ? translate(`chat.${key}`) : chatCommandWord(key.slice('command.'.length), locale);
+  const word = (key) => t(`command.${key}`);
+  const root = word('root');
+  const name = typeof translate === 'function' ? translate('chat.syntax.name') : namePlaceholders[locale] ?? namePlaceholders['pt-BR'];
+  if (entry.key === 'global:queue:comandos') return `!${root} ${word('global.commands')}`;
+  if (entry.key === 'global:queue:ping') return `!${root} ${word('global.ping')}`;
+  if (entry.key === 'global:filas') return `!${root} ${word('global.queues')}`;
+  if (entry.key === 'global:conta:read') return `!${root} ${word('global.account')}`;
+  if (entry.key === 'global:conta:set') return `!${root} ${word('global.account')} ${name}`;
+  if (entry.key === 'global:conta:reset') return `!${root} ${word('global.account')} ${word('global.account_reset')}`;
   return entry.syntax;
 }
 
@@ -37,10 +35,10 @@ function localizedQueueSyntax(entry, queueSlug, translate, locale = 'pt-BR') {
   const t = (key, fallback) => typeof translate === 'function' ? translate(key) : fallback;
   const queueLabel = t('chat.syntax.queue', locale === 'en' ? '<queue>' : locale === 'es' ? '<cola>' : '<fila>');
   const command = entry.key.slice('queue:'.length);
-  const verb = t(`chat.command.queue.${command}`, entry.command);
+  const verb = t(`chat.command.queue.${command}`, chatCommandWord(`queue.${command}`, locale));
   const user = t('chat.syntax.user', 'usuario');
   const position = t('chat.syntax.position', 'posição');
-  const confirm = t('chat.command.queue.confirmar', 'confirmar');
+  const confirm = t('chat.command.queue.confirmar', chatCommandWord('queue.confirmar', locale));
   const suffix = {
     add: ` <${user}> [UID]`, remover: ` <${user}>`, proximo: ' [1-10]', atender: ` [${user}]`,
     concluir: ` [${user}]`, mover: ` <${user}> <${position}>`, limpar: ` [${confirm}]`,
