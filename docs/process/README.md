@@ -8,6 +8,9 @@ Marked on 2026-12-23. "History" documents describe their own date and are not in
 |---|---|
 | [linear-tracking](linear-tracking.md) | current |
 | [delivery-plan](delivery-plan.md) | current |
+| [autonomous-queue](autonomous-queue.md) | current |
+| [awaiting-human](awaiting-human.md) | current |
+| [linear-queue-actions](linear-queue-actions.md) | current |
 | [linear-board-actions](linear-board-actions.md) | current |
 | [issue-body-template](issue-body-template.md) | current |
 | [research-learning-flow](research-learning-flow.md) | current |
