@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { chromium } from 'playwright-core';
 import { cleanupIsolatedComposeProject } from '../helpers/isolated-compose-cleanup.mjs';
+import { openAcrossNetworkChanges } from '../helpers/open-across-network-changes.mjs';
 
 // E2 (flow-and-chat-review.md), Layer C: /widgets create capability -> open the overlay URL -> revoke in the panel UI ->
 // the overlay stops rendering within the poll window. Real Next + Fastify + PostgreSQL in a throwaway Compose project
@@ -102,9 +103,7 @@ describe('E2 widgets capability create -> overlay -> revoke (isolated Compose, r
       // Cold start: the first Next.js compile of /widgets/ plus the first catalog fetch can exceed 90 s on a cold Docker/CPU cache
       // (observed once, 2026-11-14). Warm the route explicitly with a generous bound, then assert the catalogs response with the
       // same strict check; a real failure (non-2xx or never arriving) still fails the test.
-      const catalogsReady = panel.waitForResponse((response) => new URL(response.url()).pathname === '/api/localization/catalogs', { timeout: 180_000 });
-      await panel.goto(`${origin}/widgets/`, { waitUntil: 'domcontentloaded', timeout: 180_000 });
-      const catalogsResponse = await catalogsReady;
+      const catalogsResponse = await openAcrossNetworkChanges(panel, `${origin}/widgets/`, { readyPath: '/api/localization/catalogs', timeout: 180_000 });
       expect(catalogsResponse.ok(), `localization catalogs responded ${catalogsResponse.status()}`).toBe(true);
 
       // Create a fixed-text widget through the real UI; read the one-time link from the link dialog.
@@ -130,7 +129,7 @@ describe('E2 widgets capability create -> overlay -> revoke (isolated Compose, r
       // The capability renders in the overlay (separate browser context: no panel session, only the bearer capability).
       const overlayContext = await browser.newContext({ ignoreHTTPSErrors: true, serviceWorkers: 'block' });
       const overlay = await overlayContext.newPage();
-      await overlay.goto(overlayUrl.href, { waitUntil: 'domcontentloaded' });
+      await openAcrossNetworkChanges(overlay, overlayUrl.href);
       await overlay.waitForFunction((text) => document.getElementById('overlay-value')?.textContent === text, probeText, { timeout: 30_000 });
 
       // Revoke in the panel UI; the overlay must clear within the 1 s poll window (+ margin), and the API must refuse the old bearer.

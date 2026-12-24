@@ -2,6 +2,10 @@
 
 [Português brasileiro](docs/pt-BR/CHANGELOG_INTERNAL.md)
 
+## Refund list focus and flaky CI (RAI-150) — 2026-12-23
+
+- **2026-12-23 — fix:** Fixed: after removing a person from the own refund list, keyboard focus moves immediately to the next row or heading. CI: browser tests recover from network changes on the runner.
+
 ## Panel language picker accessibility — 2026-12-23
 
 - **2026-12-23 — fix (RAI-64, RAI-65, RAI-66):** `--danger` is now defined, so the language error notice gets the panel error color; the picker label, list and notices declare a single 12px size; while the language is being saved the list uses `aria-disabled` instead of `disabled`, keeps keyboard focus and ignores a second choice. Plan: `docs/stories/OPS-15/ux-plan-language-picker.md`.

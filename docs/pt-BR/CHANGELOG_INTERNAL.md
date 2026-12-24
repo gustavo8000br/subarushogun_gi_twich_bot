@@ -2,6 +2,10 @@
 
 [English](../../CHANGELOG_INTERNAL.md)
 
+## Foco na lista de reembolso e CI instável (RAI-150) — 2026-12-23
+
+- **2026-12-23 — correção:** Corrigido: ao remover uma pessoa da lista própria de reembolso, o foco do teclado vai imediatamente para a próxima linha ou o título. CI: testes de navegador se recuperam de mudanças de rede no runner.
+
 ## Acessibilidade do seletor de idioma do painel — 2026-12-23
 
 - **2026-12-23 — correção (RAI-64, RAI-65, RAI-66):** `--danger` passou a existir, então o aviso de erro de idioma recebe a cor de erro do painel; rótulo, lista e avisos do seletor declaram um único tamanho de 12px; durante o salvamento do idioma a lista usa `aria-disabled` no lugar de `disabled`, mantém o foco do teclado e ignora uma segunda escolha. Plano: `docs/pt-BR/stories/OPS-15/ux-plan-language-picker.md`.
