@@ -2,6 +2,10 @@
 
 [Português brasileiro](docs/pt-BR/CHANGELOG_INTERNAL.md)
 
+## Multilingual chat commands (OPS-17, RAI-113, RAI-153) — 2026-12-24
+
+- **2026-12-24 — product:** Chat accepts the words of pt-BR, en and es in any panel language, from one closed list shared by the parser, chat help and a new table on the Commands page; replies stay in the panel language. Community catalog words apply only while that catalog is the panel language (colliding ones are ignored), and their queue subcommands now work. Fixed the displayed `es` account reset (`restablecer`) and `en` `serve` syntax. With the union, `reset` and `restablecer` can no longer be stored as an account name. No schema or API change. Live Twitch not verified. [RAI-113] [RAI-153]
+
 ## Browser-only failure capture hardening (RAI-154) — 2026-12-24
 
 - **2026-12-24 — CI:** A failure screenshot is published only when the page's rendered content (including split text and shadow DOM) is clean, instead of being redacted in the page; capture is time-bounded, a hung script is killed after 5 minutes, and the capture has behaviour tests. [RAI-154]

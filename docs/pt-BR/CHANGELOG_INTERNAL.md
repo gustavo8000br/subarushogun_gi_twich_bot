@@ -2,6 +2,10 @@
 
 [English](../../CHANGELOG_INTERNAL.md)
 
+## Comandos de chat multilíngues (OPS-17, RAI-113, RAI-153) — 2026-12-24
+
+- **2026-12-24 — produto:** O chat aceita as palavras de pt-BR, en e es em qualquer idioma do painel, a partir de uma lista fechada única usada pelo parser, pela ajuda no chat e por uma nova tabela na página Comandos; as respostas seguem no idioma do painel. Palavras de catálogo da comunidade valem só enquanto ele for o idioma do painel (as que colidem são ignoradas), e os subcomandos de fila dele passam a funcionar. Corrigidas a sintaxe exibida da restauração de conta em `es` (`restablecer`) e a de `serve` em `en`. Com a união, `reset` e `restablecer` não podem mais ser gravados como nome de conta. Sem mudança de schema ou API. Twitch real não verificada. [RAI-113] [RAI-153]
+
 ## Endurecimento da captura de falhas browser-only (RAI-154) — 2026-12-24
 
 - **2026-12-24 — CI:** Um screenshot de falha só é publicado quando o conteúdo renderizado da página (inclusive texto partido e shadow DOM) está limpo, em vez de ser redigido na página; a captura tem tempo limite, um script travado é encerrado após 5 minutos e a captura ganhou testes de comportamento. [RAI-154]
