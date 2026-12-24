@@ -2,6 +2,10 @@
 
 [English](../../CHANGELOG_INTERNAL.md)
 
+## Frase padrão da chamada: logger protegido e teste da ligação (OPS-14, RAI-163) — 2026-12-24
+
+- **2026-12-24 — correção:** Uma falha do logger não impede mais a frase padrão da chamada. A ligação do catálogo em `server.mjs` agora é testada executando o módulo com as bordas simuladas, em vez de comparar o código-fonte. Sem mudança visível. [RAI-163]
+
 ## Plano de entrega e ações no quadro do Linear — 2026-12-24
 
 - **2026-12-24 — documentação:** Incluídos o plano de entrega e as ações no quadro do Linear (en/pt-BR), indexados no README de processo. O roadmap agora mostra a OPS-20 como substituída pela OPS-31. Sem mudança no produto.

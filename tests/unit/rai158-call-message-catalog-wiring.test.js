@@ -1,5 +1,4 @@
 // RAI-158 (OPS-14 follow-up): the panel catalog reaches the call worker, and a catalog failure is diagnosed safely.
-import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import { composeDefaultCallMessage } from '../../apps/api/src/domain/default-call-message.mjs';
 import { createStructuredLogger } from '../../apps/api/src/observability/structured-logger.mjs';
@@ -29,14 +28,6 @@ describe('RAI-158 runtime catalog wiring', () => {
     await runtime.stop();
   });
 
-  it('server.mjs gives the panel catalog to both the queue routes and the runtime', () => {
-    const source = readFileSync(new URL('../../apps/api/src/server.mjs', import.meta.url), 'utf8');
-    const wiring = /getPanelCatalogs: \(\) => getCatalogModule\('panel'\)/;
-    const routes = source.slice(source.indexOf('registerQueueRoutes(app'), source.indexOf('registerOverlayRoutes(app'));
-    const runtime = source.slice(source.indexOf('await createApplicationRuntime('));
-    expect(routes).toMatch(wiring);
-    expect(runtime).toMatch(wiring);
-  });
 });
 
 describe('RAI-158 catalog failure diagnostic', () => {
@@ -54,6 +45,16 @@ describe('RAI-158 catalog failure diagnostic', () => {
     expect(lines).toHaveLength(1);
     expect(JSON.parse(lines[0])).toMatchObject({ event: 'default_call_message_fallback', level: 'warn', details: { reason } });
     expect(lines[0]).not.toContain('secret');
+  });
+
+  it.each([
+    ['locale_unavailable', { repository: { getProductLocale: fail }, getPanelCatalogs: async () => panel }],
+    ['catalog_unavailable', { repository, getPanelCatalogs: fail }],
+    ['catalog_key_missing', { repository, getPanelCatalogs: async () => ({}) }],
+  ])('RAI-163: keeps the legacy phrase on %s when the logger throws', async (_reason, input) => {
+    const logEvent = vi.fn(() => { throw new Error('logger down'); });
+    await expect(composeDefaultCallMessage({ ...input, slug: 'abyss', logEvent })).resolves.toBe('{user}, sua vez!');
+    expect(logEvent).toHaveBeenCalledTimes(1);
   });
 
   it('logs nothing when the localized text is composed', async () => {

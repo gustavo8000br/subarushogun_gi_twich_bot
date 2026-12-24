@@ -12,7 +12,9 @@ const KEYS = Object.freeze(['panel.queue_settings.call_message_default', 'panel.
  */
 export async function composeDefaultCallMessage({ repository, getPanelCatalogs, slug, logEvent = () => undefined }) {
   const fallback = (reason) => {
-    logEvent({ event: 'default_call_message_fallback', level: 'warn', source: 'domain.default_call_message', details: { reason } });
+    try {
+      logEvent({ event: 'default_call_message_fallback', level: 'warn', source: 'domain.default_call_message', details: { reason } });
+    } catch { /* a failing logger must not block the default sentence */ }
     return LEGACY_QUEUE_CALL_MESSAGE;
   };
   let reason = 'locale_unavailable';

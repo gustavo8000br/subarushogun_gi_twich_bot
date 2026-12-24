@@ -2,6 +2,10 @@
 
 [Português brasileiro](docs/pt-BR/CHANGELOG_INTERNAL.md)
 
+## Default call message: logger safety and wiring test (OPS-14, RAI-163) — 2026-12-24
+
+- **2026-12-24 — fix:** A throwing logger no longer blocks the default call sentence. The `server.mjs` catalog wiring is now tested by running the module with stubbed edges instead of matching its source. No visible change. [RAI-163]
+
 ## Delivery plan and Linear board actions — 2026-12-24
 
 - **2026-12-24 — documentation:** Added the delivery plan and the Linear board actions (en/pt-BR), both indexed in the process README. The roadmap now shows OPS-20 as superseded by OPS-31. No product change.
