@@ -1,14 +1,16 @@
 import { spawn } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { request } from 'node:https';
 import { resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { ensureLocalTlsCertificate } from '../../apps/infra/src/bootstrap-secret.mjs';
+import { sanitizeLog } from './browser-failure-artifacts.mjs';
 import { parseRunnerArgs, runRounds, summarizeRuns } from './browser-run-policy.mjs';
 
 // Runs every script listed in browser-only-manifest.json against a disposable Next dev server (HTTPS, loopback only).
 // The scripts intercept every API response with fixtures: no PostgreSQL, Docker, Twitch, OBS or secrets are involved.
 // Usage: node tests/e2e/run-browser-scripts.mjs [--only <substring>] [--repeat <n>]
+// Failures leave sanitized logs and screenshots under .local/browser-only-ci/failures/ (uploaded by the workflow).
 // There is no retry: --repeat proves stability and any failed run fails the whole execution (browser-run-policy.mjs).
 // Optional BROWSER_ONLY_NEXT_ARGS (space-separated) is appended to `next dev`, e.g. `--webpack` in a worktree whose node_modules is a symlink.
 const root = resolve(fileURLToPath(new URL('../../', import.meta.url)));
@@ -22,6 +24,23 @@ const origin = `https://localhost:${port}`;
 const tlsDirectory = resolve(root, '.local/browser-only-ci/tls');
 await ensureLocalTlsCertificate({ directory: tlsDirectory, exportDirectory: tlsDirectory });
 
+const failures = resolve(root, '.local/browser-only-ci/failures');
+rmSync(failures, { recursive: true, force: true });
+const capture = pathToFileURL(resolve(root, 'tests/e2e/browser-failure-capture.mjs')).href;
+
+// Streams the child output to this process and keeps a tail of it for a possible failure artifact.
+function tee(child) {
+  const output = { text: '' };
+  for (const [source, target] of [[child.stdout, process.stdout], [child.stderr, process.stderr]]) {
+    source.setEncoding('utf8');
+    source.on('data', (chunk) => {
+      target.write(chunk);
+      output.text = `${output.text}${chunk}`.slice(-1_000_000);
+    });
+  }
+  return output;
+}
+
 const server = spawn(process.execPath, [
   resolve(root, 'node_modules/next/dist/bin/next'), 'dev', 'apps/frontend', '--hostname', '127.0.0.1', '--port', port,
   '--experimental-https', '--experimental-https-key', resolve(tlsDirectory, 'localhost.key'),
@@ -30,8 +49,9 @@ const server = spawn(process.execPath, [
 ], {
   cwd: root,
   env: { ...process.env, NODE_ENV: 'development', NEXT_DEV_PORT: port, FASTIFY_DEV_ORIGIN: 'https://localhost:3109', NEXT_TELEMETRY_DISABLED: '1' },
-  stdio: ['ignore', 'inherit', 'inherit'],
+  stdio: ['ignore', 'pipe', 'pipe'],
 });
+const serverOutput = tee(server);
 let serverExited = false;
 server.on('exit', () => { serverExited = true; });
 
@@ -44,13 +64,21 @@ function probe() {
   });
 }
 
-function runScript(file) {
+function runScript(file, round) {
+  const directory = resolve(failures, `${file.replace(/\.mjs$/, '')}-run${round}`);
+  mkdirSync(directory, { recursive: true });
   return new Promise((done) => {
-    const child = spawn(process.execPath, [resolve(root, 'tests/e2e', file)], {
-      cwd: root, env: { ...process.env, APP_ORIGIN: origin }, stdio: 'inherit',
+    const child = spawn(process.execPath, ['--import', capture, resolve(root, 'tests/e2e', file)], {
+      cwd: root, env: { ...process.env, APP_ORIGIN: origin, BROWSER_ONLY_SHOTS: directory }, stdio: ['ignore', 'pipe', 'pipe'],
     });
-    child.on('exit', (code) => done(code ?? 1));
-    child.on('error', () => done(1));
+    const output = tee(child);
+    const finish = (code) => {
+      if (code === 0) rmSync(directory, { recursive: true, force: true });
+      else writeFileSync(resolve(directory, 'script.log'), sanitizeLog(output.text));
+      done(code);
+    };
+    child.on('close', (code) => finish(code ?? 1));
+    child.on('error', () => finish(1));
   });
 }
 
@@ -63,10 +91,14 @@ try {
   }
   results = await runRounds(scripts, repeat, (file, round) => {
     process.stdout.write(`\n=== ${file} (run ${round}/${repeat}) ===\n`);
-    return runScript(file);
+    return runScript(file, round);
   });
 } finally {
   if (!serverExited) server.kill('SIGTERM');
+  if (!results || results.some(({ code }) => code !== 0)) {
+    mkdirSync(failures, { recursive: true });
+    writeFileSync(resolve(failures, 'next-dev.log'), sanitizeLog(serverOutput.text));
+  }
 }
 
 const summary = summarizeRuns(scripts.map(({ file }) => file), repeat, results);

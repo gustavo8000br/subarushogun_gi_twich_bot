@@ -2,6 +2,10 @@
 
 [English](../../CHANGELOG_INTERNAL.md)
 
+## Artefatos das falhas browser-only (RAI-51) — 2026-12-24
+
+- **2026-12-24 — CI:** Um job browser-only com falha agora publica logs e screenshots redigidos (retenção de 3 dias), sem links de capacidade nem segredos (OPS-30, AC 4).
+
 ## Guarda-corpo de Git desligado — 2026-12-24
 
 - **2026-12-24 — governança (proprietário):** O guarda-corpo de Git está desligado por completo: nem as configurações do projeto nem os agentes o ligam, e os agentes de leitura mantêm o guarda somente leitura; a divisão de papéis segue como regra escrita e cada agente fica no seu papel AIOX.

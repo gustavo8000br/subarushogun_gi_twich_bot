@@ -2,6 +2,10 @@
 
 [Português brasileiro](docs/pt-BR/CHANGELOG_INTERNAL.md)
 
+## Browser-only failure artifacts (RAI-51) — 2026-12-24
+
+- **2026-12-24 — CI:** A failed browser-only job now uploads redacted logs and screenshots (3-day retention) without capability links or secrets (OPS-30, AC 4).
+
 ## Git guard turned off — 2026-12-24
 
 - **2026-12-24 — governance (owner):** The Git guard is turned off completely: neither the project settings nor any agent wires it, and the read agents keep the read-only guard; role separation stays as a written rule, and each agent keeps to its own AIOX role.
