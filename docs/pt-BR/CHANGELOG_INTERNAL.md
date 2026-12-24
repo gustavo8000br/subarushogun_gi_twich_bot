@@ -2,6 +2,10 @@
 
 [English](../../CHANGELOG_INTERNAL.md)
 
+## Endurecimento da captura de falhas browser-only (RAI-154) — 2026-12-24
+
+- **2026-12-24 — CI:** Um screenshot de falha só é publicado quando o conteúdo renderizado da página (inclusive texto partido e shadow DOM) está limpo, em vez de ser redigido na página; a captura tem tempo limite, um script travado é encerrado após 5 minutos e a captura ganhou testes de comportamento. [RAI-154]
+
 ## Veredito da sonda do `ping` com amostras falhas (RAI-156) — 2026-12-24
 
 - **2026-12-24 — correção:** A sonda do `!fila ping` deixou de contar amostras falhas como cobertura da janela: sem medição dos dois lados da janela, informa `inconclusive` em vez de `mismatch`. [RAI-156]

@@ -2,6 +2,10 @@
 
 [Português brasileiro](docs/pt-BR/CHANGELOG_INTERNAL.md)
 
+## Browser-only failure capture hardening (RAI-154) — 2026-12-24
+
+- **2026-12-24 — CI:** A failure screenshot is published only when the page's rendered content (including split text and shadow DOM) is clean, instead of being redacted in the page; capture is time-bounded, a hung script is killed after 5 minutes, and the capture has behaviour tests. [RAI-154]
+
 ## `ping` probe verdict with failed samples (RAI-156) — 2026-12-24
 
 - **2026-12-24 — fix:** The `!fila ping` probe no longer counts failed samples as window coverage: without a measurement on both sides of the window it reports `inconclusive` instead of `mismatch`. [RAI-156]
