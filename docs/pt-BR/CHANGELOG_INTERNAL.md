@@ -2,6 +2,10 @@
 
 [English](../../CHANGELOG_INTERNAL.md)
 
+## Termo recompensa no painel em pt-BR (RAI-67) — 2026-12-23
+
+- **2026-12-23 — correção:** Painel em pt-BR: os textos que ainda diziam "reward" agora dizem "recompensa" (card da fila, edição da recompensa, nova fila e confirmação de nova tentativa de pausa). [RAI-67]
+
 ## Foco na lista de reembolso e CI instável (RAI-150) — 2026-12-23
 
 - **2026-12-23 — correção:** Corrigido: ao remover uma pessoa da lista própria de reembolso, o foco do teclado vai imediatamente para a próxima linha ou o título. CI: testes de navegador se recuperam de mudanças de rede no runner.

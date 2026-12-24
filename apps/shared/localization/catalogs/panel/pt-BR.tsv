@@ -318,7 +318,7 @@ panel.queue.action.resolve_reward	Vincular recompensa
 panel.queue.action_blocked.reward_unresolved	Os controles estão pausados até vincular e confirmar uma recompensa da Twitch. Use “Vincular recompensa” para continuar.
 panel.queue.action_blocked.reward_creation_pending	Os controles serão liberados quando a Twitch confirmar a criação da recompensa.
 panel.queue.action_blocked.remote_operation_pending	Os controles aguardam a conclusão da operação pendente na Twitch.
-panel.queue.action_blocked.queue_mode_transition_pending	As chamadas e os controles da fila ficam pausados até a Twitch confirmar que a reward está pausada. A inclusão manual continua disponível enquanto a alteração não é resolvida.
+panel.queue.action_blocked.queue_mode_transition_pending	As chamadas e os controles da fila ficam pausados até a Twitch confirmar que a recompensa está pausada. A inclusão manual continua disponível enquanto a alteração não é resolvida.
 panel.queue.action_blocked.queue_not_active	Esta fila está sendo excluída e não pode ser alterada.
 panel.queue.delete_blocked.reward_unresolved	Exclusão indisponível: a recompensa ainda não foi identificada. Recupere o vínculo primeiro para evitar excluir a recompensa errada.
 panel.queue.delete_blocked.reward_creation_pending	Exclusão indisponível enquanto a Twitch confirma a criação da recompensa.
@@ -599,7 +599,7 @@ panel.widget.outline_width	Contorno (px)
 panel.widget.shadow_blur	Desfoque da sombra
 panel.widget.shadow_offset_x	Deslocamento X da sombra
 panel.widget.shadow_offset_y	Deslocamento Y da sombra
-panel.reward_settings.eyebrow	CUSTOM REWARD DA FILA
+panel.reward_settings.eyebrow	RECOMPENSA PERSONALIZADA DA FILA
 panel.reward_settings.reward_name	Nome da recompensa
 panel.reward_settings.cost	Custo em pontos
 panel.reward_settings.description	Descrição
@@ -705,12 +705,12 @@ panel.queue.sync.local	fila local
 panel.queue.action.manual_mode	Usar fila local
 panel.queue.action.manual_mode_retry	Repetir solicitação segura de pausa
 panel.queue.confirm.manual_mode	A recompensa será pausada na Twitch; os registros de resgate e os pedidos de devolução de pontos existentes serão preservados. A fila só muda para manual após a confirmação da Twitch. Continuar?
-panel.queue.confirm.manual_mode_retry	Repetir a solicitação segura para pausar esta reward Twitch? A fila continua vinculada à reward até a Twitch confirmar a pausa; os registros de resgate e os pedidos de devolução de pontos existentes serão preservados.
+panel.queue.confirm.manual_mode_retry	Repetir a solicitação segura para pausar esta recompensa da Twitch? A fila continua vinculada à recompensa até a Twitch confirmar a pausa; os registros de resgate e os pedidos de devolução de pontos existentes serão preservados.
 panel.queue.mode_transition.pending	Pausa Twitch pendente; resgates durante a troca serão cancelados.
 panel.queue.mode_transition.unknown	A Twitch ainda não confirmou a pausa. Reconecte e tente novamente; o modo local só começa após a confirmação.
-panel.queue.mode_transition.failed	A Twitch não confirmou a pausa. Revise a conexão e tente novamente; a fila continua vinculada à reward até a confirmação.
+panel.queue.mode_transition.failed	A Twitch não confirmou a pausa. Revise a conexão e tente novamente; a fila continua vinculada à recompensa até a confirmação.
 panel.queue.mode_transition.done	Fila convertida para modo local. Resgates antigos continuam preservados.
-panel.queue.mode.converted	Convertida de uma reward Twitch · a reward histórica continua pausada
+panel.queue.mode.converted	Convertida de uma recompensa da Twitch · a recompensa histórica continua pausada
 panel.error.queue_mode_transition_pending	A fila está mudando de modo. Aguarde a confirmação da pausa na Twitch.
 panel.error.queue_mode_transition_unavailable	A fila não pode mudar de modo neste estado. Atualize o painel e confira as operações.
 panel.error.entry_version_stale	A pessoa mudou de estado desde que a fila foi carregada. Atualize o painel e tente novamente.
@@ -731,13 +731,13 @@ panel.queue.status.deletion_complete	A exclusão da fila foi concluída.
 panel.accessibility.skip_to_content	Pular para o conteúdo principal
 panel.form.section_identity	Identificação da fila
 panel.form.section_entry	Como o público entra
-panel.form.section_reward	Reward de Pontos do Canal
+panel.form.section_reward	Recompensa de Pontos do Canal
 panel.form.section_handling	Privacidade e atendimento
 panel.form.command_hint	Este nome será usado no comando do chat após !. Ele é sugerido a partir do nome da fila.
 panel.form.aliases_hint	Nomes alternativos opcionais para o comando, separados por vírgulas.
-panel.form.mode_channel_points_hint	O público resgata uma reward da Twitch para entrar. O bot cria e gerencia essa reward.
+panel.form.mode_channel_points_hint	O público resgata uma recompensa da Twitch para entrar. O bot cria e gerencia essa recompensa.
 panel.form.mode_manual_hint	A fila permanece local. O streamer adiciona pessoas pela página de filas.
-panel.form.twitch_setup_required	A Twitch não está conectada. A fila manual funciona localmente; conecte a Twitch para criar uma reward de Pontos do Canal.
+panel.form.twitch_setup_required	A Twitch não está conectada. A fila manual funciona localmente; conecte a Twitch para criar uma recompensa de Pontos do Canal.
 panel.form.twitch_setup_link	Configurar conexão com a Twitch
 panel.form.cancel	Cancelar
 panel.overview.next_empty_title	Crie sua primeira fila

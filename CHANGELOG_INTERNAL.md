@@ -2,6 +2,10 @@
 
 [Português brasileiro](docs/pt-BR/CHANGELOG_INTERNAL.md)
 
+## Recompensa term in the pt-BR panel (RAI-67) — 2026-12-23
+
+- **2026-12-23 — fix:** pt-BR panel: the remaining texts that said "reward" now say "recompensa" (queue card, edit reward dialog, new queue form and pause retry confirmation). [RAI-67]
+
 ## Refund list focus and flaky CI (RAI-150) — 2026-12-23
 
 - **2026-12-23 — fix:** Fixed: after removing a person from the own refund list, keyboard focus moves immediately to the next row or heading. CI: browser tests recover from network changes on the runner.
