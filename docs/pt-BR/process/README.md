@@ -14,6 +14,11 @@ Marcado em 2026-12-23. Documentos "históricos" descrevem a própria data e não
 | [pending-changelog-entries](pending-changelog-entries.md) | vigente |
 | [claude-quota-automation](claude-quota-automation.md) | vigente |
 | [ts-07-shared-postgres](ts-07-shared-postgres.md) | vigente (registro de decisão) |
+| [rules-rewrite-plan](rules-rewrite-plan.md) | executado (histórico) |
+| [review-and-merge](review-and-merge.md) | vigente |
+| [releases-and-changelogs](releases-and-changelogs.md) | vigente |
+| [agent-operations](agent-operations.md) | vigente |
+| [engineering](engineering.md) | vigente |
 | [owner-decisions-panel](owner-decisions-panel.md) | decisões vivem no Linear; histórico |
 | [backlog-inventory](backlog-inventory.md) | histórico |
 | [kanban-board-design](kanban-board-design.md) | substituído |

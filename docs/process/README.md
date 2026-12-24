@@ -14,6 +14,11 @@ Marked on 2026-12-23. "History" documents describe their own date and are not in
 | [pending-changelog-entries](pending-changelog-entries.md) | current |
 | [claude-quota-automation](claude-quota-automation.md) | current |
 | [ts-07-shared-postgres](ts-07-shared-postgres.md) | current (decision record) |
+| [rules-rewrite-plan](rules-rewrite-plan.md) | executed (history) |
+| [review-and-merge](review-and-merge.md) | current |
+| [releases-and-changelogs](releases-and-changelogs.md) | current |
+| [agent-operations](agent-operations.md) | current |
+| [engineering](engineering.md) | current |
 | [owner-decisions-panel](owner-decisions-panel.md) | decisions live in Linear; history |
 | [backlog-inventory](backlog-inventory.md) | history |
 | [kanban-board-design](kanban-board-design.md) | superseded |

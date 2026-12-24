@@ -76,7 +76,7 @@ As verificações de OBS/CEF nativo e da Twitch ao vivo são manuais (o CI não 
 | Schema do banco | Passe pelo `@data-engineer`; migration Prisma + teste de integração em PostgreSQL isolado |
 | Comandos de chat | Atualize o catálogo de comandos e as mensagens nos três idiomas; mantenha `ping`/`status` como comandos de sistema |
 | Scripts, portas, Compose | Atualize este guia, o `README.md`, o par en e os testes de contrato (`tests/unit/documentation-contract.test.js`) |
-| Versão ou changelog | Siga `docs/pt-BR/VERSIONING.md` e o `AGENTS.md`; atualize o changelog em en e pt-BR juntos; `npm run validate:version` |
+| Versão ou changelog | Siga `docs/pt-BR/VERSIONING.md` e [`process/releases-and-changelogs.md`](process/releases-and-changelogs.md); atualize o changelog em en e pt-BR juntos; `npm run validate:version` |
 | Qualquer documento | Mantenha a paridade en/pt-BR e os links relativos |
 
 ## 5. Estrutura do projeto

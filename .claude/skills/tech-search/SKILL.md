@@ -1,8 +1,8 @@
 ---
 name: tech-search
 description: |
-  Self-contained deep tech research. WebSearch + WebFetch + Haiku workers.
-  Pipeline: Query > Decompose > Parallel Search (Haiku) > Evaluate > Synthesize > Document.
+  Self-contained deep tech research. WebSearch + WebFetch + Sonnet workers.
+  Pipeline: Query > Decompose > Parallel Search (Sonnet) > Evaluate > Synthesize > Document.
   Zero external dependencies. MCPs optional.
   Salva em docs/research/{YYYY-MM-DD}-{slug}/.
 ---
@@ -83,7 +83,7 @@ tool_hierarchy:
 
   workers:
     type: "general-purpose"
-    model: "haiku"
+    model: "sonnet"
     max_parallel: 5
     max_deep_reads_per_worker: 3
 
@@ -171,13 +171,13 @@ workflow:
       output: "decomposition_result JSON"
 
     # ──────────────────────────────────────────────
-    # PHASE 3: PARALLEL SEARCH (Haiku Workers)
+    # PHASE 3: PARALLEL SEARCH (Sonnet Workers)
     # ──────────────────────────────────────────────
     3_parallel_search:
-      name: "Parallel Search via Haiku Workers"
-      model_tier: "HAIKU (via Task tool, general-purpose agent)"
+      name: "Parallel Search via Sonnet Workers"
+      model_tier: "SONNET (via Task tool, general-purpose agent)"
       description: |
-        Dispatches sub-queries as parallel Haiku workers.
+        Dispatches sub-queries as parallel Sonnet workers.
         Each worker: WebSearch → select top URLs → WebFetch on best → return JSON.
         Max 5 workers in parallel. No external dependencies.
 
@@ -193,7 +193,7 @@ workflow:
 
            Task(
              subagent_type: "general-purpose",
-             model: "haiku",
+             model: "sonnet",
              prompt: <WORKER_PROMPT>
            )
 
@@ -270,13 +270,13 @@ workflow:
     # ──────────────────────────────────────────────
     4_evaluate_coverage:
       name: "Coverage Evaluation"
-      model_tier: "HAIKU (via Task tool)"
+      model_tier: "SONNET (via Task tool)"
       description: |
         Evaluates if research is complete. Decides CONTINUE or STOP.
         Max 2 waves total (simpler than tech-research's 3 waves).
 
       execution: |
-        Wrap in Task(model: "haiku"):
+        Wrap in Task(model: "sonnet"):
 
         1. Calculate metrics:
            - coverage_score (0-100): How well do findings answer the original query?
@@ -388,14 +388,14 @@ Query → Auto-Clarify → Decompose (ultrathink, MAIN MODEL)
                               |
               [Sub-query 1]  [Sub-query 2]  ... [Sub-query 5]
                    |              |                   |
-              [Haiku GP]     [Haiku GP]          [Haiku GP]
+              [Sonnet GP]     [Sonnet GP]          [Sonnet GP]
               (search+read)  (search+read)       (search+read)
                    |              |                   |
                    +------+-------+-------+-----------+
                           |
                     Aggregate (MAIN MODEL)
                           |
-                    Evaluate Coverage (HAIKU)
+                    Evaluate Coverage (SONNET)
                           |
                     (coverage OK?) ── NO ──→ [Wave 2, max 2 total]
                           | YES

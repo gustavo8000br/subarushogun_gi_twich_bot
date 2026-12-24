@@ -1,6 +1,5 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
-import { fileURLToPath } from 'node:url';
+import { load } from 'js-yaml';
 import { describe, expect, it } from 'vitest';
 
 const root = new URL('../../', import.meta.url);
@@ -8,25 +7,18 @@ const read = (path) => readFileSync(new URL(path, root), 'utf8');
 const agentFiles = readdirSync(new URL('.claude/agents/', root)).filter((name) => name.endsWith('.md'));
 const frontmatter = (text) => text.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '';
 const field = (block, key) => block.match(new RegExp(`^${key}:\\s*(.+)$`, 'm'))?.[1]?.trim() ?? '';
-const listField = (block, key) => {
-  const match = block.match(new RegExp(`^${key}:\\n((?:[ ]+- .+\\n?)+)`, 'm'));
-  return match ? match[1].split('\n').map((line) => line.replace(/^\s*-\s*/, '').trim()).filter(Boolean) : [];
-};
-const READ_AGENTS = { 'aiox-search.md': 'search', 'aiox-grep.md': 'grep', 'aiox-audit.md': 'audit' };
 
 describe('.claude agents contract', () => {
-  it('has the ten AIOX agents plus the three read agents', () => {
+  it('has only the ten AIOX agents', () => {
     expect(agentFiles.sort()).toEqual([
-      'aiox-analyst.md', 'aiox-architect.md', 'aiox-audit.md', 'aiox-data-engineer.md', 'aiox-dev.md',
-      'aiox-devops.md', 'aiox-grep.md', 'aiox-pm.md', 'aiox-po.md', 'aiox-qa.md', 'aiox-search.md',
-      'aiox-sm.md', 'aiox-ux.md',
+      'aiox-analyst.md', 'aiox-architect.md', 'aiox-data-engineer.md', 'aiox-dev.md', 'aiox-devops.md',
+      'aiox-pm.md', 'aiox-po.md', 'aiox-qa.md', 'aiox-sm.md', 'aiox-ux.md',
     ]);
   });
 
-  it('pins every agent to sonnet, and haiku only for the three read agents', () => {
+  it('pins every agent to sonnet', () => {
     for (const name of agentFiles) {
-      const model = field(frontmatter(read(`.claude/agents/${name}`)), 'model');
-      expect(model, name).toBe(name in READ_AGENTS ? 'haiku' : 'sonnet');
+      expect(field(frontmatter(read(`.claude/agents/${name}`)), 'model'), name).toBe('sonnet');
     }
   });
 
@@ -34,31 +26,6 @@ describe('.claude agents contract', () => {
     for (const name of agentFiles) {
       expect(frontmatter(read(`.claude/agents/${name}`)), name).not.toMatch(/\b(fable|opus)\b/i);
     }
-  });
-
-  it('keeps the read agents without write tools, memory or internet, behind the read-only guard', () => {
-    for (const [name, role] of Object.entries(READ_AGENTS)) {
-      const block = frontmatter(read(`.claude/agents/${name}`));
-      const allowed = listField(block, 'tools');
-      const blocked = listField(block, 'disallowedTools');
-      for (const tool of ['Write', 'Edit', 'MultiEdit', 'NotebookEdit', 'WebSearch', 'WebFetch', 'Agent', 'Task']) {
-        expect(blocked, `${name} disallows ${tool}`).toContain(tool);
-        expect(allowed, `${name} does not allow ${tool}`).not.toContain(tool);
-      }
-      expect(block, name).not.toMatch(/^memory:/m);
-      expect(block, name).toContain(`read-only-bash-guard.cjs" --role=${role}`);
-      expect(block, name).not.toContain('git-authority-guard');
-      expect(field(block, 'maxTurns'), name).toMatch(/^\d+$/);
-    }
-  });
-
-  it('gives the read agents a fixed output format and a no-verdict statement', () => {
-    expect(read('.claude/agents/aiox-search.md')).toContain('## Map');
-    expect(read('.claude/agents/aiox-grep.md')).toContain('## Impact points');
-    const audit = read('.claude/agents/aiox-audit.md');
-    expect(audit).toContain('## Fingerprint');
-    expect(audit).toContain('Triage only. Validation: GitHub Actions CI.');
-    expect(audit).toContain('STALE');
   });
 
   it('wires no agent to the Git guard (off, owner 2026-12-23) nor to the framework copy', () => {
@@ -78,7 +45,7 @@ describe('.claude agents contract', () => {
   });
 
   it('tells every non-devops AIOX agent not to run Git writes', () => {
-    for (const name of agentFiles.filter((file) => !(file in READ_AGENTS) && file !== 'aiox-devops.md')) {
+    for (const name of agentFiles.filter((file) => file !== 'aiox-devops.md')) {
       expect(read(`.claude/agents/${name}`), name).toContain('exclusive to `@devops` (AGENTS.md');
     }
   });
@@ -113,7 +80,6 @@ describe('.claude settings and hooks contract', () => {
     const files = [
       '.claude/settings.json',
       '.claude/hooks/git-authority-guard.cjs',
-      '.claude/hooks/read-only-bash-guard.cjs',
       '.claude/hooks/lib/shell-words.cjs',
       '.claude/hooks/README.md',
       ...agentFiles.map((name) => `.claude/agents/${name}`),
@@ -168,42 +134,97 @@ describe('.claude destructive Git deny rules', () => {
   });
 });
 
-describe('project rules contract (multi-model operation)', () => {
-  it('states lanes, read agents, the single model rule and the guard in AGENTS.md', () => {
+describe('project rules contract', () => {
+  it('states the model rule, the roles and the guard state in AGENTS.md', () => {
     const agents = read('AGENTS.md');
-    for (const phrase of ['Execução por faixas', 'Arquivos quentes', 'Validação pelo CI', 'Sem fila de gates', 'Agentes de leitura', 'Haiku 5.5', 'git-authority-guard.cjs', 'Fable está proibido', 'claude-sonnet-5-6', 'claude-opus-5-6', 'próxima verificação']) {
+    for (const phrase of ['Validação pelo CI', 'Fable está proibido', 'agent-models.yaml', 'sem escolher outro', 'Próxima verificação']) {
       expect(agents).toContain(phrase);
     }
-    expect(agents).not.toMatch(/\bum agente por vez\b/i);
-    expect(agents).not.toMatch(/\*\*Execução em série\b/i);
   });
 
-  it('aligns the issue comment rule across AGENTS.md and CLAUDE.md', () => {
+  // The owner edits this file by hand: check its shape, not which model was chosen.
+  it('keeps agent-models.yaml valid', () => {
+    const { etapas } = load(read('docs/process/agent-models.yaml'));
+    const platforms = ['claude', 'codex', 'antigravity', 'grok'];
+    const checkTarget = (target, label) => {
+      expect(platforms, label).toContain(target.plataforma);
+      expect(target.modelo, label).toEqual(expect.any(String));
+      expect(target.modelo, label).not.toMatch(/fable/i);
+      expect(target.effort === null || typeof target.effort === 'string', label).toBe(true);
+    };
+    for (const stage of etapas) {
+      expect(existsSync(new URL(`.aiox-core/development/agents/${stage.papel}.md`, root)), stage.etapa).toBe(true);
+      checkTarget(stage, stage.etapa);
+      expect(stage, stage.etapa).toHaveProperty('reserva');
+      for (const key of ['reserva', 'complexo', 'segunda_pesquisa']) {
+        if (stage[key]) checkTarget(stage[key], `${stage.etapa}.${key}`);
+      }
+    }
+    expect(new Set(etapas.map((stage) => stage.etapa)).size).toBe(etapas.length);
+    expect([...new Set(etapas.map((stage) => stage.papel))].sort()).toEqual([
+      'aiox-master', 'analyst', 'architect', 'data-engineer', 'dev', 'devops',
+      'pm', 'po', 'qa', 'sm', 'ux-design-expert',
+    ]);
+  });
+
+  it('keeps AGENTS.md short and CLAUDE.md a thin import', () => {
     const agents = read('AGENTS.md');
+    expect(Buffer.byteLength(agents)).toBeLessThanOrEqual(12 * 1024);
+    expect(agents.trimEnd().split('\n').length).toBeLessThanOrEqual(145);
     const claude = read('CLAUDE.md');
+    expect(claude).toMatch(/^@AGENTS\.md$/m);
+    expect(claude.trimEnd().split('\n').length).toBeLessThanOrEqual(20);
+    expect(claude).toContain('AskUserQuestion');
+    expect(read('.claude/CLAUDE.md').trimEnd().split('\n').length).toBeLessThanOrEqual(15);
+  });
+
+  it('links every process document in both languages', () => {
+    const agents = read('AGENTS.md');
+    for (const name of ['review-and-merge', 'releases-and-changelogs', 'agent-operations', 'engineering', 'linear-tracking']) {
+      expect(agents).toContain(`(docs/process/${name}.md)`);
+      expect(read(`docs/process/${name}.md`)).toContain(`(../pt-BR/process/${name}.md)`);
+      expect(read(`docs/pt-BR/process/${name}.md`)).toContain(`(../../process/${name}.md)`);
+    }
+  });
+
+  it('keeps the owner rules of 2026-12-24', () => {
+    const agents = read('AGENTS.md');
+    for (const phrase of ['nota 0-10', 'mínimo 8,0 para o merge', 'URL de sessão do Claude', 'sem contas pessoais nem lives', 'declara que não foi o Codex', 'só ao disparar ou acompanhar agentes']) {
+      expect(agents).toContain(phrase);
+    }
+    expect(read('.claude/agents/aiox-qa.md')).toContain('score from 0 to 10; merge needs 8.0 or more');
+    expect(read('.claude/agents/aiox-devops.md')).toContain('a score of 8.0 or more');
+  });
+
+  it('leaves no lane, advisor or removed-agent mention in the active rules', () => {
+    const files = [
+      'AGENTS.md', 'CLAUDE.md', '.claude/CLAUDE.md', '.claude/hooks/README.md', '.claude/skills/tech-search/SKILL.md',
+      ...agentFiles.map((name) => `.claude/agents/${name}`),
+      ...readdirSync(new URL('.claude/rules/', root)).map((name) => `.claude/rules/${name}`),
+      ...['review-and-merge', 'releases-and-changelogs', 'agent-operations', 'engineering'].flatMap((name) => [`docs/process/${name}.md`, `docs/pt-BR/process/${name}.md`]),
+    ];
+    for (const file of files) {
+      expect(read(file), file).not.toMatch(/\badvisor\b|haiku|aiox-(search|grep|audit)|read-only-bash|execução por faixas|agentes? de leitura/i);
+    }
+  });
+
+  it('keeps the seven rule files that aiox doctor requires, and no other', () => {
+    expect(readdirSync(new URL('.claude/rules/', root)).sort()).toEqual([
+      'agent-authority.md', 'agent-memory-imports.md', 'ids-principles.md', 'mcp-usage.md',
+      'opengrep-static-analysis.md', 'story-lifecycle.md', 'workflow-execution.md',
+    ]);
+  });
+
+  it('keeps the issue comment rule', () => {
+    const agents = read('AGENTS.md');
     expect(agents).toContain('comentários só são publicados se forem necessários');
     expect(agents).toContain('casos raros');
-    expect(claude).toContain('casos raros');
-    expect(claude).not.toContain('nunca comente em issues');
   });
 
   it('keeps agent memory versioned and only the orchestrator memory private', () => {
     const agents = read('AGENTS.md');
-    expect(agents).toContain('Memória e handoff do orquestrador');
+    expect(agents).toContain('repositório privado de memória');
     expect(agents).not.toMatch(/reposit[óo]rio do projeto é público e não recebe a mem[óo]ria/i);
-  });
-
-  it('gives Claude Code the read-agent rules and the per-session advisor rule', () => {
-    const claude = read('CLAUDE.md');
-    expect(claude).toContain('## Agentes de leitura, faixas e advisor');
-    for (const phrase of ['Sonnet 5.6', 'Opus 5.6', 'Fable está proibido']) {
-      expect(claude).toContain(phrase);
-    }
-    expect(claude).not.toMatch(/(Sonnet|Opus) 5\.5/);
-    expect(claude).toContain('claude --model sonnet --advisor opus');
-    expect(claude).not.toContain('feat/ops-15-next-panel');
-    expect(claude).not.toMatch(/\bum agente por vez\b/i);
-    expect(claude).not.toMatch(/\bJEV\b/);
   });
 
   it('keeps the commit override in the generated skills', () => {
@@ -214,19 +235,19 @@ describe('project rules contract (multi-model operation)', () => {
   it('keeps the framework config aligned with the model policy and manual worktrees', () => {
     const config = read('.aiox-core/core-config.yaml');
     expect(config).toContain('active: claude-sonnet-5-6');
-    for (const model of ['claude-opus-5-6', 'claude-sonnet-5-6', 'claude-haiku-5-5']) {
+    for (const model of ['claude-opus-5-6', 'claude-sonnet-5-6']) {
       expect(config).toMatch(new RegExp(`${model}:\\s+contextWindow: 1000000\\b`));
     }
     expect(config).toContain('autoCreate: manual');
     expect(config).not.toMatch(/claude-(sonnet|opus|haiku)-4/);
-    expect(config).not.toMatch(/fable/i);
+    expect(config).not.toMatch(/fable|haiku/i);
   });
 });
 
 describe('@qa review contract (owner, 2026-12-24)', () => {
   it('requires the @qa verdict for code PRs in the active rules, without rerunning CI', () => {
     const agents = read('AGENTS.md');
-    for (const phrase of ['revisa todo PR com código, testes ou workflows antes do merge', 'PR só de documentação entra com CI verde', 'não roda de novo', '`FAIL` bloqueia o merge e volta ao `@dev`', 'vira card', 'veredito que não seja `FAIL`']) {
+    for (const phrase of ['revisa todo PR com código, testes ou workflows antes do merge', 'PR só de documentação entra com CI verde', 'não roda de novo', '`FAIL` bloqueia o merge e volta ao `@dev`', 'vira card', 'veredito do `@qa` que não seja `FAIL`']) {
       expect(agents).toContain(phrase);
     }
     expect(read('.claude/agents/aiox-qa.md')).toContain('Do not rerun lint, typecheck or the test suite');
@@ -254,9 +275,6 @@ describe('@qa review contract (owner, 2026-12-24)', () => {
 });
 
 describe('governance hardening contract (audit F7-F15)', () => {
-  const READ_FIVE = ['aiox-search.md', 'aiox-grep.md', 'aiox-audit.md'];
-  const WRITE_AGENTS = agentFiles.filter((name) => !READ_FIVE.includes(name));
-
   it('keeps the owner handle, the private memory repository name and personal paths out of the rules files', () => {
     for (const file of ['AGENTS.md', 'CLAUDE.md', '.claude/CLAUDE.md', '.claude/hooks/README.md']) {
       expect(read(file), file).not.toMatch(/gustavo8000br|(?<![./\w-])agent-memory(?![\w/*-])|\/home\/|\/Users\/|C:\\Users/);
@@ -270,22 +288,14 @@ describe('governance hardening contract (audit F7-F15)', () => {
       expect(readFileSync(file, 'utf8'), file.pathname).not.toMatch(/gustavo8000br\/agent-memory/);
     }
     expect(read('AGENTS.md')).toContain('repositório privado de memória');
-    expect(read('CLAUDE.md')).toContain('repositório privado de memória');
   });
 
-  it('fixes the fingerprint with the untracked-content hash in the audit', () => {
-    const text = read('.claude/agents/aiox-audit.md');
-    expect(text).toContain('git ls-files --others --exclude-standard');
-    expect(text).toMatch(/sha256sum <[^>]+> \| sha256sum/);
-  });
-
-  it('keeps bypassPermissions on the ten write agents with a written justification and the pending V-HOOK', () => {
+  it('keeps bypassPermissions on the ten agents with a written justification and the pending V-HOOK', () => {
     for (const name of agentFiles) {
       const mode = field(frontmatter(read(`.claude/agents/${name}`)), 'permissionMode');
-      expect(mode, name).toBe(READ_FIVE.includes(name) ? 'plan' : 'bypassPermissions');
+      expect(mode, name).toBe('bypassPermissions');
     }
-    expect(WRITE_AGENTS).toHaveLength(10);
-    const agents = read('AGENTS.md');
+    const agents = read('docs/pt-BR/process/agent-operations.md');
     expect(agents).toMatch(/permissionMode: bypassPermissions/);
     expect(agents).toMatch(/V-HOOK/);
     for (const file of ['docs/research/2026-11-14-multimodel-governance/README.md', 'docs/pt-BR/research/2026-11-14-multimodel-governance/README.md']) {
@@ -299,7 +309,7 @@ describe('governance hardening contract (audit F7-F15)', () => {
 
   it('describes the real hook state in the hooks README', () => {
     const readme = read('.claude/hooks/README.md');
-    for (const token of ['git-authority-guard.cjs', 'read-only-bash-guard.cjs', 'settings.local.json', 'enforce-git-push-authority.cjs', 'V-HOOK', 'frameworkProtection', 'AIOX_ACTIVE_AGENT=devops']) {
+    for (const token of ['git-authority-guard.cjs', 'settings.local.json', 'enforce-git-push-authority.cjs', 'V-HOOK', 'frameworkProtection', 'AIOX_ACTIVE_AGENT=devops']) {
       expect(readme, token).toContain(token);
     }
     expect(readme).not.toMatch(/read-protection\.py|sql-governance\.py|mind-clone-governance\.py/);
@@ -315,57 +325,12 @@ describe('governance hardening contract (audit F7-F15)', () => {
     expect(text).toContain('`AGENTS.md`');
     expect(text).toMatch(/@devops/);
     expect(text).toContain('CI do GitHub Actions');
-    expect(text).toContain('Synkra AIOX is a meta-framework');
     expect(read('.aiox-core/core-config.yaml')).toMatch(/frameworkProtection:\s*false/);
     expect(text).toMatch(/frameworkProtection.{0,40}false/s);
     // Framework text that contradicts the project rules was rewritten (audit F11, F13).
     expect(text).not.toMatch(/Use for PR creation: `gh pr create`/);
     expect(text).not.toMatch(/^- Run all tests before marking tasks complete/m);
     expect(text).not.toMatch(/default:\s*true/);
-  });
-
-  describe('Git read verbs have parity with the guards (audit F14)', () => {
-    const require = createRequire(import.meta.url);
-    const authority = require('../../.claude/hooks/git-authority-guard.cjs');
-    const readOnly = require('../../.claude/hooks/read-only-bash-guard.cjs');
-    const root = fileURLToPath(new URL('../../', import.meta.url));
-    // Verbs that are reads only in a listed form; the other verbs run as typed.
-    const FORMS = { branch: 'git branch --show-current', worktree: 'git worktree list', stash: 'git stash list', remote: 'git remote -v', config: 'git config --get user.name' };
-    const WRITES = ['push', 'commit', 'add', 'merge', 'rebase', 'reset', 'fetch', 'pull', 'rm', 'mv', 'cherry-pick', 'revert'];
-    const commandFor = (verb) => FORMS[verb] ?? `git ${verb}`;
-    const verbsListed = (text) => {
-      const list = text.match(/`git ((?:[a-z-]+\|)+[a-z-]+)`/)?.[1];
-      return list ? list.split('|') : [];
-    };
-    const readOnlyAllows = (command) => readOnly.checkCommand(command, 'audit', { root, cwd: root }).ok;
-    // The authority guard must not classify the same read for a non-devops caller.
-    const authorityAllows = (command) => authority.evaluate({ tool_name: 'Bash', tool_input: { command }, cwd: root, agent_type: 'aiox-search' }, {}) === null;
-
-    it.each(Object.keys(READ_AGENTS))('%s lists only verbs both guards accept, with their listed forms', (name) => {
-      const text = read(`.claude/agents/${name}`);
-      const verbs = verbsListed(text);
-      expect(verbs.length, name).toBeGreaterThan(5);
-      for (const verb of verbs) {
-        expect(readOnlyAllows(commandFor(verb)), `${name}: read-only ${verb}`).toBe(true);
-        expect(authorityAllows(commandFor(verb)), `${name}: authority ${verb}`).toBe(true);
-      }
-      for (const form of Object.values(FORMS)) {
-        expect(readOnlyAllows(form), form).toBe(true);
-        expect(authorityAllows(form), form).toBe(true);
-      }
-    });
-
-    it('audit lists every plain verb the read-only guard accepts, and no write verb is accepted', () => {
-      const listed = verbsListed(read('.claude/agents/aiox-audit.md'));
-      const probe = ['status', 'log', 'show', 'diff', 'grep', 'ls-files', 'ls-tree', 'rev-parse', 'blame', 'cat-file', 'merge-base', 'describe', 'shortlog', 'rev-list', 'name-rev', 'ls-remote', 'show-ref'];
-      for (const verb of probe) {
-        if (readOnlyAllows(`git ${verb}`)) expect(listed, verb).toContain(verb);
-      }
-      for (const verb of WRITES) {
-        expect(readOnlyAllows(`git ${verb}`), `read-only ${verb}`).toBe(false);
-        expect(authorityAllows(`git ${verb}`), `authority ${verb}`).toBe(false);
-      }
-    });
   });
 
   it('keeps the English and Portuguese research notes structurally equal', () => {
@@ -383,5 +348,21 @@ describe('governance hardening contract (audit F7-F15)', () => {
     expect(ids(pt)).toEqual(ids(en));
     expect(en).toContain('(../../pt-BR/research/2026-11-14-multimodel-governance/README.md)');
     expect(pt).toContain('(../../../research/2026-11-14-multimodel-governance/README.md)');
+  });
+});
+
+describe('@qa minimum score contract (HD-04.5)', () => {
+  it.each([
+    ['AGENTS.md', 'mínimo 8,0 para o merge'],
+    ['AGENTS.md', 'nota >= 8,0'],
+    ['docs/process/review-and-merge.md', 'Merge needs a score of 8.0 or more'],
+    ['docs/pt-BR/process/review-and-merge.md', 'O merge exige nota 8,0 ou mais'],
+    ['.claude/agents/aiox-qa.md', 'merge needs 8.0 or more'],
+    ['.claude/rules/story-lifecycle.md', 'score 8.0 or more'],
+    ['.claude/skills/review-story/SKILL.md', 'merge needs 8.0 or more'],
+    ['docs/process/rules-rewrite-plan.md', 'merge needs 8.0 or more'],
+    ['docs/pt-BR/process/rules-rewrite-plan.md', 'o merge exige 8,0 ou mais'],
+  ])('%s states the minimum: %s', (file, phrase) => {
+    expect(read(file)).toContain(phrase);
   });
 });

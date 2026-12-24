@@ -2,6 +2,14 @@
 
 [English](../../CHANGELOG_INTERNAL.md)
 
+## Modelos por etapa do AIOX — 2026-12-24
+
+- **2026-12-24 — governança (proprietário):** plataforma, modelo, effort e reserva de cada papel passam a vir do [`agent-models.yaml`](../process/agent-models.yaml), editado só pelo proprietário; o orquestrador não os escolhe mais. Dev, PO, SM, PM, data engineer e DevOps usam Claude Sonnet (Opus quando complexo para dev, PM e data engineer); architect e UX usam Opus; analyst usa Antigravity, com Grok como segunda opinião; o `@qa` usa Codex com Sonnet de reserva; o DevOps tem o Codex como reserva. O Haiku saiu da política e o Fable segue proibido. (HD-04.8, HD-04.9)
+
+## Regras do projeto enxutas — 2026-12-24
+
+- **2026-12-24 — governança (proprietário):** o `AGENTS.md` passa a ser a fonte única e curta (cerca de 10 KB), o `CLAUDE.md` o importa e o detalhe foi para `docs/process/` (en/pt-BR), com o histórico das decisões no `HD-04`. Saíram: Haiku e os três agentes de leitura, o guarda de leitura, faixas, advisor, relatório de 11 itens e quatro arquivos de regra; as demais regras foram encurtadas. Novo: o `@qa` sempre dá nota 0-10 e o merge exige 8,0 ou mais; o Codex revisa de novo após correção (sem cota, um worker Claude o substitui e declara); sem contas pessoais nem lives nesta máquina. `permissions.deny` inalterado.
+
 ## Plano de entrega e ações no quadro do Linear — 2026-12-24
 
 - **2026-12-24 — documentação:** Incluídos o plano de entrega e as ações no quadro do Linear (en/pt-BR), indexados no README de processo. O roadmap agora mostra a OPS-20 como substituída pela OPS-31. Sem mudança no produto.

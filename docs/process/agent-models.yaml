@@ -1,0 +1,166 @@
+# Modelos por etapa do workflow AIOX. Editado À MÃO, somente pelo proprietário.
+# O orquestrador dispara cada papel com a plataforma e o modelo daqui, sem escolher outro (AGENTS.md, seção 6).
+#
+# Campos de cada etapa (a ordem da lista é a ordem do workflow):
+#   etapa      nome da etapa
+#   papel      agente AIOX (definição em .aiox-core/development/agents/<papel>.md)
+#   plataforma agente do Orca: claude | codex | antigravity | grok
+#   modelo     alias ou id aceito pelo `orca agent models`; sempre o mais recente da família
+#              (claude: aliases `sonnet` e `opus`)
+#   effort     nível de raciocínio; null = padrão da plataforma
+#   reserva    usada se faltar cota (plataforma, modelo, effort); o orquestrador avisa o proprietário.
+#              Se a reserva também não tiver cota, parar e avisar.
+#   complexo   opcional: usado no lugar do modelo quando a tarefa é complexa
+#   segunda_pesquisa  opcional: segunda opinião de pesquisa em tema difícil
+#
+# Complexo = arquitetura que atravessa vários módulos, desenho de segurança do estado financeiro, refatoração grande e arriscada, análise de segurança crítica ou depuração que já falhou duas vezes; o orquestrador decide e registra o motivo.
+#
+# Modelos disponíveis (`orca agent models`, 2026-12-24):
+#   claude:      claude-opus-5-6, claude-sonnet-5-6 (padrão), claude-haiku-5-5, claude-opus-5-5,
+#                claude-sonnet-5-5, claude-haiku-4-5-20251001, claude-sonnet-5, claude-opus-5,
+#                claude-opus-4-8, claude-opus-4-7, claude-opus-4-6, opus, sonnet, haiku
+#                PROIBIDO: qualquer Fable (claude-fable-5-2, claude-fable-5-1, claude-fable-5, fable)
+#   codex:       gpt-6.3-astra, gpt-6.2-astra, gpt-6.2-sol, gpt-6.1-terra, gpt-6.1-sol, gpt-6-astra,
+#                gpt-6-sol, gpt-6-luna, gpt-5.6-luna (padrão)
+#   antigravity: gemini-helium (padrão), gemini-4-hydrogen
+#   grok:        default (Auto)
+
+etapas:
+  # Coordena e delega (é a própria sessão; troque o modelo dela ao abrir).
+  - etapa: orquestracao
+    papel: aiox-master
+    plataforma: claude
+    modelo: sonnet
+    effort: null
+    reserva:
+      plataforma: claude
+      modelo: sonnet
+      effort: null
+  # Só para lacuna ou gatilho de pesquisa; sempre com links.
+  - etapa: pesquisa
+    papel: analyst
+    plataforma: antigravity
+    modelo: gemini-helium
+    effort: null
+    reserva:
+      plataforma: claude
+      modelo: sonnet
+      effort: null
+    segunda_pesquisa:
+      plataforma: grok
+      modelo: default
+      effort: null
+  # Quando há produto, epic ou PRD a definir.
+  - etapa: produto
+    papel: pm
+    plataforma: claude
+    modelo: sonnet
+    effort: null
+    reserva:
+      plataforma: claude
+      modelo: sonnet
+      effort: null
+    complexo:
+      plataforma: claude
+      modelo: opus
+      effort: null
+  # Cria a story.
+  - etapa: story
+    papel: sm
+    plataforma: claude
+    modelo: sonnet
+    effort: null
+    reserva:
+      plataforma: claude
+      modelo: sonnet
+      effort: null
+  # Valida a story (GO/NO-GO); no fim, também marca Done.
+  - etapa: validacao-story
+    papel: po
+    plataforma: claude
+    modelo: sonnet
+    effort: null
+    reserva:
+      plataforma: claude
+      modelo: sonnet
+      effort: null
+  # Quando há impacto de arquitetura.
+  - etapa: arquitetura
+    papel: architect
+    plataforma: claude
+    modelo: opus
+    effort: null
+    reserva:
+      plataforma: claude
+      modelo: sonnet
+      effort: null
+  # Quando há banco de dados.
+  - etapa: banco
+    papel: data-engineer
+    plataforma: claude
+    modelo: sonnet
+    effort: null
+    reserva:
+      plataforma: claude
+      modelo: sonnet
+      effort: null
+    complexo:
+      plataforma: claude
+      modelo: opus
+      effort: null
+  # Quando a experiência muda (score >= 9,0).
+  - etapa: ux
+    papel: ux-design-expert
+    plataforma: claude
+    modelo: opus
+    effort: null
+    reserva:
+      plataforma: claude
+      modelo: sonnet
+      effort: null
+  # Implementa, testa e documenta.
+  - etapa: implementacao
+    papel: dev
+    plataforma: claude
+    modelo: sonnet
+    effort: null
+    reserva:
+      plataforma: claude
+      modelo: sonnet
+      effort: null
+    complexo:
+      plataforma: claude
+      modelo: opus
+      effort: null
+  # Commit, push e PR.
+  - etapa: abrir-pr
+    papel: devops
+    plataforma: claude
+    modelo: sonnet
+    effort: null
+    # Codex quando uma das cotas do Claude estiver no limite.
+    reserva:
+      plataforma: codex
+      modelo: gpt-6-luna
+      effort: null
+  # Revisa o PR com código, junto do CI.
+  - etapa: revisao
+    papel: qa
+    plataforma: codex
+    modelo: gpt-6-luna
+    effort: high
+    reserva:
+      plataforma: claude
+      modelo: sonnet
+      effort: null
+  # Merge e Linear.
+  - etapa: merge
+    papel: devops
+    plataforma: claude
+    modelo: sonnet
+    effort: null
+    # Codex quando uma das cotas do Claude estiver no limite.
+    reserva:
+      plataforma: codex
+      modelo: gpt-6-luna
+      effort: null

@@ -19,7 +19,8 @@
 ## Rules that changed recently
 
 - Issues and the board moved to Linear (team `RAI`, 2026-12-23); GitHub stays for code, PRs and CI: [`linear-tracking.md`](process/linear-tracking.md).
-- Inside Orca: up to 3 workers, one worktree per code card; outside it, lanes. Merge of a work PR to `main` is permanently authorized when CI is green and any visible change passed a visual check: `AGENTS.md`, "Trabalho no Orca".
+- Inside Orca: up to 3 workers, one worktree per code card; outside it, one writing agent at a time. Merge of a work PR to `main` is permanently authorized when CI is green, a code PR has a `@qa` verdict other than FAIL with a score of 8.0 or more and any visible change passed a visual check: `AGENTS.md` §4.
+- The rules were rewritten lean (2026-12-24): `AGENTS.md` plus `docs/process/`; record in [`HD-04`](human_decisions/done/HD-04-project-rules.md).
 - The `legacy` branch no longer exists; the panel is the Next.js one. Old handoffs were archived: [`docs/handoffs/_archive/RUN-LOG.md`](handoffs/_archive/RUN-LOG.md).
 - HD-03 (native OBS/CEF acceptance) is archived (D-14). Windows and macOS acceptance stay owner items.
 

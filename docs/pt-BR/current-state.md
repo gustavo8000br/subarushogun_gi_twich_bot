@@ -19,7 +19,8 @@
 ## Regras que mudaram há pouco
 
 - Issues e quadro passaram para o Linear (time `RAI`, 2026-12-23); o GitHub fica para código, PRs e CI: [`linear-tracking.md`](process/linear-tracking.md).
-- Dentro do Orca: até 3 workers, uma worktree por card de código; fora dele, faixas. O merge de PR de trabalho na `main` tem autorização permanente quando o CI está verde e a mudança visível passou na conferência visual: `AGENTS.md`, "Trabalho no Orca".
+- Dentro do Orca: até 3 workers, uma worktree por card de código; fora dele, um agente de escrita por vez. O merge de PR de trabalho na `main` tem autorização permanente quando o CI está verde, o PR com código tem veredito do `@qa` diferente de `FAIL` com nota 8,0 ou mais e a mudança visível passou no teste visual: `AGENTS.md` §4.
+- As regras foram reescritas de forma enxuta (2026-12-24): `AGENTS.md` mais `docs/process/`; registro no [`HD-04`](../decisoes_humanas/concluidas/HD-04-regras-do-projeto.md).
 - A branch `legacy` não existe mais; o painel é o Next.js. Handoffs antigos foram arquivados: [`RUN-LOG.md`](handoffs/_archive/RUN-LOG.md).
 - A HD-03 (aceite nativo OBS/CEF) está arquivada (D-14). O aceite no Windows e no macOS segue como item do dono.
 

@@ -67,3 +67,13 @@ orca linear save-issue --team RAI --title "..." --parent-id RAI-5 --state Todo -
 orca linear save-issue RAI-2 --body-file body.md
 orca linear status set RAI-2 --to "In Review"
 ```
+
+## 7. Cards, roadmaps and owner checkboxes
+
+- Every new story has a Linear card **before** implementation; record the `RAI-N` ID in the story (en and pt-BR) and in the index. A story without a card is not ready.
+- Every new roadmap has a parent card; each planned slice has its own native sub-issue; record IDs and relation in the bilingual documents. A text mention or checklist does not replace a sub-issue. Exception: sub-issues of slices not yet Ready are created by `@devops` when the story becomes Ready; until then the gap stays in the ledger and full traceability is not claimed.
+- When auditing or resuming, check in Linear that cards and relations really exist; record a gap and have `@devops` fix it.
+- `@devops` updates the description and state when a story marked Done is published by a merged PR.
+- Every card has `## Decisões do dono` (one block per decision: question, reason in up to 2 lines, 2 to 4 options with the recommended first and marked "(recomendado)", `Observação (opcional):`, `Efeito no quadro:`; or the line `Nenhuma decisão pendente.`), ticked only by the owner, and `## Gates` (story Ready/`@po`, `@architect`, `@data-engineer`, UX plan, commit, CI, `@qa` verdict when the PR has code, tests or workflows), ticked only by `@devops`.
+- On each board sync `@devops` reads the owner's ticks on all open cards, records the decision in `docs/human_decisions/`, moves the card, tells the orchestrator and marks the block processed without unticking anything. Two ticks or free text go back to the orchestrator. With no tick: a **reserved** decision (merge outside the standing authorization, tag/release, bumps from `rc`, accepting risk or an unvalidated platform, deleting data or branches, credentials) waits for the owner; a **default** one gets the recommended option when it reaches the front of the queue, recorded as "applied by default" and reversible by the owner.
+- Decisions with no source card live in "Decisões do dono" (RAI-127), see [`owner-decisions-panel.md`](owner-decisions-panel.md). Cards awaiting a decision point to the card and block. Before writing a body, re-read it and keep the owner's ticks.
