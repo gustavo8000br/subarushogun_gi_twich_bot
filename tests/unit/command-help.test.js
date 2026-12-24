@@ -62,4 +62,17 @@ describe('role-aware chat command help and ping copy', () => {
     const version = (await readFile(new URL('../../VERSION', import.meta.url), 'utf8')).trim();
     expect(formatPingVersion(version)).not.toMatch(/-[0-9a-f]{7}-/);
   });
+
+  it.each([
+    ['en', 'Full catalog in the panel.'],
+    ['es', 'Catálogo completo en el panel.'],
+  ])('CH-6: truncated queue help and ping end with the localized suffix: %s', (locale, suffix) => {
+    const translate = (key) => (key === 'chat.help.panel_suffix' ? suffix : key === 'chat.ping.response' ? 'x'.repeat(600) : key);
+    const help = renderQueueCommandHelp({ queueSlug: 'q'.repeat(80), roles: ['moderator'], locale, translate: (key) => (key === 'chat.help.panel_suffix' ? suffix : `${key}-${'y'.repeat(20)}`) });
+    const ping = renderPingResponse({ productVersion: 'v0.4.0-1234567-beta', ping: { state: 'ok', ms: 1 }, translate });
+    for (const text of [help, ping]) {
+      expect(text.endsWith(`… ${suffix}`)).toBe(true);
+      expect(text.length).toBeLessThanOrEqual(500);
+    }
+  });
 });

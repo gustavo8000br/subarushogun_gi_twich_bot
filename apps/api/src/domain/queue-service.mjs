@@ -54,7 +54,7 @@ export function createQueueDomainService({ repository, getTwitch = () => null })
         decideTransition,
       });
     },
-    /** @param {{queueId: string, count?: number, actorId?: string|null, calledAt?: Date}} input */
+    /** @param {{queueId: string, count?: number, actorId?: string|null, calledAt?: Date, origin?: string}} input */
     callNext(input) {
       if (!repository.callNext) throw new Error('Queue calling is unavailable');
       return repository.callNext({ ...input, decideTransition });

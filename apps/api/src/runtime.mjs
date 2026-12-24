@@ -50,7 +50,7 @@ export async function createApplicationRuntime({
   const chat = {
     async processOne() {
       if (!integration.twitch) return 'idle';
-      chatImplementation ??= chatWorkerFactory({ repository, getTwitch: () => integration.twitch, twitch: integration.twitch, getPanelCatalogs });
+      chatImplementation ??= chatWorkerFactory({ repository, getTwitch: () => integration.twitch, twitch: integration.twitch, getPanelCatalogs, logEvent });
       return chatImplementation.processOne();
     },
   };

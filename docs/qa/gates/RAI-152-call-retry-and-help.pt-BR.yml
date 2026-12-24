@@ -1,0 +1,55 @@
+schema: 1
+story: RAI-152
+gate: CONCERNS
+score: 8.2/10
+status_reason: >-
+  O worker agora limita as tentativas, persiste apenas um código de recusa
+  restrito, preserva o atraso 429 anexado e mantém a ajuda localizada dentro do
+  limite da mensagem. O critério de motivo visível para quem opera não foi
+  atendido: somente lastError é armazenado e o painel não mostra o aviso.
+reviewer: Quinn
+reviewed_revision: >-
+  diff não commitado de RAI-152: chat-worker.mjs, help.mjs, testes unitários
+  focados, manuais e changelogs bilíngues
+updated: '2026-12-24'
+acceptance_criteria:
+  - id: RAI-152-429-retry-after
+    result: PASS
+    evidence: >-
+      Os testes exercitam erros lançados com 429 em status e statusCode,
+      retryAfterSeconds e verificam o atraso agendado. twitchHttpError higieniza
+      os campos antes do agendamento da nova tentativa.
+  - id: RAI-152-terminal-refusal
+    result: CONCERNS
+    evidence: >-
+      Na oitava tentativa, falhas e recusas comuns entram em failed; os códigos
+      de recusa são restringidos a um alfabeto seguro e curto. Recusas do
+      limitador local continuam elegíveis a nova tentativa. lastError não fica
+      visível para quem opera, contrariando o critério de motivo visível.
+  - id: RAI-152-localized-help
+    result: PASS
+    evidence: >-
+      A ajuda de fila e o ping usam o sufixo traduzido quando truncados; testes
+      focados cobrem inglês e espanhol e verificam o limite de 500 caracteres.
+quality_gates:
+  - command: CI de lint, typecheck, testes, localização e versão
+    result: NOT_RUN
+    details: >-
+      Não repetido na revisão QA; usar o resultado real do CI para esta mudança
+      não commitada.
+  - command: validação visual/no navegador
+    result: NOT_APPLICABLE
+    details: >-
+      Nenhuma implementação visível no painel mudou. O aviso de falha visível
+      exigido continua pendente e precisa de plano UX específico antes da implementação.
+top_issues:
+  - severity: medium
+    description: >-
+      CH-5 exige motivo visível para quem opera, mas só lastError é persistido;
+      manuais e changelogs informam corretamente que o painel não o mostra.
+  - severity: low
+    description: >-
+      O teste de ajuda localizada usa um stub de translate em vez de verificar
+      os catálogos de produção para en e es; confirmar cobertura no gate de localização.
+waiver:
+  active: false

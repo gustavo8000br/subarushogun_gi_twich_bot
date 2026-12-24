@@ -4,6 +4,15 @@
 
 Tipos: 🟧 Segurança · 🟩 Adicionado · 🟦 Alterado · 🟨 Obsoleto · 🟥 Removido · 🟪 Corrigido. Mudanças incompatíveis aparecem primeiro, numa caixa de aviso.
 
+## v0.4.1-beta
+
+**Ainda não validado.** Recusas e limites de uso da Twitch ao vivo não foram testados.
+
+### 🟪 Corrigido
+
+- Uma mensagem de chamada que não consegue ser entregue não é mais reenviada para sempre: o bot para depois de 8 tentativas. O painel ainda não mostra essa falha; se a chamada não apareceu no chat, use "Reenviar chamada".
+- A ajuda longa no chat agora termina com "catálogo completo no painel" no idioma do painel, e não em português.
+
 ## v0.4.0-beta
 
 > [!WARNING]

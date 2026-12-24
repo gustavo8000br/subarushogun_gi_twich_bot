@@ -100,7 +100,7 @@ O `compose.yaml` é a configuração de runtime somente com pull usada pelo inst
 
 ## 8. Níveis de log de diagnóstico da API
 
-A API lê `APP_LOG_LEVEL` pelo Compose (padrão `info`). Níveis, do mais grave ao menos grave: `emergency`, `alert`, `critical`, `error`, `warn`, `notice`, `info`, `verbose`, `debug`, `trace`; um limite inclui o próprio nível e os mais graves. O diagnóstico de vínculo de resgates registra contagens agregadas em `info` e códigos seguros de divergência em `verbose`; resgates, títulos, IDs, prompts, tokens e mensagens de erro brutos da Twitch nunca são registrados.
+A API lê `APP_LOG_LEVEL` pelo Compose (padrão `info`). Níveis, do mais grave ao menos grave: `emergency`, `alert`, `critical`, `error`, `warn`, `notice`, `info`, `verbose`, `debug`, `trace`; um limite inclui o próprio nível e os mais graves. O diagnóstico de vínculo de resgates registra contagens agregadas em `info` e códigos seguros de divergência em `verbose`; resgates, títulos, IDs, prompts, tokens e mensagens de erro brutos da Twitch nunca são registrados. Quando a mensagem de chamada padrão não pode ser localizada, `default_call_message_fallback` é registrado em `warn` só com um código de motivo (`locale_unavailable`, `catalog_unavailable`, `catalog_key_missing` ou `translation_failed`).
 
 ```sh
 APP_LOG_LEVEL=verbose docker compose up -d --force-recreate bot

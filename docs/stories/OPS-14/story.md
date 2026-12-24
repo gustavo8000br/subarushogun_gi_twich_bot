@@ -241,6 +241,8 @@ The issue planned `0.2.0-beta`, which is outdated (`package.json` is `0.3.0`). F
 
 - `docs/stories/OPS-14/story.md`
 - `docs/pt-BR/stories/OPS-14/story.md`
+- `apps/api/src/domain/default-call-message.mjs` (RAI-158)
+- `tests/unit/rai158-call-message-catalog-wiring.test.js` (RAI-158)
 - `apps/api/src/commands/chat-handler.mjs`
 - `apps/api/src/domain/chat-notice-composer.mjs`
 - `apps/api/src/domain/default-call-message.mjs`
@@ -273,6 +275,8 @@ The issue planned `0.2.0-beta`, which is outdated (`package.json` is `0.3.0`). F
 
 ## QA Results
 
+**2026-12-24, Quinn (@qa): CONCERNS, RAI-158, 8.5/10.** Both criteria are covered: runtime catalog/logger propagation and safe fallback reason codes. The server.mjs test checks source text rather than executing the wiring; a throwing logEvent can interrupt the fallback; and the File List omits changed queue-routes.mjs, chat-worker.mjs, and runtime.mjs. These gaps remain for a 10/10 score. CI was not repeated; use the PR CI result. [Gate](../../qa/gates/RAI-158-runtime-catalog-wiring.yml).
+
 **2026-12-24, Quinn (`@qa`): CONCERNS.** Reviewed the uncommitted worktree on `c1e30f2`. [Gate](../../qa/gates/OPS-14-call-message-service-start.yml). Valid only with green CI.
 
 - AC 1 to 4 and 6 met; matches the `@architect` assessment and the UX plan (static reading). AC 5 partial.
@@ -292,3 +296,4 @@ The issue planned `0.2.0-beta`, which is outdated (`package.json` is `0.3.0`). F
 | 2026-12-24 | Architecture and data assessment approved; owner decisions O-1 B, O-2 C, O-3 A, O-4 A recorded. No implementation. | `@architect` |
 | 2026-12-24 | UX plan written; independent `aiox-ux` reviewer scored 8.7 and, after fixes, 9.3/10 (static review of the text). No implementation. | `@ux-design-expert` |
 | 2026-12-24 | Implemented test-first (AC 1 to 6), with disposable PostgreSQL integration and a visual check in the Orca browser. No live Twitch verification. | `@dev` |
+| 2026-12-24 | RAI-158: runtime catalog wiring test and safe fallback diagnostic (closes the two low QA findings on wiring and silent catch). | `@dev` |
