@@ -1,0 +1,26 @@
+schema: 1
+story: 'ampliação do permissions.deny para Git destrutivo'
+gate: CONCERNS
+score: 8.0/10
+reviewer: Quinn (Arquiteto de Testes)
+reviewed_revision: 'working-tree:gustavo8000br/d2-deny (sem commit)'
+updated: '2026-12-24'
+status_reason: 'As regras adicionadas fecham lacunas relevantes de posição dos argumentos e preservam comandos comuns de push, reset, clean e commit. O teste usa um matcher reimplementado localmente, não uma integração com a aplicação das permissões pelo Claude Code, e ainda há formas de contorno e falsos positivos em comandos legítimos.'
+top_issues:
+  - id: TEST-001
+    severity: medium
+    finding: 'O teste de contrato testa sua própria aproximação denyMatcher; pode passar mesmo se o casamento real do Claude Code for diferente, e não há evidência de aplicação em runtime.'
+    suggested_action: 'Manter as alegações limitadas à semântica documentada dos padrões e verificar casos representativos contra o matcher real de permissões do Claude Code quando disponível.'
+  - id: TEST-002
+    severity: medium
+    finding: 'Opções globais do git antes do subcomando, flags entre aspas ou abreviadas, wrappers/scripts e remoção de push ou refspec :ref ainda contornam as regras; o casamento por trecho também pode negar argumentos benignos que contenham uma sequência bloqueada.'
+    suggested_action: 'Documentar os limites restantes como cobertura consultiva e adicionar testes focados para falsos positivos e exclusões identificados sem bloquear comandos legítimos de forma ampla.'
+waiver: { active: false }
+quality_score: 80
+evidence:
+  tests_reviewed: 'tests/unit/claude-governance-contract.test.js: casos bloqueados e permitidos; implementação inspecionada, não executada'
+  files_reviewed: ['.claude/settings.json', '.claude/hooks/README.md', 'tests/unit/claude-governance-contract.test.js']
+  relevant_findings: 'As regras cobrem variantes force incluindo --force-with-lease, mirror, +ref, reset hard e várias grafias de clean forçado; há casos permitidos para push normal e comandos não relacionados selecionados.'
+limitations:
+  - 'Uma aproximação glob local no teste não comprova a aplicação em runtime pelo Claude Code.'
+  - 'Os padrões deny adicionados podem rejeitar comandos benignos cujos argumentos contenham trechos correspondentes, incluindo mensagens de commit/merge com --no-verify; o README documenta um caso.'

@@ -126,6 +126,48 @@ describe('.claude settings and hooks contract', () => {
   });
 });
 
+// Deny rule matching as documented in https://code.claude.com/docs/en/permissions:
+// `*` matches any text (spaces included) anywhere, `:*` is a trailing ` *`, and a
+// trailing ` *` that is the only wildcard also matches the bare command.
+const denyMatcher = (rule) => {
+  let pattern = rule.slice('Bash('.length, -1).replace(/:\*$/, ' *');
+  const optionalTail = pattern.endsWith(' *') && pattern.indexOf('*') === pattern.length - 1;
+  if (optionalTail) pattern = pattern.slice(0, -2);
+  const body = pattern.split('*').map((part) => part.replace(/[.+?^${}()|[\]\\]/g, '\\$&')).join('[\\s\\S]*');
+  return new RegExp(`^${body}${optionalTail ? '(?: [\\s\\S]*)?' : ''}$`);
+};
+
+describe('.claude destructive Git deny rules', () => {
+  const { deny } = JSON.parse(read('.claude/settings.json')).permissions;
+  const matchers = deny.filter((rule) => rule.startsWith('Bash(')).map(denyMatcher);
+  const denied = (command) => matchers.some((matcher) => matcher.test(command));
+
+  it.each([
+    'git push --force', 'git push --force origin x', 'git push origin x --force', 'git push origin --force x',
+    'git push -f', 'git push origin x -f', 'git push -f origin x', 'git push -fu origin x', 'git push -uf origin x',
+    'git push origin x -uf', 'git push --force-with-lease', 'git push --force-with-lease=x:abc origin x',
+    'git push origin x --force-with-lease', 'git push origin x --force-with-lease=x:abc', 'git push origin x --force-if-includes',
+    'git push --mirror', 'git push backup --mirror', 'git push origin +main', 'git push origin x --no-verify',
+    'git push --no-verify origin x', 'git reset --hard', 'git reset --hard HEAD~1', 'git reset -q --hard',
+    'git reset HEAD~1 --hard', 'git clean -f', 'git clean -fd', 'git clean -ffdx', 'git clean -df', 'git clean -xdf',
+    'git clean -dXf', 'git clean -d -f', 'git clean -x --force', 'git clean --force', 'git commit --no-verify -m x',
+    'git commit -m x --no-verify', 'git commit -n -m x', 'git commit -nm x', 'git merge --no-verify main',
+    'git merge main --no-verify', 'git rebase main --no-verify', 'git am --no-verify x.patch',
+  ])('denies %s', (command) => {
+    expect(denied(command)).toBe(true);
+  });
+
+  it.each([
+    'git push', 'git push origin x', 'git push -u origin my-feature', 'git push origin fix-f', 'git push --follow-tags',
+    'git push -n origin x', 'git reset HEAD file', 'git reset --soft HEAD~1',
+    'git clean -n', 'git clean -nd docs/-reference', 'git commit -m "fix: x"', 'git commit --amend --no-edit',
+    'git merge -n main', 'git fetch --force', 'git checkout -f main', 'gh pr checks 12 --watch', 'gh run watch 1',
+    'rm -f x.txt', 'docker rm -f x', 'tail -f x.log', 'npm ci --force',
+  ])('allows %s', (command) => {
+    expect(denied(command)).toBe(false);
+  });
+});
+
 describe('project rules contract (multi-model operation)', () => {
   it('states lanes, read agents, the single model rule and the guard in AGENTS.md', () => {
     const agents = read('AGENTS.md');
