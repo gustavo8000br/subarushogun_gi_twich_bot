@@ -9,4 +9,4 @@
 5. **Points and recovery:** pending, confirmed, conflict, or unknown operations with retry/reconcile actions that cannot change the recorded intent.
 6. **Commands:** chat command catalog and policies.
 7. **Widgets:** create, style, and preview overlay widgets; generate, regenerate, and revoke their one-time OBS links.
-8. **Settings:** product language (which also sets the chat language) local preferences, such as the current/default account text labels and reset behavior, and the channel-wide own refund list (stored only; no queue uses it yet). The language picker sits in the top bar. Anything new in Settings needs its own story.
+8. **Settings:** product language (which also sets the chat language) and local preferences, such as the current/default account text labels and reset behavior, and the channel-wide own refund list (stored only; no queue uses it yet). The language picker sits in the top bar. Anything new in Settings needs its own story.
