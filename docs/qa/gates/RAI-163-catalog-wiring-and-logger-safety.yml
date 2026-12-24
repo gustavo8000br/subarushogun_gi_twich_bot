@@ -1,0 +1,42 @@
+schema: 1
+story: RAI-163
+gate: PASS
+score: 9.0/10
+status_reason: >-
+  Both RAI-163 criteria are covered: server.mjs is imported with external edges stubbed
+  and its route/runtime catalog callbacks are exercised; a throwing logger does not
+  prevent the legacy default sentence across locale, catalog, and missing-key failures.
+reviewer: Quinn
+reviewed_revision: >-
+  working-tree-diff: apps/api/src/domain/default-call-message.mjs,
+  tests/unit/rai158-call-message-catalog-wiring.test.js,
+  tests/unit/rai163-server-catalog-wiring.test.js,
+  docs/stories/OPS-14/story.md, docs/pt-BR/stories/OPS-14/story.md,
+  CHANGELOG_INTERNAL.md, docs/pt-BR/CHANGELOG_INTERNAL.md
+updated: '2026-12-24'
+acceptance_criteria:
+  - id: RAI-163-AC1
+    result: PASS
+    evidence: >-
+      The former source regex is removed. The new test imports server.mjs with external
+      boundaries stubbed, captures route and runtime options, and invokes each catalog
+      callback to verify the panel catalog returned by the server.
+  - id: RAI-163-AC2
+    result: PASS
+    evidence: >-
+      Focused cases cover locale lookup failure, catalog failure, and missing catalog
+      key while logEvent throws; each still resolves to the legacy sentence.
+quality_gates:
+  - command: lint, typecheck, and test suite
+    result: NOT_RUN
+    details: >-
+      Not repeated during QA review per project instruction; consult CI on the PR.
+top_issues:
+  - severity: low
+    description: >-
+      The server wiring test checks that logEvent is a function, not that the exact
+      structured logger instance is passed through. Strengthen this assertion if the
+      logger wiring itself needs an explicit regression guarantee; this is the remaining
+      gap from 10/10.
+waiver:
+  active: false
