@@ -180,6 +180,13 @@ Todo comando aceito hoje continua com o mesmo efeito, salvo o nome de conta acim
 - Não validado: Twitch real, API/PostgreSQL reais, OBS/CEF, tecnologia assistiva, contraste medido por ferramenta, os scripts Playwright browser-only (CI).
 - Testes do contrato antigo foram atualizados: a raiz global de outro idioma e `!<fila> clear confirmar` agora são aceitos.
 
+## Contraste da coluna destacada (RAI-159, `@dev`, 2026-12-24)
+
+- **15,28:1, atende 4,5:1.** Cabeçalho da coluna, texto "(idioma do painel)", as 21 células e seus `<code>`: `#f2f1f8` sobre `#191b25`, 13px. Mesmo resultado em 1280x900 e 390x844.
+- Método: razão calculada (WCAG 2.x) a partir das cores computadas no navegador interno do Orca; Next dev com API falsa e dados fictícios. O painel tem um único tema (`color-scheme: dark`).
+- Medido com o painel em pt-BR; as colunas `es` e `en` usam a mesma regra CSS e não foram medidas à parte. Não validado: tecnologia assistiva, OBS/CEF.
+- Sem mudança de código ou teste. Documentação conferida: esta story e o plano de UX (en, pt-BR) atualizados; README, guia, manual e changelogs sem nada a atualizar (nada visível mudou).
+
 ## Histórico de alterações
 
 | Data | Alteração | Autor |
