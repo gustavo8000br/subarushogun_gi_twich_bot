@@ -1,5 +1,7 @@
 # Handoff — sessão do Claude Code no macOS
 
+> **Registro histórico (marcado em 2026-12-23).** Retrato da sua data; caminhos, branches, números de issue e gates citados podem não valer mais. Para o estado atual, veja os cards do Linear e o [current-state](../current-state.md).
+
 [English](../../handoffs/macos-session-handoff.md)
 
 **Objetivo:** handoff exclusivo da futura sessão do Claude Code que o proprietário rodará no **macOS** (anunciada em 2026-10-27) para automatizar as verificações multiplataforma. O Orion (`@aiox-master`) mantém este arquivo atualizado sempre que o plano, os scripts ou os resultados mudarem. A sessão do Windows tem arquivo próprio: `windows-session-handoff.md`. Última atualização: 2026-10-27.

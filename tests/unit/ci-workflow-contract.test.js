@@ -65,7 +65,8 @@ describe('GitHub Actions application CI contract', () => {
     expect(qualityWorkflow).toContain('uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1');
     expect(qualityWorkflow).toContain('uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce');
     expect(qualityWorkflow).toContain('uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069');
-    expect(mainWorkflow).toContain('uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0');
+    expect(mainWorkflow).toContain('uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1');
+    expect(mainWorkflow).not.toContain('docker/setup-qemu-action');
     const quality = parseWorkflow(qualityWorkflow);
     const installerSteps = quality.jobs['installer-smoke'].steps;
     const installerVersion = installerSteps.find((step) => step.name === 'Materialize product version for the installer');
@@ -97,7 +98,9 @@ describe('GitHub Actions application CI contract', () => {
     expect(Object.keys(main.on)).toEqual(['push']);
     expect(main.on.push.branches).toEqual(['main']);
     expect(main.jobs['quality-gates'].uses).toBe('./.github/workflows/quality-gates.yml');
-    expect(publish.needs).toEqual(['quality-gates']);
+    expect(publish.needs).toEqual(['quality-gates', 'build-image']);
+    expect(main.jobs['build-image'].needs).toEqual(['quality-gates']);
+    expect(main.jobs['build-image'].permissions).toEqual({ contents: 'read', packages: 'write' });
     expect(publish.permissions).toEqual({ contents: 'read', packages: 'write' });
     expect(publish.concurrency['cancel-in-progress']).toBe(false);
     expect(mainWorkflow).toContain('CURRENT_MAIN_SHA');

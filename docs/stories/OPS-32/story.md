@@ -4,6 +4,8 @@
 
 **Status:** Draft (drafted by `@sm` on 2026-11-06). Not validated yet: `@po` validates next; the issue **#117** was created by `@devops` on 2026-11-06 before the GO (Ready still needs the `@po` GO). **Issue:** [#117](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/117) (text in [issue-body-changes-2026-11-06c](../../process/issue-body-changes-2026-11-06c.md)). **Scope of the 0.4.0-beta:** **candidate**; the owner decides whether it enters the 0.4.0-beta or comes later (pending question in the issue text).
 
+> **Checked on 2026-12-23:** card RAI-88 is in Backlog; no delivery recorded.
+
 **Source:** owner decisions of 2026-11-06 and the `@analyst` research note [2026-11-06-queue-calendar](../../research/2026-11-06-queue-calendar/README.md) (self-assessment 8.9/10; the official game pages could not be read, so **every catalog row needs the owner's confirmation against the in-game countdown** before it enters; sections cited below as "note §N").
 **Related:** OPS-31 (#115, refund by group and chat notices; **this story depends on it**), OPS-22 (financial recovery; the outbox and its read-verify are reused), OPS-23 (SSE), OPS-20 (superseded by OPS-31), the [queue-group-refund note](../../research/2026-11-06-queue-group-refund/README.md).
 **Registered items:** inventory **ST-25** (this story) and slices **FT-79..FT-85**. See [backlog-inventory](../../process/backlog-inventory.md).

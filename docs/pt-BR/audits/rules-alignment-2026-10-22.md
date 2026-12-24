@@ -1,5 +1,7 @@
 # Auditoria de alinhamento das regras de governança — 2026-10-22
 
+> **Registro histórico (marcado em 2026-12-23).** Retrato da sua data; caminhos, branches, números de issue e gates citados podem não valer mais. Para o estado atual, veja os cards do Linear e o [current-state](../current-state.md).
+
 [English](../../audits/rules-alignment-2026-10-22.md)
 
 ## Escopo e método

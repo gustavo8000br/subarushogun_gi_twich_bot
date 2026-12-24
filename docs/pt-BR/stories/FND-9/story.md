@@ -5,6 +5,9 @@
 **Issue:** [#19](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/19)  
 **Complexidade:** COMPLEX (23/25)  
 **Status:** Ready for Review (regressão crítica de exclusão corrigida; aceite do proprietário pendente)
+
+> **Conferido em 2026-12-23:** o card RAI-96 está em Backlog (próximo passo registrado lá: reavaliar o escopo depois da OPS-24). Não há registro do aceite do proprietário.
+
 **Executor:** @dev  
 **Revisão de arquitetura:** @architect  
 **Revisão de dados:** @data-engineer  

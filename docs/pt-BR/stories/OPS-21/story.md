@@ -3,6 +3,9 @@
 [English](../../../stories/OPS-21/story.md)
 
 **Status:** Pronta (GO do `@po` em 2026-10-22, 9/10) — gates de planejamento restantes pendentes (`@data-engineer`, `@ux-design-expert` para as fatias 3 e 6, `@qa`). Implementação por `@dev` somente após os gates, com issue criada pelo `@devops` e quando o estado da migração do painel da OPS-15 permitir; as fatias 1–2 podem ir primeiro. **Issue:** pendente `@devops` (a criar antes da implementação; sem comentários em issue).
+
+> **Conferido em 2026-12-23:** o card RAI-16 está em Backlog. O gate de planejamento do `@qa` não se aplica mais; a entrega das fatias não foi conferida nesta passada.
+
 **Origem:** Achados S-04, S-05, S-06 e S-14 da revisão estrutural ([structural-review.md](../OPS-15/structural-review.md)); pesquisa do `@analyst` ([api-contract-research.md](../OPS-15/api-contract-research.md)); decisão do arquiteto ([api-contract-decision.md](../OPS-15/api-contract-decision.md), D4.1–D4.9 e D5.1–D5.4, 7 fatias no §9, complexidade 17 COMPLEXA no §10, perguntas ao `@data-engineer` no §7, decisões do proprietário no §8).
 **Relacionadas:** OPS-15 (migração do painel Next; a remoção do painel vanilla está reservada e exige autorização explícita do proprietário); FND-3 (outbox durável); FND-9 (ciclo de fila/recompensa).
 **Coordenação necessária:** `$aiox-po` (validação), `$aiox-data-engineer` (migration e respostas do §7), `$aiox-ux-design-expert` (score ≥ 9,0/10 para as fatias 3 e 6), `$aiox-qa` independente, `$aiox-devops` (issue), `$aiox-architect` (consultado na promoção por rota).

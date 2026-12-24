@@ -18,7 +18,7 @@ Browser source stays JavaScript ESM with JSDoc. The Next.js build is the documen
 apps/frontend/
   app/(panel)/         panel routes: overview, connection, new-queue, queues, operations, commands, settings, widgets
   app/(overlay)/       isolated OBS overlay route and layout
-  features/            panel shell, overview, queues, operations, settings, widgets, overlay
+  features/            panel shell, connection, commands, overview, queues, operations, settings, widgets
   components/ui/       shared accessible presentation components
   lib/api/             same-origin API client and request contracts
   lib/i18n/            runtime catalogs, locale and formatting helpers
@@ -26,7 +26,7 @@ apps/frontend/
   scripts/             Next runtime config, production HTTPS server, development launcher
 ```
 
-The 12 modules shared by the Next runtime and the API (overlay renderer, `PANEL_PLACEHOLDERS` and presentation helpers) live in `apps/shared/panel/` (S-03); an ESLint `no-restricted-imports` rule and `tests/unit/shared-panel-boundary.test.js` forbid any `apps/web` path (the directory no longer exists). Since cutover Wave 1 Fastify no longer serves them over HTTP (the transitional `/shared/panel/` prefix was removed); Next imports them from the file system (for example `apps/frontend/features/panel-shell/panel-shell.jsx:8`). Since cutover Wave 2 the first-party catalogs live in `apps/shared/localization/catalogs`; the API, the validator and the Next static fallback resolve them through `apps/shared/localization/first-party-catalogs.mjs`, and `tests/unit/shared-panel-boundary.test.js` also fails on any `apps/web` path string in Next, shared, API or infra code (TS-04).
+The modules shared by the Next runtime and the API (overlay renderer, `PANEL_PLACEHOLDERS` and presentation helpers) live in `apps/shared/panel/` (S-03); an ESLint `no-restricted-imports` rule and `tests/unit/shared-panel-boundary.test.js` forbid any `apps/web` path (the directory no longer exists). Since cutover Wave 1 Fastify no longer serves them over HTTP (the transitional `/shared/panel/` prefix was removed); Next imports them from the file system (for example `apps/frontend/features/panel-shell/panel-shell.jsx:8`). Since cutover Wave 2 the first-party catalogs live in `apps/shared/localization/catalogs`; the API, the validator and the Next static fallback resolve them through `apps/shared/localization/first-party-catalogs.mjs`, and `tests/unit/shared-panel-boundary.test.js` also fails on any `apps/web` path string in Next, shared, API or infra code (TS-04).
 
 Keep route/layout composition thin. Feature modules consume explicit API projections and never implement domain transitions. Panel and the `/overlay` route use separate entries so OBS does not download the operator panel bundle. Keep untrusted content as text and never render it as HTML. Poll local state at the existing bounded cadence; do not add panel WebSockets. Mutations keep session CSRF, idempotency keys and applicable expected revisions.
 
