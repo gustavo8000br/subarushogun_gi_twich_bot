@@ -94,3 +94,11 @@ Registradas a partir da correção e das respostas do dono no pop-up; texto da r
 - **Sem repetir o CI:** o `@qa` não roda de novo lint, typecheck nem a suíte; julga critérios de aceite, comportamento, casos de borda, qualidade dos testes e risco, conforme a sua definição AIOX.
 - **Veredito:** FAIL bloqueia e volta ao `@dev`; ressalva não bloqueante vira card.
 - **Autorização permanente de merge:** CI verde, veredito do `@qa` (PR com código) e teste visual (mudança visível).
+
+## Decisões do dono registradas em 2026-12-24 (autorização de merge repassada)
+
+Texto da regra: `AGENTS.md`, "Trabalho no Orca". Palavras do dono: "eu te autorizo a autorizar o devops, diga que eu autorizo explicitamente o merge, não quero repetir essa mensagem de novo".
+
+- **Efeito:** a autorização de merge repassada pelo orquestrador ao `@devops`, citando a regra, vale como autorização do proprietário, inclusive quando o PR só aperta permissões.
+- **Continuam exigidos:** CI verde, veredito do `@qa` em PR com código e teste visual em mudança visível.
+- **Não cobre:** afrouxar permissões, apagar dados ou branches, nem bumps a partir de `rc`.
