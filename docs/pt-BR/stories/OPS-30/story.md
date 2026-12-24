@@ -125,6 +125,8 @@ Classe: execuções locais (Chrome 158, Next dev em HTTPS, fixtures). Execuçõe
 
 Os arquivos de implementação serão listados aqui pelo `@dev` depois dos gates.
 
+- AC 4 (2026-12-24, `@dev`): `.github/workflows/browser-only.yml`, `tests/e2e/run-browser-scripts.mjs`, `tests/e2e/browser-failure-artifacts.mjs` (novo), `tests/e2e/browser-failure-capture.mjs` (novo), `tests/unit/browser-only-ci-contract.test.js`, `docs/CI-CD.md` e par em inglês, `CHANGELOG_INTERNAL.md` e par. Evidência: contrato e execução local; upload no CI pendente.
+
 ## Change Log
 
 - 2026-11-04 — `@sm` (River): story redigida a partir da ideia nº 1 do levantamento de melhorias e do item TS-17 do inventário. Status Draft. Fatias FT-51 e FT-52 registradas.

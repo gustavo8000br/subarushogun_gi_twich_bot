@@ -2,6 +2,10 @@
 
 [Português brasileiro](docs/pt-BR/CHANGELOG_INTERNAL.md)
 
+## Browser-only failure artifacts (RAI-51) — 2026-12-24
+
+- **2026-12-24 — CI:** A failed browser-only job now uploads redacted logs and screenshots (3-day retention) without capability links or secrets (OPS-30, AC 4).
+
 ## OPS-22 mutation proofs rerun (RAI-61) — 2026-12-24
 
 - **2026-12-24 — tests:** Reran the OPS-22 plan mutations M2, M3, M5, M7, M8, M11, M15, M16 and M19 (14 variants); added the one missing test (payload merge on reward retry). No product change. [RAI-61]

@@ -2,6 +2,10 @@
 
 [English](../../CHANGELOG_INTERNAL.md)
 
+## Artefatos das falhas browser-only (RAI-51) — 2026-12-24
+
+- **2026-12-24 — CI:** Um job browser-only com falha agora publica logs e screenshots redigidos (retenção de 3 dias), sem links de capacidade nem segredos (OPS-30, AC 4).
+
 ## Provas por mutação da OPS-22 refeitas (RAI-61) — 2026-12-24
 
 - **2026-12-24 — testes:** Refeitas as mutações M2, M3, M5, M7, M8, M11, M15, M16 e M19 do plano da OPS-22 (14 variantes); acrescentado o único teste que faltava (merge do payload no retry de recompensa). Sem mudança no produto. [RAI-61]
