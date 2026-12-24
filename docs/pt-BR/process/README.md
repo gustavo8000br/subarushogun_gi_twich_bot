@@ -8,6 +8,9 @@ Marcado em 2026-12-23. Documentos "históricos" descrevem a própria data e não
 |---|---|
 | [linear-tracking](linear-tracking.md) | vigente |
 | [delivery-plan](delivery-plan.md) | vigente |
+| [autonomous-queue](autonomous-queue.md) | vigente |
+| [awaiting-human](awaiting-human.md) | vigente |
+| [linear-queue-actions](linear-queue-actions.md) | vigente |
 | [linear-board-actions](linear-board-actions.md) | vigente |
 | [issue-body-template](issue-body-template.md) | vigente |
 | [research-learning-flow](research-learning-flow.md) | vigente |
