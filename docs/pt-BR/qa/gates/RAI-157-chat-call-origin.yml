@@ -1,0 +1,27 @@
+review:
+  story: RAI-157
+  commit: sem commit
+  reviewer: '@qa (Quinn)'
+  date: 2026-12-24
+  verdict: CONCERNS
+  score: 8.5/10
+  scope: 'Revisão estática do diff sem commit, critérios do card, fonte dos testes e declaração documental; CI não foi executado novamente.'
+criteria:
+  - criterion: 'Chamadas pelo chat são auditadas com origin chat e cobertas por teste.'
+    result: atendido
+    evidence: 'chat-handler passa origin chat; callNext propaga para entry.transitioned e account.auto_switched; novo teste de integração PostgreSQL verifica ambos e também o padrão do painel.'
+behavior_and_edges:
+  findings:
+    - 'Chamadas pelo painel mantêm origin panel pelo padrão de callNext.'
+    - 'Chamadas de múltiplas entradas auditam cada transição; a troca automática de conta continua restrita a exatamente uma entrada selecionada, como antes.'
+    - 'Os caminhos de transação e validação de transição permanecem; não há mudança de schema/API.'
+tests:
+  quality: 'A asserção unitária focada verifica o contrato do chat-handler; o teste de integração PostgreSQL verifica linhas de auditoria persistidas para chat e painel.'
+  execution: 'Não executado pelo QA; o CI não é repetido conforme instruído.'
+risks:
+  - 'O JSDoc de domínio tipa origin como string genérica em vez do conjunto finito suportado; risco baixo, mas enfraquece o contrato estático.'
+  - 'RAI-157 continua em Backlog no Linear e não indica Ready; prontidão do ciclo de vida não está resolvida.'
+documentation:
+  declared: 'CHANGELOG_INTERNAL.md e docs/pt-BR/CHANGELOG_INTERNAL.md foram atualizados em paralelo.'
+  review: 'O par descreve corretamente as origens da auditoria da transição e da troca automática de conta e o comportamento inalterado do painel; não parece haver documentação pública voltada à pessoa usuária afetada.'
+missing_for_10: 'Marcar o card como Ready for Review/estado apropriado e restringir o tipo de origin à união suportada pelo projeto (ou documentar por que string ampla é intencional); o CI precisa validar o teste focado de integração.'

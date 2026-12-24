@@ -198,7 +198,7 @@ describe('Twitch chat command handler', () => {
   it('calls a bounded group only for a moderator and reports the actual count', async () => {
     const h = setup();
     await h.handler({ id: 'message-3', text: '!abismo próximo 2', userId: 'mod-1', userLogin: 'mod', displayName: 'Mod', channelId: 'broadcaster-1', badges: [{ setId: 'moderator' }] });
-    expect(h.domainService.callNext).toHaveBeenCalledWith({ queueId: 'queue-1', count: 2, actorId: 'mod-1' });
+    expect(h.domainService.callNext).toHaveBeenCalledWith({ queueId: 'queue-1', count: 2, actorId: 'mod-1', origin: 'chat' });
     expect(h.repository.callNext).not.toHaveBeenCalled();
     expect(h.repository.enqueueCallNotification).toHaveBeenCalledWith(expect.objectContaining({ entryId: 'entry-1', queueId: 'queue-1' }));
     expect(h.twitch.sendChatMessage).toHaveBeenCalledWith(expect.stringContaining('1 pessoa chamada'));
