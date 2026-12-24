@@ -2,6 +2,10 @@
 
 [English](../../CHANGELOG_INTERNAL.md)
 
+## Build nativo da imagem ARM64 (RAI-150) — 2026-12-23
+
+- **2026-12-23 — ci:** o `main-cd.yml` compila cada arquitetura em um runner nativo próprio, sem QEMU, depois que a publicação da main estourou o limite de 35 min. A causa QEMU não está provada; só um merge valida a publicação.
+
 ## Foco na lista de reembolso e CI instável (RAI-150) — 2026-12-23
 
 - **2026-12-23 — correção:** Corrigido: ao remover uma pessoa da lista própria de reembolso, o foco do teclado vai imediatamente para a próxima linha ou o título. CI: testes de navegador se recuperam de mudanças de rede no runner.
