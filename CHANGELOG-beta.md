@@ -4,6 +4,15 @@
 
 Types: 🟧 Security · 🟩 Added · 🟦 Changed · 🟨 Deprecated · 🟥 Removed · 🟪 Fixed. Incompatible changes appear first in a warning box.
 
+## v0.4.1-beta
+
+**Not validated yet.** Live Twitch refusals and rate limits were not tested.
+
+### 🟪 Fixed
+
+- A call message that cannot be delivered is no longer retried forever: the bot stops after 8 attempts. The panel does not show this failure yet; if the call did not appear in chat, use "Resend call".
+- A long chat help now ends with "full catalog in the panel" in the panel language instead of Portuguese.
+
 ## v0.4.0-beta
 
 > [!WARNING]

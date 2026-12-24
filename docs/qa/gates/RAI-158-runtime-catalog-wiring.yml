@@ -1,0 +1,42 @@
+schema: 1
+story: RAI-158
+gate: CONCERNS
+score: 8.5/10
+status_reason: >-
+  Runtime propagation of the panel catalog and safe fallback reason codes are covered.
+  The server wiring assertion inspects source text instead of exercising the real wiring,
+  and a throwing logger could interrupt the legacy fallback. The story File List also
+  omits changed queue-routes, chat-worker, and runtime files.
+reviewer: Quinn
+reviewed_revision: >-
+  working-tree-diff: apps/api/src/domain/default-call-message.mjs,
+  apps/api/src/http/queue-routes.mjs, apps/api/src/outbox/chat-worker.mjs,
+  apps/api/src/runtime.mjs, tests/unit/rai158-call-message-catalog-wiring.test.js,
+  docs/DEVELOPMENT.md, docs/pt-BR/DESENVOLVIMENTO.md,
+  docs/stories/OPS-14/story.md, docs/pt-BR/stories/OPS-14/story.md,
+  CHANGELOG_INTERNAL.md, docs/pt-BR/CHANGELOG_INTERNAL.md
+updated: '2026-12-24'
+acceptance_criteria:
+  - id: RAI-158-AC1
+    result: PASS
+    evidence: >-
+      A focused test verifies getPanelCatalogs and logEvent reach the chat worker via
+      runtime.mjs; server.mjs catalog wiring is checked by source assertion.
+  - id: RAI-158-AC2
+    result: PASS
+    evidence: >-
+      Tests verify safe reason codes for locale failure, catalog failure, and missing
+      catalog keys, and confirm sensitive error text is not logged.
+quality_gates:
+  - command: lint, typecheck, and test suite
+    result: NOT_RUN
+    details: >-
+      Not repeated during QA review per project policy; CI result must be read from the PR.
+top_issues:
+  - severity: low
+    description: >-
+      Replace the server.mjs source regex check with an executable wiring test, guard
+      fallback behavior if logEvent throws, and add queue-routes.mjs, chat-worker.mjs,
+      and runtime.mjs to the story File List. These are needed for a 10/10 score.
+waiver:
+  active: false

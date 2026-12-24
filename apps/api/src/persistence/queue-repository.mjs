@@ -93,14 +93,14 @@ async function lockCurrentAccount(tx) {
   await tx.$queryRaw`SELECT 1::int AS locked FROM (SELECT pg_advisory_xact_lock(1868787013, 1)) AS account_lock`;
 }
 
-async function applyAutomaticAccountSwitch(tx, { entry, actorId }) {
+async function applyAutomaticAccountSwitch(tx, { entry, actorId, origin = 'panel' }) {
   await lockCurrentAccount(tx);
   const accountSetting = await tx.setting.findUnique({ where: { key: 'account_state' } });
   const previousAccount = accountSetting?.value ?? { label: 'Streamer', source: 'default', ownerEntryId: null, defaultLabel: 'Streamer' };
   const nextAccount = { ...previousAccount, label: entry.displayName, source: 'queue_auto', ownerEntryId: entry.id };
   await tx.setting.upsert({ where: { key: 'account_state' }, create: { key: 'account_state', value: nextAccount }, update: { value: nextAccount } });
   await tx.auditLog.create({ data: {
-    queueId: entry.queueId, entryId: entry.id, event: 'account.auto_switched', actorId, origin: 'panel',
+    queueId: entry.queueId, entryId: entry.id, event: 'account.auto_switched', actorId, origin,
     previousState: previousAccount.label, nextState: nextAccount.label, reason: 'single_entry_called', safeDetail: { ownerEntryId: entry.id },
   } });
 }
@@ -1544,7 +1544,7 @@ export function createQueueRepository(prisma, { clock = () => new Date(), defaul
       return { waiting, called, inProgress, totalWaiting };
     },
 
-    async callNext({ queueId, count = 1, calledAt = clock(), actorId = null, decideTransition }) {
+    async callNext({ queueId, count = 1, calledAt = clock(), actorId = null, origin = 'panel', decideTransition }) {
       if (typeof decideTransition !== 'function') throw repositoryError('DOMAIN_TRANSITION_REQUIRED', 'Queue transitions must use the domain service');
       if (!Number.isInteger(count) || count < 1 || count > 10) throw repositoryError('INVALID_CALL_COUNT', 'Call count must be between one and ten');
       return withQueueTransaction(transact, queueId, async (tx) => {
@@ -1554,12 +1554,12 @@ export function createQueueRepository(prisma, { clock = () => new Date(), defaul
         const waiting = await tx.entry.findMany({ where: { queueId, status: 'waiting' }, orderBy: [{ priorityClass: 'asc' }, { position: 'asc' }, { createdAt: 'asc' }, { id: 'asc' }], take: count });
         const selected = [];
         for (const entry of waiting) {
-          decideTransition({ entry, queue, input: { to: 'called', origin: 'panel', actorId, reason: 'operator_call' } });
+          decideTransition({ entry, queue, input: { to: 'called', origin, actorId, reason: 'operator_call' } });
           const updated = await tx.entry.update({ where: { id: entry.id }, data: { status: 'called', position: null, calledAt, callNotifiedAt: null, callDeadlineAt: null, callAcknowledgedAt: null, version: { increment: 1 } } });
-          await tx.auditLog.create({ data: { queueId, entryId: entry.id, redemptionId: entry.redemptionId, event: 'entry.transitioned', actorId, origin: 'panel', previousState: 'waiting', nextState: 'called', reason: 'operator_call', safeDetail: { previousPosition: entry.position } } });
+          await tx.auditLog.create({ data: { queueId, entryId: entry.id, redemptionId: entry.redemptionId, event: 'entry.transitioned', actorId, origin, previousState: 'waiting', nextState: 'called', reason: 'operator_call', safeDetail: { previousPosition: entry.position } } });
           selected.push({ ...updated, previousPosition: entry.position });
         }
-        if (count === 1 && selected.length === 1) await applyAutomaticAccountSwitch(tx, { entry: selected[0], actorId });
+        if (count === 1 && selected.length === 1) await applyAutomaticAccountSwitch(tx, { entry: selected[0], actorId, origin });
         await renumberWaitingEntries(tx, queueId);
         return selected;
       });

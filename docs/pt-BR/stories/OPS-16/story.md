@@ -2,9 +2,9 @@
 
 [English](../../../stories/OPS-16/story.md)
 
-**Status:** Backlog — aguardando refinamento e priorização de implementação; não iniciada. Esta é uma continuação independente e não substitui nem reordena a migração ativa OPS-15.
+**Status:** Done — absorvida pela OPS-14 (AC 6) e entregue com ela (PR #210); card RAI-141 em Done.
 
-> **Conferido em 2026-12-24:** o conteúdo foi absorvido pela OPS-14 (AC 6) e está na `main` (PR #210, `call-message-guidance.jsx`); o card RAI-141 continua em Backlog e o fechamento aguarda o proprietário.
+> **Conferido em 2026-12-24:** o conteúdo foi absorvido pela OPS-14 (AC 6) e está na `main` (PR #210, `call-message-guidance.jsx`); o card RAI-141 está em Done. O texto abaixo é a story original, mantida como registro.
 
 **Tipo:** Orientação e localização no painel; sem mudança esperada de API ou banco.
 **Relacionada:** Paridade de criação/configurações de fila da OPS-15; [issue GitHub #72](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/72).
