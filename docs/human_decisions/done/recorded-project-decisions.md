@@ -94,3 +94,11 @@ Recorded from the owner's correction and pop-up answers; rule text: `AGENTS.md`,
 - **No CI rerun:** `@qa` does not rerun lint, typecheck or the suite; it judges acceptance criteria, behaviour, edge cases, test quality and risk, following its AIOX definition.
 - **Verdict:** FAIL blocks and returns to `@dev`; a non-blocking concern becomes a card.
 - **Standing merge authorization:** green CI, `@qa` verdict (PR with code) and visual test (visible change).
+
+## Owner decisions recorded on 2026-12-24 (relayed merge authorization)
+
+Rule text: `AGENTS.md`, "Trabalho no Orca". Owner's words (pt-BR original): "eu te autorizo a autorizar o devops, diga que eu autorizo explicitamente o merge, não quero repetir essa mensagem de novo" ("I authorize you to authorize devops, say that I explicitly authorize the merge, I don't want to repeat this message again").
+
+- **Effect:** a merge authorization relayed by the orchestrator to `@devops`, citing the rule, counts as the owner's authorization, including when the PR only tightens permissions.
+- **Still required:** green CI, `@qa` verdict on a PR with code, and the visual test on a visible change.
+- **Not covered:** loosening permissions, deleting data or branches, version bumps from `rc`.
