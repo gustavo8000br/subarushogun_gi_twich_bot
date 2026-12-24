@@ -2,6 +2,10 @@
 
 [Português brasileiro](docs/pt-BR/CHANGELOG_INTERNAL.md)
 
+## Catalog wiring test and fallback diagnostic (OPS-14, RAI-158) — 2026-12-24
+
+- **2026-12-24 — observability:** A failed localization of the default call message now logs `default_call_message_fallback` with a safe reason code, and tests cover the `getPanelCatalogs` wiring in `runtime.mjs`/`server.mjs`. Chat behaviour is unchanged. [RAI-158]
+
 ## Call message retry limit and localized help suffix (RAI-152) — 2026-12-24
 
 - **2026-12-24 — fix:** `chat.call` stops in outbox `failed` after 8 attempts (`lastError` keeps `chat_send_failed` or `chat_delivery_not_confirmed[:dropReasonCode]`); local limiter refusals do not end it; a thrown 429 keeps its `retryAfterSeconds` when attached (Twurple 8.2.0 does not expose it, so real thrown errors use backoff). The truncated help and `ping` suffix is localized. No schema change. Showing the failure in the panel is still pending (architecture and UX). Manuals corrected: the panel never showed this failure. [RAI-152]

@@ -100,7 +100,7 @@ The Dev Container (`.devcontainer/devcontainer.json`, `post-create.sh`) installs
 
 ## 8. API diagnostic log levels
 
-The API reads `APP_LOG_LEVEL` through Compose (default `info`). Levels, most severe first: `emergency`, `alert`, `critical`, `error`, `warn`, `notice`, `info`, `verbose`, `debug`, `trace`; a threshold includes itself and the more severe ones. Reward-link diagnosis logs aggregate counts at `info` and safe mismatch reason codes at `verbose`; raw Twitch rewards, titles, IDs, prompts, tokens and error messages are never logged.
+The API reads `APP_LOG_LEVEL` through Compose (default `info`). Levels, most severe first: `emergency`, `alert`, `critical`, `error`, `warn`, `notice`, `info`, `verbose`, `debug`, `trace`; a threshold includes itself and the more severe ones. Reward-link diagnosis logs aggregate counts at `info` and safe mismatch reason codes at `verbose`; raw Twitch rewards, titles, IDs, prompts, tokens and error messages are never logged. When the default call message cannot be localized, `default_call_message_fallback` is logged at `warn` with a reason code only (`locale_unavailable`, `catalog_unavailable`, `catalog_key_missing` or `translation_failed`).
 
 ```sh
 APP_LOG_LEVEL=verbose docker compose up -d --force-recreate bot

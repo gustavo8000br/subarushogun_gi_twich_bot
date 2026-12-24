@@ -12,8 +12,8 @@ function retryDelay(error, attempts, random) {
   return Math.min(maxRetryMs, Math.round(base * (0.5 + random())));
 }
 
-/** @param {{repository: any, twitch?: any, getTwitch?: () => any, clock?: () => Date, random?: () => number, getPanelCatalogs?: () => Promise<Record<string, Record<string, string>>>}} dependencies */
-export function createChatOutboxWorker({ repository, twitch, getTwitch, clock = () => new Date(), random = Math.random, getPanelCatalogs = async () => ({}) }) {
+/** @param {{repository: any, twitch?: any, getTwitch?: () => any, clock?: () => Date, random?: () => number, getPanelCatalogs?: () => Promise<Record<string, Record<string, string>>>, logEvent?: (event: object) => unknown}} dependencies */
+export function createChatOutboxWorker({ repository, twitch, getTwitch, clock = () => new Date(), random = Math.random, getPanelCatalogs = async () => ({}), logEvent = () => undefined }) {
   return {
     async processOne() {
       const adapter = getTwitch?.() ?? twitch;
@@ -31,7 +31,7 @@ export function createChatOutboxWorker({ repository, twitch, getTwitch, clock = 
       const account = await repository.getCurrentAccount?.() ?? { label: 'Streamer' };
       // OPS-14 (O-2 C): the empty or old default text is translated at send time; nothing is written.
       const template = isLegacyQueueCallMessage(queue.callMessage)
-        ? await composeDefaultCallMessage({ repository, getPanelCatalogs, slug: queue.slug })
+        ? await composeDefaultCallMessage({ repository, getPanelCatalogs, slug: queue.slug, logEvent })
         : queue.callMessage;
       const message = String(template)
         .replaceAll('{user}', `@${entry.userLogin}`)

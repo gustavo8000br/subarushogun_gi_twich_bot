@@ -2,6 +2,10 @@
 
 [English](../../CHANGELOG_INTERNAL.md)
 
+## Teste da ligação do catálogo e diagnóstico do fallback (OPS-14, RAI-158) — 2026-12-24
+
+- **2026-12-24 — observabilidade:** A falha ao localizar a mensagem de chamada padrão agora registra `default_call_message_fallback` com um código de motivo seguro, e testes cobrem a ligação de `getPanelCatalogs` em `runtime.mjs`/`server.mjs`. O comportamento no chat não mudou. [RAI-158]
+
 ## Limite de reenvio da chamada e sufixo de ajuda localizado (RAI-152) — 2026-12-24
 
 - **2026-12-24 — correção:** `chat.call` para em `failed` na outbox depois de 8 tentativas (`lastError` mantém `chat_send_failed` ou `chat_delivery_not_confirmed[:dropReasonCode]`); recusas do limitador local não encerram a chamada; um 429 lançado mantém o `retryAfterSeconds` quando anexado (o Twurple 8.2.0 não o expõe, então erros reais lançados usam backoff). O sufixo da ajuda truncada e do `ping` é localizado. Sem mudança de schema. Mostrar a falha no painel continua pendente (arquitetura e UX). Manuais corrigidos: o painel nunca mostrou essa falha. [RAI-152]
