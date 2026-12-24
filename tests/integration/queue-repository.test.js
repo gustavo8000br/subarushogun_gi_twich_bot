@@ -919,6 +919,19 @@ describe('PostgreSQL queue repository', () => {
     expect(audits.map(({ actorId }) => actorId)).toEqual(['mod-batch', 'mod-batch']);
   });
 
+  it.each([
+    ['chat', { origin: 'chat' }, 'chat'],
+    ['panel', {}, 'panel'],
+  ])('audits a call made from %s with its origin (RAI-157)', async (_label, extra, origin) => {
+    const queue = await repository.createQueue({ slug: `call-origin-${randomUUID().slice(0, 8)}`, title: 'Call origin', cost: 1 });
+    await repository.addManualEntry({ queueId: queue.id, twitchUserId: `viewer-${randomUUID()}`, userLogin: 'viewer', displayName: 'Viewer' });
+
+    await queueService.callNext({ queueId: queue.id, count: 1, actorId: 'mod-origin', ...extra });
+
+    const audits = await prisma.auditLog.findMany({ where: { queueId: queue.id, event: { in: ['entry.transitioned', 'account.auto_switched'] } } });
+    expect(audits.map((audit) => [audit.event, audit.origin]).sort()).toEqual([['account.auto_switched', origin], ['entry.transitioned', origin]]);
+  });
+
   it('persists queue creation and a managed reward creation intent atomically', async () => {
     const slug = `reward-${randomUUID().slice(0, 8)}`;
     const result = await repository.createQueueWithRewardIntent({

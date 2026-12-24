@@ -53,6 +53,7 @@ Since 2026-12-23 stories are tracked in Linear ([linear-tracking](process/linear
 | OPS-11 | Queue calls, permissions, presence and removed rewards | [#57](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/57) | Done | [OPS-11](stories/OPS-11/story.md) |
 | DOC-1 | Concise README and focused documentation navigation | — | Done | [DOC-1](stories/DOC-1/story.md) |
 | OPS-14 | Localized queue-call messages and service-start announcement | [#65](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/65) | Done (PR #210; Linear RAI-112); live Twitch not verified | [OPS-14](stories/OPS-14/story.md) |
+| OPS-16 | Explain the custom queue call-message variables | [#72](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/72) | Done; merged into OPS-14 (AC 6) and delivered with it (PR #210; Linear RAI-141) | [OPS-16](stories/OPS-16/story.md) |
 | OPS-17 | Multilingual viewer chat commands | [#73](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/73) | Done (PR #214; Linear RAI-113); live Twitch not verified | [OPS-17](stories/OPS-17/story.md) |
 | OPS-18 | Current Account as the single player identity overlay | [#77](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/77) | Done (Linear RAI-17) | [OPS-18](stories/OPS-18/story.md) |
 | FT-59 | "reward" becomes "recompensa" in the pt-BR panel | — | Done (PR #192; Linear RAI-67) | [FT-59](stories/FT-59/story.md) |
@@ -70,7 +71,6 @@ Since 2026-12-23 stories are tracked in Linear ([linear-tracking](process/linear
 | OPS-31 | Natural queue notices and refund of channel points by group (owner proposal) | [#115](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/115) | Ready; slices merged (PRs #133–#158), not complete (Linear RAI-77 in Todo) | [OPS-31](stories/OPS-31/story.md) |
 | OPS-32 | Queue cycle calendar: automatic reset by game, per-game presets and the "Old queues" tab | [#117](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/117) | Draft | [OPS-32](stories/OPS-32/story.md) |
 | OPS-34 | Type-check the test files (`tests/`) inside `npm run typecheck` (P-03; post-beta, with the TypeScript migration) | [#121](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/121) | Draft | [OPS-34](stories/OPS-34/story.md) |
-| OPS-16 | Explain the custom queue call-message variables | [#72](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/72) | Backlog; merged into OPS-14 (AC 6) and delivered with it; closing pending (RAI-141) | [OPS-16](stories/OPS-16/story.md) |
 | OPS-12 | Installer UX planning for the release candidate | [#60](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/60) | Ready for Review; deferred until `rc` | [OPS-12](stories/OPS-12/story.md) |
 | DOC-2 | Product screenshots and visual UX preflight | [#40](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/40) | Planned | [DOC-2](stories/DOC-2/story.md) |
 | DOC-3 | Full documentation consistency audit | [#48](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/48) | In Progress (RAI-111); first pass on 2026-12-23 | [DOC-3](stories/DOC-3/story.md) |
