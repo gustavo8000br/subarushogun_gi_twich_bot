@@ -493,7 +493,14 @@ h1 { margin-bottom: 8px; font-size: clamp(25px, 3vw, 32px); font-weight: 660; le
 .widget-card-preview { flex: 1; margin: 0; border-color: #343643; background: #0c0d12; font-size: 14px; line-height: 1.45; }
 .call-message-preview { display: grid; gap: 6px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 9px; background: #101117; }
 .call-message-preview strong { color: var(--muted); font-size: 12px; font-weight: 650; }
-.call-message-preview output { color: var(--text); font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+.call-message-preview output, .call-message-preview span { color: var(--text); font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+/* OPS-14: guidance of the call-message field in both queue forms. */
+.call-message-field { display: grid; min-width: 0; gap: 8px; }
+.call-message-field > p, .call-message-tokens > p { margin: 0; color: #aaabba; font-size: 12px; line-height: 1.55; overflow-wrap: anywhere; }
+.call-message-tokens { display: grid; min-width: 0; gap: 6px; }
+.call-message-tokens dl { display: grid; gap: 6px; margin: 0; font-size: 12px; line-height: 1.55; }
+.call-message-tokens dt { color: var(--text); }
+.call-message-tokens dd { margin: 0; color: #aaabba; overflow-wrap: anywhere; }
 .widget-card-actions { margin-top: auto; padding-top: 3px; }
 .status-pill { display: inline-flex; min-height: 28px; align-items: center; gap: 7px; padding: 4px 9px; border: 1px solid #4a4652; border-radius: 999px; color: #cbc7d4; background: #191a23; font-size: 12px; font-weight: 600; white-space: nowrap; }
 .status-pill::before { width: 7px; height: 7px; border-radius: 50%; background: #a09aa9; content: ""; }

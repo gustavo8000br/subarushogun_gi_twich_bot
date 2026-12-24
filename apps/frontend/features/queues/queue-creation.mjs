@@ -40,13 +40,13 @@ export function buildQueueCreationPayload(values) {
   const queueMode = String(values.queueMode ?? 'channel_points');
   const uidMode = String(values.uidMode ?? 'hidden');
   const callTimeoutMin = Number(String(values.callTimeoutMin ?? '10').trim() || 10);
-  const callMessage = validateCallMessageTemplate(values.callMessage ?? '{user}, sua vez!');
+  const callMessage = values.callMessage === undefined ? undefined : validateCallMessageTemplate(values.callMessage);
   if (!title || title.length > 45 || !QUEUE_KEY.test(slug) || aliases.some((alias) => !QUEUE_KEY.test(alias))
     || new Set([slug, ...aliases]).size !== aliases.length + 1 || !QUEUE_MODES.has(queueMode)
     || !UID_MODES.has(uidMode) || !Number.isInteger(callTimeoutMin) || callTimeoutMin < 1 || callTimeoutMin > 120) {
     throw invalidQueueCreation();
   }
-  const payload = { title, slug, aliases, queueMode, callTimeoutMin, uidMode, callMessage };
+  const payload = { title, slug, aliases, queueMode, callTimeoutMin, uidMode, ...(callMessage === undefined ? {} : { callMessage }) };
   if (queueMode === 'channel_points') {
     const cost = Number(String(values.cost ?? '').trim());
     const rewardPrompt = String(values.rewardPrompt ?? '').trim();

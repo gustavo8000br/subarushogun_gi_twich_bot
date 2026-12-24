@@ -4,7 +4,7 @@ import { translateCatalog, translatePluralCatalog } from '../../../shared/browse
 
 export const CHAT_NOTICE_MAX_LENGTH = 500;
 
-/** Switch column of each notice kind (five switches, UX 7.2) and the delivery priority (design 7.1). */
+/** Switch column of each notice kind (five switches, UX 7.2; null: always sent) and the delivery priority (design 7.1). */
 export const CHAT_NOTICE_KINDS = Object.freeze({
   joined: { key: 'chat.notice.joined', switch: 'noticeJoined', priority: 1, placeholders: ['user', 'queue', 'position'] },
   joined_many: { key: 'chat.notice.joined_many', switch: 'noticeJoined', priority: 1, placeholders: ['count', 'queue'] },
@@ -12,6 +12,8 @@ export const CHAT_NOTICE_KINDS = Object.freeze({
   refused_duplicate_entry: { key: 'chat.notice.refused.duplicate_entry', switch: 'noticeJoined', priority: 1, placeholders: ['user', 'queue'] },
   refused_unavailable: { key: 'chat.notice.refused.unavailable', switch: 'noticeJoined', priority: 1, placeholders: ['user', 'queue'] },
   refused_invalid_uid: { key: 'chat.notice.refused.invalid_uid', switch: 'noticeJoined', priority: 1, placeholders: ['user', 'queue'] },
+  // OPS-14 (AC 3): the start announcement has no per-queue switch.
+  service_started: { key: 'chat.notice.service_started', switch: null, priority: 1, placeholders: ['user', 'queue'] },
   service_ended: { key: 'chat.notice.service_ended', switch: 'noticeService', priority: 1, placeholders: ['user', 'queue'] },
   // OPS-31 P3 (AC 6, 7): the service group also tells about an absence, a skip and a restore; the reorder has its own switch.
   no_show: { key: 'chat.notice.no_show', switch: 'noticeService', priority: 1, placeholders: ['user', 'queue'] },

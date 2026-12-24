@@ -6,6 +6,7 @@ O `docs/pt-BR/VERSIONING.md` proíbe uma seção `Unreleased` nos changelogs pú
 
 ## 🟩 Adicionado
 
+- Anúncio no chat quando um atendimento começa, e explicação de cada campo da mensagem de chamada nos formulários de fila.
 - Avisos no chat sobre o que acontece na fila, com chaves por fila.
 - **Adiar** uma pessoa chamada e **restaurar** alguém pelo novo grupo **Ausentes**.
 - Fonte de widget OBS com a próxima pessoa em espera.
@@ -14,6 +15,7 @@ O `docs/pt-BR/VERSIONING.md` proíbe uma seção `Unreleased` nos changelogs pú
 
 ## 🟦 Alterado
 
+- A mensagem de chamada padrão é localizada e informa o comando de presença; `atender` não responde mais no sucesso, o anúncio substitui a resposta.
 - Os contêineres `db` e `bot` agora usam `restart: unless-stopped`. Instalações existentes só recebem isso depois de `docker compose up -d`, que recria `db` e `bot`.
 
 ## 🟪 Corrigido

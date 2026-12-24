@@ -2,6 +2,7 @@
 
 import { useRef, useState } from 'react';
 import { getDefaultQueueCallMessage } from '../../../shared/panel/queue-call-message.mjs';
+import CallMessageGuidance, { callMessageGuidanceIds } from './call-message-guidance.jsx';
 import { renderCallMessagePreview, validateCallMessageTemplate } from './queue-creation.mjs';
 
 function suggestSlug(value) {
@@ -101,11 +102,16 @@ export default function NewQueueForm({ t, saving, feedback, twitchConnected = fa
 
         <fieldset className="form-section">
           <legend>{t('panel.form.section_call_message')}</legend>
-          <label>{t('panel.form.call_message')}<textarea ref={callMessageInput} name="callMessage" rows={2} maxLength={350} value={currentCallMessage} onChange={(event) => { setCallMessage(event.target.value); setCallMessageTouched(true); }} aria-invalid={callMessageTouched && callMessageIsInvalid || undefined} aria-describedby={[
-            'new-queue-call-message-hint',
-            currentCallMessage.includes('{uid}') ? 'new-queue-call-message-uid-note' : null,
-            callMessageTouched && callMessageIsInvalid ? 'new-queue-call-message-error' : null,
-          ].filter(Boolean).join(' ')} /><small id="new-queue-call-message-hint" className="form-hint">{t('panel.queue_settings.call_placeholders', { values: { user: '{user}', queue: '{queue}', position: '{position}', uid: '{uid}', account: '{account}' } })}</small>{callMessageTouched && callMessageIsInvalid ? <small id="new-queue-call-message-error" className="form-error" role="alert">{t('panel.form.call_message_invalid')}</small> : null}</label>
+          <div className="call-message-field">
+            <label htmlFor="new-queue-call-message">{t('panel.form.call_message')}</label>
+            <textarea id="new-queue-call-message" ref={callMessageInput} name="callMessage" rows={2} maxLength={350} value={currentCallMessage} onChange={(event) => { setCallMessage(event.target.value); setCallMessageTouched(true); }} aria-invalid={callMessageTouched && callMessageIsInvalid || undefined} aria-describedby={[
+              callMessageTouched && callMessageIsInvalid ? 'new-queue-call-message-error' : null,
+              ...callMessageGuidanceIds('new-queue-call-message', currentCallMessage),
+              currentCallMessage.includes('{uid}') ? 'new-queue-call-message-uid-note' : null,
+            ].filter(Boolean).join(' ')} />
+            <CallMessageGuidance t={t} idPrefix="new-queue-call-message" value={currentCallMessage} slug={slug} noteKey="panel.queue_settings.call_message_legacy_note_new" />
+            {callMessageTouched && callMessageIsInvalid ? <small id="new-queue-call-message-error" className="form-error" role="alert">{t('panel.form.call_message_invalid')}</small> : null}
+          </div>
           <div className="call-message-preview" id="new-queue-call-message-preview" role="group" aria-labelledby="new-queue-call-message-preview-label"><strong id="new-queue-call-message-preview-label">{t('panel.form.call_preview_label')}</strong><output>{callPreview}</output></div>
           {currentCallMessage.includes('{uid}') ? <small id="new-queue-call-message-uid-note" className="form-hint">{t('panel.form.call_preview_uid_note')}</small> : null}
         </fieldset>

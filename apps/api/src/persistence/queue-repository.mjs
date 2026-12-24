@@ -2636,6 +2636,8 @@ export function createQueueRepository(prisma, { clock = () => new Date(), defaul
             await tx.auditLog.create({ data: { queueId: entry.queueId, entryId: entry.id, event: 'account.auto_reset', actorId, origin, previousState: currentAccount.label, nextState: nextAccount.label, reason: 'owner_entry_ended', safeDetail: { ownerEntryId: entry.id } } });
           }
         }
+        // OPS-14 (AC 3, 4): one announcement per service start, written with the transition (panel, API and chat).
+        if (to === 'in_progress') await enqueueChatNotice(tx, { kind: 'service_started', queue, now, entryId: entry.id, entryVersion: updated.version, user: entry.userLogin });
         if (to === 'completed') await enqueueChatNotice(tx, { kind: 'service_ended', queue, now, entryId: entry.id, entryVersion: updated.version, user: entry.userLogin });
         if (to === 'no_show') await enqueueChatNotice(tx, { kind: 'no_show', queue, now, entryId: entry.id, entryVersion: updated.version, user: entry.userLogin });
         return { ...updated, financialDecision: decision.financialDecision, policySnapshot: decision.policySnapshot };
