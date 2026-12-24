@@ -486,7 +486,7 @@ panel.command.syntax.global_conta_read	!cola cuenta
 panel.command.description.global_conta_set	Definir la etiqueta de la cuenta actual.
 panel.command.syntax.global_conta_set	!cola cuenta <nombre>
 panel.command.description.global_conta_reset	Restaurar la cuenta predeterminada.
-panel.command.syntax.global_conta_reset	!cola cuenta reiniciar
+panel.command.syntax.global_conta_reset	!cola cuenta restablecer
 panel.command.description.global_queue_comandos	Listar los comandos disponibles para tu cargo.
 panel.command.syntax.global_queue_comandos	!cola comandos
 panel.command.description.global_queue_ping	Comprobar el bot, su versión y la latencia de Twitch. Sin medición, la respuesta muestra un código: TWITCH_NOT_CONNECTED (canal no conectado) o TWITCH_PROBE_FAILED (Twitch no respondió a la medición).
@@ -690,6 +690,41 @@ panel.command.follower_reauthorize	Volver a autorizar acceso de seguidores
 panel.commands.revision	Revisión del catálogo {version}
 panel.commands.empty	No hay comandos de chat registrados.
 panel.commands.cancel	Descartar cambios
+panel.commands.words.title	Palabras de los comandos por idioma
+panel.commands.words.intro	El chat acepta las palabras de los tres idiomas, incluso mezcladas, sea cual sea el idioma del panel. El nombre de la cola no cambia.
+panel.commands.words.examples	Ejemplos: {mixed} y {queue}.
+panel.commands.words.spelling	Las mayúsculas no importan. Después de la primera palabra, los acentos tampoco.
+panel.commands.words.replies	El bot siempre responde en el idioma del panel, y la ayuda del chat muestra solo las palabras de ese idioma.
+panel.commands.words.community	El idioma del panel viene de un catálogo de la comunidad. Sus palabras también valen mientras sea el idioma del panel; la ayuda del chat muestra a cada persona las que su cargo permite. Una palabra que choca con otro comando se ignora.
+panel.commands.words.toggle	Mostrar la tabla de palabras
+panel.commands.words.access_note	La tabla incluye comandos limitados a moderadores y al streamer; las tarjetas de comandos de esta página, cuando se cargan, muestran quién puede usar cada uno.
+panel.commands.words.column_action	Acción
+panel.commands.words.panel_language	(idioma del panel)
+panel.commands.words.group_root	Primera palabra
+panel.commands.words.group_global	Después de !fila / !queue / !cola
+panel.commands.words.group_queue	Después del nombre de la cola
+panel.commands.words.group_confirm	Para confirmar la limpieza
+panel.commands.words.action.root	Comando general
+panel.commands.words.action.global_commands	Ver comandos
+panel.commands.words.action.global_ping	Probar el bot
+panel.commands.words.action.global_queues	Ver colas
+panel.commands.words.action.global_account	Cuenta actual
+panel.commands.words.action.global_account_reset	Restaurar la cuenta predeterminada
+panel.commands.words.action.queue_list	Ver la cola
+panel.commands.words.action.queue_commands	Ver comandos de la cola
+panel.commands.words.action.queue_position	Ver mi posición
+panel.commands.words.action.queue_leave	Salir
+panel.commands.words.action.queue_present	Confirmar presencia
+panel.commands.words.action.queue_add	Añadir persona
+panel.commands.words.action.queue_remove	Quitar persona
+panel.commands.words.action.queue_next	Llamar siguientes
+panel.commands.words.action.queue_serve	Atender
+panel.commands.words.action.queue_complete	Completar
+panel.commands.words.action.queue_move	Mover
+panel.commands.words.action.queue_open	Abrir
+panel.commands.words.action.queue_close	Cerrar
+panel.commands.words.action.queue_clear	Limpiar
+panel.commands.words.action.queue_confirm	Confirmar
 panel.health.twitch_chat	Chat/EventSub de Twitch
 panel.health.twitch_rewards	Recompensas de puntos del canal
 panel.health.chat.connected	Conectado

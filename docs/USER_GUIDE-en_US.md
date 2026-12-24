@@ -46,7 +46,7 @@ You can set the queue name and aliases, reward title and description, point cost
 
 - **Open:** asks Twitch to accept new redemptions. The panel shows the operation as pending until Twitch confirms it.
 - **Close:** pauses new reward redemptions. Existing viewers can still be called and served; manual additions remain possible.
-- **Archive:** hides the queue from `!filas` and pauses its reward. Existing entries stay available to the streamer in the panel and can still be served. Unarchiving leaves it closed.
+- **Archive:** hides the queue from `!queue queues` and pauses its reward. Existing entries stay available to the streamer in the panel and can still be served. Unarchiving leaves it closed.
 - **Delete:** requires confirmation. The app pauses the reward, requests cancellation for every pending redemption, waits for confirmations, and only then removes the Twitch reward. If an operation is uncertain or fails, deletion stays pending for recovery. Queue history is retained.
 
 Twitch currently permits up to 50 custom rewards for a channel; the panel warns as the channel approaches that limit. Archived rewards still count until removed from Twitch.
@@ -106,7 +106,7 @@ Starting service alone does not consume points; completion does. An externally c
 
 ## Available chat commands
 
-The product command text is currently Portuguese. Replace `<queue>` with the queue's configured lowercase name or alias.
+Commands are written below with the Portuguese words; the English and Spanish words in [Command words by language](#command-words-by-language) work too. Replace `<queue>` with the queue's configured lowercase name or alias.
 
 ### Viewers
 
@@ -117,8 +117,8 @@ The product command text is currently Portuguese. Replace `<queue>` with the que
 | `!<queue> posicao` | Roles allowed for that command | Shows the sender's own position or state. |
 | `!<queue> present` | Everyone | Confirms the sender's presence after being called. |
 | `!<queue> sair` | Roles allowed for that command | Leaves the sender's own active place. |
-| `!filas` | Roles allowed for that command | Lists visible queues, including closed queues; excludes archived/deleted queues. |
-| `!conta` | Roles allowed for that command | Shows the current account label. |
+| `!queue queues` | Roles allowed for that command | Lists visible queues, including closed queues; excludes archived/deleted queues. |
+| `!queue account` | Roles allowed for that command | Shows the current account label. |
 | `!queue comandos` | Everyone | Lists global and queue commands allowed for the sender's role. |
 
 ### Streamer and moderators
@@ -136,15 +136,45 @@ These queue-management actions are reserved to the streamer and moderators and c
 | `!<queue> abrir` / `!<queue> fechar` | Opens or pauses new reward redemptions. |
 | `!<queue> limpar` | Previews how many active people and reward cancellations would be affected. |
 | `!<queue> limpar confirmar` | Confirms that preview for the same operator and queue, within 15 seconds, if the entries have not changed. |
-| `!conta <name>` | Sets the current account label. |
-| `!conta reset` | Restores the default account label. |
+| `!queue account <name>` | Sets the current account label. |
+| `!queue account reset` | Restores the default account label. |
 | `!queue ping` | Replies `Pong 🏓`, the running version, and the most recently measured Twitch response time. Streamer/moderator only. |
 
 The streamer always has access. Product copy follows the locale selected in the top-bar language picker. Streamer-authored queue/reward text is preserved verbatim. For supported commands, the streamer chooses an explicit list of allowed roles in **Chat commands**. Selected roles work independently; there is no automatic role inheritance. VIP access also depends on the separate VIP-management setting. Viewer commands have a five-second per-person cooldown; management commands do not. Replies are kept within Twitch's 500-character message limit. The parser accepts upper/lowercase and repeated spaces, and accepts `posicao`/`posição` and `proximo`/`próximo`.
 
+## Command words by language
+
+Chat accepts the words of all three languages, even mixed (`!queue filas`, `!<queue> leave`), whatever the panel language is. Nothing is configurable and no viewer language is detected. Capitals do not matter; after the first word, accents do not either. Queue names and aliases do not change. The bot always replies in the panel language, and chat help shows only that language's words. Roles and cooldown are the same for every word. The **Chat commands** page shows the same table.
+
+| Action | Português (Brasil) | English | Español |
+| --- | --- | --- | --- |
+| General command | `fila` | `queue` | `cola` |
+| See commands | `comandos` | `commands` | `comandos` |
+| Check the bot | `ping` | `ping` | `ping` |
+| See queues | `filas` | `queues` | `colas` |
+| Current account | `conta` | `account` | `cuenta` |
+| Restore default account | `reset` | `reset` | `restablecer` |
+| See the queue | `lista` | `list` | `lista` |
+| See queue commands | `comandos` | `commands` | `comandos` |
+| See my position | `posicao` | `position` | `posicion` |
+| Leave | `sair` | `leave` | `salir` |
+| Confirm presence | `presente` | `present` | `presente` |
+| Add a person | `add` | `add` | `agregar` |
+| Remove a person | `remover` | `remove` | `quitar` |
+| Call next | `proximo` | `next` | `siguiente` |
+| Start service | `atender` | `serve` | `atender` |
+| Complete | `concluir` | `complete` | `completar` |
+| Move | `mover` | `move` | `mover` |
+| Open | `abrir` | `open` | `abrir` |
+| Close | `fechar` | `close` | `cerrar` |
+| Clear | `limpar` | `clear` | `limpiar` |
+| Confirm | `confirmar` | `confirm` | `confirmar` |
+
+With a community catalog as the panel language, its own words also work while it is the panel language; a word that collides with another command is ignored.
+
 ## Current account
 
-`!conta` shows the label, initially **Streamer**. The streamer or a moderator can set it with `!conta <name>` or restore the initial label with `!conta reset`. The name is a live display label, not a game login or credential.
+`!queue account` shows the label, initially **Streamer**. The streamer or a moderator can set it with `!queue account <name>` or restore the initial label with `!queue account reset`. The name is a live display label, not a game login or credential.
 
 With the queue's automatic account switch on call enabled, calling exactly one person switches the label to that viewer's display name. Calling a group never switches it. When the entry that owns the automatic switch ends, the label returns to the default. Finishing a different entry does not change it. A manual label lasts until reset or the next eligible one-person automatic switch, subject to the current owner entry.
 
@@ -214,7 +244,7 @@ There is no viewer self-enrollment command, game-account verification, payment c
 - Invalid-UID redemptions are recorded for cancellation without creating a queue entry. The explanatory chat notice is sent when the queue's **joining** notices are on (see **Chat notices**); live delivery on Twitch has not been verified.
 - A prior Windows run reported an input-redirection warning from the now-removed startup helper. The replacement single-file installer is tested on native Windows CI; an operator run on a Windows computer is still needed to confirm the full Docker Desktop flow.
 - macOS setup and OBS certificate trust have not been tested by this project.
-- The product locale selects the global chat root: `!fila` (pt-BR), `!queue` (English), or `!cola` (Spanish). Queue slugs and aliases remain the streamer-defined identifiers.
+- The global chat roots `!fila`, `!queue`, and `!cola` work in every panel language. Queue slugs and aliases remain the streamer-defined identifiers.
 - Installer tests use an isolated fake Docker executable. They do not claim that a real data-preserving update or uninstall was performed on an operator's computer.
 
 ## How this guide was verified

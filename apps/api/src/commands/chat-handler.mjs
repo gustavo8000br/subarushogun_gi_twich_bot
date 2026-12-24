@@ -1,6 +1,7 @@
 import { authorizeCommand } from './authorization.mjs';
 import { parseChatCommand } from './parser.mjs';
 import { getCommandDefinition, resolveCommandPolicy } from './catalog.mjs';
+import { resolveChatCommandWords } from '../../../shared/panel/chat-command-words.mjs';
 import { renderGlobalCommandHelp, renderPingResponse, renderQueueCommandHelp } from './help.mjs';
 import { translateCatalog, translatePluralCatalog } from '../../../shared/browser/translate-catalog.mjs';
 
@@ -134,6 +135,8 @@ function mention(entry, showUid) {
 
 /** @param {{repository: any, domainService?: any, twitch: any, settings?: any, clearConfirmation?: any, broadcasterId: string, allowVipManagement?: boolean, productVersion?:string, probeTwitchApi?:()=>Promise<any>, getChatCatalogs?:()=>Promise<Record<string,Record<string,string>>>, onError?: (code: string) => unknown}} dependencies */
 export function createChatCommandHandler({ repository, domainService = repository, twitch, settings = {}, clearConfirmation = null, broadcasterId, allowVipManagement = false, productVersion = 'unknown', probeTwitchApi = async () => ({ state: 'not_connected', code: 'TWITCH_NOT_CONNECTED' }), getChatCatalogs = async () => ({}), onError = () => undefined }) {
+  let reportedIgnoredWords = false;
+
   function reply(message, text) {
     const body = safeMessage(text);
     if (!body) return;
@@ -300,10 +303,7 @@ export function createChatCommandHandler({ repository, domainService = repositor
     const commandLabels = {};
     for (const [key, value] of Object.entries(selectedCatalog)) {
       if (!key.startsWith('chat.command.')) continue;
-      const labelKey = key.slice('chat.command.'.length);
-      if (labelKey === 'root') commandLabels.root = value;
-      else if (labelKey.startsWith('global.')) commandLabels[labelKey] = value;
-      else if (labelKey.startsWith('queue.')) commandLabels[labelKey.slice('queue.'.length)] = value;
+      commandLabels[key.slice('chat.command.'.length)] = value;
     }
     const parsed = parseChatCommand(message.text, { locale: productLocale, labels: commandLabels });
     if (parsed.kind !== 'command') return;
@@ -311,7 +311,14 @@ export function createChatCommandHandler({ repository, domainService = repositor
       ...chatCatalogs,
       'pt-BR': { ...CHAT_FALLBACKS, ...(chatCatalogs['pt-BR'] ?? {}) },
     };
-    const t = (key, values = {}) => translateCatalog(catalogsWithFallback, productLocale, key, { values, placeholders: CHAT_PLACEHOLDERS });
+    // OPS-17: a community word ignored by collision is never shown; the project word that works takes its place.
+    const { ignored } = resolveChatCommandWords({ locale: productLocale, labels: commandLabels });
+    const ignoredKeys = new Set(ignored.map((key) => `chat.command.${key}`));
+    if (ignored.length && !reportedIgnoredWords) {
+      reportedIgnoredWords = true;
+      onError('chat_community_word_ignored');
+    }
+    const t = (key, values = {}) => translateCatalog(catalogsWithFallback, ignoredKeys.has(key) ? 'pt-BR' : productLocale, key, { values, placeholders: CHAT_PLACEHOLDERS });
     const tPlural = (key, count) => translatePluralCatalog(catalogsWithFallback, productLocale, key, count, { placeholders: CHAT_PLACEHOLDERS });
     const definition = getCommandDefinition(parsed);
     let policies = {};

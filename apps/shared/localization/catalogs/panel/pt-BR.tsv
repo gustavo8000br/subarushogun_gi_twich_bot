@@ -690,6 +690,41 @@ panel.command.follower_reauthorize	Reautorizar acesso de seguidores
 panel.commands.revision	Revisão do catálogo {version}
 panel.commands.empty	Nenhum comando de chat está registrado.
 panel.commands.cancel	Descartar alterações
+panel.commands.words.title	Palavras dos comandos por idioma
+panel.commands.words.intro	O chat aceita as palavras dos três idiomas, inclusive misturadas, seja qual for o idioma do painel. O nome da fila não muda.
+panel.commands.words.examples	Exemplos: {mixed} e {queue}.
+panel.commands.words.spelling	Maiúsculas não fazem diferença. Depois da primeira palavra, acentos também não.
+panel.commands.words.replies	O bot sempre responde no idioma do painel, e a ajuda no chat mostra só as palavras desse idioma.
+panel.commands.words.community	O idioma do painel vem de um catálogo da comunidade. As palavras dele também valem enquanto ele for o idioma do painel; a ajuda no chat mostra a cada pessoa as que o cargo permite. Uma palavra que colide com outro comando é ignorada.
+panel.commands.words.toggle	Mostrar a tabela de palavras
+panel.commands.words.access_note	A tabela inclui comandos restritos a moderadores e streamer; os cartões de comando desta página, quando carregados, mostram quem pode usar cada um.
+panel.commands.words.column_action	Ação
+panel.commands.words.panel_language	(idioma do painel)
+panel.commands.words.group_root	Primeira palavra
+panel.commands.words.group_global	Depois de !fila / !queue / !cola
+panel.commands.words.group_queue	Depois do nome da fila
+panel.commands.words.group_confirm	Para confirmar a limpeza
+panel.commands.words.action.root	Comando geral
+panel.commands.words.action.global_commands	Ver comandos
+panel.commands.words.action.global_ping	Testar o bot
+panel.commands.words.action.global_queues	Ver filas
+panel.commands.words.action.global_account	Conta atual
+panel.commands.words.action.global_account_reset	Restaurar a conta padrão
+panel.commands.words.action.queue_list	Ver a fila
+panel.commands.words.action.queue_commands	Ver comandos da fila
+panel.commands.words.action.queue_position	Ver minha posição
+panel.commands.words.action.queue_leave	Sair
+panel.commands.words.action.queue_present	Confirmar presença
+panel.commands.words.action.queue_add	Adicionar pessoa
+panel.commands.words.action.queue_remove	Remover pessoa
+panel.commands.words.action.queue_next	Chamar próximos
+panel.commands.words.action.queue_serve	Atender
+panel.commands.words.action.queue_complete	Concluir
+panel.commands.words.action.queue_move	Mover
+panel.commands.words.action.queue_open	Abrir
+panel.commands.words.action.queue_close	Fechar
+panel.commands.words.action.queue_clear	Limpar
+panel.commands.words.action.queue_confirm	Confirmar
 panel.health.twitch_chat	Chat/EventSub da Twitch
 panel.health.twitch_rewards	Recompensas de Pontos do Canal
 panel.health.chat.connected	Conectado
