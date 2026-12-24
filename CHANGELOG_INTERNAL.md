@@ -2,6 +2,10 @@
 
 [Português brasileiro](docs/pt-BR/CHANGELOG_INTERNAL.md)
 
+## Catalog wiring test and fallback diagnostic (OPS-14, RAI-158) — 2026-12-24
+
+- **2026-12-24 — observability:** A failed localization of the default call message now logs `default_call_message_fallback` with a safe reason code, and tests cover the `getPanelCatalogs` wiring in `runtime.mjs`/`server.mjs`. Chat behaviour is unchanged. [RAI-158]
+
 ## Stories index checked — 2026-12-24
 
 - **2026-12-24 — documentation:** The stories index (en/pt-BR) was checked against story headers, Linear and `main`: OPS-14, OPS-17, OPS-18 and FT-59 are under Done; FND-0 and FT-59 added; OPS-16 recorded as merged into OPS-14 (card RAI-141 since moved to Done); outdated "0.4.0-beta" scope labels removed. Header status fixed in OPS-14, OPS-17 and FT-59; note on OPS-16.

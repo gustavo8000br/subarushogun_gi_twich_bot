@@ -1,0 +1,44 @@
+schema: 1
+story: RAI-158
+gate: CONCERNS
+score: 8.5/10
+status_reason: >-
+  A propagação do catálogo do painel no runtime e os códigos seguros de motivo do
+  fallback estão cobertos. A asserção de ligação em server.mjs inspeciona texto-fonte,
+  em vez de exercitar a ligação real, e um logger que lança erro pode interromper o
+  fallback legado. A File List da story também omite queue-routes, chat-worker e runtime.
+reviewer: Quinn
+reviewed_revision: >-
+  working-tree-diff: apps/api/src/domain/default-call-message.mjs,
+  apps/api/src/http/queue-routes.mjs, apps/api/src/outbox/chat-worker.mjs,
+  apps/api/src/runtime.mjs, tests/unit/rai158-call-message-catalog-wiring.test.js,
+  docs/DEVELOPMENT.md, docs/pt-BR/DESENVOLVIMENTO.md,
+  docs/stories/OPS-14/story.md, docs/pt-BR/stories/OPS-14/story.md,
+  CHANGELOG_INTERNAL.md, docs/pt-BR/CHANGELOG_INTERNAL.md
+updated: '2026-12-24'
+acceptance_criteria:
+  - id: RAI-158-AC1
+    result: PASS
+    evidence: >-
+      Teste focado verifica que getPanelCatalogs e logEvent chegam ao worker de chat
+      via runtime.mjs; a ligação do catálogo em server.mjs é verificada por asserção
+      sobre o texto-fonte.
+  - id: RAI-158-AC2
+    result: PASS
+    evidence: >-
+      Testes verificam códigos seguros para falha de locale, falha do catálogo e
+      chaves ausentes, e confirmam que texto sensível do erro não é registrado.
+quality_gates:
+  - command: lint, typecheck, and test suite
+    result: NOT_RUN
+    details: >-
+      Não repetidos durante a revisão de QA conforme a política do projeto; consultar
+      o resultado de CI no PR.
+top_issues:
+  - severity: low
+    description: >-
+      Trocar a verificação regex do texto de server.mjs por teste executável da ligação,
+      proteger o fallback caso logEvent lance erro e incluir queue-routes.mjs,
+      chat-worker.mjs e runtime.mjs na File List da story. Isso é necessário para nota 10.
+waiver:
+  active: false

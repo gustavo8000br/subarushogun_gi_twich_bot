@@ -241,6 +241,8 @@ A issue previa `0.2.0-beta`, o que está desatualizado (o `package.json` está e
 
 - `docs/stories/OPS-14/story.md`
 - `docs/pt-BR/stories/OPS-14/story.md`
+- `apps/api/src/domain/default-call-message.mjs` (RAI-158)
+- `tests/unit/rai158-call-message-catalog-wiring.test.js` (RAI-158)
 - `apps/api/src/commands/chat-handler.mjs`
 - `apps/api/src/domain/chat-notice-composer.mjs`
 - `apps/api/src/domain/default-call-message.mjs`
@@ -273,6 +275,8 @@ A issue previa `0.2.0-beta`, o que está desatualizado (o `package.json` está e
 
 ## QA Results
 
+**2026-12-24, Quinn (@qa): CONCERNS, RAI-158, 8,5/10.** Os dois critérios estão cobertos: propagação do catálogo/logger no runtime e códigos seguros de motivo do fallback. O teste de server.mjs verifica texto-fonte em vez de executar a ligação; um logEvent que lança erro pode interromper o fallback; e a File List omite queue-routes.mjs, chat-worker.mjs e runtime.mjs, que foram alterados. Essas lacunas permanecem para chegar a 10/10. O CI não foi repetido; consultar o resultado de CI no PR. [Gate](../../qa/gates/RAI-158-runtime-catalog-wiring.pt-BR.yml).
+
 **2026-12-24, Quinn (`@qa`): CONCERNS.** Revisada a worktree sem commit sobre `c1e30f2`. [Gate](../../qa/gates/OPS-14-call-message-service-start.yml). Vale somente com o CI verde.
 
 - AC 1 a 4 e 6 atendidos; conforme o parecer do `@architect` e o plano de UX (leitura estática). AC 5 parcial.
@@ -292,3 +296,4 @@ A issue previa `0.2.0-beta`, o que está desatualizado (o `package.json` está e
 | 2026-12-24 | Parecer de arquitetura e dados aprovado; registradas as decisões do proprietário O-1 B, O-2 C, O-3 A, O-4 A. Sem implementação. | `@architect` |
 | 2026-12-24 | Plano de UX escrito; revisor independente `aiox-ux` deu 8,7 e, após correções, 9,3/10 (revisão estática do texto). Sem implementação. | `@ux-design-expert` |
 | 2026-12-24 | Implementado test-first (AC 1 a 6), com integração em PostgreSQL descartável e verificação visual no navegador do Orca. Sem verificação real na Twitch. | `@dev` |
+| 2026-12-24 | RAI-158: teste da ligação do catálogo no runtime e diagnóstico seguro do fallback (fecha os dois achados baixos do QA sobre ligação e `catch` silencioso). | `@dev` |

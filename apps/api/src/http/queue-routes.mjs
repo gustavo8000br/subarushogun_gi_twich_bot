@@ -476,7 +476,7 @@ export function registerQueueRoutes(app, { repository, domainService = repositor
       if (body.callTimeoutMin !== undefined && !isValidCallTimeout(body.callTimeoutMin)) {
         return reply.code(400).send({ error: 'Revise o prazo de chamada da fila.' });
       }
-      const callMessage = body.callMessage ?? await composeDefaultCallMessage({ repository, getPanelCatalogs, slug: keys.slug });
+      const callMessage = body.callMessage ?? await composeDefaultCallMessage({ repository, getPanelCatalogs, slug: keys.slug, logEvent });
       if (!isValidCallMessageText(callMessage)) return reply.code(400).send({ error: 'Revise as configurações da fila.' });
       if (hasUnknownCallMessagePlaceholder(callMessage)) {
         return reply.code(400).send({ code: 'INVALID_CALL_MESSAGE_TEMPLATE', error: INVALID_CALL_MESSAGE_TEMPLATE_MESSAGE });

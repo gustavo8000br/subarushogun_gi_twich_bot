@@ -2,6 +2,10 @@
 
 [English](../../CHANGELOG_INTERNAL.md)
 
+## Teste da ligação do catálogo e diagnóstico do fallback (OPS-14, RAI-158) — 2026-12-24
+
+- **2026-12-24 — observabilidade:** A falha ao localizar a mensagem de chamada padrão agora registra `default_call_message_fallback` com um código de motivo seguro, e testes cobrem a ligação de `getPanelCatalogs` em `runtime.mjs`/`server.mjs`. O comportamento no chat não mudou. [RAI-158]
+
 ## Índice de stories conferido — 2026-12-24
 
 - **2026-12-24 — documentação:** O índice de stories (en/pt-BR) foi conferido com o topo das stories, o Linear e a `main`: OPS-14, OPS-17, OPS-18 e FT-59 em Feitas; incluídas FND-0 e FT-59; OPS-16 registrada como absorvida pela OPS-14 (card RAI-141 depois movido para Done); removidos os rótulos vencidos de escopo "0.4.0-beta". Status no topo ajustado em OPS-14, OPS-17 e FT-59; nota na OPS-16.
