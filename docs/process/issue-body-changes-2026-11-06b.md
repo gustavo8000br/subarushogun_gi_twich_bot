@@ -1,5 +1,7 @@
 # Issue body for OPS-31 (natural queue notices and refund of channel points by group)
 
+> **Historical record (marked 2026-12-23).** Text prepared for GitHub issues, which Linear replaced on 2026-12-23; do not apply it. For current state see the Linear cards and [current-state](../current-state.md).
+
 [Português (pt-BR)](../pt-BR/process/issue-body-changes-2026-11-06b.md)
 
 **Date:** 2026-11-06. **Author:** `@sm` (River). **For:** `@devops`, who creates the issue **OPS-31** with the body below (never as a comment; the blocks are in Portuguese because they go to the issue body, with the English mirror without checkboxes, as the [issue body template](issue-body-template.md) asks). Nothing was created by `@sm`. The slices FT-71..FT-78 become sub-issues just-in-time. **No owner box is ticked here.** Decisions the owner already gave are listed as "registered" in the text (not as boxes); there is no open decision (the section is the single line `Nenhuma decisão pendente.`).

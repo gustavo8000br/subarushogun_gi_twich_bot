@@ -3,6 +3,9 @@
 [English](../../../stories/OPS-23/story.md)
 
 **Status:** Ready (Pronta; GO do `@po` em 2026-10-27, ver [po-validation.md](po-validation.md)). Implementação somente após GO do `@po`, os gates de planejamento abaixo (incluindo `@ux-design-expert` com 9,0 ou mais e a nota de SSE do `@analyst`), issue criada pelo `@devops` e a sequência da OPS-15. **Issue:** #81 (criada pelo `@devops`; sem comentários em issues).
+
+> **Conferido em 2026-12-23:** o card RAI-32 está Todo; ainda não há SSE (`EventSource` / `text/event-stream`) no código.
+
 **Origem:** Defeito D-7 da bateria ao vivo ("as páginas não atualizam dinamicamente"; [live-battery-2026-10-26-results.md](../OPS-15/live-battery-2026-10-26-results.md)); revisão do `@architect`, seções 1 e 3 e fatias S-C, S-E, S-G ([panel-defects-architecture-review.md](../OPS-15/panel-defects-architecture-review.md)); decisões do proprietário de 2026-10-27 (abaixo). Pesquisa de SSE do `@analyst` (2026-10-27): [sse-research.md](../OPS-15/sse-research.md) (LACUNA fechada; os achados entram nos CAs abaixo como insumos de desenho).
 **Relacionadas:** OPS-15 (migração do painel Next — esta story é dependência do cutover; sua fatia FT-23 depende do estado compartilhado entregue aqui); OPS-21 (a recuperação de sessão no cliente Next mexe no mesmo código de cliente); OPS-22 (independente).
 **Coordenação necessária:** `$aiox-po`, `$aiox-architect` (modelo de eventos, fronteira de processo, proxy e autenticação), `$aiox-analyst` (nota de SSE), `$aiox-ux-design-expert` (nota ≥ 9,0/10, registrada aqui antes da implementação), `$aiox-data-engineer` (somente se for escolhida notificação de mudança no nível do banco), `$aiox-qa` independente, `$aiox-devops` (issue).

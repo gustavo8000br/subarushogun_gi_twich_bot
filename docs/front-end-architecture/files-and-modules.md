@@ -7,7 +7,7 @@ The Next.js source lives in `apps/frontend/`; the vanilla overlay files were rem
 ```text
 apps/frontend/
   app/                 App Router route/layout composition; separate panel and overlay root layouts
-  features/            setup, overview, queues, operations, settings, widgets, overlay
+  features/            connection, commands, overview, queues, operations, settings, widgets, panel shell
   components/ui/       shared accessible presentation components
   lib/api/             same-origin API client and JSDoc contracts
   lib/i18n/            runtime catalog loading, locale selection and formatting

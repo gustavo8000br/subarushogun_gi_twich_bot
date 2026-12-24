@@ -3,6 +3,9 @@
 [English](../../../stories/DOC-2/story.md) · [Issue #40](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/40)
 
 **Status:** Planejada. A revisão visual antecipada solicitada pelo proprietário está registrada em `visual-preflight.md`; o ajuste da página de cargos está em andamento. As capturas finais do produto e o GIF para o README ainda não foram produzidos.
+
+> **Conferido em 2026-12-23:** o card RAI-114 está em Backlog; o repositório não tem capturas do produto.
+
 **Capacidade:** Onboarding do produto e mídia documental
 
 ## História

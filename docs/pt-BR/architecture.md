@@ -10,15 +10,13 @@ A API é um único processo Fastify local na `API_PORT` em loopback (3109 no con
 
 ```text
 apps/api/src/
-  bootstrap/       inicialização, saúde e encerramento gracioso
-  domain/          filas, transições, conta e ciclo de vida da recompensa
-  persistence/     repositórios Prisma e coordenação de transações curtas
-  outbox/          workers duráveis de operações financeiras/chat/recompensa
-  twitch/          OAuth, armazenamento de token, adaptadores Helix, normalização EventSub
-  reconciliation/  recuperação paginada e comparação dos estados remoto/local
-  commands/        parser puro em português e predicados de autorização
-  chat/            entrada de mensagens, despacho de domínio e catálogo seguro de respostas
-  http/            rotas Fastify, schemas, projeções e segurança local
+  commands/        parser puro, catálogo, autorização e handler de chat
+  domain/          filas, transições de entrada, avisos de chat, overlay, sessão de live, acerto
+  http/            rotas Fastify, projeções e segurança local
+  observability/   logs estruturados e diagnóstico seguro de erros
+  outbox/          workers duráveis financeiros, de chat e de recompensa, limitador de chat, laço de prazos
+  persistence/     repositórios Prisma, portão financeiro e transações curtas
+  twitch/          OAuth, adaptadores Helix, runtime EventSub, reconciliação, sessão de live
 ```
 
 São módulos dentro de um processo, não serviços implantáveis separados. Decisões do domínio ficam em serviços de domínio. Rotas, callbacks EventSub, handlers de chat, workers e timers chamam esses serviços, sem alterar status diretamente.

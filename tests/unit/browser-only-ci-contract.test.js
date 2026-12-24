@@ -1,7 +1,8 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+import { parseRunnerArgs, runRounds, summarizeRuns } from '../e2e/browser-run-policy.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const require = createRequire(import.meta.url);
@@ -41,5 +42,68 @@ describe('browser-only scripts run in CI (D-13)', () => {
     expect(workflowText).not.toContain('docker');
     expect(packageJson.scripts['test:e2e:browser-only:ci']).toBe('node tests/e2e/run-browser-scripts.mjs');
     expect(existsSync(`${root}/tests/e2e/run-browser-scripts.mjs`)).toBe(true);
+  });
+});
+
+// FT-52 (OPS-30 slice 2): investigate, never rerun until green.
+describe('browser-only stability policy', () => {
+  it('runs each script once by default and accepts --only and --repeat', () => {
+    expect(parseRunnerArgs([])).toEqual({ only: undefined, repeat: 1 });
+    expect(parseRunnerArgs(['--only', 'overlay', '--repeat', '10'])).toEqual({ only: 'overlay', repeat: 10 });
+  });
+
+  it('rejects unknown options (no retry switch) and repeat counts that are not positive integers', () => {
+    for (const argv of [['--retry', '2'], ['--retries=2'], ['--repeat'], ['--repeat', '0'], ['--repeat', '1.5'], ['--repeat', 'x'], ['--only']]) {
+      expect(() => parseRunnerArgs(argv), argv.join(' ')).toThrow();
+    }
+  });
+
+  it('runs every round even after a failure and records every run', async () => {
+    const codes = [0, 1, 0];
+    const run = vi.fn(async () => codes.shift());
+    const results = await runRounds([{ file: 'a.mjs' }], 3, run);
+    expect(run).toHaveBeenCalledTimes(3);
+    expect(results).toEqual([
+      { file: 'a.mjs', round: 1, code: 0 }, { file: 'a.mjs', round: 2, code: 1 }, { file: 'a.mjs', round: 3, code: 0 },
+    ]);
+  });
+
+  it('fails a script when any run failed, naming the failed rounds, even if a later run passed', () => {
+    const summary = summarizeRuns(['a.mjs', 'b.mjs'], 2, [
+      { file: 'a.mjs', round: 1, code: 1 }, { file: 'b.mjs', round: 1, code: 0 },
+      { file: 'a.mjs', round: 2, code: 0 }, { file: 'b.mjs', round: 2, code: 0 },
+    ]);
+    expect(summary.ok).toBe(false);
+    expect(summary.lines).toEqual(['FAIL  a.mjs  1/2 (failed runs: 1)', 'PASS  b.mjs  2/2']);
+  });
+
+  it('fails when runs are missing', () => {
+    expect(summarizeRuns(['a.mjs'], 2, [{ file: 'a.mjs', round: 1, code: 0 }]).ok).toBe(false);
+    expect(summarizeRuns(['a.mjs'], 1, [{ file: 'a.mjs', round: 1, code: 0 }]).ok).toBe(true);
+  });
+
+  it('tolerates no failure and has no automatic rerun in the workflow or the npm script', () => {
+    for (const job of Object.values(workflow.jobs)) {
+      expect(job['continue-on-error']).toBeUndefined();
+      expect(job.strategy).toBeUndefined();
+      for (const step of job.steps) {
+        expect(step['continue-on-error']).toBeUndefined();
+        expect(step.if).toBeUndefined();
+        expect(step.uses ?? '').not.toMatch(/retry|rerun/i);
+        expect(step.run ?? '').not.toMatch(/\|\||\bretry\b|\brerun\b|--repeat|\bfor\b|\buntil\b|\bwhile\b/);
+      }
+    }
+    const runner = readFileSync(`${root}/tests/e2e/run-browser-scripts.mjs`, 'utf8');
+    expect(runner).toContain('runRounds(');
+    expect(runner).toContain('summarizeRuns(');
+    expect(runner).toContain('GITHUB_RUN_ATTEMPT');
+  });
+
+  it('publishes the policy and its numbers in both languages', () => {
+    for (const path of ['docs/CI-CD.md', 'docs/pt-BR/CI-CD.md']) {
+      const doc = readFileSync(`${root}/${path}`, 'utf8');
+      expect(doc, path).toContain('--repeat 10');
+      expect(doc, path).toMatch(/\b5\b.*commits/);
+    }
   });
 });

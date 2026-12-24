@@ -1,5 +1,7 @@
 # Governance rules alignment audit — 2026-10-22
 
+> **Historical record (marked 2026-12-23).** Snapshot of its date; file paths, branches, issue numbers and gates it cites may no longer apply. For current state see the Linear cards and [current-state](../current-state.md).
+
 [Português brasileiro](../pt-BR/audits/rules-alignment-2026-10-22.md)
 
 ## Scope and method

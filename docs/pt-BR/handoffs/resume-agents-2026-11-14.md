@@ -1,5 +1,7 @@
 # Ponto de retomada — parada por cota (2026-11-14, cota ~77% e subindo)
 
+> **Registro histórico (marcado em 2026-12-23).** Retrato da sua data; caminhos, branches, números de issue e gates citados podem não valer mais. Para o estado atual, veja os cards do Linear e o [current-state](../current-state.md).
+
 [English](../../handoffs/resume-agents-2026-11-14.md)
 
 Ordem do proprietário: seguir nesta ordem e só parar depois dela: (1) desenho multi-modelos (feito) → (2) pop-ups e aprovação do proprietário (feito, D-M1..D-M14) → (3) `@dev` / `@qa` / `@devops` aplicam o pacote aprovado e as correções da onda 0 numa branch NOVA. A cota chegou a ~77%, então a sessão foi preparada para parar. Regra: acima de ~80% o handoff é atualizado antes de acionar qualquer agente; na interrupção, registre aqui o ponto exato de parada.

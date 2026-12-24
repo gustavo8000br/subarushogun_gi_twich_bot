@@ -3,6 +3,9 @@
 [English](../../../stories/OPS-19/story.md)
 
 **Status:** Em andamento (InReview pendente) — implementada e testada pelo `@dev`; gate do `@qa` PASS 9,3 em 2026-11-14; NÃO está Done: ainda não há observação Twitch ao vivo do fulfill ao iniciar o atendimento. **Issue:** [#78](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/78), criada por `$aiox-devops`.
+
+> **Conferido em 2026-12-23:** o card RAI-18 está In Progress; o código chegou à `main` com o trabalho da OPS-15. O gate do `@qa` não se aplica mais; não há registro de observação ao vivo na Twitch.
+
 **Relacionado:** outbox financeira FND-3; ciclo de fila/recompensa FND-9; paridade do painel OPS-15 (sem ampliar o escopo da OPS-15).
 **Coordenação de dados:** Reutilizar `Redemption.expectedStatus`, a outbox existente de intenção única por resgate, leases/retries do worker e reconciliação remota. Sem migration de schema ou operação no banco ativo.
 

@@ -3,6 +3,9 @@
 [Português brasileiro](../../pt-BR/stories/OPS-18/story.md)
 
 **Status:** In Progress — owner-approved behavior; implementation is on `feat/ops-15-next-panel`. **Issue:** [#77](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/77), created by `$aiox-devops`.
+
+> **Checked on 2026-12-23:** card RAI-17 is Done: on `main`, criteria checked, CI replaces the `@qa` gate (owner, 2026-12-23). The status above is historical.
+
 **Type:** Overlay/product behavior and existing account-state persistence; no schema migration planned.
 **Related:** OPS-11 current-account ownership; OPS-13 overlay capability/polling.
 

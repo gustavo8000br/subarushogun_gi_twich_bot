@@ -55,13 +55,13 @@ PostgreSQL guarantees need integration tests on an isolated PostgreSQL with real
 
 ### Browser scripts (`*-browser-only`)
 
-Fourteen scripts run the panel or overlay in local Chrome (CI runs them via `npm run test:e2e:browser-only:ci`, see [CI-CD](CI-CD.md)) against the running Next preview, with every API response intercepted by fixtures. They never write to PostgreSQL, Twitch, Docker or OBS, and they are **not** native OBS/CEF, axe or assistive-technology evidence. Start `npm run dev`, then run one, for example:
+26 scripts run the panel or overlay in local Chrome (CI runs them in the non-blocking `browser-only` workflow via `npm run test:e2e:browser-only:ci`, see [CI-CD](CI-CD.md)) with every API response intercepted by fixtures. They never write to PostgreSQL, Twitch, Docker or OBS, and they are **not** native OBS/CEF, axe or assistive-technology evidence. To run one by hand, start `npm run dev`, then for example:
 
 ```sh
 APP_ORIGIN=https://localhost:3000 npm run test:e2e:overlay:browser-only
 ```
 
-Scripts (all named `test:e2e:<name>:browser-only`, except `overlay:parity-browser-only`): `overlay`, `overlay:parity`, `queue-lifecycle`, `queue-outcome`, `queue-call-resend`, `queue-settings`, `queue-reward-settings`, `manual-entry`, `manual-entry-outcomes`, `queue-reward-resolution`, `queue-creation`, `queue-creation-accepted`, `widget-link`, `panel-layout`. `CHROME_CHANNEL` selects the browser. The separate `npm run test:e2e:overlay` is the full OBS-connected scenario and may create or remove OBS sources and disposable Compose data.
+Scripts (all named `test:e2e:<name>:browser-only`, except `overlay:parity-browser-only`; the source list is `tests/e2e/browser-only-manifest.json`): `commands-policy`, `connection`, `operations-outcomes`, `overlay`, `overlay:parity`, `overview-degraded`, `panel-layout`, `queue-absent-restore`, `queue-archive-local`, `queue-call-resend`, `queue-clear`, `queue-creation-accepted`, `queue-creation`, `queue-fulfillment-feedback`, `queue-lifecycle`, `manual-entry-outcomes`, `manual-entry`, `queue-outcome`, `queue-postpone`, `queue-reward-resolution`, `queue-reward-settings`, `queue-settings`, `route-parity`, `settings-locale`, `settings-refund-list`, `widget-link`. `CHROME_CHANNEL` selects the browser. The separate `npm run test:e2e:overlay` is the full OBS-connected scenario and may create or remove OBS sources and disposable Compose data.
 
 ### Native OBS (Linux, Flatpak or not)
 

@@ -1,5 +1,7 @@
 # Flaky tests under load (record, 2026-11-19)
 
+> **Historical record (marked 2026-12-23).** Snapshot of its date; file paths, branches, issue numbers and gates it cites may no longer apply. The PR #190 work (RAI-150) on flaky CI came after this record. For current state see the Linear cards and [current-state](../current-state.md).
+
 Status: **open record, no fix yet.** Owner of the decision to open a story/issue: `@sm`/`@devops` (the board and issues are not edited here). Pt-BR copy: [`docs/pt-BR/process/flaky-tests-2026-11.md`](../pt-BR/process/flaky-tests-2026-11.md).
 
 | Test | Symptom | Where observed | Frequency observed |
@@ -8,6 +10,8 @@ Status: **open record, no fix yet.** Owner of the decision to open a story/issue
 | `compose-widgets-overlay-revoke` (Chromium integration) | Chromium step timeout | CI of PR #148 | reported by the orchestrator, 1 occurrence (not re-verified here) |
 | `tests/unit/next-refund-list-section.test.jsx`, "removes a person with a status message…" | focus assertion fails | CI of PR #156 | 1 failure; passed on `gh run rerun --failed` (reported by the orchestrator, not re-verified here) |
 | `tests/e2e/route-parity-browser-only.mjs` (Chrome) | `chrome-error` on `page.goto('/commands/')` against the development server | `@qa` run of the "Ausentes" package (2026-11-19) | 3 failures in 6 runs, also on the clean base (so not caused by the package) |
+
+**Update 2026-12-23 (`route-parity`, FT-52):** reproduced (5 failures in 10 rounds), root cause in the harness (default `route.abort()` loaded `chrome-error://` and interrupted the next `goto`) and fixed with `route.abort('aborted')`; 20/20 afterwards. Since the stability policy of [CI-CD](../CI-CD.md), a browser-only failure is not rerun to green.
 
 ## Hypothesis (not proven)
 

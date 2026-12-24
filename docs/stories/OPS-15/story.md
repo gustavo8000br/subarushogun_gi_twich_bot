@@ -3,6 +3,9 @@
 [Português brasileiro](../../pt-BR/stories/OPS-15/story.md)
 
 **Status:** In Progress — implementation authorized after planning gates; implementation and final cutover gates remain open. UX review: 9.5/10, findings closed for planning; general UX baseline 8.8/10. Architecture review: 9.5/10 PASS for planning only. Planning QA: 10/10 PASS. Overall implementation QA: CONCERNS, 8.0/10 (2026-10-19); scoped QRA-13 call-recovery QA: PASS, 9.1/10. Neither score closes OPS-15.
+
+> **Checked on 2026-12-23:** the cutover is merged into `main` (PR #101); card RAI-35 is In Progress. The open checkboxes were not reconciled in this pass.
+
 **Priority:** High — full browser-frontend migration.
 **Issue:** [#69](https://github.com/gustavo8000br/subarushogun_gi_twich_bot/issues/69), created by `$aiox-devops` before implementation.
 **Executor:** `$aiox-dev` after story and architecture approval.

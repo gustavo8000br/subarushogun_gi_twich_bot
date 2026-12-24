@@ -3,6 +3,9 @@
 [Português brasileiro](../../pt-BR/stories/OPS-21/story.md)
 
 **Status:** Ready (`@po` GO 2026-10-22, 9/10) — remaining planning gates pending (`@data-engineer`, `@ux-design-expert` for slices 3 and 6, `@qa`). Implementation by `@dev` only after the gates, an issue created by `@devops`, and when the OPS-15 panel migration state allows it; slices 1–2 may go first. **Issue:** pending `@devops` (to be created before implementation; no issue comments).
+
+> **Checked on 2026-12-23:** card RAI-16 is in Backlog. The `@qa` planning gate no longer applies; delivery of the slices was not checked in this pass.
+
 **Source:** Structural review findings S-04, S-05, S-06 and S-14 ([structural-review.md](../OPS-15/structural-review.md)); research by `@analyst` ([api-contract-research.md](../OPS-15/api-contract-research.md)); architect decision ([api-contract-decision.md](../OPS-15/api-contract-decision.md), D4.1–D4.9 and D5.1–D5.4, 7 slices in §9, complexity 17 COMPLEX in §10, questions for `@data-engineer` in §7, owner decisions in §8).
 **Related:** OPS-15 (Next panel migration; the vanilla panel removal is reserved and needs explicit owner authorization); FND-3 (durable outbox); FND-9 (queue/reward lifecycle).
 **Coordination required:** `$aiox-po` (validation), `$aiox-data-engineer` (migration and §7 answers), `$aiox-ux-design-expert` (score ≥ 9.0/10 for slices 3 and 6), independent `$aiox-qa`, `$aiox-devops` (issue), `$aiox-architect` (consulted on per-route promotion).

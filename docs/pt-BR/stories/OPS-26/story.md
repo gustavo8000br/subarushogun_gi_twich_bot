@@ -3,6 +3,9 @@
 [English](../../../stories/OPS-26/story.md)
 
 **Status:** Draft (redigida pelo `@sm` em 2026-10-27; ainda não validada pelo `@po`). **Issue:** pendente (o `@devops` cria quando a story ficar pronta; sem comentários em issues).
+
+> **Conferido em 2026-12-23:** o card RAI-126 está em Backlog. A fatia A (`ping` real, D-8) está na `main` (`e4c8fef`, PR #101); a parte do `status` continua aberta.
+
 **Origem:** defeito **D-8** encontrado na bateria ao vivo de 2026-10-26: o chat respondeu `Pong 🏓 Bot ativo · v0.2.0-0000000-beta · Twitch: latência indisponível` ([live-battery-2026-10-26-results.md](../OPS-15/live-battery-2026-10-26-results.md), LB-23) enquanto o `/health` informava `twitch_api_ping_ms: 219` na mesma instância (relato do proprietário, 2026-10-27); o proprietário já viu "indisponível" várias vezes. Pedido do proprietário em 2026-10-27: um comando `status` exclusivo do streamer.
 **Relacionadas:** OPS-15 (o painel Next; esta story começa só depois do merge da branch); OPS-22 (operações financeiras exibidas pelo `status`); OPS-23 (SSE; nenhum código dela é reaproveitado aqui); OPS-14 / #65 (comportamento localizado do chat, sem arquivo de story no repositório); o catálogo de comandos e os catálogos de localização (pt-BR, en, es).
 **Itens registrados:** inventário ST-19 (esta story, que carrega o defeito D-8), TS-13 e TS-14 (testes; parte desta story desde 2026-10-30, sem cards próprios), OW-17 (checagem ao vivo do proprietário de `ping`/`status`); ver [backlog-inventory](../../process/backlog-inventory.md).
