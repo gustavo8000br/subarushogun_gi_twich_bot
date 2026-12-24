@@ -2,6 +2,10 @@
 
 [Português brasileiro](docs/pt-BR/CHANGELOG_INTERNAL.md)
 
+## Call message retry limit and localized help suffix (RAI-152) — 2026-12-24
+
+- **2026-12-24 — fix:** `chat.call` stops in outbox `failed` after 8 attempts (`lastError` keeps `chat_send_failed` or `chat_delivery_not_confirmed[:dropReasonCode]`); local limiter refusals do not end it; a thrown 429 keeps its `retryAfterSeconds` when attached (Twurple 8.2.0 does not expose it, so real thrown errors use backoff). The truncated help and `ping` suffix is localized. No schema change. Showing the failure in the panel is still pending (architecture and UX). Manuals corrected: the panel never showed this failure. [RAI-152]
+
 ## Stories index checked — 2026-12-24
 
 - **2026-12-24 — documentation:** The stories index (en/pt-BR) was checked against story headers, Linear and `main`: OPS-14, OPS-17, OPS-18 and FT-59 are under Done; FND-0 and FT-59 added; OPS-16 recorded as merged into OPS-14 (card still in Backlog); outdated "0.4.0-beta" scope labels removed. Header status fixed in OPS-14, OPS-17 and FT-59; note on OPS-16.

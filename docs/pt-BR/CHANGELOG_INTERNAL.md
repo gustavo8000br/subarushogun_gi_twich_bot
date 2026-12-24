@@ -2,6 +2,10 @@
 
 [English](../../CHANGELOG_INTERNAL.md)
 
+## Limite de reenvio da chamada e sufixo de ajuda localizado (RAI-152) — 2026-12-24
+
+- **2026-12-24 — correção:** `chat.call` para em `failed` na outbox depois de 8 tentativas (`lastError` mantém `chat_send_failed` ou `chat_delivery_not_confirmed[:dropReasonCode]`); recusas do limitador local não encerram a chamada; um 429 lançado mantém o `retryAfterSeconds` quando anexado (o Twurple 8.2.0 não o expõe, então erros reais lançados usam backoff). O sufixo da ajuda truncada e do `ping` é localizado. Sem mudança de schema. Mostrar a falha no painel continua pendente (arquitetura e UX). Manuais corrigidos: o painel nunca mostrou essa falha. [RAI-152]
+
 ## Índice de stories conferido — 2026-12-24
 
 - **2026-12-24 — documentação:** O índice de stories (en/pt-BR) foi conferido com o topo das stories, o Linear e a `main`: OPS-14, OPS-17, OPS-18 e FT-59 em Feitas; incluídas FND-0 e FT-59; OPS-16 registrada como absorvida pela OPS-14 (card ainda em Backlog); removidos os rótulos vencidos de escopo "0.4.0-beta". Status no topo ajustado em OPS-14, OPS-17 e FT-59; nota na OPS-16.
